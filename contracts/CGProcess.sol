@@ -1,115 +1,143 @@
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.2;
 
 import '@openzeppelin/contracts/token/ERC20/ERC20.sol';
 import '@openzeppelin/contracts/token/ERC20/IERC20.sol';
+import './ExecutorToken.sol';
 
-contract ExecutorToken is ERC20{
-    constructor(uint256 supply, address executor) ERC20("Executor", "EXE"){
-        _mint(executor, supply);
-    }
-}
-
-contract PledgeToken is ERC20{
-    constructor(uint256 supply, address owner) ERC20("Pledge", "demo"){
-        _mint(owner, supply);
-    }
-}
 
 contract CGProcess{
-    enum ProcessStatus { Active, Failure, Success }
 
-    ProcessStatus public status;
-    address public executor;
-    address public judge;
-    uint256 public minimalPledge;
-    uint256 public totalPledge;
-    mapping(address => uint256) public pledges;
-    uint256 openingTime;
-    uint256 minimalPledgeTime;
-    uint256 closingTime;
-    ExecutorToken public executorToken;
+    uint status; 
+    mapping (address => ExecutorToken) public executors;
+    bytes32 public minPledgeConditionId;
+    bytes32 public finalConditionId;
+    address winner;
+    mapping(address => uint) public pledges;
     IERC20 public pledgeToken;
+    uint public totalPledge;
 
-    modifier onlyWhileActive {
-        require(status == ProcessStatus.Active);
-        _;
+    uint constant BOOL_SINGLE_EXECUTOR = 1;
+    uint constant BOOL_MIN_PLEDGE_TIMEOUT = 2;
+    uint constant BOOL_JUDGE_TIMEOUT = 4;
+    uint constant BOOL_JUDGED = 8;
+    uint constant BOOL_FINALIZED = 16;
+
+    event Pledge(address indexed from, uint amount);
+    event FinalJudge(address winner);
+    event TimeOutFinal(uint time);
+    event TimeOutMinPledge(uint time, uint totalPledge);
+    event WithrawPledge(address indexed supporter, uint amount);
+    event Redeem(address indexed redeemer, uint executorTokensAmount, uint gain);
+
+    constructor(bytes32 _minPledgeConditionId, 
+        bytes32 _finalConditionId,
+        IERC20 _pledgeToken, 
+        bool singleExecutor,
+        address executor,
+        string memory executorName,
+        string memory executorSymbol)
+    { 
+        minPledgeConditionId = _minPledgeConditionId;
+        finalConditionId = _finalConditionId;
+        pledgeToken = _pledgeToken;
+        if (singleExecutor){
+            ExecutorToken executorToken = new ExecutorToken(1e24, executor, executorName, executorSymbol);
+            executors[msg.sender] = executorToken;
+            status |= BOOL_SINGLE_EXECUTOR;
+        }
     }
 
-    event Pledge(address indexed from, uint256 amount);
-    event Judgement(uint8 judgeDesicion);
-    event TimeOut();
-    event ExecutorResign();
-    event WithrawPledge(address indexed supporter, uint256 amount);
-    event Redeem(address indexed redeemer, uint256 executorTokensAmount);
 
-    constructor(address _executor, 
-        address _judge, 
-        uint256 _minimalPledge, 
-        address _pledgeTokenInstance,
-        uint256 _openingTime,
-        uint256 _minimalPledgeTime,
-        uint256 _closingTime
-        )
+    function executorJoin(string memory name, string memory symbol) public {
+        if (status & BOOL_SINGLE_EXECUTOR == BOOL_SINGLE_EXECUTOR){
+            revert("Predefined executor");
+        }
+        ExecutorToken executorToken = new ExecutorToken(1e24, msg.sender, name, symbol);
+        executors[msg.sender] = executorToken;
+    }
+
+
+    function judgeFinalCondition(bytes32 conditionData, 
+        uint executioonTime, 
+        uint judgeTime, 
+        address _winner,
+        uint minPledge, 
+        uint dueTimePledge
+        ) 
+        public
     {
-        require(_openingTime >= block.timestamp);
-        require(_minimalPledgeTime >= _openingTime);
-        require(_closingTime >= _minimalPledgeTime);
-        executor = _executor;
-        judge = _judge;
-        minimalPledge = _minimalPledge;
-        executorToken = new ExecutorToken(1e24, executor);
-        pledgeToken = PledgeToken(_pledgeTokenInstance);
-        status = ProcessStatus.Active;
-        totalPledge = 0;
-        openingTime = _openingTime;
-        minimalPledgeTime = _minimalPledgeTime;
-        closingTime = _closingTime;
+        require(keccak256(abi.encodePacked(conditionData, msg.sender, executioonTime, judgeTime)) == finalConditionId, "Incorrect Condition");
+        require(keccak256(abi.encodePacked(minPledge, dueTimePledge)) == minPledgeConditionId, "Incorrect parameters");
+        require(executioonTime + judgeTime > block.timestamp && block.timestamp > dueTimePledge, "Time is up or already finalized");
+        require(((status & BOOL_FINALIZED) == 0), "Already finalized");
+        require(address(executors[_winner]) != address(0), "Only signed executor");
+        if (timeOutMinPledgeCondition(minPledge, dueTimePledge)){
+            revert("Min pledge not reached");
+        }
+        winner = _winner;
+        status |= (BOOL_JUDGED | BOOL_FINALIZED);
+        emit FinalJudge(winner);
     }
 
-    function pledge(uint256 amount) public onlyWhileActive{
+
+    function pledge(uint amount) public {
         pledgeToken.transferFrom(msg.sender, address(this), amount);
         totalPledge += amount;
         pledges[msg.sender] += amount;
         emit Pledge(msg.sender, amount);
     }
 
-    function judgeIt(ProcessStatus finalStatus) public onlyWhileActive{ 
-        require(msg.sender == judge, "only the judge can judge");
-        require(finalStatus == ProcessStatus.Success || finalStatus == ProcessStatus.Failure, 'must judge Success or Failure');
-        status = finalStatus;
-        emit Judgement(uint8(finalStatus));
+    
+    function timeOutFinalCondition(bytes32 conditionData, uint dueTime, address judge) public returns(bool){
+        require(keccak256(abi.encodePacked(conditionData, judge, dueTime)) == finalConditionId);
+        if ((status & BOOL_JUDGE_TIMEOUT != 0)){
+            return true;
+        }
+        else if ((status & BOOL_JUDGED == 0) && dueTime < block.timestamp){
+            status |= (BOOL_FINALIZED | BOOL_JUDGE_TIMEOUT);
+            emit TimeOutFinal(block.timestamp); 
+            return true;
+        }
+        return false;
     }
 
-    function withrawPledge() public{
-        require(status == ProcessStatus.Failure, 'Can only withraw if Failure');
-        require(pledges[msg.sender] > 0, "don't have pledge");
-        uint256 pledgeAmount = pledges[msg.sender];
-        pledges[msg.sender] = 0; 
-        pledgeToken.transfer(msg.sender, pledgeAmount);
-        emit WithrawPledge(msg.sender, pledgeAmount);
+
+    function timeOutMinPledgeCondition(uint minPledge, uint dueTime) public returns(bool){
+        require(keccak256(abi.encodePacked(minPledge, dueTime)) == minPledgeConditionId);
+        if ((status & BOOL_MIN_PLEDGE_TIMEOUT) != 0){
+            return true;
+        }
+        else if (dueTime < block.timestamp && totalPledge < minPledge){
+            status |= (BOOL_FINALIZED | BOOL_MIN_PLEDGE_TIMEOUT);
+            emit TimeOutMinPledge(block.timestamp, totalPledge); 
+            return true;
+        }
+        return false;
     }
 
-    function redeem(uint256 executorTokensAmount) public{
-        require(status == ProcessStatus.Success, 'can only redeem when Successs');
-        require(executorTokensAmount > 0);
-        executorToken.transferFrom(msg.sender, address(this), executorTokensAmount);
-        uint256 gain = executorTokensAmount * totalPledge / 1e24;
-        pledgeToken.transfer(msg.sender, gain);
-        emit Redeem(msg.sender, executorTokensAmount);
-    }
 
-    function reportTimeOut() public{ 
-        if ((block.timestamp >= closingTime  && status == ProcessStatus.Active) 
-            || (block.timestamp >= minimalPledgeTime && totalPledge < minimalPledge)){
-            status = ProcessStatus.Failure;
-            emit TimeOut();
+    function withrawPledge(bytes32 conditionData, uint minPledge, uint dueTime, address judge) public{
+        uint pledgeAmount = pledges[msg.sender];
+        require(pledgeAmount > 0, "don't have pledge");
+        if (((status & BOOL_FINALIZED != 0) && (winner == address(0))) ||
+            timeOutMinPledgeCondition(minPledge, dueTime) || 
+            timeOutFinalCondition(conditionData, dueTime, judge))
+        {
+            pledges[msg.sender] = 0; 
+            pledgeToken.transfer(msg.sender, pledgeAmount);
+            emit WithrawPledge(msg.sender, pledgeAmount);
         }
     }
 
-    function executorResign() public onlyWhileActive{ 
-        require(msg.sender == executor, "Only the executor");
-        status = ProcessStatus.Failure;
-        emit ExecutorResign();
+    
+    function redeem(uint executorTokensAmount, uint minPledge, uint dueTime) public{
+        require(keccak256(abi.encodePacked(minPledge, dueTime)) == minPledgeConditionId, "Incorrect parameters");
+        require(winner != address(0), 'can only redeem when Successs');
+        executors[winner].transferFrom(msg.sender, address(this), executorTokensAmount);
+        uint gain = executorTokensAmount * totalPledge / 1e24;
+        pledgeToken.transfer(msg.sender, gain);
+        emit Redeem(msg.sender, executorTokensAmount, gain); 
     }
 
 }
