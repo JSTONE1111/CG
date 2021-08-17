@@ -8,8 +8,13 @@ import './ExecutorToken.sol';
 
 contract CGProcess{
 
+    struct Executor{
+        ExecutorToken executorToken;
+        uint signalTime;
+    }
+
     uint status; 
-    mapping (address => ExecutorToken) public executors;
+    mapping (address => Executor) public executors;
     bytes32 public minPledgeConditionId;
     bytes32 public finalConditionId;
     address winner;
@@ -24,11 +29,13 @@ contract CGProcess{
     uint constant BOOL_FINALIZED = 16;
 
     event Pledge(address indexed from, uint amount);
-    event FinalJudge(address winner);
+    event FinalJudge(address executor, bool success);
     event TimeOutFinal(uint time);
     event TimeOutMinPledge(uint time, uint totalPledge);
     event WithrawPledge(address indexed supporter, uint amount);
     event Redeem(address indexed redeemer, uint executorTokensAmount, uint gain);
+    event SuccessSignal(address executor, uint time);
+    event WithrawExecutorFee(address executor, uint time);
 
     constructor(bytes32 _minPledgeConditionId, 
         bytes32 _finalConditionId,
@@ -42,42 +49,54 @@ contract CGProcess{
         finalConditionId = _finalConditionId;
         pledgeToken = _pledgeToken;
         if (singleExecutor){
-            ExecutorToken executorToken = new ExecutorToken(1e24, executor, executorName, executorSymbol);
-            executors[msg.sender] = executorToken;
+            Executor memory newExecutor;
+            newExecutor.executorToken = new ExecutorToken(1e24, executor, executorName, executorSymbol);
+            executors[msg.sender] = newExecutor;
             status |= BOOL_SINGLE_EXECUTOR;
         }
     }
 
 
     function executorJoin(string memory name, string memory symbol) public {
-        if (status & BOOL_SINGLE_EXECUTOR == BOOL_SINGLE_EXECUTOR){
+        if (status & BOOL_SINGLE_EXECUTOR != 0){
             revert("Predefined executor");
         }
-        ExecutorToken executorToken = new ExecutorToken(1e24, msg.sender, name, symbol);
-        executors[msg.sender] = executorToken;
+        Executor memory newExecutor;
+        newExecutor.executorToken = new ExecutorToken(1e24, msg.sender, name, symbol);
+        executors[msg.sender] = newExecutor;
     }
 
 
-    function judgeFinalCondition(bytes32 conditionData, 
+    function judgeFinalCondition(
+        bytes32 conditionData, 
         uint executioonTime, 
         uint judgeTime, 
-        address _winner,
+        uint judgeFee,
         uint minPledge, 
-        uint dueTimePledge
+        uint dueTimePledge,
+        address judgedExecutor,
+        bool success
         ) 
         public
     {
-        require(keccak256(abi.encodePacked(conditionData, msg.sender, executioonTime, judgeTime)) == finalConditionId, "Incorrect Condition");
+        require(keccak256(abi.encodePacked(conditionData, msg.sender, executioonTime, judgeTime, judgeFee)) == finalConditionId, "Incorrect Condition");
         require(keccak256(abi.encodePacked(minPledge, dueTimePledge)) == minPledgeConditionId, "Incorrect parameters");
-        require(executioonTime + judgeTime > block.timestamp && block.timestamp > dueTimePledge, "Time is up or already finalized");
         require(((status & BOOL_FINALIZED) == 0), "Already finalized");
-        require(address(executors[_winner]) != address(0), "Only signed executor");
+        require(block.timestamp > executors[judgedExecutor].signalTime && block.timestamp < executors[judgedExecutor].signalTime + judgeTime, "judge period is over");
         if (timeOutMinPledgeCondition(minPledge, dueTimePledge)){
             revert("Min pledge not reached");
         }
-        winner = _winner;
-        status |= (BOOL_JUDGED | BOOL_FINALIZED);
-        emit FinalJudge(winner);
+
+        pledgeToken.transfer(msg.sender, judgeFee);
+        if (!success){
+            executors[judgedExecutor].signalTime = 0;
+        }
+        else{
+            pledgeToken.transfer(judgedExecutor, judgeFee);
+            winner = judgedExecutor;
+            status |= (BOOL_JUDGED | BOOL_FINALIZED);
+        }
+        emit FinalJudge(judgedExecutor, success);
     }
 
 
@@ -89,12 +108,12 @@ contract CGProcess{
     }
 
     
-    function timeOutFinalCondition(bytes32 conditionData, uint dueTime, address judge) public returns(bool){
-        require(keccak256(abi.encodePacked(conditionData, judge, dueTime)) == finalConditionId);
+    function timeOutFinalCondition(bytes32 conditionData, address judge, uint executionTime, uint judgeTime, uint judgeFee) public returns(bool){
+        require(keccak256(abi.encodePacked(conditionData, judge, executionTime, judgeTime, judgeFee)) == finalConditionId);
         if ((status & BOOL_JUDGE_TIMEOUT != 0)){
             return true;
         }
-        else if ((status & BOOL_JUDGED == 0) && dueTime < block.timestamp){
+        else if ((status & BOOL_JUDGED == 0) && ((executionTime + judgeTime) < block.timestamp)){
             status |= (BOOL_FINALIZED | BOOL_JUDGE_TIMEOUT);
             emit TimeOutFinal(block.timestamp); 
             return true;
@@ -117,12 +136,20 @@ contract CGProcess{
     }
 
 
-    function withrawPledge(bytes32 conditionData, uint minPledge, uint dueTime, address judge) public{
+    function withrawPledge(bytes32 conditionData, 
+        address judge, 
+        uint executionTime, 
+        uint judgeTime, 
+        uint judgeFee, 
+        uint minPledge, 
+        uint dueTimeMinPledge) 
+        public
+    {
         uint pledgeAmount = pledges[msg.sender];
         require(pledgeAmount > 0, "don't have pledge");
         if (((status & BOOL_FINALIZED != 0) && (winner == address(0))) ||
-            timeOutMinPledgeCondition(minPledge, dueTime) || 
-            timeOutFinalCondition(conditionData, dueTime, judge))
+            timeOutMinPledgeCondition(minPledge, dueTimeMinPledge) || 
+            timeOutFinalCondition(conditionData, judge, executionTime, judgeTime, judgeFee))
         {
             pledges[msg.sender] = 0; 
             pledgeToken.transfer(msg.sender, pledgeAmount);
@@ -134,10 +161,58 @@ contract CGProcess{
     function redeem(uint executorTokensAmount, uint minPledge, uint dueTime) public{
         require(keccak256(abi.encodePacked(minPledge, dueTime)) == minPledgeConditionId, "Incorrect parameters");
         require(winner != address(0), 'can only redeem when Successs');
-        executors[winner].transferFrom(msg.sender, address(this), executorTokensAmount);
+        executors[winner].executorToken.transferFrom(msg.sender, address(this), executorTokensAmount);
         uint gain = executorTokensAmount * totalPledge / 1e24;
         pledgeToken.transfer(msg.sender, gain);
         emit Redeem(msg.sender, executorTokensAmount, gain); 
     }
 
+    function signalSuccess(
+        bytes32 conditionData, 
+        address judge, 
+        uint executionTime, 
+        uint judgeTime, 
+        uint judgeFee,
+        uint minPledge, 
+        uint dueTimePledge)
+        public
+    {
+        require(keccak256(abi.encodePacked(conditionData, judge, executionTime, judgeTime, judgeFee)) == finalConditionId);
+        require(keccak256(abi.encodePacked(minPledge, dueTimePledge)) == minPledgeConditionId, "Incorrect parameters");
+        require(block.timestamp < executionTime, "Execution time is over");
+        require(block.timestamp > dueTimePledge, "Signal allowed after min pledge time");
+        if (address(executors[msg.sender].executorToken) == address(0)){
+            revert("Only signed executors");
+        } 
+        else if (executors[msg.sender].signalTime != 0){
+            executors[msg.sender].signalTime = block.timestamp;
+            emit SuccessSignal(msg.sender, block.timestamp);
+        }
+        else{
+            pledgeToken.transferFrom(msg.sender, address(this), judgeFee);
+            executors[msg.sender].signalTime = block.timestamp;
+            emit SuccessSignal(msg.sender, block.timestamp);
+        }
+    }
+
+    function withrawExecutorFee(
+        bytes32 conditionData, 
+        address judge, 
+        uint executionTime, 
+        uint judgeTime, 
+        uint judgeFee)
+        public
+    {
+        require(keccak256(abi.encodePacked(conditionData, judge, executionTime, judgeTime, judgeFee)) == finalConditionId);
+        uint signalTimeExecutor = executors[msg.sender].signalTime;
+        if (signalTimeExecutor == 0){
+            revert("Success not signaled");
+        }
+        else if (signalTimeExecutor + judgeTime > block.timestamp){
+            revert("Judge time not over");
+        }
+        executors[msg.sender].signalTime = 0;
+        pledgeToken.transfer(msg.sender, judgeFee);
+        emit WithrawExecutorFee(msg.sender, block.timestamp);
+    }
 }
