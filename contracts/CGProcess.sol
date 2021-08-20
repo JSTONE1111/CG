@@ -36,6 +36,7 @@ contract CGProcess{
     event Redeem(address indexed redeemer, uint executorTokensAmount, uint gain);
     event SuccessSignal(address executor, uint time);
     event WithrawExecutorFee(address executor, uint time);
+    event Test(bytes32 id1, bytes32 id2);
 
     constructor(bytes32 _minPledgeConditionId, 
         bytes32 _finalConditionId,
@@ -43,7 +44,8 @@ contract CGProcess{
         bool singleExecutor,
         address executor,
         string memory executorName,
-        string memory executorSymbol)
+        string memory executorSymbol
+        )
     { 
         minPledgeConditionId = _minPledgeConditionId;
         finalConditionId = _finalConditionId;
@@ -55,6 +57,21 @@ contract CGProcess{
             status |= BOOL_SINGLE_EXECUTOR;
         }
     }
+
+    function testHash(bytes32 conditionData, 
+        address judge, 
+        uint executionTime, 
+        uint judgeTime, 
+        uint judgeFee,
+        uint minPledge, 
+        uint dueTimePledge
+        )
+        public
+        view
+        {
+            require(keccak256(abi.encodePacked(conditionData, judge, executionTime, judgeTime, judgeFee)) == finalConditionId, "Incorrect parameters1");
+            require(keccak256(abi.encodePacked(minPledge, dueTimePledge)) == minPledgeConditionId, "Incorrect parameters2");
+        }
 
 
     function executorJoin(string memory name, string memory symbol) public {
@@ -93,6 +110,7 @@ contract CGProcess{
         }
         else{
             pledgeToken.transfer(judgedExecutor, judgeFee);
+            totalPledge -= judgeFee;
             winner = judgedExecutor;
             status |= (BOOL_JUDGED | BOOL_FINALIZED);
         }
@@ -153,13 +171,16 @@ contract CGProcess{
         {
             pledges[msg.sender] = 0; 
             pledgeToken.transfer(msg.sender, pledgeAmount);
+            totalPledge -= pledgeAmount;
             emit WithrawPledge(msg.sender, pledgeAmount);
+        }
+        else{
+            revert("withraw not allowed currently");
         }
     }
 
     
-    function redeem(uint executorTokensAmount, uint minPledge, uint dueTime) public{
-        require(keccak256(abi.encodePacked(minPledge, dueTime)) == minPledgeConditionId, "Incorrect parameters");
+    function redeem(uint executorTokensAmount) public{
         require(winner != address(0), 'can only redeem when Successs');
         executors[winner].executorToken.transferFrom(msg.sender, address(this), executorTokensAmount);
         uint gain = executorTokensAmount * totalPledge / 1e24;
