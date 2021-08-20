@@ -36,7 +36,6 @@ contract CGProcess{
     event Redeem(address indexed redeemer, uint executorTokensAmount, uint gain);
     event SuccessSignal(address executor, uint time);
     event WithrawExecutorFee(address executor, uint time);
-    event Test(bytes32 id1, bytes32 id2);
 
     constructor(bytes32 _minPledgeConditionId, 
         bytes32 _finalConditionId,
@@ -57,22 +56,6 @@ contract CGProcess{
             status |= BOOL_SINGLE_EXECUTOR;
         }
     }
-
-    function testHash(bytes32 conditionData, 
-        address judge, 
-        uint executionTime, 
-        uint judgeTime, 
-        uint judgeFee,
-        uint minPledge, 
-        uint dueTimePledge
-        )
-        public
-        view
-        {
-            require(keccak256(abi.encodePacked(conditionData, judge, executionTime, judgeTime, judgeFee)) == finalConditionId, "Incorrect parameters1");
-            require(keccak256(abi.encodePacked(minPledge, dueTimePledge)) == minPledgeConditionId, "Incorrect parameters2");
-        }
-
 
     function executorJoin(string memory name, string memory symbol) public {
         if (status & BOOL_SINGLE_EXECUTOR != 0){
