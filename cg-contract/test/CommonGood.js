@@ -1,7 +1,7 @@
 // const { expectEvent, expectRevert, BN, ether } = require('@openzeppelin/test-helpers')
 // const { expect } = require('chai')
 
-// const MetaCoin = artifacts.require('MetaCoin')
+// const MetaCoin = artifacts.require('CommonGood')
 
 // const toBN = (n) => new BN(n)
 
