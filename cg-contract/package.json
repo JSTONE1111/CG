@@ -7,17 +7,20 @@
     "Esraa - Sofi"
   ],
   "scripts": {
-    "compile": "truffle compile",
+    "build": "truffle compile",
+    "postbuild": "yarn export",
     "test": "truffle test",
     "coverage": "truffle run coverage",
-    "deploy": "truffle migrate",
+    "deploy": "truffle migrate --network=test",
     "lint:js": "eslint .",
     "lint:js:fix": "eslint . --fix",
     "lint:sol": "solhint --max-warnings 0 \"contracts/**/*.sol\"",
+    "export": "node ./scripts/export.js",
     "lint:sol:fix": "prettier --write \"contracts/**/*.sol\""
   },
   "dependencies": {
     "@openzeppelin/contracts": "^4.3.0",
+    "shelljs": "^0.8.4",
     "truffle": "^5.1.20"
   },
   "devDependencies": {
