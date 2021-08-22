@@ -7,6 +7,11 @@ import "./interface/ICommonGood.sol";
 import "./interface/IVersionedContract.sol";
 
 contract CommonGood is ICommonGood, IVersionedContract, Initializable {
+    struct Executor{
+        ExecutorToken executorToken;
+        uint signalTime;
+    }
+
     uint256 public minAmount;
     uint256 public maxAmount;
     uint256 public minAmountBlockHeight;
