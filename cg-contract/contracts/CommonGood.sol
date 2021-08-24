@@ -3,10 +3,12 @@ pragma solidity ^0.8.2;
 
 import '@openzeppelin/contracts/token/ERC20/ERC20.sol';
 import '@openzeppelin/contracts/token/ERC20/IERC20.sol';
+import "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 import './ExecutorToken.sol';
+import './interface/ICommonGood.sol';
 
 
-contract CGProcess{
+contract CommonGood is Initializable, ICommonGood { 
 
     struct Executor{
         ExecutorToken executorToken;
@@ -37,7 +39,7 @@ contract CGProcess{
     event SuccessSignal(address executor, uint time);
     event WithrawExecutorFee(address executor, uint time);
 
-    constructor(bytes32 _minPledgeConditionId, 
+    function initialize(bytes32 _minPledgeConditionId, 
         bytes32 _finalConditionId,
         IERC20 _pledgeToken, 
         bool singleExecutor,
@@ -45,6 +47,7 @@ contract CGProcess{
         string memory executorName,
         string memory executorSymbol
         )
+        public override initializer
     { 
         minPledgeConditionId = _minPledgeConditionId;
         finalConditionId = _finalConditionId;
@@ -57,7 +60,7 @@ contract CGProcess{
         }
     }
 
-    function executorJoin(string memory name, string memory symbol) public {
+    function executorJoin(string memory name, string memory symbol) public override {
         if (status & BOOL_SINGLE_EXECUTOR != 0){
             revert("Predefined executor");
         }
@@ -77,7 +80,7 @@ contract CGProcess{
         address judgedExecutor,
         bool success
         ) 
-        public
+        public override
     {
         require(keccak256(abi.encodePacked(conditionData, msg.sender, executioonTime, judgeTime, judgeFee)) == finalConditionId, "Incorrect Condition");
         require(keccak256(abi.encodePacked(minPledge, dueTimePledge)) == minPledgeConditionId, "Incorrect parameters");
@@ -101,7 +104,7 @@ contract CGProcess{
     }
 
 
-    function pledge(uint amount) public {
+    function pledge(uint amount) public override {
         pledgeToken.transferFrom(msg.sender, address(this), amount);
         totalPledge += amount;
         pledges[msg.sender] += amount;
@@ -144,7 +147,7 @@ contract CGProcess{
         uint judgeFee, 
         uint minPledge, 
         uint dueTimeMinPledge) 
-        public
+        public override
     {
         uint pledgeAmount = pledges[msg.sender];
         require(pledgeAmount > 0, "don't have pledge");
@@ -163,7 +166,7 @@ contract CGProcess{
     }
 
     
-    function redeem(uint executorTokensAmount) public{
+    function redeem(uint executorTokensAmount) public override {
         require(winner != address(0), 'can only redeem when Successs');
         executors[winner].executorToken.transferFrom(msg.sender, address(this), executorTokensAmount);
         uint gain = executorTokensAmount * totalPledge / 1e24;
@@ -179,7 +182,7 @@ contract CGProcess{
         uint judgeFee,
         uint minPledge, 
         uint dueTimePledge)
-        public
+        public override
     {
         require(keccak256(abi.encodePacked(conditionData, judge, executionTime, judgeTime, judgeFee)) == finalConditionId);
         require(keccak256(abi.encodePacked(minPledge, dueTimePledge)) == minPledgeConditionId, "Incorrect parameters");
@@ -205,7 +208,7 @@ contract CGProcess{
         uint executionTime, 
         uint judgeTime, 
         uint judgeFee)
-        public
+        public override
     {
         require(keccak256(abi.encodePacked(conditionData, judge, executionTime, judgeTime, judgeFee)) == finalConditionId);
         uint signalTimeExecutor = executors[msg.sender].signalTime;
