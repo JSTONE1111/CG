@@ -27,7 +27,7 @@ contract CommonGoodFactory {
     function createCommonGood(
         bytes32 minPledgeConditionId, 
         bytes32 finalConditionId,
-        IERC20 _pledgeToken, 
+        IERC20 pledgeToken, 
         bool singleExecutor,
         address executor,
         string memory executorName,
@@ -36,7 +36,7 @@ contract CommonGoodFactory {
         external
     {
         address proxy = Clones.clone(address(commonGoodMaster));
-        ICommonGood(proxy).initialize(minPledgeConditionId, finalConditionId, _pledgeToken, singleExecutor, 
+        ICommonGood(proxy).initialize(minPledgeConditionId, finalConditionId, pledgeToken, singleExecutor, 
             executor, executorName, executorSymbol);
 
         emit CommonGoodCreated(msg.sender, proxy);
