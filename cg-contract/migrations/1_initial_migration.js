@@ -1,6 +1,5 @@
 /* eslint-disable no-console */
 const Migrations = artifacts.require('Migrations')
-const Controller = artifacts.require('Controller')
 const CommonGood = artifacts.require('CommonGood')
 const CommonGoodFactory = artifacts.require('CommonGoodFactory')
 
@@ -16,8 +15,5 @@ module.exports = (deployer, network, accounts) => {
     const commonGoodFactory = await deployer.deploy(CommonGoodFactory, commonGood.address)
     console.log('🚀 ~ Common Good Factory Contract Address', commonGoodFactory.address)
 
-    // Deploy controller
-    const controller = await deployer.deploy(Controller, commonGoodFactory.address)
-    console.log('🚀 ~ Controller Contract Address', controller.address)
   })
 }

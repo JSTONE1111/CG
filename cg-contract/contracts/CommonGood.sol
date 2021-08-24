@@ -8,7 +8,7 @@ import './ExecutorToken.sol';
 import './interface/ICommonGood.sol';
 
 
-contract CGProcess is Initializable, ICommonGood { 
+contract CommonGood is Initializable, ICommonGood { 
 
     struct Executor{
         ExecutorToken executorToken;
