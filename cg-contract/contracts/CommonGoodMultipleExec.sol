@@ -12,8 +12,8 @@ contract CommonGoodMultipleExec is Initializable {
     enum Status{PROCESS_ACTIVE, PROCESS_SUCCESS, PROCESS_FAILURE}
 
     Status public status; 
-    mapping(address => ExecutorToken) executors;
-    address winner;
+    mapping(address => ExecutorToken) public executors;
+    address public winner;
     address public judge;
     uint public processDueTime;
     uint public minPledge;
@@ -30,6 +30,7 @@ contract CommonGoodMultipleExec is Initializable {
     event TimeOutMinPledge(uint time, uint totalPledge);
     event WithrawPledge(address indexed supporter, uint amount);
     event Redeem(address indexed redeemer, uint executorTokensAmount, uint gain);
+    event ExecutorJoin(address executor);
 
     /**
     * @param _judge The judge in the process
@@ -55,6 +56,17 @@ contract CommonGoodMultipleExec is Initializable {
         minPledgeDueTime = _minPledgeDueTime;
         pledgeToken = _pledgeToken;
         status = Status.PROCESS_ACTIVE;
+    }
+
+    /**
+    * @notice Signs up the caller as an executor in the process
+    * @param _name Name for the executor token which will be created
+    * @param _symbol Symbol for the executor token which will be created
+    */
+    function executorJoin(string calldata _name, string calldata _symbol) public{
+        require(status == Status.PROCESS_ACTIVE);
+        executors[msg.sender] = new ExecutorToken(EXECUTOR_TOKENS_AMOUNT, msg.sender, _name, _symbol);
+        emit ExecutorJoin(msg.sender);
     }
 
     /**

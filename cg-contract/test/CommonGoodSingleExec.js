@@ -4,7 +4,7 @@ const PledgeToken = artifacts.require('ExecutorToken'); // using the executor to
 const timeMachine = require('ganache-time-traveler');
 const BN = require('bn.js');
 
-contract('CGProcess', addresses => {
+contract('Common Good Process Single Exec', addresses => {
     const [executor, judge, supporter1, supporter2, admin, _] = addresses;
     const SECONDS_IN_DAY = 86400;
     const conditionDataId = "0x0000000000000000000000000000000000000000000000000000000000000123";
@@ -225,9 +225,11 @@ contract('CGProcess', addresses => {
         supporter1Pledge = await cgProcess.pledges(supporter1);
         assert(supporter1Pledge == 10000);
         
+        // get executor token contract
         let executorTokenAddress = await cgProcess.executorToken();
         let executorToken = await new web3.eth.Contract(pledgeToken.abi, executorTokenAddress);
 
+        // redeem 10% of the executor tokens, gain should be 300 pledge tokens
         let redeemAmount = new BN('10000000000000000000000');
         await executorToken.methods.approve(cgProcess.address, redeemAmount).send({from: executor});
         await cgProcess.redeem(redeemAmount);
