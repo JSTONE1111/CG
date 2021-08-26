@@ -11,7 +11,7 @@ import "./CommonGoodMultipleExec.sol";
 contract CommonGoodFactoryMultipleExec {
     CommonGoodMultipleExec private master;
 
-    event CommonGoodCreated(address initialiser, address newCommonGood);
+    event CommonGoodCreated(address initialiser, address newCommonGood, bytes32 conditionDataId);
 
     /**
      * @notice Constructor for CommonGoodFactory contract
@@ -42,9 +42,10 @@ contract CommonGoodFactoryMultipleExec {
         external
     {
         address proxy = Clones.clone(address(master));
-        CommonGoodMultipleExec(proxy).initialize(_judge, _conditionDataId, _processDueTime, _minPledge, _minPledgeDueTime);
+        CommonGoodMultipleExec(proxy).initialize(_judge, _processDueTime, _minPledge, _minPledgeDueTime,
+            _pledgeToken);
 
-        emit CommonGoodCreated(msg.sender, proxy);
+        emit CommonGoodCreated(msg.sender, proxy, _conditionDataId);
     }
 }
    

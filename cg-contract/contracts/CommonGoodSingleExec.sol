@@ -34,7 +34,6 @@ contract CommonGoodSingleExec is Initializable {
     /**
     * @param _executor The executor in the process
     * @param _judge The judge in the process
-    * @param _conditionDataId Identifier of the condition for process success, e.g. an IPFS content identifier
     * @param _processDueTime Final time of the process. If this time is reached with no suceess of the executor, 
        the process is considered as failed and pledgers can withraw their pledge
     * @param _minPledge Minimal pledge required to reach within a predefined time. If not reached the process is considered 
@@ -47,7 +46,6 @@ contract CommonGoodSingleExec is Initializable {
     function initialize(
         address _executor,
         address _judge,
-        bytes32 _conditionDataId,
         uint _processDueTime,
         uint _minPledge,
         uint _minPledgeDueTime,
@@ -71,7 +69,7 @@ contract CommonGoodSingleExec is Initializable {
     * @notice Called by the judge to decide that the executor succeeded. Allowed only after minimal pledge time and amount have
     *  been reached and before process timeout.
     */
-    function judgeSuccess() public override
+    function judgeSuccess() public 
     {
         require(msg.sender == judge, "Only judge");
         if (timeOutMinPledge()){
@@ -91,7 +89,7 @@ contract CommonGoodSingleExec is Initializable {
     * @param amount The amount of tokens to pledge
     * @dev An approve of the ERC20 token is required before calling this function  
     */
-    function pledge(uint amount) public override {
+    function pledge(uint amount) public  {
         if (status != Status.PROCESS_ACTIVE || timeOutMinPledge() || timeOutProcess()){
             revert("Pledge window is closed");
         }
@@ -106,11 +104,11 @@ contract CommonGoodSingleExec is Initializable {
     /**
     * @notice Withraw pledge in case the process has failed
     */
-    function withrawPledge() public override
+    function withrawPledge() public 
     {
         uint pledgeAmount = pledges[msg.sender];
         require(pledgeAmount > 0, "Only pledgers");
-        if (status == Status.FAILURE ||
+        if (status == Status.PROCESS_FAILURE ||
             timeOutMinPledge() || 
             timeOutProcess())
         {
@@ -127,7 +125,7 @@ contract CommonGoodSingleExec is Initializable {
     /**
     * @notice redeem executor tokens against the pledge tokens, in case of executor success
     */
-    function redeem(uint executorTokensAmount) public override {
+    function redeem(uint executorTokensAmount) public {
         require(status == Status.PROCESS_SUCCESS, 'Can only redeem when success');
         executorToken.transferFrom(msg.sender, address(this), executorTokensAmount);
         uint gain = executorTokensAmount * totalPledge / EXECUTOR_TOKENS_AMOUNT;
@@ -141,7 +139,7 @@ contract CommonGoodSingleExec is Initializable {
     function timeOutProcess() public returns(bool){
         if ((status == Status.PROCESS_ACTIVE)  && (processDueTime < block.timestamp)){
             emit TimeOutProcess(block.timestamp); 
-            status = Status.FAILURE;
+            status = Status.PROCESS_FAILURE;
             return true;
         }
         return false;
@@ -153,7 +151,7 @@ contract CommonGoodSingleExec is Initializable {
     function timeOutMinPledge() public returns(bool){
         if ((status == Status.PROCESS_ACTIVE) && minPledgeDueTime < block.timestamp && totalPledge < minPledge){
             emit TimeOutMinPledge(block.timestamp, totalPledge); 
-            status = Status.FAILURE;
+            status = Status.PROCESS_FAILURE;
             return true;
         }
         return false;
