@@ -4,7 +4,8 @@ import * as validators from "./validators";
 
 const user = express();
 
-user.post("/users/:id/deposit", validators.deposit, controller.deposit);
-user.post("/users/:id/transfer", validators.deposit, controller.transferTo);
+/** Users API */
+user.post("/users/cg/list", controller.create);
+user.post("/users/:id/cg/addComment", validators.addComment, controller.create);
 
 export default user;
