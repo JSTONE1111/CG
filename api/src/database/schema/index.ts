@@ -1,3 +1,4 @@
-import Example from './example';
+import Comment from "./comment";
+import CommonGood from "./commonGood";
 
-export { Example };
+export { Comment, CommonGood };
