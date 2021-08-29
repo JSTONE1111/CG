@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import "./aliases";
-import startDatabase from "./database";
+// import startDatabase from "./database";
 import { getApp } from "./server";
 dotenv.config();
 
@@ -12,14 +12,17 @@ const runApp = () => {
 		console.log(
 			"NODE_ENV:",
 			process.env.NODE_ENV,
-			"\nCG_ADDRESS:"
+			"\nSINGLE_CG_ADDRESS:",
+			"\nMULTI_CG_ADDRESS:",
 		);
 		console.log(`App listening at http://localhost:${PORT}`);
 	});
 }
 
-export const startServerWithDatabase = (): void => {
-	startDatabase(runApp);
-};
+runApp();
 
-startServerWithDatabase();
+// export const startServerWithDatabase = (): void => {
+// 	startDatabase(runApp);
+// };
+
+// startServerWithDatabase();
