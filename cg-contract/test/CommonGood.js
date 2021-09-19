@@ -1,10 +1,10 @@
-const CommonGoodSingleExec = artifacts.require('CommonGoodSingleExec');
-const CommonGoodFactorySingleExec = artifacts.require('CommonGoodFactorySingleExec');
-const PledgeToken = artifacts.require('ExecutorToken'); // using the executor token contract to create pledge token for the test
+const CommonGood = artifacts.require('CommonGood');
+const CommonGoodFactory = artifacts.require('CommonGoodFactory');
+const PledgeToken = artifacts.require("PledgeToken");
 const timeMachine = require('ganache-time-traveler');
 const BN = require('bn.js');
 
-contract('Common Good Process Single Exec', addresses => {
+contract('Common Good Process', addresses => {
     const [executor, judge, supporter1, supporter2, admin, _] = addresses;
     const SECONDS_IN_DAY = 86400;
     const conditionDataId = "0x0000000000000000000000000000000000000000000000000000000000000123";
@@ -23,12 +23,12 @@ contract('Common Good Process Single Exec', addresses => {
         let minPledgeDueTime = currentTime + minPledgeTimeDuration;
 
         // deploy contracts and check hashing results compatible
-        const pledgeToken = await PledgeToken.new(PLEDGE_TOKENS_AMOUNT, admin, "pledgeToken", "pg");
-        const factory = await CommonGoodFactorySingleExec.deployed();
-        const createCgResult = await factory.createCommonGood(executor, judge, conditionDataId, processDueTime,
-          minPledge, minPledgeDueTime, pledgeToken.address, "exec", "xx");
+        const pledgeToken = await PledgeToken.new(PLEDGE_TOKENS_AMOUNT, admin);
+        const factory = await CommonGoodFactory.deployed();
+        const createCgResult = await factory.createCommonGood(judge, conditionDataId, processDueTime,
+          minPledge, minPledgeDueTime, pledgeToken.address);
         const cgAddress = await createCgResult.logs[0].args.newCommonGood;
-        const cgProcess = await CommonGoodSingleExec.at(cgAddress);
+        const cgProcess = await CommonGood.at(cgAddress);
        
         
         // transfer supporters pledge tokens
@@ -79,7 +79,7 @@ contract('Common Good Process Single Exec', addresses => {
         
         //try judge after timeout
         try {
-            await cgProcess.judgeSuccess({from: judge});
+            await cgProcess.judgeSuccess(executor, {from: judge});
             throw 'judge after timeout min pledge';
         } catch(err){
             //console.log(err);
@@ -97,12 +97,12 @@ contract('Common Good Process Single Exec', addresses => {
          let minPledgeDueTime = currentTime + minPledgeTimeDuration;
  
          // deploy contracts and check hashing results compatible
-         const pledgeToken = await PledgeToken.new(PLEDGE_TOKENS_AMOUNT, admin, "pledgeToken", "pg");
-         const factory = await CommonGoodFactorySingleExec.deployed();
-         const createCgResult = await factory.createCommonGood(executor, judge, conditionDataId, processDueTime,
-           minPledge, minPledgeDueTime, pledgeToken.address, "exec", "xx");
+         const pledgeToken = await PledgeToken.new(PLEDGE_TOKENS_AMOUNT, admin);
+         const factory = await CommonGoodFactory.deployed();
+         const createCgResult = await factory.createCommonGood(judge, conditionDataId, processDueTime,
+           minPledge, minPledgeDueTime, pledgeToken.address);
          const cgAddress = await createCgResult.logs[0].args.newCommonGood;
-         const cgProcess = await CommonGoodSingleExec.at(cgAddress);
+         const cgProcess = await CommonGood.at(cgAddress);
     
         // transfer supporters pledge tokens
         await pledgeToken.transfer(
@@ -143,7 +143,7 @@ contract('Common Good Process Single Exec', addresses => {
 
         //try judge after timeout
         try {
-            await cgProcess.judgeSuccess({from: judge});
+            await cgProcess.judgeSuccess(executor, {from: judge});
             throw 'judge after timeout min pledge';
         } catch(err){
             //console.log(err);
@@ -168,12 +168,12 @@ contract('Common Good Process Single Exec', addresses => {
         let minPledgeDueTime = currentTime + minPledgeTimeDuration;
 
         // deploy contracts and check hashing results compatible
-        const pledgeToken = await PledgeToken.new(PLEDGE_TOKENS_AMOUNT, admin, "pledgeToken", "pg");
-        const factory = await CommonGoodFactorySingleExec.deployed();
-        const createCgResult = await factory.createCommonGood(executor, judge, conditionDataId, processDueTime,
-          minPledge, minPledgeDueTime, pledgeToken.address, "exec", "xx");
+        const pledgeToken = await PledgeToken.new(PLEDGE_TOKENS_AMOUNT, admin);
+        const factory = await CommonGoodFactory.deployed();
+        const createCgResult = await factory.createCommonGood(judge, conditionDataId, processDueTime,
+          minPledge, minPledgeDueTime, pledgeToken.address);
         const cgAddress = await createCgResult.logs[0].args.newCommonGood;
-        const cgProcess = await CommonGoodSingleExec.at(cgAddress);
+        const cgProcess = await CommonGood.at(cgAddress);
    
        // transfer supporters pledge tokens
        await pledgeToken.transfer(
@@ -213,7 +213,7 @@ contract('Common Good Process Single Exec', addresses => {
         await timeMachine.advanceTimeAndBlock(11 * SECONDS_IN_DAY);
 
         //judge succcess
-        await cgProcess.judgeSuccess({from: judge});
+        await cgProcess.judgeSuccess(executor, {from: judge});
 
         //try withraw 
         try {
@@ -225,16 +225,11 @@ contract('Common Good Process Single Exec', addresses => {
         supporter1Pledge = await cgProcess.pledges(supporter1);
         assert(supporter1Pledge == 10000);
         
-        // get executor token contract
-        let executorTokenAddress = await cgProcess.executorToken();
-        let executorToken = await new web3.eth.Contract(pledgeToken.abi, executorTokenAddress);
-
-        // redeem 10% of the executor tokens, gain should be 300 pledge tokens
-        let redeemAmount = new BN('10000000000000000000000');
-        await executorToken.methods.approve(cgProcess.address, redeemAmount).send({from: executor});
-        await cgProcess.redeem(redeemAmount);
-        let executorBalance = await pledgeToken.balanceOf(executor,{from: admin});
-        assert(executorBalance == '300');
+        let executorBalance = await pledgeToken.balanceOf(
+            executor,
+            {from: admin}
+        );
+        assert(executorBalance.toString() == '30000');
     });
     
 });

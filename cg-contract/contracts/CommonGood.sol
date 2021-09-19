@@ -62,9 +62,10 @@ contract CommonGood is Initializable {
         require(!timeOutProcess(), "Process timeout");
         require(block.timestamp > minPledgeDueTime, "Only after minimal pledge time");
 
+        uint totalPledgeTemp = totalPledge;
         totalPledge = 0;
         status = Status.PROCESS_SUCCESS;
-        pledgeToken.transfer(winner, totalPledge);
+        pledgeToken.transfer(winner, totalPledgeTemp);
         emit Success(winner);
     }
 
