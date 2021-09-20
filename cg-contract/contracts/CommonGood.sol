@@ -39,7 +39,7 @@ contract CommonGood is Initializable {
         uint _processDueTime,
         uint _minPledge,
         uint _minPledgeDueTime,
-        IERC20 _pledgeToken
+        address _pledgeToken
         )
         public initializer
     { 
@@ -47,7 +47,7 @@ contract CommonGood is Initializable {
         processDueTime = _processDueTime;
         minPledge = _minPledge;
         minPledgeDueTime = _minPledgeDueTime;
-        pledgeToken = _pledgeToken;
+        pledgeToken = IERC20(_pledgeToken);
         status = Status.PROCESS_ACTIVE;
     }
 
