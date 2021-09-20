@@ -37,7 +37,7 @@ contract CommonGoodFactory {
         uint _processDueTime,
         uint _minPledge,
         uint _minPledgeDueTime,
-        IERC20 _pledgeToken
+        address _pledgeToken
     )
         external
     {
