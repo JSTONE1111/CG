@@ -4,12 +4,12 @@ pragma solidity ^0.8.2;
 
 import "@openzeppelin/contracts/proxy/Clones.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import "./CommonGoodMultipleExec.sol";
+import "./CommonGood.sol";
 
 
-/// @notice Factory for Common Good processes with multiple executors
-contract CommonGoodFactoryMultipleExec {
-    CommonGoodMultipleExec private master;
+/// @notice Factory for Common Good processes with single executor
+contract CommonGoodFactory {
+    CommonGood private master;
 
     event CommonGoodCreated(address initialiser, address newCommonGood, bytes32 conditionDataId);
 
@@ -18,7 +18,7 @@ contract CommonGoodFactoryMultipleExec {
      * @param _master Master implementation for the Common Good
      */
     constructor(address _master) {
-        master = CommonGoodMultipleExec(_master);
+        master = CommonGood(_master);
     }
 
     /**
@@ -37,12 +37,12 @@ contract CommonGoodFactoryMultipleExec {
         uint _processDueTime,
         uint _minPledge,
         uint _minPledgeDueTime,
-        IERC20 _pledgeToken 
+        address _pledgeToken
     )
         external
     {
         address proxy = Clones.clone(address(master));
-        CommonGoodMultipleExec(proxy).initialize(_judge, _processDueTime, _minPledge, _minPledgeDueTime,
+        CommonGood(proxy).initialize(_judge, _processDueTime, _minPledge, _minPledgeDueTime,
             _pledgeToken);
 
         emit CommonGoodCreated(msg.sender, proxy, _conditionDataId);
