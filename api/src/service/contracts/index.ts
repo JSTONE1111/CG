@@ -1,4 +1,3 @@
-import * as multipleExecuterCommonGood from './singleExecCG';
-import * as singleExecuterCommonGood from './singleExecCG';
+import * as CommonGoodContract from './commonGood';
 
-export { singleExecuterCommonGood, multipleExecuterCommonGood };
+export { CommonGoodContract };
