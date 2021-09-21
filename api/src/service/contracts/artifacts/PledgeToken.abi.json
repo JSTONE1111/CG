@@ -8,18 +8,8 @@
       },
       {
         "internalType": "address",
-        "name": "executor",
+        "name": "owner",
         "type": "address"
-      },
-      {
-        "internalType": "string",
-        "name": "name",
-        "type": "string"
-      },
-      {
-        "internalType": "string",
-        "name": "symbol",
-        "type": "string"
       }
     ],
     "stateMutability": "nonpayable",
