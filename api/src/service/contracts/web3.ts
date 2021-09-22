@@ -42,7 +42,7 @@ const deployContract = async (
 																});
 
 																const contractInstance = await tx.send(sendOptions);
-																console.log("Deployed " + name + " With Address", contractInstance?.options?.address)
+																// console.log("Deployed " + name + " With Address", contractInstance?.options?.address)
 
 																return contractInstance;
 								} catch (err) {
@@ -61,7 +61,7 @@ export const getFactoryCommonGoodContract =  (): Contract => {
 								try {
 																const factoryCommonGood: Contract = new web3.eth.Contract(
 																								CGSingleExecFactory as web3Utils.AbiItem[],
-																								"0xBDB171155b6CD6b215A9553f61368895Bca9e94D" // CG Factory deployed contract
+																								"0x996C9AE7EE778418a5B52814d53074887D292498" // CG Factory deployed contract
 																);
 																return factoryCommonGood;
 								} catch (err) {
@@ -69,11 +69,11 @@ export const getFactoryCommonGoodContract =  (): Contract => {
 								}
 };
 
-export const getCommonGoodContract = (): Contract => {
+export const getCommonGoodContract = (address: string): Contract => {
 								try {
 																const commonGood: Contract = new web3.eth.Contract(
 																								CGSingleExec as web3Utils.AbiItem[],
-																								"0xb397F3bB574D176a43A3904C4C325B365f350791"// single exec
+																								address// single exec
 																);
 																return commonGood
 								} catch (err) {

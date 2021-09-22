@@ -27,7 +27,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 								try {
 																const formattedInput = formatCreateCommonGoodInput(i);
 																const { conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge, pledgeTokenAmount } = formattedInput;
-																const owner = await w3.getContractOwnerAddres();
+																const [ owner ] = await w3.web3.eth.getAccounts();
 																const factoryContract: Contract =	w3.getFactoryCommonGoodContract();
 																const pledgeTokenAddress = await createTokenForCommonGood(owner, pledgeTokenAmount);
 																const gasLimit = await w3.getLatestBlockGasLimit();
@@ -39,6 +39,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 																								minPledgeDueTime,//uint256
 																								pledgeTokenAddress, //address
 																).send({ from: owner, gas: gasLimit })
+//
 
 																return response;
 								} catch (err) {
@@ -47,10 +48,15 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 
 }
 
-export const pledge = async (amount: number): Promise<any> => { 
+export const pledge = async (amount: number, contractAddress: string): Promise<any> => { 
 								try {
-																const contract: Contract = w3.getCommonGoodContract();
-																const response = await contract.methods.pledge(amount)
+																const [owner, pledger] = await w3.web3.eth.getAccounts();
+																const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+																const ownerBalance = await w3.web3.eth.getBalance(owner);
+																console.log('owner balance', ownerBalance)
+																const balance = await w3.web3.eth.getBalance(pledger);
+																console.log('balance', balance);
+																const response = await contract.methods.pledge(w3.web3.utils.toBN("1")).send({from: owner});
 
 																return response;
 								} catch (err) {
@@ -60,9 +66,9 @@ export const pledge = async (amount: number): Promise<any> => {
 };
 
 
-export const judgeSuccess = async (winnerAddress: string): Promise<void> => { 
+export const judgeSuccess = async (winnerAddress: string, contractAddress: string): Promise<void> => { 
 								try {
-																const contract: Contract = w3.getCommonGoodContract();
+																const contract: Contract = await w3.getCommonGoodContract(contractAddress);
 																const response = await contract.methods.judgeSuccess(winnerAddress);
 
 																return response;
@@ -72,9 +78,9 @@ export const judgeSuccess = async (winnerAddress: string): Promise<void> => {
 
 };
 
-export const withdrawPledge = async (): Promise<void> => { 
+export const withdrawPledge = async (contractAddress: string): Promise<void> => { 
 								try {
-																const contract: Contract = w3.getCommonGoodContract();
+																const contract: Contract = await w3.getCommonGoodContract(contractAddress);
 																const response = await contract.methods.withrawPledge();
 
 																return response;
@@ -84,10 +90,10 @@ export const withdrawPledge = async (): Promise<void> => {
 
 };
 
-export const isProcessTimedOut = async (): Promise<void> => { 
+export const isProcessTimedOut = async (contractAddress: string): Promise<void> => { 
 								try {
-																const contract: Contract = w3.getCommonGoodContract();
-																const response = await contract.methods.timeOutProcess();
+																const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+																const response = await contract.methods.timeOutProcess().call();
 
 																return response;
 								} catch (err) {
@@ -97,10 +103,10 @@ export const isProcessTimedOut = async (): Promise<void> => {
 };
 
 
-export const isMinPledgeTimedOut = async (): Promise<void> => { 
+export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void> => { 
 								try {
-																const contract: Contract = w3.getCommonGoodContract();
-																const response = await contract.methods.timeOutMinPledge();
+																const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+																const response = await contract.methods.timeOutMinPledge().call();
 
 																return response;
 								} catch (err) {
