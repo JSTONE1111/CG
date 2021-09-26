@@ -19,9 +19,8 @@ export const getUserCommonGood = () => {
 }
 
 /** 
-* Create Common Good 
-*	Creates Token for common good
-*	Creates new common good by calling Factory Contract 
+*	Creates Token for CG
+*	Creates new CG by calling Factory Contract 
 **/
 export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> => {
 	try {
@@ -49,13 +48,9 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 /** NOT WORKING **/
 export const pledge = async (amount: number, contractAddress: string): Promise<any> => {
 	try {
-		const [owner, pledger] = await w3.web3.eth.getAccounts();
+		const [_, pledger] = await w3.web3.eth.getAccounts();
 		const contract: Contract = await w3.getCommonGoodContract(contractAddress);
-		const ownerBalance = await w3.web3.eth.getBalance(owner);
-		console.log('owner balance', ownerBalance)
-		const balance = await w3.web3.eth.getBalance(pledger);
-		console.log('balance', balance);
-		const response = await contract.methods.pledge(w3.web3.utils.toBN("1")).send({ from: owner });
+		const response = await contract.methods.pledge(w3.web3.utils.toWei(String(amount))).send({ from: pledger });
 
 		return response;
 	} catch (err) {
