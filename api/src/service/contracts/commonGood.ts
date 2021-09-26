@@ -2,12 +2,12 @@
 import { Contract } from "web3-eth-contract";
 import { formatCreateCommonGoodInput } from './formatters';
 import { CreateCommonGoodInput } from './types';
-import * as w3 from './web3';
+import * as web3Service from './web3';
 
 
 /** Deployes a new ERC20 contract **/
 const createTokenForCommonGood = async (owner: string /*address*/, amount: number): Promise<string> => {
-	const pledgeToken: Contract = await w3.deploy_pledge_token(owner, amount);
+	const pledgeToken: Contract = await web3Service.deploy_pledge_token(owner, amount);
 	const pledgeTokenAddress = pledgeToken?.options?.address;
 
 	return pledgeTokenAddress;
@@ -26,10 +26,10 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 	try {
 		const formattedInput = formatCreateCommonGoodInput(i);
 		const { conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge, pledgeTokenAmount } = formattedInput;
-		const [owner] = await w3.web3.eth.getAccounts();
-		const factoryContract: Contract = w3.getFactoryCommonGoodContract();
+		const [owner] = await web3Service.web3.eth.getAccounts();
+		const factoryContract: Contract = web3Service.getFactoryCommonGoodContract();
 		const pledgeTokenAddress = await createTokenForCommonGood(owner, pledgeTokenAmount);
-		const gasLimit = await w3.getLatestBlockGasLimit();
+		const gasLimit = await web3Service.getLatestBlockGasLimit();
 		const response = await factoryContract.methods.createCommonGood(
 			judge, //address
 			conditionDataId, //bytes32
@@ -48,9 +48,9 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 /** NOT WORKING **/
 export const pledge = async (amount: number, contractAddress: string): Promise<any> => {
 	try {
-		const [_, pledger] = await w3.web3.eth.getAccounts();
-		const contract: Contract = await w3.getCommonGoodContract(contractAddress);
-		const response = await contract.methods.pledge(w3.web3.utils.toWei(String(amount))).send({ from: pledger });
+		const [_, pledger] = await web3Service.web3.eth.getAccounts();
+		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const response = await contract.methods.pledge(web3Service.web3.utils.toWei(String(amount))).send({ from: pledger });
 
 		return response;
 	} catch (err) {
@@ -62,7 +62,7 @@ export const pledge = async (amount: number, contractAddress: string): Promise<a
 
 export const judgeSuccess = async (winnerAddress: string, contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.judgeSuccess(winnerAddress);
 
 		return response;
@@ -74,7 +74,7 @@ export const judgeSuccess = async (winnerAddress: string, contractAddress: strin
 
 export const withdrawPledge = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.withrawPledge().call();
 
 		return response;
@@ -86,7 +86,7 @@ export const withdrawPledge = async (contractAddress: string): Promise<void> => 
 
 export const amountPledged = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.totalPledge().call();
 
 		return response;
@@ -98,7 +98,7 @@ export const amountPledged = async (contractAddress: string): Promise<void> => {
 
 export const isProcessTimedOut = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.timeOutProcess().call();
 
 		return response;
@@ -110,7 +110,7 @@ export const isProcessTimedOut = async (contractAddress: string): Promise<void> 
 
 export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await w3.getCommonGoodContract(contractAddress);
+		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.timeOutMinPledge().call();
 
 		return response;
