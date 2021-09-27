@@ -4,7 +4,7 @@ import * as validators from "./validators";
 
 const commonGoodSingleExecuter = express();
 
-/** Single Executre Common Good API */
+/** Single Executor Common Good API */
 commonGoodSingleExecuter.post("/cg/single/create", validators.create, controller.create);
 commonGoodSingleExecuter.post("/cg/single/pledge", validators.pledge, controller.pledge);
 commonGoodSingleExecuter.post("/cg/single/judgeSuccess", validators.judgeSuccess, controller.judgeSuccess);
