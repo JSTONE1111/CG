@@ -8,6 +8,7 @@
   "scripts": {
     "test:contracts": "jest --passWithNoTests --forceExit --detectOpenHandles --testPathPattern='contracts'  --verbose --config=jest.config.js",
     "test:db": "jest --passWithNoTests --forceExit --detectOpenHandles --testPathPattern='integration' --config=jest.db.config.js",
+    "test:api": "jest --passWithNoTests --forceExit --detectOpenHandles --testPathPattern='test/api/*' --config=jest.config.js",
     "coverage": "yarn test:contracts --coverage",
     "build:watch": "tsc --watch",
     "build": "tsc",

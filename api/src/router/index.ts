@@ -1,11 +1,11 @@
 import express from "express";
-import singleExecCG from "./singleExecCG";
+import commonGood from "./commonGood";
 import user from "./user";
 
 const router = express();
 
 router.use(user);
-router.use(singleExecCG);
+router.use(commonGood);
 
 export default router;
 
