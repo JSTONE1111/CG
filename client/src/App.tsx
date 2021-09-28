@@ -1,11 +1,16 @@
+import React from "react";
 import AppBar from "./components/AppBar";
+import ButtonGroup from "./components/ButtonGroup";
+import Tabs from "./components/Tabs";
 
 const App = () => {
 	return (
 		<div>
-			<AppBar>
-				<div></div>
-			</AppBar>
+			<div>
+				<AppBar />
+			</div>
+			<ButtonGroup />
+			<Tabs />
 		</div>
 	);
 };
