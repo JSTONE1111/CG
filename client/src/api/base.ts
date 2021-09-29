@@ -25,8 +25,8 @@ const ErrorHandler = async (requestHandler: Function) => {
 	try {
 		const response = await requestHandler();
 		return response;
-	} catch (err) {
-		const readbleError = err.toJSON().message;
+	} catch (err: any) {
+		const readbleError = err?.toJSON().message;
 		console.log(`Http Request Error: ${readbleError}`);
 		return readbleError;
 	}

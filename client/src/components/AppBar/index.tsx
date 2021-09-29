@@ -1,10 +1,23 @@
+import { Web3Provider } from "@ethersproject/providers";
 import Button from "@mui/material/Button";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
+import { useWeb3React } from "@web3-react/core";
 import React from "react";
+import { connectorsByName } from "../../web3";
 import { ReactComponent as ShareIcon } from "./share.svg";
 
-export default function ElevateAppBar() {
+const AppBar = (props: any) => {
+	const context = useWeb3React<Web3Provider>();
+
+	const connectToWalletHandler = () => {
+		if (context.active) {
+			context.deactivate()
+		} else {
+			context.activate(connectorsByName["Injected"]);
+		}
+	}
+
 	return (
 		<div
 			style={{
@@ -67,8 +80,8 @@ export default function ElevateAppBar() {
 							</Typography>
 						</div>
 						<div style={{ justifySelf: "end" }}>
-							<Button variant="contained">
-								Connect Your Wallet{" "}
+							<Button variant="contained" onClick={connectToWalletHandler}>
+								{context.active ? "CONNECTED" : "Connect Your Wallet"}
 							</Button>
 						</div>
 					</div>
@@ -138,3 +151,5 @@ export default function ElevateAppBar() {
 		</div>
 	);
 }
+
+export default AppBar;
