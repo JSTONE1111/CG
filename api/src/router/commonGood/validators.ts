@@ -2,12 +2,11 @@ import { body } from "express-validator";
 import { mwVaildator } from "src/middlewares";
 
 export const create = [
-  body("judgeAddress").isString(),
-  body("processDueTime").isDate(),
-  body("minPledgeDueTime").isDate(),
-  body("minPledge").isDate(),
-  body("tokenSymbol").isString(),
-  body("tokenName").isString(),
+  body("judge").isString(),             // Should check valid ETH address
+  body("processDueTime").isISO8601(),   // Should be valid Unix time
+  body("minPledgeDueTime").isISO8601(),
+  body("minPledge").isNumeric(),
+  body("pledgeTokenAmount").isNumeric(),
   mwVaildator
 ];
 
