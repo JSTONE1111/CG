@@ -3,15 +3,20 @@ import {
 } from "@web3-react/core";
 import React from "react";
 import ReactDOM from "react-dom";
+import { APIContextProvider } from "./api";
 import App from "./App";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
-import { getLibrary } from "./web3";
+import { getLibrary, Web3ContextProvider } from "./web3";
 
 ReactDOM.render(
 	<React.StrictMode>
 		<Web3ReactProvider getLibrary={getLibrary}>
-			<App />
+			<Web3ContextProvider>
+				<APIContextProvider>
+					<App />
+				</APIContextProvider>
+			</Web3ContextProvider>
 		</Web3ReactProvider>
 	</React.StrictMode>,
 	document.getElementById("root")

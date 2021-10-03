@@ -1,72 +1,79 @@
-export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> => {
+
+export const get = async (address: string): Promise<any> => {
 	try {
-		const response = await API.createCommonGood(CreateCommonGoodInput);
+		// const response = await getRequest(`/commongood/${address}`);
+		const response = {
+			title: "Developer a bridge between Etheruem and Near protocols",
+			raised: 100,
+			totalPledge: 10000,
+			initiator: '0x00000000000000',
+		}
 		return response;
 	} catch (err) {
 		console.log("Error in createCommonGood", err); // Better error handling
 	}
 }
 
-export const pledge = async (amount: number): Promise<any> => {
-	try {
-		const response = await API.pledge(amount);
-		return response;
-	} catch (err) {
-		console.log("Error in createCommonGood", err); // Better error handling
-	}
-}
+// export const pledge = async (amount: number): Promise<any> => {
+// 	try {
+// 		const response = await API.pledge(amount);
+// 		return response;
+// 	} catch (err) {
+// 		console.log("Error in createCommonGood", err); // Better error handling
+// 	}
+// }
 
-export const judgeSuccess = async (winnerAddress: string, contractAddress: string): Promise<void> => {
-	try {
-		const response = await API.judgeSuccess(winnerAddress);
+// export const judgeSuccess = async (winnerAddress: string, contractAddress: string): Promise<void> => {
+// 	try {
+// 		const response = await API.judgeSuccess(winnerAddress);
 
-		return response;
-	} catch (err) {
-		console.log('Error in pledge', err)
-	}
+// 		return response;
+// 	} catch (err) {
+// 		console.log('Error in pledge', err)
+// 	}
 
-};
+// };
 
-export const withdrawPledge = async (contractAddress: string): Promise<void> => {
-	try {
-		const response = await API.withdrawPledge();
+// export const withdrawPledge = async (contractAddress: string): Promise<void> => {
+// 	try {
+// 		const response = await API.withdrawPledge();
 
-		return response;
-	} catch (err) {
-		console.log('Error in pledge', err)
-	}
+// 		return response;
+// 	} catch (err) {
+// 		console.log('Error in pledge', err)
+// 	}
 
-};
+// };
 
-export const amountPledged = async (contractAddress: string): Promise<void> => {
-	try {
-		const response = await API.totalPledge();
+// export const amountPledged = async (contractAddress: string): Promise<void> => {
+// 	try {
+// 		const response = await API.totalPledge();
 
-		return response;
-	} catch (err) {
-		console.log('Error in pledge', err)
-	}
+// 		return response;
+// 	} catch (err) {
+// 		console.log('Error in pledge', err)
+// 	}
 
-};
+// };
 
-export const isProcessTimedOut = async (contractAddress: string): Promise<void> => {
-	try {
-		const response = await API.timeOutProcess();
+// export const isProcessTimedOut = async (contractAddress: string): Promise<void> => {
+// 	try {
+// 		const response = await API.timeOutProcess();
 
-		return response;
-	} catch (err) {
-		console.log('Error in pledge', err)
-	}
+// 		return response;
+// 	} catch (err) {
+// 		console.log('Error in pledge', err)
+// 	}
 
-};
+// };
 
-export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void> => {
-	try {
-		const response = await API.timeOutMinPledge();
+// export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void> => {
+// 	try {
+// 		const response = await API.timeOutMinPledge();
 
-		return response;
-	} catch (err) {
-		console.log('Error in pledge', err)
-	}
+// 		return response;
+// 	} catch (err) {
+// 		console.log('Error in pledge', err)
+// 	}
 
-};
+// };
