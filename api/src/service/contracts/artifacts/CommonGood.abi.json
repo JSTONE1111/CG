@@ -45,7 +45,14 @@
   },
   {
     "anonymous": false,
-    "inputs": [],
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "winner",
+        "type": "address"
+      }
+    ],
     "name": "Success",
     "type": "event"
   },
@@ -102,32 +109,6 @@
   },
   {
     "inputs": [],
-    "name": "executor",
-    "outputs": [
-      {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "executorToken",
-    "outputs": [
-      {
-        "internalType": "contract ExecutorToken",
-        "name": "",
-        "type": "address"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
     "name": "judge",
     "outputs": [
       {
@@ -137,7 +118,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -150,7 +132,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -163,7 +146,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -176,7 +160,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -195,7 +180,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -208,20 +194,22 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
     "name": "status",
     "outputs": [
       {
-        "internalType": "enum CommonGoodSingleExec.Status",
+        "internalType": "enum CommonGood.Status",
         "name": "",
         "type": "uint8"
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -234,15 +222,11 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
-      {
-        "internalType": "address",
-        "name": "_executor",
-        "type": "address"
-      },
       {
         "internalType": "address",
         "name": "_judge",
@@ -264,19 +248,9 @@
         "type": "uint256"
       },
       {
-        "internalType": "contract IERC20",
+        "internalType": "address",
         "name": "_pledgeToken",
         "type": "address"
-      },
-      {
-        "internalType": "string",
-        "name": "_executorName",
-        "type": "string"
-      },
-      {
-        "internalType": "string",
-        "name": "_executorSymbol",
-        "type": "string"
       }
     ],
     "name": "initialize",
@@ -285,7 +259,13 @@
     "type": "function"
   },
   {
-    "inputs": [],
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "winner",
+        "type": "address"
+      }
+    ],
     "name": "judgeSuccess",
     "outputs": [],
     "stateMutability": "nonpayable",
@@ -307,19 +287,6 @@
   {
     "inputs": [],
     "name": "withrawPledge",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "executorTokensAmount",
-        "type": "uint256"
-      }
-    ],
-    "name": "redeem",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"

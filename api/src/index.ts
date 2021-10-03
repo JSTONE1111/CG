@@ -12,8 +12,7 @@ const runApp = () => {
 		console.log(
 			"NODE_ENV:",
 			process.env.NODE_ENV,
-			"\nSINGLE_CG_ADDRESS:",
-			"\nMULTI_CG_ADDRESS:",
+			"\nCOMMON_GOOD_FACTOR_ADDRESS:",
 		);
 		console.log(`App listening at http://localhost:${PORT}`);
 	});
