@@ -1,9 +1,13 @@
-import { Request, Response, NextFunction } from "express";
+import { Request, Response } from "express";
 import moment from "moment";
 import { CGCreateRequest, CGCreateResponse } from "src/types";
 import { CreateCommonGoodInput } from '../../service/contracts/types';
 import { CommonGoodContract } from 'src/service/contracts';
 
+
+function getContractAdress() {
+    return `todo`;
+}
 
 function formatCreateCommonGoodInput(data: CGCreateRequest): CreateCommonGoodInput {
     const { processDueTime, minPledgeDueTime } = data;
@@ -15,13 +19,13 @@ function formatCreateCommonGoodInput(data: CGCreateRequest): CreateCommonGoodInp
     }
 };
 
-function formatCreateResponse(data) : CGCreateResponse { 
+function formatCreateResponse(data): CGCreateResponse {
     // TODO ??
-    
+
     return data;
 }
 
-export async function create(req: Request, res: Response, next: NextFunction ) { //} : Promise<CGCreateResponse> {
+export async function create(req: Request, res: Response) {
     let data: CGCreateRequest = <CGCreateRequest>req.body;
 
     const response = await CommonGoodContract.createCommonGood(formatCreateCommonGoodInput(data));
@@ -29,7 +33,12 @@ export async function create(req: Request, res: Response, next: NextFunction ) {
     res.send(formatCreateResponse(response));
 };
 
-export function pledge(req: Request, res: Response): void { res.send('pledge') };
+export async function pledge(req: Request, res: Response) {
+    let amount = req.body.amount;
+    const response = await CommonGoodContract.pledge(amount, getContractAdress());
+
+    res.send(response);
+};
 
 export function judgeSuccess(req: Request, res: Response): void { console.log('judgeSuccess') };
 
