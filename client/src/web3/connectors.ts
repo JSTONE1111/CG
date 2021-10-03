@@ -4,4 +4,4 @@ const RPC_URLS: { [chainId: number]: string } = {
 	1337: "ws://localhost:8545",
 }
 
-export const injected = new InjectedConnector({ supportedChainIds: [1337] })
+export const MetaMask = new InjectedConnector({ supportedChainIds: [1337] })
