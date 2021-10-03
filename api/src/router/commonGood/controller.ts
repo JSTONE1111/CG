@@ -40,12 +40,29 @@ export async function pledge(req: Request, res: Response) {
     res.send(response);
 };
 
-export function judgeSuccess(req: Request, res: Response): void { console.log('judgeSuccess') };
+export async function judgeSuccess(req: Request, res: Response) {
+    let winnerAddres = req.body.winnerAddress;
+    const response = await CommonGoodContract.judgeSuccess(winnerAddres, getContractAdress());
 
-export function withdrawPledge(req: Request, res: Response): void { console.log('withdrawPledge') };
+    res.send(response);
+};
+
+export async function withdrawPledge(_req: Request, res: Response) {
+    const response = await CommonGoodContract.withdrawPledge(getContractAdress());
+
+    res.send(response);
+};
 
 export function redeem(req: Request, res: Response): void { console.log('redeem') };
 
-export function isProcessTimedOut(req: Request, res: Response): void { console.log('isProcessTimedOut') };
+export async function isProcessTimedOut(_req: Request, res: Response) {
+    const response = await CommonGoodContract.isProcessTimedOut(getContractAdress());
 
-export function isMinPledgeTimedOut(req: Request, res: Response): void { console.log('isMinPledgeTimedOut') };
+    res.send(response);
+};
+
+export async function isMinPledgeTimedOut(_req: Request, res: Response) {
+    const response = await CommonGoodContract.isMinPledgeTimedOut(getContractAdress());
+
+    res.send(response);
+};
