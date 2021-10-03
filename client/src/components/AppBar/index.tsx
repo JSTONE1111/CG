@@ -3,153 +3,115 @@ import Button from "@mui/material/Button";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import { useWeb3React } from "@web3-react/core";
-import React from "react";
-import { connectorsByName } from "../../web3";
+import { useContext } from "react";
+import { useParams } from "react-router";
+import { APIContext } from "../../api";
+import { Web3Context } from "../../web3";
 import { ReactComponent as ShareIcon } from "./share.svg";
+import * as SC from "./style";
 
-const AppBar = (props: any) => {
+const Header = () => {
 	const context = useWeb3React<Web3Provider>();
-
-	const connectToWalletHandler = () => {
-		if (context.active) {
-			context.deactivate()
-		} else {
-			context.activate(connectorsByName["Injected"]);
-		}
-	}
+	const { connectToMetaMask } = useContext(Web3Context);
+	const buttonText = context.active ? "Disconnect" : "Connect Your Wallet";
 
 	return (
-		<div
-			style={{
-				backgroundColor: "#001A2F",
-				minHeight: "16rem",
-			}}>
-			<Toolbar>
-				<div
-					style={{
-						display: "grid",
-						gridTemplateColumns: "1fr 1fr",
-						width: "100%",
-						gridGap: "2rem",
-					}}>
-					<div
-						style={{
-							display: "grid",
-							gridColumn: "1",
-							gridTemplateColumns: "1fr 1fr",
-						}}>
-						<div
-							style={{
-								justifySelf: "start",
-								cursor: "pointer",
-							}}>
-							<Typography
-								variant="h6"
-								component="div"
-								style={{ color: "#00BACF" }}>
-								COMMONGOOD
-							</Typography>
-						</div>
-						<div
-							style={{
-								justifySelf: "end",
-								color: "white",
-								alignSelf: "center",
-								cursor: "pointer",
-							}}>
-							<Typography variant="subtitle1" component="div">
-								INITIATE CG
-							</Typography>
-						</div>
-					</div>
-					<div
-						style={{
-							display: "grid",
-							gridColumn: "2",
-							color: "white",
-							gridTemplateColumns: "1fr 1fr",
-						}}>
-						<div
-							style={{
-								alignSelf: "center",
-								justifySelf: "start",
-								cursor: "pointer",
-							}}>
-							<Typography variant="subtitle1" component="div">
-								HOW IT WORKS
-							</Typography>
-						</div>
-						<div style={{ justifySelf: "end" }}>
-							<Button variant="contained" onClick={connectToWalletHandler}>
-								{context.active ? "CONNECTED" : "Connect Your Wallet"}
-							</Button>
-						</div>
-					</div>
-				</div>
-			</Toolbar>
-			<Toolbar>
-				<div
-					style={{
-						display: "grid",
-						paddingTop: "36px",
-						padding: "24px",
-						gridGap: "1.2em",
-						width: "100%",
-						gridTemplateColumns: "0.7fr 0.3fr",
-					}}>
-					<div>
+		<Toolbar>
+			<SC.HeaderWrapper>
+				<SC.HeaderLeftSideWrapper>
+					<SC.HeaderLogoWrapper>
 						<Typography
-							variant="h4"
+							variant="h6"
 							component="div"
 							style={{ color: "#00BACF" }}>
-							Connect Dhoker Jhara(India) To Running Water
+							COMMONGOOD
 						</Typography>
-						<Typography variant="h6" component="div"
-							style={{ color: "#00BACF" }}>
-							Initiator: Satoshi Nakamoto
+					</SC.HeaderLogoWrapper>
+					<SC.HeaderInitiateCommonGoodWrapper>
+						<Typography variant="subtitle1" component="div">
+							INITIATE CG
 						</Typography>
-						<Typography variant="h6" component="div"
-							style={{ color: "white" }}>
-							Raising Stage: 10000/20000 USDT
+					</SC.HeaderInitiateCommonGoodWrapper>
+				</SC.HeaderLeftSideWrapper>
+				<SC.HeaderRightSideWrapper>
+					<SC.HeaderHowItWorksWrapper>
+						<Typography variant="subtitle1" component="div">
+							HOW IT WORKS
 						</Typography>
-					</div>
-					<div
-						style={{
-							alignSelf: "center",
-							display: "grid",
-							gridGap: "1.2em",
-
-							gridTemplateColumns: "1fr 1fr",
-						}}>
-						<div style={{color: "white"}}>
-							<ShareIcon /> Share
-						</div>
-						<div style={{color: "white"}}>
-							<ShareIcon /> <span>Subscribe</span>
-						</div>
-						<div
-							style={{
-								gridColumn: "1/3",
-								justifySelf: "center",
-							}}>
-							<Button variant="contained">
-								Signup As Executor
-							</Button>
-						</div>
-						<div
-							style={{
-								gridColumn: "1/3",
-								justifySelf: "center",
-							}}>
-							<Button variant="contained">
-								Pledge To This Project
-							</Button>
-						</div>
-					</div>
-				</div>
-			</Toolbar>
-		</div>
+					</SC.HeaderHowItWorksWrapper>
+					<SC.HeaderWalletButtonWrapper>
+						<Button variant="contained" onClick={connectToMetaMask}>
+							{buttonText}
+						</Button>
+					</SC.HeaderWalletButtonWrapper>
+				</SC.HeaderRightSideWrapper>
+			</SC.HeaderWrapper>
+		</Toolbar>
 	);
-}
+};
+
+const useCommonGood = () => {
+	return {
+		first: "frist",
+	};
+};
+
+const SubHeader = () => {
+	const { id } = useParams<{id: string}>();
+	const { useCommonGood } = useContext(APIContext);
+	const { title, initiator, raised, totalPledge } = useCommonGood(id);
+
+	return (
+		<Toolbar>
+			<SC.SubHeaderTitleWrapper>
+				<SC.SubHeaderLeftSideWrapper>
+					<Typography
+						variant="h4"
+						component="div"
+						style={{ color: "#00BACF" }}>
+						{title}
+					</Typography>
+					<Typography
+						variant="h6"
+						component="div"
+						style={{ color: "#00BACF" }}>
+						{`Initiator: ${initiator}`}
+					</Typography>
+					<Typography
+						variant="h6"
+						component="div"
+						style={{ color: "white" }}>
+						{`Raising Stage: ${raised}/${totalPledge} USDT`}
+					</Typography>
+				</SC.SubHeaderLeftSideWrapper>
+				<SC.SubHeaderRightSideWrapper>
+					<SC.SubHeaderShareIconWrapper>
+						<ShareIcon /> Share
+					</SC.SubHeaderShareIconWrapper>
+					<SC.SubHeaderSubscribeIconWrapper>
+						<ShareIcon /> <span>Subscribe</span>
+					</SC.SubHeaderSubscribeIconWrapper>
+					<SC.SubHeaderPledgeToThisProjectWrapper>
+						<Button variant="contained">
+							Pledge To This Project
+						</Button>
+					</SC.SubHeaderPledgeToThisProjectWrapper>
+					<SC.SubHeaderJoinWrapper>
+						<Button variant="contained">Join The Community</Button>
+					</SC.SubHeaderJoinWrapper>
+				</SC.SubHeaderRightSideWrapper>
+			</SC.SubHeaderTitleWrapper>
+		</Toolbar>
+	);
+};
+
+const AppBar = () => {
+	return (
+		<SC.AppBarWrapper>
+			<Header />
+			<SubHeader />
+		</SC.AppBarWrapper>
+	);
+};
 
 export default AppBar;
