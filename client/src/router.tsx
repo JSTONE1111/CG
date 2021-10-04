@@ -15,7 +15,7 @@ const AppRouter = (props: any) => {
 						<Home />
 					</Route>
 					<Route
-						path="/cgood/:id"
+						path="/common-good/:id"
 						component={() => <CommonGoodScreen />}
 					/>
 				</Switch>
