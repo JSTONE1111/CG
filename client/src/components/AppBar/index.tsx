@@ -50,12 +50,6 @@ const Header = () => {
 	);
 };
 
-const useCommonGood = () => {
-	return {
-		first: "frist",
-	};
-};
-
 const SubHeader = () => {
 	const { id } = useParams<{id: string}>();
 	const { useCommonGood } = useContext(APIContext);
@@ -92,12 +86,12 @@ const SubHeader = () => {
 						<ShareIcon /> <span>Subscribe</span>
 					</SC.SubHeaderSubscribeIconWrapper>
 					<SC.SubHeaderPledgeToThisProjectWrapper>
-						<Button variant="contained">
+						<Button style={{ width: "215px" }} variant="contained">
 							Pledge To This Project
 						</Button>
 					</SC.SubHeaderPledgeToThisProjectWrapper>
 					<SC.SubHeaderJoinWrapper>
-						<Button variant="contained">Join The Community</Button>
+						<Button style={{ width: "215px" }} variant="contained">Join The Community</Button>
 					</SC.SubHeaderJoinWrapper>
 				</SC.SubHeaderRightSideWrapper>
 			</SC.SubHeaderTitleWrapper>

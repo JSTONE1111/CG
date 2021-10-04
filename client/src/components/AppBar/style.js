@@ -5,6 +5,8 @@ import styled from "styled-components";
 export const AppBarWrapper = styled.div`
 	background-color: #001A2F;
 	min-height: 16rem;
+	padding-left: 2em;
+	padding-right: 2em;
 `
 
 /**Header Styles */
@@ -56,8 +58,7 @@ export const HeaderRightSideWrapper = styled.div`
 
 export const SubHeaderTitleWrapper = styled.div`
 	display: grid;
-	padding: 24px;
-	padding-top: 36px;
+	padding-top: 2em;
 	grid-gap: 1.2em;
 	width: 100%;
 	grid-template-columns: 0.7fr 0.3fr;
@@ -68,25 +69,32 @@ export const SubHeaderLeftSideWrapper = styled.div`
 
 export const SubHeaderRightSideWrapper = styled.div`
 	display: grid;
-	grid-gap: 1.2e;
-	grid-template-columns: 1fr 1fr;
-	align-self: center;
+	grid-gap: 0.5em;
+	grid-template-columns:  1fr 1fr 1fr;
 `
 
 export const SubHeaderShareIconWrapper = styled.div`
+	justify-self: end;
 	color: white;
+	grid-row: 1;
+  grid-column: 2;
 `
 
 export const SubHeaderSubscribeIconWrapper = styled.div`
+	justify-self: end;
 	color: white;
+	grid-row: 1;
+  grid-column: 3;
 `
 
 export const SubHeaderPledgeToThisProjectWrapper = styled.div`
-	grid-column: 1/3;
-	justify-self: center;
+	justify-self: end;
+  grid-column: 1/4;
+	grid-row: 2;
 `
 
 export const SubHeaderJoinWrapper = styled.div`
-	grid-column: 1/3;
-	justify-self: center;
+  grid-column: 1/4;
+	justify-self: end;
+	grid-row: 3;
 `
