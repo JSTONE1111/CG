@@ -11,6 +11,7 @@
     "postbuild": "yarn export",
     "test": "truffle test",
     "coverage": "truffle run coverage",
+    "clean": "rm -rf artifacts build",
     "deploy": "truffle migrate --network=test",
     "lint:js": "eslint .",
     "lint:js:fix": "eslint . --fix",

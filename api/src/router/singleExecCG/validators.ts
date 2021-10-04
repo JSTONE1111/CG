@@ -8,9 +8,6 @@ export const create = [
   body("minPledge").isDate(),
   body("tokenSymbol").isString(),
   body("tokenName").isString(),
-  body("executerAddress").isDate(),
-  body("executerTokenSymbol").isDate(),
-  body("executerTokenName").isDate(),
   mwVaildator
 ];
 
