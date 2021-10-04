@@ -7,6 +7,9 @@ export const get = async (address: string): Promise<any> => {
 			raised: 100,
 			totalPledge: 10000,
 			initiator: '0x00000000000000',
+			minPledgeDueTime: 123123123, //unix
+			createdAt: '13/12/2020', // Date
+			processDueTime: 123123123, //unix
 		}
 		return response;
 	} catch (err) {
