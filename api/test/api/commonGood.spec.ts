@@ -15,6 +15,7 @@ const mockData = () => {
         minPledgeDueTime: moment().add(2, "days").toDate(),
         minPledge: 50000000,
         pledgeTokenAmount: 90000000000000,
+        conditionDataId: "0x20160528"
     };
 };
 
@@ -40,7 +41,7 @@ describe("Common Good", () => {
                     minPledgeDueTime: payload.minPledgeDueTime.valueOf(),
                     minPledge: payload.minPledge,
                     pledgeTokenAmount: payload.pledgeTokenAmount,
-                    conditionDataId: "0x20160528",
+                    conditionDataId: payload.conditionDataId,
                 });
             } catch (error) {
                 console.log(res.text);
@@ -48,14 +49,14 @@ describe("Common Good", () => {
             }
         });
 
-        const cases = [
-            ["judge", "Dredd"],
-            ["processDueTime", moment().subtract(1, "days").toDate()],
-            ["minPledgeDueTime", moment().subtract(1, "days").toDate()],
-            ["minPledge", "-10"],
-            ["pledgeTokenAmount", "-10"],
-        ];
         describe("Validation errors", () => {
+            const cases = [
+                ["judge", "Dredd"],
+                ["processDueTime", moment().subtract(1, "days").toDate()],
+                ["minPledgeDueTime", moment().subtract(1, "days").toDate()],
+                ["minPledge", "-10"],
+                ["pledgeTokenAmount", "-10"],
+            ];
             test.concurrent.each(cases)(
                 "given param %p with value %p, validation should fail",
                 async (fieldName: string, value) => {
@@ -89,6 +90,35 @@ describe("Common Good", () => {
                 throw error;
             }
         });
+
+        describe("Service errors", () => {
+            const cases = [             // Do we need multiple errors?
+                ["Error 1", "Error 1 message"],
+                ["Error 2", "Error 2 message"],
+            ];
+            describe("Validation errors", () => {
+                test.concurrent.each(cases)(
+                    "When creation fails due to %p, error response should be %p",
+                    async (_desc: string, response: string) => {
+                        jest.spyOn(Service, "createCommonGood").mockImplementation(() => {
+                            throw Error(response);
+                        });
+                        const payload = mockData();
+                        const res = await request(app)
+                            .post("/cg/single/create")
+                            .send(payload);
+                        try {
+                            expect(res.statusCode).toBe(500);
+                            expect(res.body.errors[0]).toBe(response);
+                        } catch (error) {
+                            console.log(res.text);
+                            throw error;
+                        }
+                    }
+                );
+            });
+        });
+
     });
 
     describe("Pledge", () => {

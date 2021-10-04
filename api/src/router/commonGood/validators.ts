@@ -13,6 +13,7 @@ export const create = [
     .isAfter(moment().toString()),
   body("minPledge").isInt({ min: 0 }),
   body("pledgeTokenAmount").isInt({ min: 0 }),
+  body("conditionDataId").isString(), // TODO: Should verify IPFS CID?
   mwVaildator,
 ];
 
