@@ -44,7 +44,7 @@ describe("Common Good Contract", () => {
 	describe("Is Process Timedout", () => {
 		it("process not timedout", async () => {
 			const currentTime = await web3Service.getBlockCurrentTime();
-			const [_, judge] = await web3Service.web3.eth.getAccounts();
+			const [_owner, judge] = await web3Service.web3.eth.getAccounts();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) + 1000
 			const minPledgeDueTime = Number(currentTime) + 500
@@ -69,7 +69,7 @@ describe("Common Good Contract", () => {
 		// Failing for some reason
 		it.skip("process timedout", async () => {
 			const currentTime = await web3Service.getBlockCurrentTime();
-			const [_, judge] = await web3Service.web3.eth.getAccounts();
+			const [_owner, judge] = await web3Service.web3.eth.getAccounts();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) - 10000
 			const minPledgeDueTime = Number(currentTime) + 500
@@ -98,7 +98,7 @@ describe("Common Good Contract", () => {
 	describe("Pledge", () => {
 		it("Pledge Successfuly", async () => {
 			const currentTime = await web3Service.getBlockCurrentTime();
-			const [_, pledger, judge] = await web3Service.web3.eth.getAccounts();
+			const [_owner, judge, pledger] = await web3Service.web3.eth.getAccounts();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) + 1000
 			const minPledgeDueTime = Number(currentTime) + 500
@@ -116,7 +116,7 @@ describe("Common Good Contract", () => {
 			}
 			const cg = await CommonGoodContract.createCommonGood(data);
 			const newContractAddress = cg.events.CommonGoodCreated.returnValues.newCommonGood;
-			const response = await CommonGoodContract.pledge(0, newContractAddress);
+			const response = await CommonGoodContract.pledge(0, newContractAddress, pledger);
 			expect(response.blockHash).toBeDefined();
 			expect(response.from.toLowerCase()).toEqual(pledger.toLowerCase());
 			expect(response.to.toLowerCase()).toEqual(newContractAddress.toLowerCase());

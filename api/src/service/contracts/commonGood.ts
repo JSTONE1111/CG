@@ -38,23 +38,25 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 			minPledgeDueTime,//uint256
 			pledgeTokenAddress, //address
 		).send({ from: owner, gas: gasLimit })
+		//response.events.CommonGoodCreated.returnValues["pledgeTokenAddress"] = pledgeTokenAddress;
 
 		return response;
 	} catch (err) {
-		console.log("Error in createCommonGood", err); // Better error handling
+		console.error("Error in createCommonGood", err); // Better error handling
+		throw err;
 	}
 }
 
-/** NOT WORKING **/
-export const pledge = async (amount: number, contractAddress: string): Promise<any> => {
+/** NOT WORKING (requires ERC token approval **/
+export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
 	try {
-		const [_, pledger] = await web3Service.web3.eth.getAccounts();
 		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.pledge(web3Service.web3.utils.toWei(String(amount))).send({ from: pledger });
 
 		return response;
 	} catch (err) {
-		console.log('Error in pledge', err)
+		console.error('Error in pledge', err);
+		throw err;
 	}
 
 };
@@ -67,7 +69,8 @@ export const judgeSuccess = async (winnerAddress: string, contractAddress: strin
 
 		return response;
 	} catch (err) {
-		console.log('Error in pledge', err)
+		console.error('Error in pledge', err);
+		throw err;
 	}
 
 };
@@ -79,7 +82,8 @@ export const withdrawPledge = async (contractAddress: string): Promise<void> => 
 
 		return response;
 	} catch (err) {
-		console.log('Error in pledge', err)
+		console.error('Error in pledge', err);
+		throw err;
 	}
 
 };
@@ -91,7 +95,8 @@ export const amountPledged = async (contractAddress: string): Promise<void> => {
 
 		return response;
 	} catch (err) {
-		console.log('Error in pledge', err)
+		console.error('Error in pledge', err);
+		throw err;
 	}
 
 };
@@ -103,7 +108,8 @@ export const isProcessTimedOut = async (contractAddress: string): Promise<void> 
 
 		return response;
 	} catch (err) {
-		console.log('Error in pledge', err)
+		console.error('Error in pledge', err);
+		throw err;
 	}
 
 };
@@ -115,7 +121,8 @@ export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void
 
 		return response;
 	} catch (err) {
-		console.log('Error in pledge', err)
+		console.error('Error in pledge', err);
+		throw err;
 	}
 
 };

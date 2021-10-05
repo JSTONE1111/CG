@@ -1,3 +1,17 @@
+export interface CGGetRequest {
+    adress: string,                  // CG Contract address
+};
+
+export interface CGGetResponse {
+    status: string,
+    judge: string,
+    processDueTime: number,         // Unix time
+    minPledge: number,
+    minPledgeDueTime: number,       // Unix time
+    totalPledge: number,
+    metadata: {}
+};
+
 export interface CGCreateRequest {
     judge: string,                  // Judge address
     processDueTime: Date,           // Final time for the process
@@ -8,4 +22,8 @@ export interface CGCreateRequest {
 };
 
 export interface CGCreateResponse {
+    initialiser: string,
+    newCommonGood: string,
+    conditionDataId: string,
+    pledgeTokenAddress: string
 };
