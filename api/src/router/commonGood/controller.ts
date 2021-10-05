@@ -1,13 +1,32 @@
 import { Request, Response } from "express";
 import moment from "moment";
-import { CGCreateRequest, CGCreateResponse } from "src/types";
-import { CreateCommonGoodInput } from '../../service/contracts/types';
-import { CommonGoodContract } from 'src/service/contracts';
+import { CGCreateRequest, CGCreateResponse, CGGetResponse } from "src/types";
+import { CreateCommonGoodInput } from "../../service/contracts/types";
+import { CommonGoodContract } from "src/service/contracts";
+import * as web3Service from "src/service/contracts/web3";
 
+const getContractAdress = (req) => req.params.address;
 
-const getContractAdress = () => {
-    return `todo`;
-}
+export const getCG = async (req: Request, res: Response) => {
+    let contract = await web3Service.getCommonGoodContractData(getContractAdress(req));
+    let response: CGGetResponse = {
+        status: contract.status,
+        judge: contract.judge,
+        processDueTime: moment(contract.processDueTime).unix(),
+        minPledge: contract.minPledge,
+        minPledgeDueTime: moment(contract.minPledgeDueTime).unix(),
+        totalPledge: contract.totalPledge,
+
+        // Off-chain
+        metadata: {
+            title: "TODO", //string
+            initiator: "TODO", //address
+            createdAt: "TODO", // Date
+        }
+    }
+
+    res.send(response);
+};
 
 const formatCreateCommonGoodInput = (data: CGCreateRequest): CreateCommonGoodInput => {
     const { processDueTime, minPledgeDueTime } = data;
@@ -19,9 +38,12 @@ const formatCreateCommonGoodInput = (data: CGCreateRequest): CreateCommonGoodInp
 };
 
 const formatCreateResponse = (data): CGCreateResponse => {
-    // TODO ??
-
-    return data;
+    return {
+        initialiser: data.events.CommonGoodCreated.returnValues.initialiser,
+        newCommonGood: data.events.CommonGoodCreated.returnValues.newCommonGood,
+        conditionDataId: data.events.CommonGoodCreated.returnValues.conditionDataId,
+        pledgeTokenAddress: data.events.CommonGoodCreated.returnValues.pledgeTokenAddress
+    };
 }
 
 export const create = async (req: Request, res: Response) => {
@@ -34,36 +56,38 @@ export const create = async (req: Request, res: Response) => {
 
 export const pledge = async (req: Request, res: Response) => {
     let amount = req.body.amount;
-    const response = await CommonGoodContract.pledge(amount, getContractAdress());
+    let pledger = req.body.pledger;
+
+    const response = await CommonGoodContract.pledge(amount, getContractAdress(req), pledger);
 
     res.send(response);
 };
 
 export const judgeSuccess = async (req: Request, res: Response) => {
     let winnerAddres = req.body.winnerAddress;
-    const response = await CommonGoodContract.judgeSuccess(winnerAddres, getContractAdress());
+    const response = await CommonGoodContract.judgeSuccess(winnerAddres, getContractAdress(req));
 
     res.send(response);
 };
 
-export const withdrawPledge = async (_req: Request, res: Response) => {
-    const response = await CommonGoodContract.withdrawPledge(getContractAdress());
+export const withdrawPledge = async (req: Request, res: Response) => {
+    const response = await CommonGoodContract.withdrawPledge(getContractAdress(req));
 
     res.send(response);
 };
 
 export const redeem = async (req: Request, res: Response) => {
-    console.log('redeem')
+    console.log("redeem")
 };
 
-export const isProcessTimedOut = async (_req: Request, res: Response) => {
-    const response = await CommonGoodContract.isProcessTimedOut(getContractAdress());
+export const isProcessTimedOut = async (req: Request, res: Response) => {
+    const response = await CommonGoodContract.isProcessTimedOut(getContractAdress(req));
 
     res.send(response);
 };
 
-export const isMinPledgeTimedOut = async (_req: Request, res: Response) => {
-    const response = await CommonGoodContract.isMinPledgeTimedOut(getContractAdress());
+export const isMinPledgeTimedOut = async (req: Request, res: Response) => {
+    const response = await CommonGoodContract.isMinPledgeTimedOut(getContractAdress(req));
 
     res.send(response);
 };
