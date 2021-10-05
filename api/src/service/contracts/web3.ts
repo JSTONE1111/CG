@@ -81,6 +81,31 @@ export const getCommonGoodContract = (address: string): Contract => {
 	}
 };
 
+export const getCommonGoodContractData = async (address: string) => {
+	try {
+		const contract: Contract = getCommonGoodContract(address);
+		
+		const status = await contract.methods.status().call();
+		const judge = await contract.methods.judge().call();
+		const processDueTime = await contract.methods.processDueTime().call();
+		const minPledge = await contract.methods.minPledge().call();
+		const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
+		const totalPledge = await contract.methods.totalPledge().call();
+	
+		return {
+			status: String(status),
+			judge: String(judge),
+			processDueTime: Number(processDueTime),
+			minPledge: Number(minPledge),
+			minPledgeDueTime: Number(minPledgeDueTime),
+			totalPledge: Number(totalPledge)
+		}
+	} catch (err) {
+		console.error('err', err) // better error handling
+		throw err;
+	}
+};
+
 /*Temp*/
 export const getContractOwnerAddres = async (): Promise<string> => {
 	const [owner] = await web3.eth.getAccounts();
