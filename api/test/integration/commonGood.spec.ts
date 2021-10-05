@@ -78,10 +78,5 @@ describe("API", () => {
 
             expect(res.statusCode).toBe(200);
         });
-        test.todo("judgeSuccess");
-        test.todo("withdrawPledge");
-        test.todo("redeem");
-        test.todo("isProcessTimedOut");
-        test.todo("isMinPledgeTimedOut");
     })
 });

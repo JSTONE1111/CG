@@ -218,7 +218,6 @@ describe("Common Good", () => {
 
     test.todo("judgeSuccess");
     test.todo("withdrawPledge");
-    test.todo("redeem");
     test.todo("isProcessTimedOut");
     test.todo("isMinPledgeTimedOut");
 });
