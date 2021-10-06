@@ -2,7 +2,6 @@ import { CommonGoodContract } from '../../src/service/contracts';
 import { CreateCommonGoodInput } from '../../src/service/contracts/types';
 import * as web3Service from '../../src/service/contracts/web3';
 
-
 jest.setTimeout(30000)
 describe("Common Good Contract", () => {
 
@@ -27,8 +26,10 @@ describe("Common Good Contract", () => {
 			}
 			const response = await CommonGoodContract.createCommonGood(data);
 			const newContractAddress = response.events.CommonGoodCreated.returnValues.newCommonGood;
+
 			expect(newContractAddress).toBeTruthy();
 			const contract = await web3Service.getCommonGoodContract(newContractAddress)
+
 			expect(await contract.methods.processDueTime().call()).toEqual(processDueTime.toString());
 			expect(await contract.methods.minPledge().call()).toEqual(minPledge.toString())
 			expect(await contract.methods.totalPledge().call()).toEqual("0");
@@ -234,7 +235,7 @@ describe("Common Good Contract", () => {
 	// 																const currentTime = await getCurrentTimeInBlock
 	// 																const [owner, judge] = await web3.eth.getAccounts();
 	//
-	// 																const pledgeToken: Contract = await deploy_pledge_token(owner);
+	// 																const pledgeToken: Contract = await deployPledgeToken(owner);
 	// 																const pledgeTokenAddress = pledgeToken?.options?.address
 	// 																const conditionDataId = "0x20160528";
 	// 																const processDueTime = Number(currentTime) + 1000

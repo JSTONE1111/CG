@@ -1,8 +1,7 @@
+dotenv.config();
 import dotenv from "dotenv";
 import "./aliases";
-// import startDatabase from "./database";
 import { getApp } from "./server";
-dotenv.config();
 
 const PORT = process.env.PORT || 8000;
 const app = getApp();
@@ -13,15 +12,12 @@ const runApp = () => {
 			"NODE_ENV:",
 			process.env.NODE_ENV,
 			"\nCOMMON_GOOD_FACTOR_ADDRESS:",
+			process.env.FACTORY_COMMON_GOOD,
+			"\nPROVIDER_URL:",
+			process.env.PROVIDER,
 		);
 		console.log(`App listening at http://localhost:${PORT}`);
 	});
 }
 
 runApp();
-
-// export const startServerWithDatabase = (): void => {
-// 	startDatabase(runApp);
-// };
-
-// startServerWithDatabase();

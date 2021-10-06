@@ -10,7 +10,9 @@ export interface CGGetResponse {
     minPledgeDueTime: number,       // Unix time
     totalPledge: number,
     initialiser: string,
-    metadata: {}
+    metadata: {
+        title: string
+    }
 };
 
 export interface CGCreateRequest {

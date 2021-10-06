@@ -1,40 +1,12 @@
-/** Common Good Web3 Integration **/
 import { CGGetResponse } from "src/types";
 import { Contract } from "web3-eth-contract";
 import { formatCreateCommonGoodInput } from './formatters';
 import { CreateCommonGoodInput } from './types';
 import * as web3Service from './web3';
 
-
-/** Deployes a new ERC20 contract **/
-const createTokenForCommonGood = async (owner: string /*address*/, amount: number): Promise<string> => {
-	const pledgeToken: Contract = await web3Service.deploy_pledge_token(owner, amount);
-	const pledgeTokenAddress = pledgeToken?.options?.address;
-
-	return pledgeTokenAddress;
-}
-
-
-interface CommonGoodCreationEvent {
-	initialiser: string,
-	address: string
-}
-
-export const getCommonGoodLogs = async (address: string): Promise<CommonGoodCreationEvent[]> => {
-	const factory = web3Service.getFactoryCommonGoodContract();
-	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 500 });
-	const data: CommonGoodCreationEvent[] = events.map((c: any) => ({
-		initialiser: c.returnValues.initialiser,
-		address: c.returnValues.newCommonGood,
-	}));
-	console.log("🚀 ~ file: commonGood.ts ~ line 21 ~ getCommonGoodLogs ~ data", data)
-	return data;
-}
-
 export const getCommonGood = async (address: string): Promise<CGGetResponse> => {
 	const contract: Contract = await web3Service.getCommonGoodContract(address);
-	const creationEvent = await getCommonGoodLogs(address);
-	const { initialiser } = creationEvent.find((e) => e.address === address)
+	const { initialiser } = await getCommonGoodCreationLogs(address);
 	const status = await contract.methods.status().call();
 	const judge = await contract.methods.judge().call();
 	const processDueTime = await contract.methods.processDueTime().call();
@@ -42,10 +14,10 @@ export const getCommonGood = async (address: string): Promise<CGGetResponse> => 
 	const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
 	const totalPledge = await contract.methods.totalPledge().call();
 	const metadata = {
-		title: "Developer a bridge between Etheruem and Near protocols", //string
-		createdAt: "TODO", // Date
+		title: "Develop a bridge between Etheruem and Near protocols",
 	}
-	const response: CGGetResponse = {
+
+	return {
 		status,
 		judge,
 		initialiser,
@@ -56,13 +28,8 @@ export const getCommonGood = async (address: string): Promise<CGGetResponse> => 
 		metadata
 	}
 
-	return response
-
 }
-/** 
-*	Creates Token for CG
-*	Creates new CG by calling Factory Contract 
-**/
+
 export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> => {
 	try {
 		const formattedInput = formatCreateCommonGoodInput(i);
@@ -83,7 +50,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 
 		return response;
 	} catch (err) {
-		console.error("Error in createCommonGood", err); // Better error handling
+		console.error("Error in createCommonGood", err); 
 	}
 }
 
@@ -141,9 +108,7 @@ export const isProcessTimedOut = async (contractAddress: string): Promise<void> 
 		return response;
 	} catch (err) {
 		console.error('Error in pledge', err);
-		throw err;
 	}
-
 };
 
 export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void> => {
@@ -154,8 +119,28 @@ export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void
 		return response;
 	} catch (err) {
 		console.error('Error in pledge', err);
-		throw err;
 	}
-
 };
 
+interface CommonGoodCreationEvent {
+	initialiser: string,
+	address: string
+}
+
+const getCommonGoodCreationLogs = async (address: string): Promise<CommonGoodCreationEvent> => {
+	const factory = web3Service.getFactoryCommonGoodContract();
+	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 500 });
+	const data: CommonGoodCreationEvent = events.map((c: any) => ({
+		initialiser: c.returnValues.initialiser,
+		address: c.returnValues.newCommonGood,
+	})).find(e => e.address === address);
+
+	return data;
+}
+
+const createTokenForCommonGood = async (owner: string, amount: number): Promise<string> => {
+	const pledgeToken: Contract = await web3Service.deployPledgeToken(owner, amount);
+	const pledgeTokenAddress = pledgeToken?.options?.address;
+
+	return pledgeTokenAddress;
+}
