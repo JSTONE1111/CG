@@ -1,31 +1,16 @@
 import { Request, Response } from "express";
 import moment from "moment";
-import { CGCreateRequest, CGCreateResponse, CGGetResponse } from "src/types";
+import { CGCreateRequest, CGCreateResponse } from "src/types";
+import { CommonGoodContract } from "../../service/contracts";
 import { CreateCommonGoodInput } from "../../service/contracts/types";
-import { CommonGoodContract } from "src/service/contracts";
-import * as web3Service from "src/service/contracts/web3";
 
 const getContractAdress = (req) => req.params.address;
 
-export const getCG = async (req: Request, res: Response) => {
-    let contract = await web3Service.getCommonGoodContractData(getContractAdress(req));
-    let response: CGGetResponse = {
-        status: contract.status,
-        judge: contract.judge,
-        processDueTime: moment(contract.processDueTime).unix(),
-        minPledge: contract.minPledge,
-        minPledgeDueTime: moment(contract.minPledgeDueTime).unix(),
-        totalPledge: contract.totalPledge,
+export const getCommonGood = async (req: Request, res: Response) => {
+    const address = req.params.address
+    const contract = await CommonGoodContract.getCommonGood(address);
 
-        // Off-chain
-        metadata: {
-            title: "TODO", //string
-            initiator: "TODO", //address
-            createdAt: "TODO", // Date
-        }
-    }
-
-    res.send(response);
+    res.send(contract);
 };
 
 const formatCreateCommonGoodInput = (data: CGCreateRequest): CreateCommonGoodInput => {

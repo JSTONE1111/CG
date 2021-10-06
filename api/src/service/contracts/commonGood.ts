@@ -1,4 +1,5 @@
 /** Common Good Web3 Integration **/
+import { CGGetResponse } from "src/types";
 import { Contract } from "web3-eth-contract";
 import { formatCreateCommonGoodInput } from './formatters';
 import { CreateCommonGoodInput } from './types';
@@ -13,11 +14,51 @@ const createTokenForCommonGood = async (owner: string /*address*/, amount: numbe
 	return pledgeTokenAddress;
 }
 
-//TODO
-export const getUserCommonGood = () => {
-	return "address";
+
+interface CommonGoodCreationEvent {
+	initialiser: string,
+	address: string
 }
 
+export const getCommonGoodLogs = async (address: string): Promise<CommonGoodCreationEvent[]> => {
+	const factory = web3Service.getFactoryCommonGoodContract();
+	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 500 });
+	const data: CommonGoodCreationEvent[] = events.map((c: any) => ({
+		initialiser: c.returnValues.initialiser,
+		address: c.returnValues.newCommonGood,
+	}));
+	console.log("🚀 ~ file: commonGood.ts ~ line 21 ~ getCommonGoodLogs ~ data", data)
+	return data;
+}
+
+export const getCommonGood = async (address: string): Promise<CGGetResponse> => {
+	const contract: Contract = await web3Service.getCommonGoodContract(address);
+	const creationEvent = await getCommonGoodLogs(address);
+	const { initialiser } = creationEvent.find((e) => e.address === address)
+	const status = await contract.methods.status().call();
+	const judge = await contract.methods.judge().call();
+	const processDueTime = await contract.methods.processDueTime().call();
+	const minPledge = await contract.methods.minPledge().call();
+	const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
+	const totalPledge = await contract.methods.totalPledge().call();
+	const metadata = {
+		title: "Developer a bridge between Etheruem and Near protocols", //string
+		createdAt: "TODO", // Date
+	}
+	const response: CGGetResponse = {
+		status,
+		judge,
+		initialiser,
+		processDueTime: processDueTime,
+		minPledge,
+		minPledgeDueTime: minPledgeDueTime,
+		totalPledge: totalPledge,
+		metadata
+	}
+
+	return response
+
+}
 /** 
 *	Creates Token for CG
 *	Creates new CG by calling Factory Contract 
@@ -43,11 +84,10 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 		return response;
 	} catch (err) {
 		console.error("Error in createCommonGood", err); // Better error handling
-		throw err;
 	}
 }
 
-/** NOT WORKING (requires ERC token approval **/
+/** NOT WORKING (requires ERC token approval) **/
 export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
 	try {
 		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
@@ -56,9 +96,7 @@ export const pledge = async (amount: number, contractAddress: string, pledger: s
 		return response;
 	} catch (err) {
 		console.error('Error in pledge', err);
-		throw err;
 	}
-
 };
 
 
@@ -70,9 +108,7 @@ export const judgeSuccess = async (winnerAddress: string, contractAddress: strin
 		return response;
 	} catch (err) {
 		console.error('Error in pledge', err);
-		throw err;
 	}
-
 };
 
 export const withdrawPledge = async (contractAddress: string): Promise<void> => {
@@ -83,9 +119,7 @@ export const withdrawPledge = async (contractAddress: string): Promise<void> => 
 		return response;
 	} catch (err) {
 		console.error('Error in pledge', err);
-		throw err;
 	}
-
 };
 
 export const amountPledged = async (contractAddress: string): Promise<void> => {
@@ -96,9 +130,7 @@ export const amountPledged = async (contractAddress: string): Promise<void> => {
 		return response;
 	} catch (err) {
 		console.error('Error in pledge', err);
-		throw err;
 	}
-
 };
 
 export const isProcessTimedOut = async (contractAddress: string): Promise<void> => {

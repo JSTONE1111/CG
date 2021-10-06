@@ -9,6 +9,7 @@ export interface CGGetResponse {
     minPledge: number,
     minPledgeDueTime: number,       // Unix time
     totalPledge: number,
+    initialiser: string,
     metadata: {}
 };
 

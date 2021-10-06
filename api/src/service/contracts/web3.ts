@@ -61,7 +61,7 @@ export const getFactoryCommonGoodContract = (): Contract => {
 	try {
 		const factoryCommonGood: Contract = new web3.eth.Contract(
 			CGSingleExecFactory as web3Utils.AbiItem[],
-			"0x98545D94C1a72fAEbd263352787F8f7bB95eAe59" // CG Factory deployed contract
+			"0x9d278f537Ac3EBeDb77bE6502C60F7B1293AbF8c" // CG Factory deployed contract
 		);
 		return factoryCommonGood;
 	} catch (err) {
@@ -73,36 +73,11 @@ export const getCommonGoodContract = (address: string): Contract => {
 	try {
 		const commonGood: Contract = new web3.eth.Contract(
 			CGSingleExec as web3Utils.AbiItem[],
-			address// single exec
+			address
 		);
 		return commonGood
 	} catch (err) {
-		console.log('err', err) // better error handling
-	}
-};
-
-export const getCommonGoodContractData = async (address: string) => {
-	try {
-		const contract: Contract = getCommonGoodContract(address);
-		
-		const status = await contract.methods.status().call();
-		const judge = await contract.methods.judge().call();
-		const processDueTime = await contract.methods.processDueTime().call();
-		const minPledge = await contract.methods.minPledge().call();
-		const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
-		const totalPledge = await contract.methods.totalPledge().call();
-	
-		return {
-			status: String(status),
-			judge: String(judge),
-			processDueTime: Number(processDueTime),
-			minPledge: Number(minPledge),
-			minPledgeDueTime: Number(minPledgeDueTime),
-			totalPledge: Number(totalPledge)
-		}
-	} catch (err) {
-		console.error('err', err) // better error handling
-		throw err;
+		console.log('err', err)
 	}
 };
 
