@@ -1,5 +1,5 @@
-dotenv.config();
-import dotenv from "dotenv";
+
+import "./env";
 import "./aliases";
 import { getApp } from "./server";
 
