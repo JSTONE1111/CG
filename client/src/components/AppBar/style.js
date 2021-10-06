@@ -1,23 +1,23 @@
 import styled from "styled-components";
+import {Toolbar} from "@mui/material";
 
 /**AppBar Styles */
 
 export const AppBarWrapper = styled.div`
 	background-color: #001A2F;
-	min-height: 16rem;
-	padding-left: 2em;
-	padding-right: 2em;
+    padding: 1.5rem 0;
 `
+
 
 /**Header Styles */
 
-export const HeaderWrapper = styled.div`
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	width: 100%;
-	grid-gap: 2rem;
-`;
-
+export const HeaderToolbar = styled(Toolbar)`
+  && {
+    max-width: 1280px;
+    margin: 0 auto 5rem;
+    min-height: 0;
+  }
+`
 export const HeaderLogoWrapper = styled.div`
 	justify-self: start;
 	cursor: pointer;
@@ -29,32 +29,32 @@ export const HeaderHowItWorksWrapper = styled.div`
 	cursor: pointer;
 `
 
-export const HeaderInitiateCommonGoodWrapper = styled.div`
-	justify-self: end;
-	color: white;
-	align-self: center;
-	cursor: pointer;
-`
-
 export const HeaderWalletButtonWrapper = styled.div`
 	justify-self: end;
 `
 
-export const HeaderLeftSideWrapper = styled.div`
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-column: 1;
+export const HeaderNavWrapper = styled.div`
+    flex-grow: 1;
+    text-align: center;
+  
+    a {
+      color: white;
+      margin-right: .75rem;
+      margin-left: .75rem;
+    }
 `
 
-export const HeaderRightSideWrapper = styled.div`
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-column: 2;
-	color: white;
+
+/** SubHeader Styles (Project Info) */
+
+export const SubHeaderToolbar = styled(Toolbar)`
+  && {
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto 5rem;
+    min-height: 0;
+  }
 `
-
-
-/** SubHeader Styles (Project Info) */ 
 
 export const SubHeaderTitleWrapper = styled.div`
 	display: grid;
@@ -65,12 +65,10 @@ export const SubHeaderTitleWrapper = styled.div`
 `
 
 export const SubHeaderLeftSideWrapper = styled.div`
+    flex: 0 0 50%;
 `
 
 export const SubHeaderRightSideWrapper = styled.div`
-	display: grid;
-	grid-gap: 0.5em;
-	grid-template-columns:  1fr 1fr 1fr;
 `
 
 export const SubHeaderShareIconWrapper = styled.div`

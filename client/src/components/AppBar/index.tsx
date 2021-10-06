@@ -1,13 +1,12 @@
 import { Web3Provider } from "@ethersproject/providers";
-import Button from "@mui/material/Button";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
+import {Button, Typography, Link} from "@mui/material";
 import { useWeb3React } from "@web3-react/core";
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
 import { Web3Context } from "../../web3";
 import { ReactComponent as ShareIcon } from "./share.svg";
+import { ReactComponent as Logo } from "./logo.svg";
 import * as SC from "./style";
 
 const Header = () => {
@@ -16,37 +15,26 @@ const Header = () => {
 	const buttonText = context.active ? "Disconnect" : "Connect Your Wallet";
 
 	return (
-		<Toolbar>
-			<SC.HeaderWrapper>
-				<SC.HeaderLeftSideWrapper>
-					<SC.HeaderLogoWrapper>
-						<Typography
-							variant="h6"
-							component="div"
-							style={{ color: "#00BACF" }}>
-							COMMONGOOD
-						</Typography>
-					</SC.HeaderLogoWrapper>
-					<SC.HeaderInitiateCommonGoodWrapper>
-						<Typography variant="subtitle1" component="div">
-							INITIATE CG
-						</Typography>
-					</SC.HeaderInitiateCommonGoodWrapper>
-				</SC.HeaderLeftSideWrapper>
-				<SC.HeaderRightSideWrapper>
-					<SC.HeaderHowItWorksWrapper>
-						<Typography variant="subtitle1" component="div">
-							HOW IT WORKS
-						</Typography>
-					</SC.HeaderHowItWorksWrapper>
-					<SC.HeaderWalletButtonWrapper>
-						<Button variant="contained" onClick={connectToMetaMask}>
-							{buttonText}
-						</Button>
-					</SC.HeaderWalletButtonWrapper>
-				</SC.HeaderRightSideWrapper>
-			</SC.HeaderWrapper>
-		</Toolbar>
+		<SC.HeaderToolbar>
+			<SC.HeaderLogoWrapper>
+				<Logo />
+			</SC.HeaderLogoWrapper>
+
+			<SC.HeaderNavWrapper>
+				<Link href="#" classes={{root: 'body-1'}} underline="hover">
+					Initiate CG
+				</Link>
+				<Link href="#" classes={{root: 'body-1'}} underline="hover">
+					How it works
+				</Link>
+			</SC.HeaderNavWrapper>
+
+			<SC.HeaderWalletButtonWrapper>
+				<Button variant="contained" onClick={connectToMetaMask}>
+					{buttonText}
+				</Button>
+			</SC.HeaderWalletButtonWrapper>
+		</SC.HeaderToolbar>
 	);
 };
 
@@ -56,46 +44,44 @@ const SubHeader = () => {
 	const { title, initiator, raised, totalPledge } = useCommonGood(id);
 
 	return (
-		<Toolbar>
-			<SC.SubHeaderTitleWrapper>
-				<SC.SubHeaderLeftSideWrapper>
-					<Typography
-						variant="h4"
-						component="div"
-						style={{ color: "#00BACF" }}>
-						{title}
-					</Typography>
-					<Typography
-						variant="h6"
-						component="div"
-						style={{ color: "#00BACF" }}>
-						{`Initiator: ${initiator}`}
-					</Typography>
-					<Typography
-						variant="h6"
-						component="div"
-						style={{ color: "white" }}>
-						{`Raising Stage: ${raised}/${totalPledge} USDT`}
-					</Typography>
-				</SC.SubHeaderLeftSideWrapper>
-				<SC.SubHeaderRightSideWrapper>
-					<SC.SubHeaderShareIconWrapper>
-						<ShareIcon /> Share
-					</SC.SubHeaderShareIconWrapper>
-					<SC.SubHeaderSubscribeIconWrapper>
-						<ShareIcon /> <span>Subscribe</span>
-					</SC.SubHeaderSubscribeIconWrapper>
-					<SC.SubHeaderPledgeToThisProjectWrapper>
-						<Button style={{ width: "215px" }} variant="contained">
-							Pledge To This Project
-						</Button>
-					</SC.SubHeaderPledgeToThisProjectWrapper>
-					<SC.SubHeaderJoinWrapper>
-						<Button style={{ width: "215px" }} variant="contained">Join The Community</Button>
-					</SC.SubHeaderJoinWrapper>
-				</SC.SubHeaderRightSideWrapper>
-			</SC.SubHeaderTitleWrapper>
-		</Toolbar>
+		<SC.SubHeaderToolbar>
+			<SC.SubHeaderLeftSideWrapper>
+				<Typography
+					variant="h4"
+					component="div"
+					style={{ color: "#00BACF" }}>
+					{title}
+				</Typography>
+				<Typography
+					variant="h6"
+					component="div"
+					style={{ color: "#00BACF" }}>
+					{`Initiator: ${initiator}`}
+				</Typography>
+				<Typography
+					variant="h6"
+					component="div"
+					style={{ color: "white" }}>
+					{`Raising Stage: ${raised}/${totalPledge} USDT`}
+				</Typography>
+			</SC.SubHeaderLeftSideWrapper>
+			<SC.SubHeaderRightSideWrapper>
+				<SC.SubHeaderShareIconWrapper>
+					<ShareIcon /> Share
+				</SC.SubHeaderShareIconWrapper>
+				<SC.SubHeaderSubscribeIconWrapper>
+					<ShareIcon /> <span>Subscribe</span>
+				</SC.SubHeaderSubscribeIconWrapper>
+				<SC.SubHeaderPledgeToThisProjectWrapper>
+					<Button style={{ width: "215px" }} variant="contained">
+						Pledge To This Project
+					</Button>
+				</SC.SubHeaderPledgeToThisProjectWrapper>
+				<SC.SubHeaderJoinWrapper>
+					<Button style={{ width: "215px" }} variant="contained">Join The Community</Button>
+				</SC.SubHeaderJoinWrapper>
+			</SC.SubHeaderRightSideWrapper>
+		</SC.SubHeaderToolbar>
 	);
 };
 

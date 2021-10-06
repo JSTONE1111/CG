@@ -6,8 +6,10 @@ import ReactDOM from "react-dom";
 import { APIContextProvider } from "./api";
 import App from "./App";
 import "./index.css";
+import './fonts.css';
 import reportWebVitals from "./reportWebVitals";
 import { getLibrary, Web3ContextProvider } from "./web3";
+
 
 ReactDOM.render(
 	<React.StrictMode>
