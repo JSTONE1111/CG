@@ -1,12 +1,9 @@
-import request from 'supertest';
 import express from "express";
 import moment from 'moment';
-
-import commonGood from "../../src/router/commonGood";
-import { prefix } from "../../src/router/commonGood";
-
-import { CGCreateRequest } from "../../src/types";
+import request from 'supertest';
+import commonGood, { prefix } from "../../src/router/commonGood";
 import * as web3Service from '../../src/service/contracts/web3';
+import { CGCreateRequest } from "../../src/types";
 
 const app = express();
 app.use(express.json());
@@ -80,7 +77,6 @@ describe("API", () => {
         });
         test.todo("judgeSuccess");
         test.todo("withdrawPledge");
-        test.todo("redeem");
         test.todo("isProcessTimedOut");
         test.todo("isMinPledgeTimedOut");
     })

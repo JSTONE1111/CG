@@ -9,16 +9,15 @@ const wrap = fn => (req, res, next) => fn(req, res, next).catch(error => {
     next();
 })
 
-export const prefix = "/commongood";
+export const prefix = "/common-good";
 
 /** Common Good API */
 commonGood.post(`${prefix}/create`, validators.create, wrap(controller.create));
 
-commonGood.get(`${prefix}/:address`, validators.get, wrap(controller.getCG));
+commonGood.get(`${prefix}/:address`, validators.get, wrap(controller.getCommonGood));
 commonGood.post(`${prefix}/:address/pledge`, validators.pledge, wrap(controller.pledge));
 commonGood.post(`${prefix}/:address/judgeSuccess`, validators.judgeSuccess, controller.judgeSuccess);
 commonGood.post(`${prefix}/:address/withdrawPledge`, controller.withdrawPledge);
-commonGood.post(`${prefix}/:address/redeem`, validators.redeem, controller.redeem);
 commonGood.post(`${prefix}/:address/isProccessTimedOut`, controller.isProcessTimedOut);
 commonGood.post(`${prefix}/:address/isMinPledgeTimedOut`, controller.isMinPledgeTimedOut);
 

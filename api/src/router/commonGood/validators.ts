@@ -29,8 +29,3 @@ export const judgeSuccess = [
   body("winnerAddress").isEthereumAddress(),
   mwVaildator,
 ];
-
-export const redeem = [
-  body("amount").isInt({ min: 0 }),
-  mwVaildator,
-];
