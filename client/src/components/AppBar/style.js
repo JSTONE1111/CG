@@ -1,5 +1,6 @@
 import styled from "styled-components";
-import {Toolbar} from "@mui/material";
+import {Button as MuiButton, Toolbar} from "@mui/material";
+import Typography from "@mui/material/Typography";
 
 /**AppBar Styles */
 
@@ -44,6 +45,38 @@ export const HeaderNavWrapper = styled.div`
     }
 `
 
+export const Button = styled(MuiButton)`
+  && {
+    font-family: 'Avenir', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 28px;
+    background-color: white;
+    color: #000000;
+    text-transform: inherit;
+    border-radius: 8px;
+    &:hover {
+      background-color: white;
+    }
+  }
+`
+
+export const RaisingStage = styled(Typography)`
+  && {
+    color: #B8BFFF;
+    border: 1px solid;
+    border-radius: 7px;
+    padding: 0.19rem 0.6rem;
+    margin-right: 0.7rem;
+  }
+`
+
+export const InitiatorWrapper = styled.div`
+  margin-bottom: 0.8rem;
+`
+export const RaisingStageWrapper = styled.div``
+
+
 
 /** SubHeader Styles (Project Info) */
 
@@ -65,7 +98,8 @@ export const SubHeaderTitleWrapper = styled.div`
 `
 
 export const SubHeaderLeftSideWrapper = styled.div`
-    flex: 0 0 50%;
+   flex: 0 0 57%;
+   padding-left: 2.9rem;
 `
 
 export const SubHeaderRightSideWrapper = styled.div`

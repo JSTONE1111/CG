@@ -30,9 +30,9 @@ const Header = () => {
 			</SC.HeaderNavWrapper>
 
 			<SC.HeaderWalletButtonWrapper>
-				<Button variant="contained" onClick={connectToMetaMask}>
+				<SC.Button variant="contained" onClick={connectToMetaMask}>
 					{buttonText}
-				</Button>
+				</SC.Button>
 			</SC.HeaderWalletButtonWrapper>
 		</SC.HeaderToolbar>
 	);
@@ -47,23 +47,44 @@ const SubHeader = () => {
 		<SC.SubHeaderToolbar>
 			<SC.SubHeaderLeftSideWrapper>
 				<Typography
-					variant="h4"
-					component="div"
-					style={{ color: "#00BACF" }}>
+					component="h1"
+					classes={{ root: "title-1" }}
+					style={{ color: "#00BACF", marginBottom: "1rem" }}>
 					{title}
 				</Typography>
-				<Typography
-					variant="h6"
-					component="div"
-					style={{ color: "#00BACF" }}>
-					{`Initiator: ${initiator}`}
-				</Typography>
-				<Typography
-					variant="h6"
-					component="div"
-					style={{ color: "white" }}>
-					{`Raising Stage: ${raised}/${totalPledge} USDT`}
-				</Typography>
+				<SC.InitiatorWrapper>
+					<Typography
+						component="span"
+						classes={{ root: "body-1" }}
+						style={{ color: "#ffffff" }}>
+						{"Initiator: "}
+					</Typography>
+					<Typography
+						component="span"
+						classes={{ root: "body-1" }}
+						style={{ color: "#7786FF" }}>
+						{initiator}
+					</Typography>
+				</SC.InitiatorWrapper>
+				<SC.RaisingStageWrapper>
+					<SC.RaisingStage
+						component="span"
+						classes={{ root: "small", verticalAlign: 'middle' }}>
+						{"Raising Stage"}
+					</SC.RaisingStage>
+					<Typography
+						component="span"
+						classes={{ root: "medium" }}
+						style={{ color: "#FFCECA", verticalAlign: 'middle' }}>
+						{raised}
+					</Typography>
+					<Typography
+						component="span"
+						classes={{ root: "medium" }}
+						style={{ color: "#FFCECA", verticalAlign: 'middle' }}>
+						{` / ${totalPledge} USDT`}
+					</Typography>
+				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
 			<SC.SubHeaderRightSideWrapper>
 				<SC.SubHeaderShareIconWrapper>
