@@ -1,12 +1,10 @@
 import { Web3Provider } from "@ethersproject/providers";
-import {Button, Typography, Link} from "@mui/material";
 import { useWeb3React } from "@web3-react/core";
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
 import { Web3Context } from "../../web3";
-import { ReactComponent as ShareIcon } from "./share.svg";
-import { ReactComponent as Logo } from "./logo.svg";
+import { Logo, ShareIcon, QuestionIcon, AlertIcon } from "./images";
 import * as SC from "./style";
 
 const Header = () => {
@@ -16,24 +14,19 @@ const Header = () => {
 
 	return (
 		<SC.HeaderToolbar>
-			<SC.HeaderLogoWrapper>
+
+			<SC.HeaderLogoWrapper to="/">
 				<Logo />
 			</SC.HeaderLogoWrapper>
 
 			<SC.HeaderNavWrapper>
-				<Link href="#" classes={{root: 'body-1'}} underline="hover">
-					Initiate CG
-				</Link>
-				<Link href="#" classes={{root: 'body-1'}} underline="hover">
-					How it works
-				</Link>
+				<SC.NavItem href="#">Initiate CG</SC.NavItem>
+				<SC.NavItem href="#">How it works</SC.NavItem>
 			</SC.HeaderNavWrapper>
 
-			<SC.HeaderWalletButtonWrapper>
-				<SC.Button variant="contained" onClick={connectToMetaMask}>
-					{buttonText}
-				</SC.Button>
-			</SC.HeaderWalletButtonWrapper>
+			<SC.HeaderButton variant="contained" onClick={connectToMetaMask}>
+				{buttonText}
+			</SC.HeaderButton>
 		</SC.HeaderToolbar>
 	);
 };
@@ -46,61 +39,27 @@ const SubHeader = () => {
 	return (
 		<SC.SubHeaderToolbar>
 			<SC.SubHeaderLeftSideWrapper>
-				<Typography
-					component="h1"
-					classes={{ root: "title-1" }}
-					style={{ color: "#00BACF", marginBottom: "1rem" }}>
-					{title}
-				</Typography>
+				<SC.Title>{title}</SC.Title>
 				<SC.InitiatorWrapper>
-					<Typography
-						component="span"
-						classes={{ root: "body-1" }}
-						style={{ color: "#ffffff" }}>
-						{"Initiator: "}
-					</Typography>
-					<Typography
-						component="span"
-						classes={{ root: "body-1" }}
-						style={{ color: "#7786FF" }}>
-						{initiator}
-					</Typography>
+					<SC.InitiatorKey>Initiator</SC.InitiatorKey>
+					<QuestionIcon/>
+					<SC.InitiatorValue>{initiator}</SC.InitiatorValue>
 				</SC.InitiatorWrapper>
 				<SC.RaisingStageWrapper>
-					<SC.RaisingStage
-						component="span"
-						classes={{ root: "small", verticalAlign: 'middle' }}>
-						{"Raising Stage"}
-					</SC.RaisingStage>
-					<Typography
-						component="span"
-						classes={{ root: "medium" }}
-						style={{ color: "#FFCECA", verticalAlign: 'middle' }}>
-						{raised}
-					</Typography>
-					<Typography
-						component="span"
-						classes={{ root: "medium" }}
-						style={{ color: "#FFCECA", verticalAlign: 'middle' }}>
-						{` / ${totalPledge} USDT`}
-					</Typography>
+					<SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
+					<QuestionIcon/>
+					<SC.RaisingStageValue medium>{raised}</SC.RaisingStageValue>
+					<SC.RaisingStageValue>{` / ${totalPledge} USDT`}</SC.RaisingStageValue>
 				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
+
 			<SC.SubHeaderRightSideWrapper>
-				<SC.SubHeaderShareIconWrapper>
-					<ShareIcon /> Share
-				</SC.SubHeaderShareIconWrapper>
-				<SC.SubHeaderSubscribeIconWrapper>
-					<ShareIcon /> <span>Subscribe</span>
-				</SC.SubHeaderSubscribeIconWrapper>
-				<SC.SubHeaderPledgeToThisProjectWrapper>
-					<Button style={{ width: "215px" }} variant="contained">
-						Pledge To This Project
-					</Button>
-				</SC.SubHeaderPledgeToThisProjectWrapper>
-				<SC.SubHeaderJoinWrapper>
-					<Button style={{ width: "215px" }} variant="contained">Join The Community</Button>
-				</SC.SubHeaderJoinWrapper>
+				<SC.IconButtonsWrapper>
+					<SC.IconButton disableRipple startIcon={<ShareIcon />}>Share</SC.IconButton>
+					<SC.IconButton disableRipple startIcon={<AlertIcon />}>Subscribe</SC.IconButton>
+				</SC.IconButtonsWrapper>
+				<SC.PledgeButton variant="contained">Pledge To This Project</SC.PledgeButton>
+				<SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
 			</SC.SubHeaderRightSideWrapper>
 		</SC.SubHeaderToolbar>
 	);
