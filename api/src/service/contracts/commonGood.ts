@@ -6,7 +6,8 @@ import * as web3Service from './web3';
 
 export const getCommonGood = async (address: string): Promise<CGGetResponse> => {
 	const contract: Contract = await web3Service.getCommonGoodContract(address);
-	const { initialiser } = await getCommonGoodCreationLogs(address);
+	const creationEvent = await getCommonGoodCreationLogs(address);
+	if(!creationEvent) return
 	const status = await contract.methods.status().call();
 	const judge = await contract.methods.judge().call();
 	const processDueTime = await contract.methods.processDueTime().call();
@@ -20,23 +21,21 @@ export const getCommonGood = async (address: string): Promise<CGGetResponse> => 
 	return {
 		status,
 		judge,
-		initialiser,
+		initialiser: creationEvent.initialiser,
 		processDueTime: processDueTime,
 		minPledge,
 		minPledgeDueTime: minPledgeDueTime,
 		totalPledge: totalPledge,
 		metadata
 	}
-
 }
 
 export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> => {
 	try {
 		const formattedInput = formatCreateCommonGoodInput(i);
-		const { conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge, pledgeTokenAmount } = formattedInput;
-		const [owner] = await web3Service.web3.eth.getAccounts();
+		const { owner, conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge } = formattedInput;
 		const factoryContract: Contract = web3Service.getFactoryCommonGoodContract();
-		const pledgeTokenAddress = await createTokenForCommonGood(owner, pledgeTokenAmount);
+		const pledgeTokenAddress = getPledgeTokenAddress();
 		const gasLimit = await web3Service.getLatestBlockGasLimit();
 		const response = await factoryContract.methods.createCommonGood(
 			judge, //address
@@ -46,7 +45,6 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 			minPledgeDueTime,//uint256
 			pledgeTokenAddress, //address
 		).send({ from: owner, gas: gasLimit })
-		//response.events.CommonGoodCreated.returnValues["pledgeTokenAddress"] = pledgeTokenAddress;
 
 		return response;
 	} catch (err) {
@@ -138,8 +136,8 @@ const getCommonGoodCreationLogs = async (address: string): Promise<CommonGoodCre
 	return data;
 }
 
-const createTokenForCommonGood = async (owner: string, amount: number): Promise<string> => {
-	const pledgeToken: Contract = await web3Service.deployPledgeToken(owner, amount);
+const getPledgeTokenAddress =  (): string => {
+	const pledgeToken: Contract = web3Service.getPledgeToken()
 	const pledgeTokenAddress = pledgeToken?.options?.address;
 
 	return pledgeTokenAddress;

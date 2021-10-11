@@ -1,17 +1,21 @@
+import CryptoJS from "crypto-js";
+import Tx from "ethereumjs-tx";
 import Web3 from 'web3';
 import { Contract } from "web3-eth-contract";
 import * as web3Utils from "web3-utils";
 import CommonGoodAbi from "./artifacts/CommonGood.abi.json";
 import CommonGoodFactoryAbi from "./artifacts/CommonGoodFactory.abi.json";
+import PledgeTokenAbi from "./artifacts/PledgeToken.abi.json";
 
-const nodeProvider = process.env.PROVIDER;
-const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD;
+const NODE_PROVIDER = process.env.PROVIDER || "https://ropsten.infura.io/v3/2b07ffe6591f40419b9f0dafc7ccddba";
+const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD || "0x0CF41CfD42A5cF8226a07911e28e33B856B4f00D";
+const PLEDGE_TOKEN_ADDRESS = process.env.PLEDGE_TOKEN || "0x89E2282EBd6328063C47deD70Ed9BD5624377A7f";
 
-export const web3 = new Web3(nodeProvider && nodeProvider?.startsWith("http")
-	? new Web3.providers.HttpProvider(nodeProvider, {
+export const web3 = new Web3(NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
+	? new Web3.providers.HttpProvider(NODE_PROVIDER, {
 		keepAlive: false,
 	})
-	: new Web3.providers.WebsocketProvider(nodeProvider));
+	: new Web3.providers.WebsocketProvider(NODE_PROVIDER));
 
 export const getBlockCurrentTime = async (): Promise<string | number> => {
 	const blockNum = await web3.eth.getBlockNumber();
@@ -21,12 +25,16 @@ export const getBlockCurrentTime = async (): Promise<string | number> => {
 	return currentTime;
 };
 
-export const deployPledgeToken =
-	async (owner: string, amount: number): Promise<Contract> => {
-		const pledgeToken: Contract = await deployContract('PledgeToken', [web3.utils.toBN(String(amount)) + "0".repeat(1), owner]);
+export const getPledgeToken = (): Contract => {
+	try {
+		const abi = PledgeTokenAbi as web3Utils.AbiItem[];
+		const pledgeTokenContract: Contract = new web3.eth.Contract(abi, PLEDGE_TOKEN_ADDRESS);
 
-		return pledgeToken;
-	};
+		return pledgeTokenContract;
+	} catch (err) {
+		console.log('errrr', err)
+	}
+};
 
 
 export const getFactoryCommonGoodContract = (): Contract => {
@@ -51,21 +59,58 @@ export const getCommonGoodContract = (address: string): Contract => {
 	}
 };
 
-/*Temp*/
-export const getContractOwnerAddres = async (): Promise<string> => {
-	const [owner] = await web3.eth.getAccounts();
-
-	return owner;
-}
-
 export const getLatestBlockGasLimit = async (): Promise<number> => {
 	const gasLimit = (await web3.eth.getBlock("latest")).gasLimit;
 
 	return gasLimit;
 }
 
-const deployContract = async (
+/**not used */
+// const args = [123, '0xdf3234', '03:00:21 12-12-12', true, '0xdf3234'];
+// const types = ['uint', 'bytes32', 'string', 'bool', 'bytes'];
+// const functionName = 'createCommonGood';
+export const createInfuraTransaction = async ({ fromPrivateKey, types, args, toAddress, fromAddress, functionName }) => {
+	const privateKey = Buffer.from(fromPrivateKey, 'hex')
+	const fullName = functionName + '(' + types.join() + ')';
+	const signature = CryptoJS.SHA3(fullName, { outputLength: 256 }).toString(CryptoJS.enc.Hex).slice(0, 8)
+	const dataHex = signature + web3.eth.abi.encodeParameters(types, args)
+	const data = '0x' + dataHex;
+	const rawTx = {
+		nonce: web3.utils.toHex(await web3.eth.getTransactionCount(fromAddress).then(data => data)),
+		gasPrice: web3.utils.toHex(await web3.eth.getGasPrice().then(data => data)),
+		gasLimit: web3.utils.toHex(300000), // Web3.toHex(300000)
+		from: fromAddress,
+		to: toAddress,
+		value: web3.utils.toHex(10 ** 16),
+		data
+	}
+
+	const tx = new Tx.Transaction(rawTx)
+	tx.sign(privateKey)
+	const serializedTx = '0x' + tx.serialize().toString('hex')
+
+	const res = await web3.eth.sendSignedTransaction(serializedTx)
+		.on('transactionHash', function (hash) {
+			console.log(100, hash)
+		})
+		.on('receipt', function (receipt) {
+			console.log(101, receipt)
+			return receipt;
+		})
+		.on('confirmation', function (confirmationNumber, receipt) {
+			// console.log(102, confirmationNumber, receipt)
+		})
+		.on('error', (e) => {
+			console.log(103, e)
+		})
+
+	console.log("🚀 ~ file: web3.ts ~ line 103 ~ createInfuraTransaction ~ res", res)
+}
+
+/**not used */
+export const deployContract = async (
 	name: string,
+	owner: string,
 	args: any[] = [],
 ): Promise<Contract> => {
 	try {
@@ -73,7 +118,6 @@ const deployContract = async (
 		const abi = require(`./artifacts/${name}.abi.json`);
 		// eslint-disable-next-line @typescript-eslint/no-var-requires
 		const bytecode = require(`./artifacts/${name}.bin.json`);
-		const [owner] = await web3.eth.getAccounts();
 		const sendOptions = {
 			from: owner,
 			gas: (await web3.eth.getBlock("latest")).gasLimit,

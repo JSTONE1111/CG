@@ -16,6 +16,7 @@ export interface CGGetResponse {
 };
 
 export interface CGCreateRequest {
+    owner: string,
     judge: string,                  // Judge address
     processDueTime: Date,           // Final time for the process
     minPledgeDueTime: Date,         // Time to reach minimal pledge
