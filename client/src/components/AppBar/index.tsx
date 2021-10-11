@@ -53,7 +53,8 @@ const Header = () => {
 const SubHeader = () => {
 	const { id } = useParams<{id: string}>();
 	const { useCommonGood } = useContext(APIContext);
-	const { title, initiator, raised, totalPledge } = useCommonGood(id);
+	const { metadata, initialiser, minPledge, totalPledge } = useCommonGood(id);
+	const title = metadata?.title
 
 	return (
 		<Toolbar>
@@ -69,13 +70,13 @@ const SubHeader = () => {
 						variant="h6"
 						component="div"
 						style={{ color: "#00BACF" }}>
-						{`Initiator: ${initiator}`}
+						{`Initiator: ${initialiser}`}
 					</Typography>
 					<Typography
 						variant="h6"
 						component="div"
 						style={{ color: "white" }}>
-						{`Raising Stage: ${raised}/${totalPledge} USDT`}
+						{`Raising Stage: ${totalPledge}/${minPledge} USDT`}
 					</Typography>
 				</SC.SubHeaderLeftSideWrapper>
 				<SC.SubHeaderRightSideWrapper>

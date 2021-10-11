@@ -2,12 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { CommonGoodAPI } from ".";
 import { Web3Context } from "../web3";
 
-interface CommonGood {
-	title: string;
-	initiator: string;
-	raised: number;
-	totalPledge: number;
-}
+type CommonGood =any; 
 
 interface APIState {
 	useCommonGood: (address: string) => CommonGood;
@@ -43,10 +38,11 @@ export const APIContextProvider = ({
 		useEffect(() => {
 			const fetchCommonGood = async (): Promise<void> => {
 				const response = await CommonGoodAPI.get(address);
-				setCommonGood(response);
+        console.log(" ~ fetchCommonGood ~ response", response?.data)
+				setCommonGood(response?.data || initialCommonGood);
 			};
 			fetchCommonGood();
-		}, []);
+		}, [address]);
 
 		return commonGood;
 	};
