@@ -1,6 +1,6 @@
 
-import "./env";
 import "./aliases";
+import "./env";
 import { getApp } from "./server";
 
 const PORT = process.env.PORT || 8000;

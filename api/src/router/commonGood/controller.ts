@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import moment from "moment";
-import { CGCreateRequest, CGCreateResponse } from "src/types";
 import { CommonGoodContract } from "../../service/contracts";
 import { CreateCommonGoodInput } from "../../service/contracts/types";
+import { CGCreateRequest, CGCreateResponse } from "../../types";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 

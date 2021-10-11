@@ -3,7 +3,6 @@ import moment from "moment";
 import request from "supertest";
 import commonGood, { prefix } from "../../src/router/commonGood";
 import * as Service from "../../src/service/contracts/commonGood";
-import * as web3 from "../../src/service/contracts/web3";
 
 const app = express();
 app.use(express.json());
@@ -124,16 +123,18 @@ describe("Common Good", () => {
     });
 
     describe("Get", () => {
-        let mockContract = {
+        const mockContract = {
             status: "",
             judge: "contract.judge",
             processDueTime: moment().add(5, "days").unix(),
             minPledge: 100,
             minPledgeDueTime: moment().add(1, "days").unix(),
-            totalPledge: 10000
+            totalPledge: 10000,
+            metadata: { title: "title"},
+            initialiser: "owner-contract"
         };
 
-        jest.spyOn(web3, "getCommonGoodContractData").mockImplementation(() => {
+        jest.spyOn(Service, "getCommonGood").mockImplementation(() => {
             return Promise.resolve(mockContract);
         });
 

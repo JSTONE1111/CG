@@ -17,14 +17,15 @@ import * as web3Service from '../../src/service/contracts/web3';
 ]
  */
 
-const pledger = "0x2c063e197EBBeed759D5a205A70E83d7a56a5A17"
-const judge = "0x356F4a1eDEb359B8942BceD3bE0eB1fb18344554";
-const owner = "0x2Ac5F39ad1BD2E7CAc9E90Fd5eE322B3BCDD9128";
+// const pledger = "0x2c063e197EBBeed759D5a205A70E83d7a56a5A17"
+// const judge = "0x356F4a1eDEb359B8942BceD3bE0eB1fb18344554";
+// const owner = "0x2Ac5F39ad1BD2E7CAc9E90Fd5eE322B3BCDD9128";
 jest.setTimeout(30000)
 describe("Common Good Contract", () => {
-
-	describe.only("Create Common Good", () => {
-		it.only("success", async () => {
+	describe("Create Common Good", () => {
+		it("success", async () => {
+			const [ ,judge ] = await web3Service.web3.eth.getAccounts();
+			const [ owner ] = await web3Service.web3.eth.getAccounts();
 			const currentTime = await web3Service.getBlockCurrentTime();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime)
@@ -45,6 +46,7 @@ describe("Common Good Contract", () => {
 
 			expect(newContractAddress).toBeTruthy();
 			const contract = await web3Service.getCommonGoodContract(newContractAddress)
+      console.log("🚀 ~ file: commonGood.spec.ts ~ line 60 ~ it ~ newContractAddress", newContractAddress)
 
 			expect(await contract.methods.processDueTime().call()).toEqual(processDueTime.toString());
 			expect(await contract.methods.minPledge().call()).toEqual(minPledge.toString())
@@ -60,6 +62,8 @@ describe("Common Good Contract", () => {
 
 	describe("Is Process Timedout", () => {
 		it("process not timedout", async () => {
+			const [ ,judge ] = await web3Service.web3.eth.getAccounts();
+			const [ owner ] = await web3Service.web3.eth.getAccounts();
 			const currentTime = await web3Service.getBlockCurrentTime();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) + 1000
@@ -82,6 +86,8 @@ describe("Common Good Contract", () => {
 
 		// Failing for some reason
 		it.skip("process timedout", async () => {
+			const [ ,judge ] = await web3Service.web3.eth.getAccounts();
+			const [ owner ] = await web3Service.web3.eth.getAccounts();
 			const currentTime = await web3Service.getBlockCurrentTime();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) - 10000
@@ -109,6 +115,9 @@ describe("Common Good Contract", () => {
 
 	describe("Pledge", () => {
 		it("Pledge Successfuly", async () => {
+			const [ ,,pledger ] = await web3Service.web3.eth.getAccounts();
+			const [ ,judge ] = await web3Service.web3.eth.getAccounts();
+			const [ owner ] = await web3Service.web3.eth.getAccounts();
 			const currentTime = await web3Service.getBlockCurrentTime();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) + 1000
@@ -135,6 +144,8 @@ describe("Common Good Contract", () => {
 
 	describe("Is Minimum Pledge Timedout", () => {
 		it("min pledge not timedout", async () => {
+			const [ ,judge ] = await web3Service.web3.eth.getAccounts();
+			const [ owner ] = await web3Service.web3.eth.getAccounts();
 			const currentTime = await web3Service.getBlockCurrentTime();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) + 1000
@@ -157,6 +168,8 @@ describe("Common Good Contract", () => {
 
 		// Fails for some reason
 		it("minimum pledge timedout", async () => {
+			const [ ,judge ] = await web3Service.web3.eth.getAccounts();
+			const [ owner ] = await web3Service.web3.eth.getAccounts();
 			const currentTime = await web3Service.getBlockCurrentTime();
 			const conditionDataId = "0x20160528";
 			const processDueTime = Number(currentTime) + 1000

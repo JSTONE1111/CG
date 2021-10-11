@@ -44,6 +44,7 @@ export const APIContextProvider = ({
 			fetchCommonGood();
 		}, [address]);
 
+    console.log("🚀 ~ file: context.tsx ~ line 36 ~ useCommonGood ~ commonGood", commonGood)
 		return commonGood;
 	};
 

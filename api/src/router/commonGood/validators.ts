@@ -1,6 +1,6 @@
 import { body, param } from "express-validator";
 import moment from "moment";
-import { mwVaildator } from "src/middlewares";
+import { mwVaildator } from "../../middlewares";
 
 export const get = [
   param("address").isEthereumAddress(),
