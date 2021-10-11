@@ -9,10 +9,14 @@ export interface CGGetResponse {
     minPledge: number,
     minPledgeDueTime: number,       // Unix time
     totalPledge: number,
-    metadata: {}
+    initialiser: string,
+    metadata: {
+        title: string
+    }
 };
 
 export interface CGCreateRequest {
+    owner: string,
     judge: string,                  // Judge address
     processDueTime: Date,           // Final time for the process
     minPledgeDueTime: Date,         // Time to reach minimal pledge

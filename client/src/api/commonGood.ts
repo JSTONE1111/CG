@@ -1,16 +1,9 @@
+import { getRequest } from "./base";
 
 export const get = async (address: string): Promise<any> => {
 	try {
-		// const response = await getRequest(`/commongood/${address}`);
-		const response = {
-			title: "Developer a bridge between Etheruem and Near protocols",
-			raised: 100,
-			totalPledge: 10000,
-			initiator: '0x00000000000000',
-			minPledgeDueTime: 123123123, //unix
-			createdAt: '13/12/2020', // Date
-			processDueTime: 123123123, //unix
-		}
+		const response = await getRequest(`/common-good/${address}`);
+
 		return response;
 	} catch (err) {
 		console.log("Error in createCommonGood", err); // Better error handling

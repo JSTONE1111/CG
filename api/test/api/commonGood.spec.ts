@@ -1,8 +1,7 @@
 import express from "express";
 import moment from "moment";
 import request from "supertest";
-import commonGood from "../../src/router/commonGood";
-import { prefix } from "../../src/router/commonGood";
+import commonGood, { prefix } from "../../src/router/commonGood";
 import * as Service from "../../src/service/contracts/commonGood";
 import * as web3 from "../../src/service/contracts/web3";
 
@@ -218,7 +217,6 @@ describe("Common Good", () => {
 
     test.todo("judgeSuccess");
     test.todo("withdrawPledge");
-    test.todo("redeem");
     test.todo("isProcessTimedOut");
     test.todo("isMinPledgeTimedOut");
 });

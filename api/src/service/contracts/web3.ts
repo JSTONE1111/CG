@@ -1,16 +1,21 @@
+import CryptoJS from "crypto-js";
+import Tx from "ethereumjs-tx";
 import Web3 from 'web3';
 import { Contract } from "web3-eth-contract";
 import * as web3Utils from "web3-utils";
-import CGSingleExec from "./artifacts/CommonGood.abi.json";
-import CGSingleExecFactory from "./artifacts/CommonGoodFactory.abi.json";
+import CommonGoodAbi from "./artifacts/CommonGood.abi.json";
+import CommonGoodFactoryAbi from "./artifacts/CommonGoodFactory.abi.json";
+import PledgeTokenAbi from "./artifacts/PledgeToken.abi.json";
 
-const node_provider_url = "http://127.0.0.1:8545";
+const NODE_PROVIDER = process.env.PROVIDER || "https://ropsten.infura.io/v3/2b07ffe6591f40419b9f0dafc7ccddba";
+const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD || "0x0CF41CfD42A5cF8226a07911e28e33B856B4f00D";
+const PLEDGE_TOKEN_ADDRESS = process.env.PLEDGE_TOKEN || "0x89E2282EBd6328063C47deD70Ed9BD5624377A7f";
 
-export const web3 = new Web3(node_provider_url && node_provider_url?.startsWith("http")
-	? new Web3.providers.HttpProvider(node_provider_url, {
+export const web3 = new Web3(NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
+	? new Web3.providers.HttpProvider(NODE_PROVIDER, {
 		keepAlive: false,
 	})
-	: new Web3.providers.WebsocketProvider(node_provider_url));
+	: new Web3.providers.WebsocketProvider(NODE_PROVIDER));
 
 export const getBlockCurrentTime = async (): Promise<string | number> => {
 	const blockNum = await web3.eth.getBlockNumber();
@@ -20,15 +25,99 @@ export const getBlockCurrentTime = async (): Promise<string | number> => {
 	return currentTime;
 };
 
-const deployContract = async (
+export const getPledgeToken = (): Contract => {
+	try {
+		const abi = PledgeTokenAbi as web3Utils.AbiItem[];
+		const pledgeTokenContract: Contract = new web3.eth.Contract(abi, PLEDGE_TOKEN_ADDRESS);
+
+		return pledgeTokenContract;
+	} catch (err) {
+		console.log('errrr', err)
+	}
+};
+
+
+export const getFactoryCommonGoodContract = (): Contract => {
+	try {
+		const abi = CommonGoodFactoryAbi as web3Utils.AbiItem[];
+		const factoryContract: Contract = new web3.eth.Contract(abi, FACTORY_ADDRESS);
+
+		return factoryContract;
+	} catch (err) {
+		console.log('err', err)
+	}
+};
+
+export const getCommonGoodContract = (address: string): Contract => {
+	try {
+		const abi = CommonGoodAbi as web3Utils.AbiItem[];
+		const commonGood: Contract = new web3.eth.Contract(abi, address);
+
+		return commonGood
+	} catch (err) {
+		console.log('err', err)
+	}
+};
+
+export const getLatestBlockGasLimit = async (): Promise<number> => {
+	const gasLimit = (await web3.eth.getBlock("latest")).gasLimit;
+
+	return gasLimit;
+}
+
+/**not used */
+// const args = [123, '0xdf3234', '03:00:21 12-12-12', true, '0xdf3234'];
+// const types = ['uint', 'bytes32', 'string', 'bool', 'bytes'];
+// const functionName = 'createCommonGood';
+export const createInfuraTransaction = async ({ fromPrivateKey, types, args, toAddress, fromAddress, functionName }) => {
+	const privateKey = Buffer.from(fromPrivateKey, 'hex')
+	const fullName = functionName + '(' + types.join() + ')';
+	const signature = CryptoJS.SHA3(fullName, { outputLength: 256 }).toString(CryptoJS.enc.Hex).slice(0, 8)
+	const dataHex = signature + web3.eth.abi.encodeParameters(types, args)
+	const data = '0x' + dataHex;
+	const rawTx = {
+		nonce: web3.utils.toHex(await web3.eth.getTransactionCount(fromAddress).then(data => data)),
+		gasPrice: web3.utils.toHex(await web3.eth.getGasPrice().then(data => data)),
+		gasLimit: web3.utils.toHex(300000), // Web3.toHex(300000)
+		from: fromAddress,
+		to: toAddress,
+		value: web3.utils.toHex(10 ** 16),
+		data
+	}
+
+	const tx = new Tx.Transaction(rawTx)
+	tx.sign(privateKey)
+	const serializedTx = '0x' + tx.serialize().toString('hex')
+
+	const res = await web3.eth.sendSignedTransaction(serializedTx)
+		.on('transactionHash', function (hash) {
+			console.log(100, hash)
+		})
+		.on('receipt', function (receipt) {
+			console.log(101, receipt)
+			return receipt;
+		})
+		.on('confirmation', function (confirmationNumber, receipt) {
+			// console.log(102, confirmationNumber, receipt)
+		})
+		.on('error', (e) => {
+			console.log(103, e)
+		})
+
+	console.log("🚀 ~ file: web3.ts ~ line 103 ~ createInfuraTransaction ~ res", res)
+}
+
+/**not used */
+export const deployContract = async (
 	name: string,
+	owner: string,
 	args: any[] = [],
 ): Promise<Contract> => {
 	try {
+		// eslint-disable-next-line @typescript-eslint/no-var-requires
 		const abi = require(`./artifacts/${name}.abi.json`);
 		// eslint-disable-next-line @typescript-eslint/no-var-requires
 		const bytecode = require(`./artifacts/${name}.bin.json`);
-		const [owner] = await web3.eth.getAccounts();
 		const sendOptions = {
 			from: owner,
 			gas: (await web3.eth.getBlock("latest")).gasLimit,
@@ -42,114 +131,10 @@ const deployContract = async (
 		});
 
 		const contractInstance = await tx.send(sendOptions);
-		// console.log("Deployed " + name + " With Address", contractInstance?.options?.address)
+		console.log("Deployed " + name + " With Address", contractInstance?.options?.address)
 
 		return contractInstance;
 	} catch (err) {
 		console.log('Error Deploy Contract', err)
 	}
 };
-
-export const deploy_pledge_token = async (owner: string, amount: number) => {
-	const pledgeToken: Contract = await deployContract('PledgeToken', [web3.utils.toBN(String(amount)) + "0".repeat(1), owner]);
-
-	return pledgeToken;
-};
-
-
-export const getFactoryCommonGoodContract = (): Contract => {
-	try {
-		const factoryCommonGood: Contract = new web3.eth.Contract(
-			CGSingleExecFactory as web3Utils.AbiItem[],
-			"0x98545D94C1a72fAEbd263352787F8f7bB95eAe59" // CG Factory deployed contract
-		);
-		return factoryCommonGood;
-	} catch (err) {
-		console.log('err', err)
-	}
-};
-
-export const getCommonGoodContract = (address: string): Contract => {
-	try {
-		const commonGood: Contract = new web3.eth.Contract(
-			CGSingleExec as web3Utils.AbiItem[],
-			address// single exec
-		);
-		return commonGood
-	} catch (err) {
-		console.log('err', err) // better error handling
-	}
-};
-
-export const getCommonGoodContractData = async (address: string) => {
-	try {
-		const contract: Contract = getCommonGoodContract(address);
-		
-		const status = await contract.methods.status().call();
-		const judge = await contract.methods.judge().call();
-		const processDueTime = await contract.methods.processDueTime().call();
-		const minPledge = await contract.methods.minPledge().call();
-		const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
-		const totalPledge = await contract.methods.totalPledge().call();
-	
-		return {
-			status: String(status),
-			judge: String(judge),
-			processDueTime: Number(processDueTime),
-			minPledge: Number(minPledge),
-			minPledgeDueTime: Number(minPledgeDueTime),
-			totalPledge: Number(totalPledge)
-		}
-	} catch (err) {
-		console.error('err', err) // better error handling
-		throw err;
-	}
-};
-
-/*Temp*/
-export const getContractOwnerAddres = async (): Promise<string> => {
-	const [owner] = await web3.eth.getAccounts();
-
-	return owner;
-}
-
-export const getLatestBlockGasLimit = async () => {
-	const gasLimit = (await web3.eth.getBlock("latest")).gasLimit;
-
-	return gasLimit;
-}
-
-// export const getFactoryContract = async (): Promise<any> => {
-// 								try {
-// 																const FactoryContractCG: Contract = new web3.eth.Contract(
-// 																								CGSingleExecFactory as web3Utils.AbiItem[],
-// 																								"0xBDB171155b6CD6b215A9553f61368895Bca9e94D" // CG Factory deployed contract
-// 																);
-// 																const currentTime = await getCurrentTimeInBlock
-// 																const [owner, judge] = await web3.eth.getAccounts();
-//
-// 																const pledgeToken: Contract = await deploy_pledge_token(owner);
-// 																const pledgeTokenAddress = pledgeToken?.options?.address
-// 																const conditionDataId = "0x20160528";
-// 																const processDueTime = Number(currentTime) + 1000
-// 																const minPledgeDueTime = Number(currentTime) + 500
-// 																const minPledge = 50000000
-// 																const gasLimit = (await web3.eth.getBlock("latest")).gasLimit
-//
-// 																const factory_res = await FactoryContractCG.methods.createCommonGood(
-// 																								judge, //address
-// 																								web3.utils.asciiToHex(conditionDataId), //bytes32
-// 																								web3.utils.toBN(processDueTime), //uint256
-// 																								web3.utils.toBN(minPledge),//uint256
-// 																								web3.utils.toBN(minPledgeDueTime),//uint256
-// 																								pledgeTokenAddress, //address
-// 																).send({ from: owner, gas: gasLimit })
-//
-// 																return factory_res;
-// 																console.log('factory_res', factory_res.events.CommonGoodCreated);
-// 								} catch (err) {
-// 																console.log('err', err)
-// 								}
-//
-// }
-//

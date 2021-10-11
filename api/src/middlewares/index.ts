@@ -13,3 +13,9 @@ export const mwVaildator = (
 
   next();
 };
+
+//@ts-check
+const _wrap = fn => (req, res, next) => fn(req, res, next).catch(error => {
+    res.status(500).json({ errors: [error.message] });
+    next();
+})
