@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
 import { Web3Context } from "../../web3";
-import { Logo, ShareIcon, QuestionIcon, AlertIcon } from "./images";
+import { AlertIcon, Logo, QuestionIcon, ShareIcon } from "./images";
 import * as SC from "./style";
 
 const Header = () => {
@@ -34,22 +34,22 @@ const Header = () => {
 const SubHeader = () => {
 	const { id } = useParams<{id: string}>();
 	const { useCommonGood } = useContext(APIContext);
-	const { title, initiator, raised, totalPledge } = useCommonGood(id);
+	const { initialiser, metadata, minPledge, totalPledge } = useCommonGood(id);
 
 	return (
 		<SC.SubHeaderToolbar>
 			<SC.SubHeaderLeftSideWrapper>
-				<SC.Title>{title}</SC.Title>
+				<SC.Title>{metadata?.title}</SC.Title>
 				<SC.InitiatorWrapper>
 					<SC.InitiatorKey>Initiator</SC.InitiatorKey>
 					<QuestionIcon/>
-					<SC.InitiatorValue>{initiator}</SC.InitiatorValue>
+					<SC.InitiatorValue>{initialiser}</SC.InitiatorValue>
 				</SC.InitiatorWrapper>
 				<SC.RaisingStageWrapper>
 					<SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
 					<QuestionIcon/>
-					<SC.RaisingStageValue medium>{raised}</SC.RaisingStageValue>
-					<SC.RaisingStageValue>{` / ${totalPledge} USDT`}</SC.RaisingStageValue>
+					{/* <SC.RaisingStageValue medium>{totalPledge}</SC.RaisingStageValue> */}
+					<SC.RaisingStageValue>{`${totalPledge}/${minPledge} USDT`}</SC.RaisingStageValue>
 				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
 
