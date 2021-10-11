@@ -1,20 +1,23 @@
 /* eslint-disable no-console */
-const Migrations = artifacts.require('Migrations');
-const CommonGood = artifacts.require('CommonGood');
-const CommonGoodFactory = artifacts.require('CommonGoodFactory');
+const Migrations = artifacts.require('Migrations')
+const CommonGood = artifacts.require('CommonGood')
+const CommonGoodFactory = artifacts.require('CommonGoodFactory')
+const PledgeToken = artifacts.require('PledgeToken')
 
 module.exports = (deployer, network, accounts) => {
   deployer.deploy(Migrations).then(async (migrations) => {
-    console.log(`Migrations address ${migrations.address}`);
-    console.log('🚀 ~ network, accounts', network, accounts);
+    console.log(`Migrations address ${migrations.address}`)
+    console.log('🚀 ~ network, accounts', network, accounts)
+    // Deploy pledge token
+    const pledget = await deployer.deploy(PledgeToken, 9000000000000, accounts[0])
+    console.log('🚀 ~ New Pledge Token Address', pledget.address)
 
     // Deploy logic/implementation contracts
-    const commonGood = await deployer.deploy(CommonGood);
-    console.log('🚀 ~ Common Good Contract Address', commonGood.address);
+    const commonGood = await deployer.deploy(CommonGood)
+    console.log('🚀 ~ Common Good Contract Address', commonGood.address)
 
     // Deploy factory
-    const commonGoodFactory = await deployer.deploy(CommonGoodFactory, commonGood.address);
-    console.log('🚀 ~ Common Good Factory Contract Address', commonGoodFactory.address);
-
+    const commonGoodFactory = await deployer.deploy(CommonGoodFactory, commonGood.address)
+    console.log('🚀 ~ Common Good Factory Contract Address', commonGoodFactory.address)
   })
 }
