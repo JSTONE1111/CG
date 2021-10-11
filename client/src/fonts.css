@@ -1,0 +1,48 @@
+@font-face {
+    font-family: "Avenir";
+    src: local("Avenir"),
+    url("./assets/fonts/AvenirNextLTPro-Regular.otf") format("opentype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Avenir";
+    src: local("Avenir"),
+    url("./assets/fonts/AvenirNextLTPro-Medium.otf") format("opentype");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Avenir";
+    src: local("Avenir"),
+    url("./assets/fonts/AvenirNextLTPro-Bold.otf") format("opentype");
+    font-weight: 700;
+}
+
+.title-1 {
+    font-family: 'Avenir', sans-serif !important;
+    font-size: 3rem !important;
+    font-weight: 700 !important;
+    line-height: 50px !important;
+}
+
+.body-1 {
+    font-family: 'Avenir', sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    line-height: 28px !important;
+}
+
+.medium {
+    font-family: 'Avenir', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+}
+
+.small {
+    font-family: 'Avenir', sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+}

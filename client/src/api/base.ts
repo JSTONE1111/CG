@@ -1,7 +1,7 @@
 import axios from "axios";
 
 /**ENV! */
-const CORE_API_URL = '';
+const CORE_API_URL = 'http://127.0.0.1:8000';
 
 const httpRequest = axios.create({
 	baseURL: CORE_API_URL,
@@ -25,9 +25,10 @@ const ErrorHandler = async (requestHandler: Function) => {
 	try {
 		const response = await requestHandler();
 		return response;
-	} catch (err) {
-		const readbleError = err.toJSON().message;
-		console.log(`Http Request Error: ${readbleError}`);
+	} catch (err: any) {
+    console.log("Errors In Http Request: ", err?.response?.data?.errors)
+		const readbleError = err?.toJSON().message;
+		console.log(`Errors Message: ${readbleError}`);
 		return readbleError;
 	}
 };
