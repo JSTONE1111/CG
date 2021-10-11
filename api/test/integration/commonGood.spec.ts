@@ -17,6 +17,7 @@ describe("API", () => {
         test("Create", async () => {
             const [owner, judge] = await web3Service.web3.eth.getAccounts();
             const payload: CGCreateRequest = {
+                owner,
                 judge: judge,
                 processDueTime: moment().add(5, 'days').toDate(),
                 minPledgeDueTime: moment().add(1, 'days').toDate(),
