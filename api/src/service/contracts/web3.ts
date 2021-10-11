@@ -7,9 +7,10 @@ import CommonGoodAbi from "./artifacts/CommonGood.abi.json";
 import CommonGoodFactoryAbi from "./artifacts/CommonGoodFactory.abi.json";
 import PledgeTokenAbi from "./artifacts/PledgeToken.abi.json";
 
-const NODE_PROVIDER = process.env.PROVIDER || "https://ropsten.infura.io/v3/2b07ffe6591f40419b9f0dafc7ccddba";
-const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD || "0x0CF41CfD42A5cF8226a07911e28e33B856B4f00D";
-const PLEDGE_TOKEN_ADDRESS = process.env.PLEDGE_TOKEN || "0x89E2282EBd6328063C47deD70Ed9BD5624377A7f";
+// const NODE_PROVIDER = process.env.PROVIDER || "https://ropsten.infura.io/v3/2b07ffe6591f40419b9f0dafc7ccddba";
+const NODE_PROVIDER = process.env.PROVIDER || "http://127.0.0.1:8545";
+const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD || "0xd3aDdE8AD762A419eC4bb8b498F3f3974eD87BCA";
+const PLEDGE_TOKEN_ADDRESS = process.env.PLEDGE_TOKEN || "0xbdcdf9189169631F619B702eA9131d74615dE1e7";
 
 export const web3 = new Web3(NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
 	? new Web3.providers.HttpProvider(NODE_PROVIDER, {
