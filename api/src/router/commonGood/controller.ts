@@ -20,10 +20,14 @@ export const create = async (req: Request, res: Response): Promise<Response> => 
     res.send(formatCreateResponse(response));
 };
 
-export const pledge = async (req: Request, res: Response): Promise<Response> => {
+export const pledge = async (req: Request, res: Response) => {
     const amount = req.body.amount;
     const pledger = req.body.pledger;
-    const response = await CommonGoodContract.pledge(amount, getContractAdress(req), pledger);
+
+    let response = await CommonGoodContract.approve(getContractAdress(req), pledger, amount);
+    if (response?.status) {
+        response = await CommonGoodContract.pledge(amount, getContractAdress(req), pledger);
+    }
 
     res.send(response);
 };

@@ -52,11 +52,27 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 	}
 }
 
-/** NOT WORKING (requires ERC token approval) **/
+export const approve = async (cgAddress: string, pledger: string, amount: number): Promise<any> => {
+	// TODO - Set allowance to 0 before approving new allowance
+	// see: https://docs.openzeppelin.com/contracts/2.x/api/token/erc20#IERC20-approve-address-uint256-
+	try {
+		const pledgeTokenContract = web3Service.getPledgeToken();
+		const response = await pledgeTokenContract.methods.approve(cgAddress, amount).send({ from: pledger });
+
+		return response;
+	} catch (err) {
+		console.error('Error in approve', err);
+		throw err;
+	}
+
+};
+
+/** NOT WORKING (requires ERC token approval **/
 export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
 	try {
 		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
-		const response = await contract.methods.pledge(web3Service.web3.utils.toWei(String(amount))).send({ from: pledger });
+		//const response = await contract.methods.pledge(web3Service.web3.utils.toWei(String(amount))).send({ from: pledger });
+		const response = await contract.methods.pledge(amount).send({ from: pledger });
 
 		return response;
 	} catch (err) {

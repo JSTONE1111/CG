@@ -26,6 +26,8 @@ export const getBlockCurrentTime = async (): Promise<string | number> => {
 	return currentTime;
 };
 
+export const getPledgeTokenAddress = (): String => PLEDGE_TOKEN_ADDRESS
+
 export const getPledgeToken = (): Contract => {
 	try {
 		const abi = PledgeTokenAbi as web3Utils.AbiItem[];
