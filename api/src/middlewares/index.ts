@@ -14,8 +14,7 @@ export const mwVaildator = (
   next();
 };
 
-//not used
-export const _wrap = fn => (req, res, next) => fn(req, res, next).catch(error => {
+export const wrap = fn => (req, res, next) => fn(req, res, next).catch(error => {
     res.status(500).json({ errors: [error.message] });
     next();
 })
