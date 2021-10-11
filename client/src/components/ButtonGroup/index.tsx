@@ -1,5 +1,6 @@
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
+import * as SC from "./style";
 
 const buttons = [
 	<Button key="one">One</Button>,
@@ -11,18 +12,18 @@ const buttons = [
 
 export default function GroupSizesColors() {
 	return (
-		<div>
-			<ButtonGroup
-				size="large"
-				aria-label="large button group"
-				style={{
-					display: "grid",
-					gridTemplateColumns: "repeat(5, 1fr)",
-					minHeight: "6rem",
-					padding: "2rem"
-				}}>
-				{buttons}
-			</ButtonGroup>
-		</div>
+		<SC.ButtonGroupWrapper>
+			<SC.ButtonGroup
+			size="large"
+			aria-label="large button group"
+			style={{
+				display: "grid",
+				gridTemplateColumns: "repeat(5, 1fr)",
+				minHeight: "6rem",
+				padding: "2rem"
+			}}>
+			{buttons}
+			</SC.ButtonGroup>
+		</SC.ButtonGroupWrapper>
 	);
 }
