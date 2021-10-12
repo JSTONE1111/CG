@@ -14,5 +14,8 @@ export const getApp = (): Express => {
   app.set("x-powered-by", false);
   app.use(router);
 
+  app.get('/health', (req, res) => {
+    res.status(200);
+  })
   return app;
 };

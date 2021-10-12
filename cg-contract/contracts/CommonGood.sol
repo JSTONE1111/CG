@@ -23,7 +23,7 @@ contract CommonGood is Initializable {
     event TimeOutProcess(uint time);
     event TimeOutMinPledge(uint time, uint totalPledge);
     event WithrawPledge(address indexed supporter, uint amount);
-    
+
     /**
     * @param _judge The judge in the process
     * @param _processDueTime Final time of the process. If this time is reached with no suceess of the executor, 
@@ -38,7 +38,7 @@ contract CommonGood is Initializable {
         uint _processDueTime,
         uint _minPledge,
         uint _minPledgeDueTime,
-        IERC20 _pledgeToken
+        address _pledgeToken
         )
         public initializer
     { 
@@ -46,7 +46,7 @@ contract CommonGood is Initializable {
         processDueTime = _processDueTime;
         minPledge = _minPledge;
         minPledgeDueTime = _minPledgeDueTime;
-        pledgeToken = _pledgeToken;
+        pledgeToken = IERC20(_pledgeToken);
         status = Status.PROCESS_ACTIVE;
     }
 

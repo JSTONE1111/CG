@@ -11,7 +11,9 @@
     "postbuild": "yarn export",
     "test": "truffle test",
     "coverage": "truffle run coverage",
-    "deploy": "truffle migrate --network=test",
+    "clean": "rm -rf artifacts build",
+    "deploy:local": "truffle migrate --network=test",
+    "deploy:ropsten": "truffle migrate --network=ropsten",
     "lint:js": "eslint .",
     "lint:js:fix": "eslint . --fix",
     "lint:sol": "solhint --max-warnings 0 \"contracts/**/*.sol\"",
@@ -20,6 +22,7 @@
   },
   "dependencies": {
     "@openzeppelin/contracts": "^4.3.0",
+    "@truffle/hdwallet-provider": "^1.5.1",
     "shelljs": "^0.8.4",
     "truffle": "^5.1.20"
   },
