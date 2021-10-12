@@ -19,12 +19,11 @@ contract CommonGood is Initializable {
     uint public totalPledge;
 
     event Pledge(address indexed from, uint amount);
-    event Success(address winner);
+    event Verdict(address winner);
     event TimeOutProcess(uint time);
     event TimeOutMinPledge(uint time, uint totalPledge);
     event WithrawPledge(address indexed supporter, uint amount);
-    event Redeem(address indexed redeemer, uint executorTokensAmount, uint gain);
-
+    
     /**
     * @param _judge The judge in the process
     * @param _processDueTime Final time of the process. If this time is reached with no suceess of the executor, 
@@ -61,12 +60,19 @@ contract CommonGood is Initializable {
         require(!timeOutMinPledge(), "Minimal pledge timeout");
         require(!timeOutProcess(), "Process timeout");
         require(block.timestamp > minPledgeDueTime, "Only after minimal pledge time");
+        require(status == Status.PROCESS_ACTIVE, "Process is not active anymore");
 
-        uint totalPledgeTemp = totalPledge;
-        totalPledge = 0;
-        status = Status.PROCESS_SUCCESS;
-        pledgeToken.transfer(winner, totalPledgeTemp);
-        emit Success(winner);
+        if (winner == address(0)){
+            status = Status.PROCESS_FAILURE;
+            emit Verdict(winner);
+        }
+        else{
+            uint totalPledgeTemp = totalPledge;
+            totalPledge = 0;
+            status = Status.PROCESS_SUCCESS;
+            pledgeToken.transfer(winner, totalPledgeTemp);
+            emit Verdict(winner);
+        }
     }
 
     /**
@@ -75,9 +81,9 @@ contract CommonGood is Initializable {
     * @dev An approve of the ERC20 token is required before calling this function  
     */
     function pledge(uint amount) public  {
-        if (status != Status.PROCESS_ACTIVE || timeOutMinPledge() || timeOutProcess()){
-            revert("Pledge window is closed");
-        }
+        require(status == Status.PROCESS_ACTIVE, "Process is not active anymore");
+        require(!timeOutMinPledge(), "Minimal pledge timeout");
+        require(!timeOutProcess(), "Process timeout");
 
         pledgeToken.transferFrom(msg.sender, address(this), amount);
         totalPledge += amount;
@@ -93,6 +99,7 @@ contract CommonGood is Initializable {
     {
         uint pledgeAmount = pledges[msg.sender];
         require(pledgeAmount > 0, "Only pledgers");
+        require(status != Status.PROCESS_SUCCESS, "Successful project");
         if (status == Status.PROCESS_FAILURE ||
             timeOutMinPledge() || 
             timeOutProcess())
@@ -111,9 +118,11 @@ contract CommonGood is Initializable {
     * @notice check if process timeout was reached without success
     */
     function timeOutProcess() public returns(bool){
-        if ((status == Status.PROCESS_ACTIVE)  && (processDueTime < block.timestamp)){
-            emit TimeOutProcess(block.timestamp); 
-            status = Status.PROCESS_FAILURE;
+        if ((processDueTime < block.timestamp)){
+            if (status == Status.PROCESS_ACTIVE){
+                emit TimeOutProcess(block.timestamp); 
+                status = Status.PROCESS_FAILURE;
+            }
             return true;
         }
         return false;
@@ -123,9 +132,11 @@ contract CommonGood is Initializable {
     * @notice check if minimal pledge amount was not reached within the predefined time
     */
     function timeOutMinPledge() public returns(bool){
-        if ((status == Status.PROCESS_ACTIVE) && minPledgeDueTime < block.timestamp && totalPledge < minPledge){
-            emit TimeOutMinPledge(block.timestamp, totalPledge); 
-            status = Status.PROCESS_FAILURE;
+        if (minPledgeDueTime < block.timestamp && totalPledge < minPledge){
+            if (status == Status.PROCESS_ACTIVE){
+                emit TimeOutMinPledge(block.timestamp, totalPledge); 
+                status = Status.PROCESS_FAILURE;
+            }
             return true;
         }
         return false;
