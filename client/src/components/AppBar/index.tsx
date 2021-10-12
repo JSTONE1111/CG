@@ -1,5 +1,6 @@
 import { Web3Provider } from "@ethersproject/providers";
 import { useWeb3React } from "@web3-react/core";
+import moment from 'moment';
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
@@ -35,6 +36,7 @@ const SubHeader = () => {
 	const { id } = useParams<{id: string}>();
 	const { useCommonGood } = useContext(APIContext);
 	const { initialiser, metadata, minPledge, totalPledge } = useCommonGood(id);
+	console.log('moment', moment);
 
 	return (
 		<SC.SubHeaderToolbar>
