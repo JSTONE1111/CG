@@ -23,7 +23,6 @@ contract CommonGood is Initializable {
     event TimeOutProcess(uint time);
     event TimeOutMinPledge(uint time, uint totalPledge);
     event WithrawPledge(address indexed supporter, uint amount);
-    event Redeem(address indexed redeemer, uint executorTokensAmount, uint gain);
 
     /**
     * @param _judge The judge in the process
