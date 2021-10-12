@@ -59,7 +59,7 @@ export const approve = async (cgAddress: string, pledger: string, amount: number
 		const pledgeTokenContract = web3Service.getPledgeToken();
 		const response = await pledgeTokenContract.methods.approve(cgAddress, amount).send({ from: pledger });
 
-		return response;
+		return response.status;
 	} catch (err) {
 		console.error('Error in approve', err);
 		throw err;
@@ -67,11 +67,9 @@ export const approve = async (cgAddress: string, pledger: string, amount: number
 
 };
 
-/** NOT WORKING (requires ERC token approval **/
 export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
-		//const response = await contract.methods.pledge(web3Service.web3.utils.toWei(String(amount))).send({ from: pledger });
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.pledge(amount).send({ from: pledger });
 
 		return response;
@@ -83,7 +81,7 @@ export const pledge = async (amount: number, contractAddress: string, pledger: s
 
 export const judgeSuccess = async (winnerAddress: string, contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.judgeSuccess(winnerAddress);
 
 		return response;
@@ -94,7 +92,7 @@ export const judgeSuccess = async (winnerAddress: string, contractAddress: strin
 
 export const withdrawPledge = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.withrawPledge().call();
 
 		return response;
@@ -105,7 +103,7 @@ export const withdrawPledge = async (contractAddress: string): Promise<void> => 
 
 export const amountPledged = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.totalPledge().call();
 
 		return response;
@@ -116,7 +114,7 @@ export const amountPledged = async (contractAddress: string): Promise<void> => {
 
 export const isProcessTimedOut = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.timeOutProcess().call();
 
 		return response;
@@ -127,7 +125,7 @@ export const isProcessTimedOut = async (contractAddress: string): Promise<void> 
 
 export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.timeOutMinPledge().call();
 
 		return response;
