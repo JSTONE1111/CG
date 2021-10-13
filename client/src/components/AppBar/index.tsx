@@ -14,14 +14,13 @@ const Header = () => {
 
 	return (
 		<SC.HeaderToolbar>
-
 			<SC.HeaderLogoWrapper to="/">
 				<Logo />
 			</SC.HeaderLogoWrapper>
 
 			<SC.HeaderNavWrapper>
-				<SC.NavItem href="#">Initiate CG</SC.NavItem>
-				<SC.NavItem href="#">How it works</SC.NavItem>
+				<SC.NavItem href="#" underline="none">Initiate CG</SC.NavItem>
+				<SC.NavItem href="#" underline="none">How it works</SC.NavItem>
 			</SC.HeaderNavWrapper>
 
 			<SC.HeaderButton variant="contained" onClick={connectToMetaMask}>
@@ -34,22 +33,20 @@ const Header = () => {
 const SubHeader = () => {
 	const { id } = useParams<{id: string}>();
 	const { useCommonGood } = useContext(APIContext);
-	const { initialiser, metadata, minPledge, totalPledge } = useCommonGood(id);
+	const { metadata, totalPledge } = useCommonGood(id);
+
+	const nadavTheKing123 = {
+		title: 'Connect Dhoker Jhara (India) to running water',
+		pledgedPercentages: '43'
+	}
 
 	return (
 		<SC.SubHeaderToolbar>
 			<SC.SubHeaderLeftSideWrapper>
-				<SC.Title>{metadata?.title}</SC.Title>
-				<SC.InitiatorWrapper>
-					<SC.InitiatorKey>Initiator</SC.InitiatorKey>
-					<QuestionIcon/>
-					<SC.InitiatorValue>{initialiser}</SC.InitiatorValue>
-				</SC.InitiatorWrapper>
+				<SC.Title>{nadavTheKing123.title ||metadata?.title}</SC.Title>
 				<SC.RaisingStageWrapper>
 					<SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
-					<QuestionIcon/>
-					{/* <SC.RaisingStageValue medium>{totalPledge}</SC.RaisingStageValue> */}
-					<SC.RaisingStageValue>{`${totalPledge}/${minPledge} USDT`}</SC.RaisingStageValue>
+					<SC.RaisingStageValue>{nadavTheKing123.pledgedPercentages || totalPledge}% Pledged</SC.RaisingStageValue>
 				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
 
@@ -59,7 +56,6 @@ const SubHeader = () => {
 					<SC.IconButton disableRipple startIcon={<AlertIcon />}>Subscribe</SC.IconButton>
 				</SC.IconButtonsWrapper>
 				<SC.PledgeButton variant="contained">Pledge To This Project</SC.PledgeButton>
-				<SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
 			</SC.SubHeaderRightSideWrapper>
 		</SC.SubHeaderToolbar>
 	);
