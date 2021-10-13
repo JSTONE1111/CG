@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
 import { Web3Context } from "../../web3";
-import { AlertIcon, Logo, QuestionIcon, ShareIcon } from "./images";
+import { AlertIcon, Logo, ShareIcon } from "./images";
 import * as SC from "./style";
 
 const Header = () => {

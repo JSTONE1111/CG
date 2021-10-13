@@ -10,7 +10,7 @@ export const AppBarWrapper = styled.div`
   background-image: url(${HeaderBackground});
   background-position: bottom;
   background-color: #001A2F;
-  padding: 1.5rem 0;
+  padding: 1.5rem 0 2.1rem;
   z-index: 1;
 
   &:before {
