@@ -6,7 +6,7 @@ interface DataBoxProps {
     fullWidth?: boolean;
     tooltip?: string;
     unit?: string;
-    epochValue?: number;
+    toEpochValue?: number;
 }
 
 const secondsToDhm = (to: number, from: number = Math.floor(Date.now() / 1000)) => { // TODO: move to utils
@@ -15,17 +15,21 @@ const secondsToDhm = (to: number, from: number = Math.floor(Date.now() / 1000)) 
     const h = Math.floor(seconds % (3600 * 24) / 3600);
     const m = Math.floor(seconds % 3600 / 60);
 
+    if (seconds <= 0) {
+        return `Deadline is over`;
+    }
+
     return `${d}d : ${h}h : ${m}m`;
 }
 
 const DataBox = (props: DataBoxProps) => {
-    const {label, value, fullWidth, tooltip, unit, epochValue} = props;
+    const {label, value, fullWidth, tooltip, unit, toEpochValue} = props;
 
     return (
         <SC.DataBox fullWidth={fullWidth}>
             {label}{tooltip}
             <br/>
-            {epochValue ? secondsToDhm(epochValue)
+            {toEpochValue ? secondsToDhm(toEpochValue)
                 : unit ? `${value} ${unit}`
                 : `${value}`
             }
