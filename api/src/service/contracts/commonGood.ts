@@ -69,8 +69,9 @@ export const approve = async (cgAddress: string, pledger: string, amount: number
 
 export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
 	try {
+		const gasLimit = await web3Service.getLatestBlockGasLimit();
 		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
-		const response = await contract.methods.pledge(amount).send({ from: pledger });
+		const response = await contract.methods.pledge(amount).send({ from: pledger, gas: gasLimit  });
 
 		return response;
 	} catch (err) {
