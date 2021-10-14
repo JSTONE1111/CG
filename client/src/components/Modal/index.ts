@@ -1,2 +1,3 @@
-export { };
-
+export {
+	ModalContext, ModalContextProvider
+} from './context';
