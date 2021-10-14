@@ -5,7 +5,7 @@ import { CreateCommonGoodInput } from './types';
 import * as web3Service from './web3';
 
 export const getCommonGood = async (address: string): Promise<CGGetResponse> => {
-	const contract: Contract = await web3Service.getCommonGoodContract(address);
+	const contract: Contract = web3Service.getCommonGoodContract(address);
 	const creationEvent = await getCommonGoodCreationLogs(address);
 	if(!creationEvent) return
 	const status = await contract.methods.status().call();
@@ -15,7 +15,7 @@ export const getCommonGood = async (address: string): Promise<CGGetResponse> => 
 	const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
 	const totalPledge = await contract.methods.totalPledge().call();
 	const metadata = {
-		title: "Develop a bridge between Etheruem and Near protocols",
+		title: "Develop a bridge between Ethereum and Near protocols",
 	}
 
 	return {

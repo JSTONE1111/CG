@@ -45,7 +45,7 @@ describe("Common Good Contract", () => {
 			const newContractAddress = response.events.CommonGoodCreated.returnValues.newCommonGood;
 
 			expect(newContractAddress).toBeTruthy();
-			const contract = await web3Service.getCommonGoodContract(newContractAddress)
+			const contract = web3Service.getCommonGoodContract(newContractAddress)
       console.log("🚀 ~ file: commonGood.spec.ts ~ line 60 ~ it ~ newContractAddress", newContractAddress)
 
 			expect(await contract.methods.processDueTime().call()).toEqual(processDueTime.toString());
@@ -104,7 +104,7 @@ describe("Common Good Contract", () => {
 			}
 			const cg = await CommonGoodContract.createCommonGood(data);
 			const newContractAddress = cg?.events?.CommonGoodCreated?.returnValues?.newCommonGood;
-			const contract = await web3Service.getCommonGoodContract(newContractAddress)
+			const contract = web3Service.getCommonGoodContract(newContractAddress)
 			expect(await contract.methods.status().call()).toEqual("0") // PROCESS_ACTIVE
 			expect(await contract.methods.processDueTime().call()).toEqual(processDueTime.toString())
 			const response = await CommonGoodContract.isProcessTimedOut(newContractAddress);
