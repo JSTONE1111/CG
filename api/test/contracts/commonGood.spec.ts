@@ -120,8 +120,8 @@ describe("Common Good Contract", () => {
 			const [ owner ] = await web3Service.web3.eth.getAccounts();
 			const currentTime = await web3Service.getBlockCurrentTime();
 			const conditionDataId = "0x20160528";
-			const processDueTime = Number(currentTime) + 1000
-			const minPledgeDueTime = Number(currentTime) + 500
+			const processDueTime = Number(currentTime) + 100000
+			const minPledgeDueTime = Number(currentTime) + 10000
 			const minPledge = 50000000
 
 			const data: CreateCommonGoodInput = {
@@ -133,13 +133,19 @@ describe("Common Good Contract", () => {
 				judge,
 			}
 			const cg = await CommonGoodContract.createCommonGood(data);
+			const amount = 200;
 			const newContractAddress = cg.events.CommonGoodCreated.returnValues.newCommonGood;
-			const response = await CommonGoodContract.pledge(0, newContractAddress, pledger);
-			expect(response.blockHash).toBeDefined();
-			expect(response.from.toLowerCase()).toEqual(pledger.toLowerCase());
-			expect(response.to.toLowerCase()).toEqual(newContractAddress.toLowerCase());
+			const approveResponse = await CommonGoodContract.approve(newContractAddress, pledger, amount);
+			expect(approveResponse).toBeTruthy();
+			const pledgeResponse = await CommonGoodContract.pledge(amount, newContractAddress, pledger);
+			expect(pledgeResponse).toBeDefined();
+			expect(pledgeResponse.from.toLowerCase()).toEqual(pledger.toLowerCase());
+			expect(pledgeResponse.to.toLowerCase()).toEqual(newContractAddress.toLowerCase());
+			expect(pledgeResponse.status).toEqual(true);
+			expect(pledgeResponse).toBeDefined();
+			const contract = await web3Service.getCommonGoodContract(newContractAddress)
+			expect(await contract.methods.totalPledge().call()).toEqual(amount.toString());
 		})
-
 	})
 
 	describe("Is Minimum Pledge Timedout", () => {

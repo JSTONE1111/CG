@@ -1,3 +1,4 @@
+import HDWalletProvider from "@truffle/hdwallet-provider";
 import CryptoJS from "crypto-js";
 import Tx from "ethereumjs-tx";
 import Web3 from 'web3';
@@ -9,14 +10,23 @@ import PledgeTokenAbi from "./artifacts/PledgeToken.abi.json";
 
 // const NODE_PROVIDER = process.env.PROVIDER || "https://ropsten.infura.io/v3/2b07ffe6591f40419b9f0dafc7ccddba";
 const NODE_PROVIDER = process.env.PROVIDER || "http://127.0.0.1:8545";
-const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD || "0xd3aDdE8AD762A419eC4bb8b498F3f3974eD87BCA";
-const PLEDGE_TOKEN_ADDRESS = process.env.PLEDGE_TOKEN || "0xbdcdf9189169631F619B702eA9131d74615dE1e7";
+const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD || "0x9546623FA03629dbe79A08C4A30341d3f2472FbF"; //INFURA
+const PLEDGE_TOKEN_ADDRESS = process.env.PLEDGE_TOKEN || "0xccE758cFb44f9D540Aebe8934a1FE8CC76684929"; //INFURA
+// const myPrivateKeyHex = '2fd839ba014dbddd078a78feb1902fa5a8460cadd2b02ca3b5d6f1c4580147c6';
+const myPrivateKeyHex = '583af176efc5dd7c1061e33c07cd63c7d59381b905f5147ad9955d462e9dfac2';
+const provider = new Web3.providers.HttpProvider(NODE_PROVIDER);
+const localKeyProvider = new HDWalletProvider({
+	privateKeys: [myPrivateKeyHex],
+	providerOrUrl: provider,
+});
+export const web3 = new Web3(localKeyProvider);
 
-export const web3 = new Web3(NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
-	? new Web3.providers.HttpProvider(NODE_PROVIDER, {
-		keepAlive: false,
-	})
-	: new Web3.providers.WebsocketProvider(NODE_PROVIDER));
+/**old implementation */
+// export const web3 = new Web3(NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
+// 	? new Web3.providers.HttpProvider(NODE_PROVIDER, {
+// 		keepAlive: false,
+// 	})
+// 	: new Web3.providers.WebsocketProvider(NODE_PROVIDER));
 
 export const getBlockCurrentTime = async (): Promise<string | number> => {
 	const blockNum = await web3.eth.getBlockNumber();
@@ -25,6 +35,8 @@ export const getBlockCurrentTime = async (): Promise<string | number> => {
 
 	return currentTime;
 };
+
+export const getPledgeTokenAddress = (): string => PLEDGE_TOKEN_ADDRESS
 
 export const getPledgeToken = (): Contract => {
 	try {

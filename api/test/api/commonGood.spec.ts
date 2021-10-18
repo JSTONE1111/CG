@@ -1,5 +1,6 @@
 import express from "express";
 import moment from "moment";
+import { CGGetResponse } from "src/types";
 import request from "supertest";
 import commonGood, { prefix } from "../../src/router/commonGood";
 import * as Service from "../../src/service/contracts/commonGood";
@@ -15,6 +16,7 @@ describe("Common Good", () => {
     const address = "0xCd2a3d9f938e13Cd947eC05ABC7fe734df8DD826";
 
     describe("Create", () => {
+        const createEndPoint = `${prefix}/create`;
         const mockData = () => {
             return {
                 judge: "0xCd2a3d9f938e13Cd947eC05ABC7fe734df8DD826",
@@ -34,7 +36,7 @@ describe("Common Good", () => {
 
         test("Happy Path", async () => {
             const payload = mockData();
-            const res = await request(app).post(`${prefix}/create`).send(payload);
+            const res = await request(app).post(createEndPoint).send(payload);
 
             try {
                 expect(res.statusCode).toBe(200);
@@ -67,7 +69,7 @@ describe("Common Good", () => {
                     const payload = mockData();
                     payload[fieldName] = value;
                     const res = await request(app)
-                        .post(`${prefix}/create`)
+                        .post(createEndPoint)
                         .send(payload);
                     try {
                         expect(res.statusCode).toBe(400);
@@ -84,7 +86,7 @@ describe("Common Good", () => {
             const payload = mockData();
             payload.processDueTime = moment().add(1, "days").toDate();
             payload.minPledgeDueTime = moment().add(2, "days").toDate();
-            const res = await request(app).post(`${prefix}/create`).send(payload);
+            const res = await request(app).post(createEndPoint).send(payload);
 
             try {
                 expect(res.statusCode).toBe(400);
@@ -108,7 +110,7 @@ describe("Common Good", () => {
                     });
                     const payload = mockData();
                     const res = await request(app)
-                        .post(`${prefix}/create`)
+                        .post(createEndPoint)
                         .send(payload);
                     try {
                         expect(res.statusCode).toBe(500);
@@ -123,15 +125,17 @@ describe("Common Good", () => {
     });
 
     describe("Get", () => {
-        const mockContract = {
+        let mockContract : CGGetResponse = {
             status: "",
             judge: "contract.judge",
             processDueTime: moment().add(5, "days").unix(),
             minPledge: 100,
             minPledgeDueTime: moment().add(1, "days").unix(),
             totalPledge: 10000,
-            metadata: { title: "title"},
-            initialiser: "owner-contract"
+            initialiser: "static",
+            metadata: {
+                title: "string"
+            }
         };
 
         jest.spyOn(Service, "getCommonGood").mockImplementation(() => {
@@ -143,9 +147,9 @@ describe("Common Good", () => {
             expect(res.statusCode).toBe(200);
             expect(res.body.status).toBe(mockContract.status);
             expect(res.body.judge).toBe(mockContract.judge);
-            expect(res.body.processDueTime).toBe(moment(mockContract.processDueTime).unix());
+            expect(res.body.processDueTime).toBe(mockContract.processDueTime);
             expect(res.body.minPledge).toBe(mockContract.minPledge);
-            expect(res.body.minPledgeDueTime).toBe(moment(mockContract.minPledgeDueTime).unix());
+            expect(res.body.minPledgeDueTime).toBe(mockContract.minPledgeDueTime);
             expect(res.body.totalPledge).toBe(mockContract.totalPledge);
         });
 
@@ -157,6 +161,7 @@ describe("Common Good", () => {
     });
 
     describe("Pledge", () => {
+        const pledgeEndPoint = `${prefix}/${address}/pledge/deposit`;
         const mockData = () => {
             return {
                 amount: 1,
@@ -166,11 +171,18 @@ describe("Common Good", () => {
         jest.spyOn(Service, "pledge").mockImplementation(() => {
             return Promise.resolve(true); // TODO
         });
+        jest.spyOn(Service, "approve").mockImplementation(() => {
+            return Promise.resolve(true); // TODO
+        });
 
         test("Happy Path", async () => {
-            const res = await request(app).post(`${prefix}/${address}/pledge`).send(mockData());
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
             expect(res.statusCode).toBe(200);
             expect(res.body).toBe(true);
+            expect(Service.approve).toBeCalledTimes(1);
+            expect(Service.pledge).toBeCalledTimes(1);
+            // TODO - import jest-extended
+            // expect(Service.approve).toHaveBeenCalledBefore(Service.pledge);
         });
 
         describe("Validation errors", () => {
@@ -183,7 +195,7 @@ describe("Common Good", () => {
                 async (fieldName: string, value) => {
                     const payload = mockData();
                     payload[fieldName] = value;
-                    const res = await request(app).post(`${prefix}/${address}/pledge`).send(payload);
+                    const res = await request(app).post(pledgeEndPoint).send(payload);
                     try {
                         expect(res.statusCode).toBe(400);
                         expect(res.body.errors[0].param).toBe(fieldName);
@@ -200,7 +212,18 @@ describe("Common Good", () => {
                 return Promise.resolve(false);
             });
     
-            const res = await request(app).post(`${prefix}/${address}/pledge`).send(mockData());
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
+            expect(res.statusCode).toBe(200);
+            expect(res.body).toBe(false);
+        });
+
+        test("Approve failure", async () => {
+            jest.spyOn(Service, "pledge").mockImplementation(() => {
+                return Promise.resolve(false);
+            });
+    
+            // TODO - add approval error message
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
             expect(res.statusCode).toBe(200);
             expect(res.body).toBe(false);
         });
@@ -210,7 +233,7 @@ describe("Common Good", () => {
                 throw Error("error")
             });
     
-            const res = await request(app).post(`${prefix}/${address}/pledge`).send(mockData());
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
             expect(res.statusCode).toBe(500);
             expect(res.body.errors[0]).toBe("error");
 });

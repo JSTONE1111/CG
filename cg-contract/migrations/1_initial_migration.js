@@ -5,12 +5,16 @@ const CommonGoodFactory = artifacts.require('CommonGoodFactory')
 const PledgeToken = artifacts.require('PledgeToken')
 
 module.exports = (deployer, network, accounts) => {
+  let [ owner, _judge, pledger ] = accounts;
   deployer.deploy(Migrations).then(async (migrations) => {
     console.log(`Migrations address ${migrations.address}`)
     console.log('🚀 ~ network, accounts', network, accounts)
     // Deploy pledge token
-    const pledget = await deployer.deploy(PledgeToken, 9000000000000, accounts[0])
+    const pledget = await deployer.deploy(PledgeToken, 9000000000000, owner)
     console.log('🚀 ~ New Pledge Token Address', pledget.address)
+
+    // Transfer some tokens to pledger
+    await pledget.transfer(pledger, "100000000");
 
     // Deploy logic/implementation contracts
     const commonGood = await deployer.deploy(CommonGood)
