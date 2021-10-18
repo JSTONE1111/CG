@@ -60,10 +60,10 @@ export const isMinPledgeTimedOut = async (req: Request, res: Response): Promise<
 
 const formatCreateResponse = (data): CGCreateResponse => {
     return {
-        initialiser: data.events.CommonGoodCreated.returnValues.initialiser,
-        newCommonGood: data.events.CommonGoodCreated.returnValues.newCommonGood,
-        conditionDataId: data.events.CommonGoodCreated.returnValues.conditionDataId,
-        pledgeTokenAddress: data.events.CommonGoodCreated.returnValues.pledgeTokenAddress
+        initialiser: data?.events?.CommonGoodCreated?.returnValues?.initialiser,
+        newCommonGood: data?.events?.CommonGoodCreated?.returnValues?.newCommonGood,
+        conditionDataId: data?.events?.CommonGoodCreated?.returnValues?.conditionDataId,
+        pledgeTokenAddress: data?.events?.CommonGoodCreated?.returnValues?.pledgeTokenAddress
     };
 }
 
