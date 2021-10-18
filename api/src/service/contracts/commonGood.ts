@@ -34,6 +34,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 	try {
 		const formattedInput = formatCreateCommonGoodInput(i);
 		const { owner, conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge } = formattedInput;
+		const nonce = await web3Service.web3.eth.getTransactionCount(owner) ;
 		const factoryContract: Contract = web3Service.getFactoryCommonGoodContract();
 		const pledgeTokenAddress = getPledgeTokenAddress();
 		const gasLimit = await web3Service.getLatestBlockGasLimit();
@@ -44,7 +45,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 			minPledge,//uint256
 			minPledgeDueTime,//uint256
 			pledgeTokenAddress, //address
-		).send({ from: owner, gas: gasLimit })
+		).send({ from: owner, nonce: nonce,  gasLimit, gasPrice: 10000000000 })
 
 		return response;
 	} catch (err) {
@@ -69,9 +70,10 @@ export const approve = async (cgAddress: string, pledger: string, amount: number
 
 export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
 	try {
+		const nonce = await web3Service.web3.eth.getTransactionCount(pledger);
 		const gasLimit = await web3Service.getLatestBlockGasLimit();
 		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
-		const response = await contract.methods.pledge(amount).send({ from: pledger, gas: gasLimit  });
+		const response = await contract.methods.pledge(amount).send({ from: pledger, gas: gasLimit, nonce  });
 
 		return response;
 	} catch (err) {
@@ -144,9 +146,9 @@ const getCommonGoodCreationLogs = async (address: string): Promise<CommonGoodCre
 	const factory = web3Service.getFactoryCommonGoodContract();
 	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 500 });
 	const data: CommonGoodCreationEvent = events.map((c: any) => ({
-		initialiser: c.returnValues.initialiser,
-		address: c.returnValues.newCommonGood,
-	})).find(e => e.address === address);
+		initialiser: c?.returnValues?.initialiser,
+		address: c?.returnValues?.newCommonGood,
+	})).find(e => e?.address === address);
 
 	return data;
 }
