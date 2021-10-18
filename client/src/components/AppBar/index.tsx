@@ -4,6 +4,7 @@ import moment from 'moment';
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
+import { pledge } from "../../api/commonGood";
 import { Web3Context } from "../../web3";
 import { AlertIcon, Logo, QuestionIcon, ShareIcon } from "./images";
 import * as SC from "./style";
@@ -60,7 +61,7 @@ const SubHeader = () => {
 					<SC.IconButton disableRipple startIcon={<ShareIcon />}>Share</SC.IconButton>
 					<SC.IconButton disableRipple startIcon={<AlertIcon />}>Subscribe</SC.IconButton>
 				</SC.IconButtonsWrapper>
-				<SC.PledgeButton variant="contained">Pledge To This Project</SC.PledgeButton>
+				<SC.PledgeButton onClick={pledge} variant="contained">Pledge To This Project</SC.PledgeButton>
 				<SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
 			</SC.SubHeaderRightSideWrapper>
 		</SC.SubHeaderToolbar>
