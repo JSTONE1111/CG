@@ -254,6 +254,7 @@ export const ModalContent = styled.div`
   display: flex;
   flex-direction: row wrap;
   border-radius: 24px;
+  overflow: hidden;
 
   > * {
     flex: 1 100%
@@ -264,8 +265,6 @@ export const ModalLeftPanel = styled.div`
 && {
   flex: 3;
   background: #F8FAFB;
-  border-top-left-radius: 24px;
-  border-bottom-left-radius: 24px;
 }
 `
 export const ModalSeparator = styled.div`
@@ -279,8 +278,6 @@ export const ModalRightPanel = styled.div`
 && {
   flex: 2;
   background: #FFFFFF;
-  border-top-right-radius: 24px;
-  border-bottom-right-radius: 24px;
 }  
 `
 export const ModalGutter = styled.div`
