@@ -7,7 +7,8 @@ import { APIContext } from "../../api";
 import { pledge } from "../../api/commonGood";
 import { Web3Context } from "../../web3";
 import { ModalContext } from "../Modal";
-import { AlertIcon, Logo, QuestionIcon, ShareIcon, DonateIcon } from "./images";
+import { PledgeModal } from "../Modal/views"
+import { AlertIcon, Logo, QuestionIcon, ShareIcon } from "./images";
 import * as SC from "./style";
 
 const Header = () => {
@@ -68,49 +69,6 @@ const SubHeader = () => {
 			</SC.SubHeaderRightSideWrapper>
 			<PledgeModal />
 		</SC.SubHeaderToolbar>
-	);
-};
-
-const PledgeModal = () => {
-	const { id } = useParams<{ id: string }>();
-	const { open, handleClose } = useContext(ModalContext);
-	const { useCommonGood } = useContext(APIContext);
-	const { metadata } = useCommonGood(id);
-
-	return (
-		<SC.PledgeModal open={open} onClose={handleClose} >
-			<SC.ModalContent>
-				<SC.ModalLeftPanel>
-					<SC.ModalGutter>
-						<SC.PledgeFrame>
-							<SC.PledgeHeader>
-								<DonateIcon />
-								<SC.PledgeKey>Pledge to this project</SC.PledgeKey>
-							</SC.PledgeHeader>
-						</SC.PledgeFrame>
-						<SC.PledgeAmountFrame>
-							<SC.AmountLabelWrapper>
-								<SC.AmountLabel>Pledge amount (USDC tokens)</SC.AmountLabel>
-								<QuestionIcon />
-							</SC.AmountLabelWrapper>
-							<SC.PledgeAmount label="Amount" variant="outlined" />
-							<SC.PledgeComment label="Comment" variant="outlined" multiline rows={4} />
-						</SC.PledgeAmountFrame>
-						<SC.ModalPledgeButton variant="contained">Pledge To This Project</SC.ModalPledgeButton>
-					</SC.ModalGutter>
-				</SC.ModalLeftPanel>
-				<SC.ModalSeparator />
-				<SC.ModalRightPanel>
-					<SC.ModalGutter>
-						<SC.ModalMetaTitle>{metadata?.title}</SC.ModalMetaTitle>
-						<SC.ModalMetaSubTitle>General Description</SC.ModalMetaSubTitle>
-						<SC.ModalMetaText>{metadata?.description}</SC.ModalMetaText>
-						<SC.ModalMetaSubTitle>Objectives</SC.ModalMetaSubTitle>
-						<SC.ModalMetaText>{metadata?.objectives}</SC.ModalMetaText>
-					</SC.ModalGutter>
-				</SC.ModalRightPanel>
-			</SC.ModalContent>
-		</SC.PledgeModal>
 	);
 };
 
