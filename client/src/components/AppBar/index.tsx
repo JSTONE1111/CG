@@ -1,9 +1,9 @@
 import { Web3Provider } from "@ethersproject/providers";
 import { useWeb3React } from "@web3-react/core";
+import { APIContext } from "api";
 import { useContext } from "react";
 import { useParams } from "react-router";
-import { APIContext } from "../../api";
-import { Web3Context } from "../../web3";
+import { Web3Context } from "web3";
 import { ModalContext } from "../Modal";
 import { PledgeModal } from "../Modal/views";
 import { AlertIcon, Logo, ShareIcon } from "./images";
@@ -35,7 +35,7 @@ const Header = () => {
 const SubHeader = () => {
 	const { id } = useParams<{ id: string }>();
 	const { useCommonGood } = useContext(APIContext);
-	const { initialiser, metadata, minPledge, totalPledge } = useCommonGood(id);
+	const { metadata, minPledge, totalPledge } = useCommonGood(id);
 	const { handleOpen } = useContext(ModalContext);
 
 	const percentPledge = Number(totalPledge) / Number(minPledge);

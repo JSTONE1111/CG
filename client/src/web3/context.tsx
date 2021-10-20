@@ -25,7 +25,7 @@ export const Web3ContextProvider = ({
 	children: React.ReactElement;
 }) => {
 	const context = useWeb3React<Web3Provider>();
-	const [wallet, setWallet] = useState(initialWalletState);
+	const [wallet,] = useState(initialWalletState);
 	const { connector } = context;
 
 	// handle logic to recognize the connector currently being activated
