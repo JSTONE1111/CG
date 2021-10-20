@@ -1,5 +1,5 @@
-import * as SC from "./style";
 import { DataBox } from "components";
+import * as SC from "./style";
 
 const DataPanel = () => {
 	const items = [
@@ -23,7 +23,7 @@ const DataPanel = () => {
 				)
 			)}
 			<DataBox
-				value={"asdsadas"}
+				value={""}
 				label="Latest update"
 				fullWidth
 			/>

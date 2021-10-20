@@ -1,8 +1,8 @@
 import styled from "styled-components";
 
-export const DataPanelWrapper = styled.div`
+export const DataPanelWrapper = styled.div<{ itemCount: number }>`
   max-width: 1280px;
-  margin: 0 auto 5rem;
+  margin: 0 auto;
   position: relative;
   display: grid;
   grid-template-columns: repeat(${({itemCount}) => itemCount}, 1fr);

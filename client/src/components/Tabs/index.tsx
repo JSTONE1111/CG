@@ -6,6 +6,34 @@ import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
 import * as React from "react";
 import SwipeableViews from "react-swipeable-views";
+import styled from "styled-components";
+
+export const ProjeDetailsPanelWrapper = styled.div`
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-gap: 3em;
+	padding-left: 12em;
+	padding-right: 20em;
+`
+
+const ProjectDetailsPanel = () => {
+	return (
+		<ProjeDetailsPanelWrapper>
+			<div>General Description</div>
+			<div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.</div>
+			<div>Initiator</div>
+			<div>0x0000000000000000000</div>
+			<div>Project Contract</div>
+			<div>0x0000000000000000000</div>
+			<div>Project Channel</div>
+			<div>discord.gg/aglkj120234</div>
+			<div>Objectives</div>
+			<div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
+			</div>
+		</ProjeDetailsPanelWrapper>
+	)
+}
 
 interface TabPanelProps {
 	children?: React.ReactNode;
@@ -14,7 +42,7 @@ interface TabPanelProps {
 	value: number;
 }
 
-function TabPanel(props: TabPanelProps) {
+const TabPanel = (props: TabPanelProps) => {
 	const { children, value, index, ...other } = props;
 
 	return (
@@ -23,7 +51,7 @@ function TabPanel(props: TabPanelProps) {
 			hidden={value !== index}
 			id={`full-width-tabpanel-${index}`}
 			aria-labelledby={`full-width-tab-${index}`}
-			style={{ textAlign: "center" }}
+			style={{ textAlign: "center", backgroundColor: "rgba(249, 250, 250, 0.9)" }}
 			{...other}>
 			{value === index && (
 				<Box sx={{ p: 3 }}>
@@ -34,14 +62,14 @@ function TabPanel(props: TabPanelProps) {
 	);
 }
 
-function a11yProps(index: number) {
+const a11yProps = (index: number) => {
 	return {
 		id: `full-width-tab-${index}`,
 		"aria-controls": `full-width-tabpanel-${index}`,
 	};
 }
 
-export default function FullWidthTabs() {
+const TabsComponent = () => {
 	const theme = useTheme();
 	const [value, setValue] = React.useState(0);
 
@@ -54,14 +82,14 @@ export default function FullWidthTabs() {
 	};
 
 	return (
-		<Box sx={{ bgcolor: "background.paper", padding: "2rem" }}>
-			<AppBar position="static">
+		<Box sx={{ bgcolor: "background.paper" }}>
+			<AppBar position="static" style={{ backgroundColor: "white", color: "#001a2f", boxShadow: "none" }}>
 				<Tabs
 					value={value}
 					onChange={handleChange}
 					indicatorColor="secondary"
 					textColor="inherit"
-					variant="fullWidth"
+					variant="standard"
 					aria-label="full width tabs example"
 					centered={true}>
 					<Tab label="Item One" {...a11yProps(0)} />
@@ -74,7 +102,7 @@ export default function FullWidthTabs() {
 				index={value}
 				onChangeIndex={handleChangeIndex}>
 				<TabPanel value={value} index={0} dir={theme.direction}>
-					Item One
+					<ProjectDetailsPanel />
 				</TabPanel>
 				<TabPanel value={value} index={1} dir={theme.direction}>
 					Item Two
@@ -86,3 +114,5 @@ export default function FullWidthTabs() {
 		</Box>
 	);
 }
+
+export default TabsComponent;

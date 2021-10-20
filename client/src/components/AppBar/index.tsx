@@ -42,7 +42,7 @@ const SubHeader = () => {
 				<SC.Title>{metadata?.title}</SC.Title>
 				<SC.RaisingStageWrapper>
 					<SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
-					<SC.RaisingStageValue>{`${percentPledge}% Pledged`}</SC.RaisingStageValue>
+					<SC.RaisingStageValue medium={false}>{`${percentPledge}% Pledged`}</SC.RaisingStageValue>
 				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
 

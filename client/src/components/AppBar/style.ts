@@ -91,7 +91,7 @@ export const RaisingStageKey = styled.span`
   line-height: 20px;
 `
 
-export const RaisingStageValue = styled.span`
+export const RaisingStageValue = styled.span<{medium: boolean}>`
   font-family: 'Avenir', sans-serif;
   font-size: 0.875rem;
   line-height: 20px;
