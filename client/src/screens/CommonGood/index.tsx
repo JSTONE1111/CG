@@ -1,15 +1,15 @@
-import AppBar from "../../components/AppBar";
-import ButtonGroup from "../../components/ButtonGroup";
-import Tabs from "../../components/Tabs";
+import AppBar from "components/AppBar";
+import DataPanel from "components/DataPanel";
+import Tabs from "components/Tabs";
 
 const CommonGood = (): JSX.Element => {
-    return (
-        <>
-            <AppBar />
-            <ButtonGroup />
-            <Tabs />
-        </>
-    );
+	return (
+		<>
+			<AppBar />
+			<DataPanel />
+			<Tabs />
+		</>
+	);
 };
 
 export default CommonGood;

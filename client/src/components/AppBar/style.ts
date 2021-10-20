@@ -1,6 +1,6 @@
-import styled from "styled-components";
 import { Button as MuiButton, Link, Toolbar } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
+import styled from "styled-components";
 import HeaderBackground from "./images/header-background.png";
 
 /**AppBar Styles */
@@ -10,7 +10,7 @@ export const AppBarWrapper = styled.div`
   background-image: url(${HeaderBackground});
   background-position: bottom;
   background-color: #001A2F;
-  padding: 1.5rem 0;
+  padding: 1.5rem 0 2.1rem;
   z-index: 1;
 
   &:before {
@@ -54,10 +54,12 @@ export const HeaderNavWrapper = styled.div`
   }
 `
 export const NavItem = styled(Link)`
-  font-family: 'Avenir', sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: 400 !important;
-  line-height: 28px !important;
+  && {
+    font-family: 'Avenir', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 28px;
+  }
 `
 
 export const HeaderButton = styled(MuiButton)`
@@ -89,38 +91,12 @@ export const RaisingStageKey = styled.span`
   line-height: 20px;
 `
 
-export const RaisingStageValue = styled.span`
+export const RaisingStageValue = styled.span<{medium: boolean}>`
   font-family: 'Avenir', sans-serif;
   font-size: 0.875rem;
   line-height: 20px;
   font-weight: ${(props) => (props.medium ? '500' : '400')};
   color: #FFCECA;
-  margin-left: .7rem;
-`
-
-export const InitiatorWrapper = styled.div`
-  margin-bottom: 0.8rem;
-  display: flex;
-  align-items: center;
-`
-
-export const InitiatorKey = styled.div`
-  display: flex;
-  align-items: center;
-  font-family: 'Avenir', sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 28px;
-  color: #ffffff;
-  margin-right: .3rem;
-`
-
-export const InitiatorValue = styled.span`
-  font-family: 'Avenir', sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 28px;
-  color: #7786FF;
   margin-left: .7rem;
 `
 
@@ -231,7 +207,6 @@ export const JoinButton = styled(MuiButton)`
     font-weight: 500;
     text-transform: inherit;
     margin-bottom: 1rem;
-
     &:hover {
       border-color: #ffffff;
     }

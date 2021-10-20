@@ -1,13 +1,12 @@
 import { Web3Provider } from "@ethersproject/providers";
 import { useWeb3React } from "@web3-react/core";
-import moment from 'moment';
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
 import { Web3Context } from "../../web3";
 import { ModalContext } from "../Modal";
-import { PledgeModal } from "../Modal/views"
-import { AlertIcon, Logo, QuestionIcon, ShareIcon } from "./images";
+import { PledgeModal } from "../Modal/views";
+import { AlertIcon, Logo, ShareIcon } from "./images";
 import * as SC from "./style";
 
 const Header = () => {
@@ -22,8 +21,8 @@ const Header = () => {
 			</SC.HeaderLogoWrapper>
 
 			<SC.HeaderNavWrapper>
-				<SC.NavItem href="#">Initiate CG</SC.NavItem>
-				<SC.NavItem href="#">How it works</SC.NavItem>
+				<SC.NavItem href="#" underline="none">Initiate CG</SC.NavItem>
+				<SC.NavItem href="#" underline="none">How it works</SC.NavItem>
 			</SC.HeaderNavWrapper>
 
 			<SC.HeaderButton variant="contained" onClick={connectToMetaMask}>
@@ -39,22 +38,15 @@ const SubHeader = () => {
 	const { initialiser, metadata, minPledge, totalPledge } = useCommonGood(id);
 	const { handleOpen } = useContext(ModalContext);
 
-	console.log('moment', moment);
+	const percentPledge = Number(totalPledge) / Number(minPledge);
 
 	return (
 		<SC.SubHeaderToolbar>
 			<SC.SubHeaderLeftSideWrapper>
 				<SC.Title>{metadata?.title}</SC.Title>
-				<SC.InitiatorWrapper>
-					<SC.InitiatorKey>Initiator</SC.InitiatorKey>
-					<QuestionIcon />
-					<SC.InitiatorValue>{initialiser}</SC.InitiatorValue>
-				</SC.InitiatorWrapper>
 				<SC.RaisingStageWrapper>
 					<SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
-					<QuestionIcon />
-					{/* <SC.RaisingStageValue medium>{totalPledge}</SC.RaisingStageValue> */}
-					<SC.RaisingStageValue>{`${totalPledge}/${minPledge} USDT`}</SC.RaisingStageValue>
+					<SC.RaisingStageValue medium={false}>{`${percentPledge}% Pledged`}</SC.RaisingStageValue>
 				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
 
