@@ -20,10 +20,15 @@ export const create = async (req: Request, res: Response): Promise<Response> => 
     res.send(formatCreateResponse(response));
 };
 
-export const pledge = async (req: Request, res: Response): Promise<Response> => {
+export const pledge = async (req: Request, res: Response) => {
     const amount = req.body.amount;
     const pledger = req.body.pledger;
-    const response = await CommonGoodContract.pledge(amount, getContractAdress(req), pledger);
+    const cgAddress = getContractAdress(req);
+
+    let response = await CommonGoodContract.approve(cgAddress, pledger, amount);
+    if (response) {
+        response = await CommonGoodContract.pledge(amount, cgAddress, pledger);
+    }
 
     res.send(response);
 };
@@ -55,10 +60,10 @@ export const isMinPledgeTimedOut = async (req: Request, res: Response): Promise<
 
 const formatCreateResponse = (data): CGCreateResponse => {
     return {
-        initialiser: data.events.CommonGoodCreated.returnValues.initialiser,
-        newCommonGood: data.events.CommonGoodCreated.returnValues.newCommonGood,
-        conditionDataId: data.events.CommonGoodCreated.returnValues.conditionDataId,
-        pledgeTokenAddress: data.events.CommonGoodCreated.returnValues.pledgeTokenAddress
+        initialiser: data?.events?.CommonGoodCreated?.returnValues?.initialiser,
+        newCommonGood: data?.events?.CommonGoodCreated?.returnValues?.newCommonGood,
+        conditionDataId: data?.events?.CommonGoodCreated?.returnValues?.conditionDataId,
+        pledgeTokenAddress: data?.events?.CommonGoodCreated?.returnValues?.pledgeTokenAddress
     };
 }
 

@@ -1,6 +1,6 @@
+import { Button as MuiButton, Link, Toolbar } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
 import styled from "styled-components";
-import {Button as MuiButton, Link, Toolbar} from "@mui/material";
-import {Link as RouterLink} from "react-router-dom";
 import HeaderBackground from "./images/header-background.png";
 
 /**AppBar Styles */
@@ -192,6 +192,23 @@ export const PledgeButton = styled(MuiButton)`
     &:hover {
       background-color: #FFCECA;
       color: #001A2F;
+    }
+  }
+`
+export const JoinButton = styled(MuiButton)`
+  && {
+    width: 100%;
+    height: 48px;
+    border-radius: 8px;
+    color: #ffffff;
+    border-color: #ffffff;
+    font-family: 'Avenir', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: inherit;
+    margin-bottom: 1rem;
+    &:hover {
+      border-color: #ffffff;
     }
   }
 `

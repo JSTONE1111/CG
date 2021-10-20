@@ -34,6 +34,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 	try {
 		const formattedInput = formatCreateCommonGoodInput(i);
 		const { owner, conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge } = formattedInput;
+		const nonce = await web3Service.web3.eth.getTransactionCount(owner) ;
 		const factoryContract: Contract = web3Service.getFactoryCommonGoodContract();
 		const pledgeTokenAddress = getPledgeTokenAddress();
 		const gasLimit = await web3Service.getLatestBlockGasLimit();
@@ -44,7 +45,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 			minPledge,//uint256
 			minPledgeDueTime,//uint256
 			pledgeTokenAddress, //address
-		).send({ from: owner, gas: gasLimit })
+		).send({ from: owner, nonce: nonce,  gasLimit, gasPrice: 10000000000 })
 
 		return response;
 	} catch (err) {
@@ -52,11 +53,27 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 	}
 }
 
-/** NOT WORKING (requires ERC token approval) **/
+export const approve = async (cgAddress: string, pledger: string, amount: number): Promise<any> => {
+	// TODO - Set allowance to 0 before approving new allowance
+	// see: https://docs.openzeppelin.com/contracts/2.x/api/token/erc20#IERC20-approve-address-uint256-
+	try {
+		const pledgeTokenContract = web3Service.getPledgeToken();
+		const response = await pledgeTokenContract.methods.approve(cgAddress, amount).send({ from: pledger });
+
+		return response.status;
+	} catch (err) {
+		console.error('Error in approve', err);
+		throw err;
+	}
+
+};
+
 export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
-		const response = await contract.methods.pledge(web3Service.web3.utils.toWei(String(amount))).send({ from: pledger });
+		const nonce = await web3Service.web3.eth.getTransactionCount(pledger);
+		const gasLimit = await web3Service.getLatestBlockGasLimit();
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
+		const response = await contract.methods.pledge(amount).send({ from: pledger, gas: gasLimit, nonce  });
 
 		return response;
 	} catch (err) {
@@ -67,7 +84,7 @@ export const pledge = async (amount: number, contractAddress: string, pledger: s
 
 export const judgeSuccess = async (winnerAddress: string, contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.judgeSuccess(winnerAddress);
 
 		return response;
@@ -78,7 +95,7 @@ export const judgeSuccess = async (winnerAddress: string, contractAddress: strin
 
 export const withdrawPledge = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.withrawPledge().call();
 
 		return response;
@@ -89,7 +106,7 @@ export const withdrawPledge = async (contractAddress: string): Promise<void> => 
 
 export const amountPledged = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.totalPledge().call();
 
 		return response;
@@ -100,7 +117,7 @@ export const amountPledged = async (contractAddress: string): Promise<void> => {
 
 export const isProcessTimedOut = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.timeOutProcess().call();
 
 		return response;
@@ -111,7 +128,7 @@ export const isProcessTimedOut = async (contractAddress: string): Promise<void> 
 
 export const isMinPledgeTimedOut = async (contractAddress: string): Promise<void> => {
 	try {
-		const contract: Contract = await web3Service.getCommonGoodContract(contractAddress);
+		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
 		const response = await contract.methods.timeOutMinPledge().call();
 
 		return response;
@@ -129,9 +146,9 @@ const getCommonGoodCreationLogs = async (address: string): Promise<CommonGoodCre
 	const factory = web3Service.getFactoryCommonGoodContract();
 	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 500 });
 	const data: CommonGoodCreationEvent = events.map((c: any) => ({
-		initialiser: c.returnValues.initialiser,
-		address: c.returnValues.newCommonGood,
-	})).find(e => e.address === address);
+		initialiser: c?.returnValues?.initialiser,
+		address: c?.returnValues?.newCommonGood,
+	})).find(e => e?.address === address);
 
 	return data;
 }

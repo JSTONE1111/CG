@@ -33,20 +33,16 @@ const Header = () => {
 const SubHeader = () => {
 	const { id } = useParams<{id: string}>();
 	const { useCommonGood } = useContext(APIContext);
-	const { metadata, totalPledge } = useCommonGood(id);
-
-	const nadavTheKing123 = {
-		title: 'Connect Dhoker Jhara (India) to running water',
-		pledgedPercentages: '43'
-	}
+	const { metadata, minPledge, totalPledge } = useCommonGood(id);
+	const percentPledge = Number(totalPledge) / Number(minPledge);
 
 	return (
 		<SC.SubHeaderToolbar>
 			<SC.SubHeaderLeftSideWrapper>
-				<SC.Title>{nadavTheKing123.title ||metadata?.title}</SC.Title>
+				<SC.Title>{metadata?.title}</SC.Title>
 				<SC.RaisingStageWrapper>
 					<SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
-					<SC.RaisingStageValue>{nadavTheKing123.pledgedPercentages || totalPledge}% Pledged</SC.RaisingStageValue>
+					<SC.RaisingStageValue>{`${percentPledge}% Pledged`}</SC.RaisingStageValue>
 				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
 
@@ -55,7 +51,8 @@ const SubHeader = () => {
 					<SC.IconButton disableRipple startIcon={<ShareIcon />}>Share</SC.IconButton>
 					<SC.IconButton disableRipple startIcon={<AlertIcon />}>Subscribe</SC.IconButton>
 				</SC.IconButtonsWrapper>
-				<SC.PledgeButton variant="contained">Pledge To This Project</SC.PledgeButton>
+				<SC.PledgeButton onClick={() => {}} variant="contained">Pledge To This Project</SC.PledgeButton>
+				<SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
 			</SC.SubHeaderRightSideWrapper>
 		</SC.SubHeaderToolbar>
 	);
