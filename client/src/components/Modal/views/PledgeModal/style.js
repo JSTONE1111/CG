@@ -43,6 +43,15 @@ export const ModalRightPanel = styled.div`
   background: #FFFFFF;
 }  
 `
+export const CloseButton = styled(MuiButton)`
+  /* position: absolute; */
+  top: 0;
+  right: -100%;
+  width: 1.125rem;
+  height: 1.125rem;
+  background: #001A2F;
+  transform: translate(-3.75rem, 1.25rem);
+`
 export const ModalGutter = styled.div`
 && {
   padding: 3rem;
@@ -130,6 +139,7 @@ export const ModalPledgeButton = styled(MuiButton)`
   }
 `
 export const ModalMetaTitle = styled.h2`
+  margin-top: -1.25rem;
   font-family: 'Avenir', sans-serif;
   font-style: normal;
   font-weight: bold;

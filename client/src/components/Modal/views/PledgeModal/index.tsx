@@ -4,7 +4,7 @@ import { APIContext } from "../../../../api";
 import { pledge } from "../../../../api/commonGood";
 import { ModalContext } from "../..";
 import { QuestionIcon } from "../../../AppBar/images";
-import { DonateIcon } from "./images";
+import { DonateIcon, CloseIcon } from "./images";
 import * as SC from "./style";
 
 const MAX_COMMENT_LENGTH = 50;
@@ -29,9 +29,9 @@ const PledgeModal = () => {
 
     const validate = () => {
         let temp = { ...errors }
-        temp.amount = isNaN(amount) || (amount <= 0)  ? "Must be more than 0" : "";
+        temp.amount = isNaN(amount) || (amount <= 0) ? "Must be more than 0" : "";
         // temp.comment = comment.length > MAX_COMMENT_LENGTH ? "Must be less than ${MAX_COMMENT_LENGTH} chars" : "";
-        
+
         setErrors(temp);
         return Object.values(temp).every(x => x == "");
     }
@@ -89,6 +89,9 @@ const PledgeModal = () => {
                 </SC.ModalLeftPanel>
                 <SC.ModalSeparator />
                 <SC.ModalRightPanel>
+                    <SC.CloseButton onClick={handleClose}>
+                        <CloseIcon />
+                    </SC.CloseButton>
                     <SC.ModalGutter>
                         <SC.ModalMetaTitle>{metadata?.title}</SC.ModalMetaTitle>
                         <SC.ModalMetaSubTitle>General Description</SC.ModalMetaSubTitle>
