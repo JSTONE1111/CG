@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Button as MuiButton, Link, Toolbar, Modal, TextField } from "@mui/material";
+import { Button as MuiButton, Link, Toolbar } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 import HeaderBackground from "./images/header-background.png";
 

@@ -4,7 +4,6 @@ import moment from 'moment';
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
-import { pledge } from "../../api/commonGood";
 import { Web3Context } from "../../web3";
 import { ModalContext } from "../Modal";
 import { PledgeModal } from "../Modal/views"
