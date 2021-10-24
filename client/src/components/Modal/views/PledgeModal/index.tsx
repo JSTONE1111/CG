@@ -1,9 +1,9 @@
 import React, { useContext, useState } from "react";
 import { useParams } from "react-router";
-import { APIContext } from "../../../../api";
-import { pledge } from "../../../../api/commonGood";
-import { ModalContext } from "../..";
-import { QuestionIcon } from "../../../AppBar/images";
+import { APIContext } from "api";
+import { pledge } from "api/commonGood";
+import { ModalContext } from "components/Modal";
+import { QuestionIcon } from "components/AppBar/images";
 import { DonateIcon, CloseIcon } from "./images";
 import * as SC from "./style";
 
@@ -33,7 +33,7 @@ const PledgeModal = () => {
         // temp.comment = comment.length > MAX_COMMENT_LENGTH ? "Must be less than ${MAX_COMMENT_LENGTH} chars" : "";
 
         setErrors(temp);
-        return Object.values(temp).every(x => x == "");
+        return Object.values(temp).every(x => x === "");
     }
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -72,14 +72,14 @@ const PledgeModal = () => {
                                     variant="outlined"
                                     required
                                     inputProps={{ inputMode: 'numeric', pattern: '[0-9]*' }}
-                                    error={errors.amount}
+                                    error={errors.amount !== ""}
                                     helperText={errors.amount}
                                     onChange={handleAmountChange} />
                                 <SC.PledgeComment
                                     label="Comment"
                                     variant="outlined"
                                     multiline rows={4}
-                                    error={errors.comment}
+                                    error={errors.comment !== ""}
                                     helperText={errors.comment}
                                     onChange={handleCommentChange} />
                             </SC.PledgeAmountFrame>
