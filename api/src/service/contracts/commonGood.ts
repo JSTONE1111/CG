@@ -53,35 +53,6 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 	}
 }
 
-export const approve = async (cgAddress: string, pledger: string, amount: number): Promise<any> => {
-	// TODO - Set allowance to 0 before approving new allowance
-	// see: https://docs.openzeppelin.com/contracts/2.x/api/token/erc20#IERC20-approve-address-uint256-
-	try {
-		const pledgeTokenContract = web3Service.getPledgeToken();
-		const response = await pledgeTokenContract.methods.approve(cgAddress, amount).send({ from: pledger });
-
-		return response.status;
-	} catch (err) {
-		console.error('Error in approve', err);
-		throw err;
-	}
-
-};
-
-export const pledge = async (amount: number, contractAddress: string, pledger: string): Promise<any> => {
-	try {
-		const nonce = await web3Service.web3.eth.getTransactionCount(pledger);
-		const gasLimit = await web3Service.getLatestBlockGasLimit();
-		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
-		const response = await contract.methods.pledge(amount).send({ from: pledger, gas: gasLimit, nonce  });
-
-		return response;
-	} catch (err) {
-		console.error('Error in pledge', err);
-	}
-};
-
-
 export const judgeSuccess = async (winnerAddress: string, contractAddress: string): Promise<void> => {
 	try {
 		const contract: Contract = web3Service.getCommonGoodContract(contractAddress);
@@ -144,7 +115,7 @@ interface CommonGoodCreationEvent {
 
 const getCommonGoodCreationLogs = async (address: string): Promise<CommonGoodCreationEvent> => {
 	const factory = web3Service.getFactoryCommonGoodContract();
-	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 500 });
+	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 'latest' });
 	const data: CommonGoodCreationEvent = events.map((c: any) => ({
 		initialiser: c?.returnValues?.initialiser,
 		address: c?.returnValues?.newCommonGood,
