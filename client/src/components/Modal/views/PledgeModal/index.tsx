@@ -1,9 +1,10 @@
 import { APIContext } from "api";
-import { pledge } from "api/commonGood";
 import { QuestionIcon } from "components/AppBar/images";
 import React, { useContext, useState } from "react";
 import { useParams } from "react-router";
+import { toast } from "react-toastify";
 import { ModalContext } from "../..";
+import { Web3Context } from "../../../../web3";
 import { CloseIcon, DonateIcon } from "./images";
 import * as SC from "./style";
 
@@ -12,6 +13,7 @@ import * as SC from "./style";
 const PledgeModal = () => {
     const { open, handleClose } = useContext(ModalContext);
     const { useCommonGood } = useContext(APIContext);
+    const { pledge } = useContext(Web3Context);
     const { id } = useParams<{ id: string }>();
     const { metadata } = useCommonGood(id);
 
@@ -41,9 +43,10 @@ const PledgeModal = () => {
         // TODO - success/error indications (missing design)
         if (validate()) {
             try {
-                const pledger = "CHANGEME";
-                await pledge(pledger, amount, comment);
-                handleClose();
+                const response = await pledge(amount, id);
+                if(!response.success){
+                    toast.error(response?.error?.message, { position: 'top-center' })
+                }
             } catch (error) {
                 console.error(error);
             }
