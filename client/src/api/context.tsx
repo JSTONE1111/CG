@@ -1,6 +1,5 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import { CommonGoodAPI } from ".";
-import { Web3Context } from "../web3";
 
 type CommonGood =any; 
 
@@ -26,9 +25,6 @@ export const APIContextProvider = ({
 }: {
 	children: React.ReactElement;
 }) => {
-	const Web3Data = useContext(Web3Context);
-	console.log("Web3Data", Web3Data);
-
 	const useCommonGood = (address: string) => {
 		const [commonGood, setCommonGood] =
 			useState<CommonGood>(initialCommonGood);
@@ -36,7 +32,6 @@ export const APIContextProvider = ({
 		useEffect(() => {
 			const fetchCommonGood = async (): Promise<void> => {
 				const response = await CommonGoodAPI.get(address);
-        console.log(" ~ fetchCommonGood ~ response", response?.data)
 				setCommonGood(response?.data || initialCommonGood);
 			};
 			fetchCommonGood();
