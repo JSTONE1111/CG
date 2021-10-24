@@ -1,6 +1,7 @@
 {
   "name": "client",
   "version": "0.1.0",
+		"main": "./build/index.html",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.4.1",
@@ -42,7 +43,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+				"postinstall": "react-scripts build"
   },
   "eslintConfig": {
     "extends": [
