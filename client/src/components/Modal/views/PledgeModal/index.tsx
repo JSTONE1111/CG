@@ -1,9 +1,9 @@
 import { APIContext } from "api";
 import { QuestionIcon } from "components/AppBar/images";
+import { ModalContext } from "components/Modal";
 import React, { useContext, useState } from "react";
 import { useParams } from "react-router";
 import { toast } from "react-toastify";
-import { ModalContext } from "../..";
 import { Web3Context } from "../../../../web3";
 import { CloseIcon, DonateIcon } from "./images";
 import * as SC from "./style";
@@ -44,7 +44,7 @@ const PledgeModal = () => {
         if (validate()) {
             try {
                 const response = await pledge(amount, id);
-                if(!response.success){
+                if (!response.success) {
                     toast.error(response?.error?.message, { position: 'top-center' })
                 }
             } catch (error) {
