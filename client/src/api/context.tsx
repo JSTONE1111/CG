@@ -29,8 +29,6 @@ export const APIContextProvider = ({
 	const Web3Data = useContext(Web3Context);
 	console.log("Web3Data", Web3Data);
 
-	React.useEffect(() => {}, []);
-
 	const useCommonGood = (address: string) => {
 		const [commonGood, setCommonGood] =
 			useState<CommonGood>(initialCommonGood);
@@ -44,7 +42,6 @@ export const APIContextProvider = ({
 			fetchCommonGood();
 		}, [address]);
 
-    console.log("🚀 ~ file: context.tsx ~ line 36 ~ useCommonGood ~ commonGood", commonGood)
 		return commonGood;
 	};
 

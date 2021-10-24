@@ -4,6 +4,8 @@ import { useContext } from "react";
 import { useParams } from "react-router";
 import { APIContext } from "../../api";
 import { Web3Context } from "../../web3";
+import { ModalContext } from "../Modal";
+import { PledgeModal } from "../Modal/views";
 import { AlertIcon, Logo, ShareIcon } from "./images";
 import * as SC from "./style";
 
@@ -31,9 +33,11 @@ const Header = () => {
 };
 
 const SubHeader = () => {
-	const { id } = useParams<{id: string}>();
+	const { id } = useParams<{ id: string }>();
 	const { useCommonGood } = useContext(APIContext);
-	const { metadata, minPledge, totalPledge } = useCommonGood(id);
+	const { initialiser, metadata, minPledge, totalPledge } = useCommonGood(id);
+	const { handleOpen } = useContext(ModalContext);
+
 	const percentPledge = Number(totalPledge) / Number(minPledge);
 
 	return (
@@ -51,9 +55,10 @@ const SubHeader = () => {
 					<SC.IconButton disableRipple startIcon={<ShareIcon />}>Share</SC.IconButton>
 					<SC.IconButton disableRipple startIcon={<AlertIcon />}>Subscribe</SC.IconButton>
 				</SC.IconButtonsWrapper>
-				<SC.PledgeButton onClick={() => {}} variant="contained">Pledge To This Project</SC.PledgeButton>
+				<SC.PledgeButton variant="contained" onClick={handleOpen}>Pledge To This Project</SC.PledgeButton>
 				<SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
 			</SC.SubHeaderRightSideWrapper>
+			<PledgeModal />
 		</SC.SubHeaderToolbar>
 	);
 };
