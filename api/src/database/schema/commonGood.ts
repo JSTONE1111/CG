@@ -4,7 +4,7 @@ const Schema = mongoose.Schema;
 
 const CommonGoodSchema = new mongoose.Schema({
 	//Immutable
-	address: String,
+	address: { type: String, unique: true, sparse: true },
 	image: String,
 	description: String,
 	objectives: String,

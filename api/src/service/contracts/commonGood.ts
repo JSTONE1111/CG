@@ -15,7 +15,8 @@ export const getCommonGood = async (address: string): Promise<CGGetResponse> => 
 	const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
 	const totalPledge = await contract.methods.totalPledge().call();
 	const metadata = {
-		title: "Develop a bridge between Ethereum and Near protocols",
+		title: "Ethereum-Near Bridge",
+		description: "Develop a bridge between Ethereum and Near protocols"
 	}
 
 	return {

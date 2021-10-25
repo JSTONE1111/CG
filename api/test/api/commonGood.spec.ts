@@ -4,12 +4,32 @@ import { CGGetResponse } from "src/types";
 import request from "supertest";
 import commonGood, { prefix } from "../../src/router/commonGood";
 import * as Service from "../../src/service/contracts/commonGood";
+import mongoose from 'mongoose';
+
+import dotenv from "dotenv";
+dotenv.config();
 
 const app = express();
 app.use(express.json());
 app.use(commonGood);
+    
 
+ 
 describe("Common Good", () => {
+    let db;
+   
+    beforeAll(async () => {
+        await mongoose.connect(process.env.MONGO_URL + process.env.MONGO_DATABASE,{useNewUrlParser: true, useUnifiedTopology: true });
+        db = mongoose.connection;
+        console.log(`Connected to ${process.env.MONGO_DATABASE} database`)
+     });
+    
+     afterAll(async () => {
+        await db.dropDatabase();
+        await db.close();
+        console.log("Disconnected from db")
+     });
+    
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -24,13 +44,14 @@ describe("Common Good", () => {
                 minPledgeDueTime: moment().add(2, "days").toDate(),
                 minPledge: 50000000,
                 pledgeTokenAmount: 90000000000000,
-                conditionDataId: "0x20160528"
+                conditionDataId: "0x20160528",
+                metadata: { title: "title", description: "desc" }
             };
         };
 
         jest.spyOn(Service, "createCommonGood").mockImplementation(() => {
             return Promise.resolve({
-                events: { CommonGoodCreated: { returnValues: {} } }
+                events: { CommonGoodCreated: { returnValues: { newCommonGood: "0xCd2a3d9f938e13Cd947eC05ABC7fe734df8DD826" } } }
             });
         });
 
@@ -41,14 +62,6 @@ describe("Common Good", () => {
             try {
                 expect(res.statusCode).toBe(200);
                 expect(Service.createCommonGood).toBeCalledTimes(1);
-                expect(Service.createCommonGood).toHaveBeenCalledWith({
-                    judge: payload.judge,
-                    processDueTime: payload.processDueTime.valueOf(),
-                    minPledgeDueTime: payload.minPledgeDueTime.valueOf(),
-                    minPledge: payload.minPledge,
-                    pledgeTokenAmount: payload.pledgeTokenAmount,
-                    conditionDataId: payload.conditionDataId,
-                });
             } catch (error) {
                 console.log(res.text);
                 throw error;
@@ -134,7 +147,9 @@ describe("Common Good", () => {
             totalPledge: 10000,
             initialiser: "static",
             metadata: {
-                title: "string"
+                title: "string",
+                description: "desc"
+
             }
         };
 
@@ -160,8 +175,92 @@ describe("Common Good", () => {
 
     });
 
+<<<<<<< HEAD
+=======
+    describe("Pledge", () => {
+        const pledgeEndPoint = `${prefix}/${address}/pledge/deposit`;
+        const mockData = () => {
+            return {
+                amount: 1,
+                pledger: address
+            };
+        };
+        jest.spyOn(Service, "pledge").mockImplementation(() => {
+            return Promise.resolve(true); // TODO
+        });
+        jest.spyOn(Service, "approve").mockImplementation(() => {
+            return Promise.resolve(true); // TODO
+        });
+
+        test("Happy Path", async () => {
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
+            expect(res.statusCode).toBe(200);
+            expect(res.body).toBe(true);
+            expect(Service.approve).toBeCalledTimes(1);
+            expect(Service.pledge).toBeCalledTimes(1);
+            // TODO - import jest-extended
+            // expect(Service.approve).toHaveBeenCalledBefore(Service.pledge);
+        });
+
+        describe("Validation errors", () => {
+            const cases = [
+                ["amount", "-10"],
+                ["pledger", "Heath"],
+            ];
+            test.concurrent.each(cases)(
+                "%p with value %p",
+                async (fieldName: string, value) => {
+                    const payload = mockData();
+                    payload[fieldName] = value;
+                    const res = await request(app).post(pledgeEndPoint).send(payload);
+                    try {
+                        expect(res.statusCode).toBe(400);
+                        expect(res.body.errors[0].param).toBe(fieldName);
+                    } catch (error) {
+                        console.log(res.text);
+                        throw error;
+                    }
+                }
+            );
+        });
+
+        test("Pledge failure", async () => {
+            jest.spyOn(Service, "pledge").mockImplementation(() => {
+                return Promise.resolve(false);
+            });
+    
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
+            expect(res.statusCode).toBe(200);
+            expect(res.body).toBe(false);
+        });
+
+        test("Approve failure", async () => {
+            jest.spyOn(Service, "pledge").mockImplementation(() => {
+                return Promise.resolve(false);
+            });
+    
+            // TODO - add approval error message
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
+            expect(res.statusCode).toBe(200);
+            expect(res.body).toBe(false);
+        });
+
+        test("Service error", async () => {
+            jest.spyOn(Service, "pledge").mockImplementation(() => {
+                throw Error("error")
+            });
+    
+            const res = await request(app).post(pledgeEndPoint).send(mockData());
+            expect(res.statusCode).toBe(500);
+            expect(res.body.errors[0]).toBe("error");
+});
+    });
+
+>>>>>>> ac7a39e (Database integration (WIP))
     test.todo("judgeSuccess");
     test.todo("withdrawPledge");
     test.todo("isProcessTimedOut");
     test.todo("isMinPledgeTimedOut");
 });
+
+

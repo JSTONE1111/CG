@@ -2,6 +2,11 @@ export interface CGGetRequest {
     adress: string,                  // CG Contract address
 };
 
+
+export interface CGMetadata {
+    title: string,
+    description: string
+};
 export interface CGGetResponse {
     status: string,
     judge: string,
@@ -10,9 +15,7 @@ export interface CGGetResponse {
     minPledgeDueTime: number,       // Unix time
     totalPledge: number,
     initialiser: string,
-    metadata: {
-        title: string
-    }
+    metadata: CGMetadata
 };
 
 export interface CGCreateRequest {
@@ -23,6 +26,7 @@ export interface CGCreateRequest {
     minPledge: number,              // Minimal pledge required for execution
     pledgeTokenAmount: number,      // Amount of pledge tokens allocated (by owner)
     conditionDataId: string         // Completion conditions (as IPFS content identifier)
+    metadata: CGMetadata
 };
 
 export interface CGCreateResponse {

@@ -20,9 +20,8 @@ export const create = [
 ];
 
 export const pledge = [
-  /**Temp */
-  // body("amount").isInt({ min: 0 }),
-  // body("pledger").isEthereumAddress(),
+  body("amount").isInt({ min: 0 }),
+  body("pledger").isEthereumAddress(),
   mwVaildator,
 ];
 
