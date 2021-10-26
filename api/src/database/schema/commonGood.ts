@@ -6,6 +6,7 @@ const CommonGoodSchema = new mongoose.Schema({
 	//Immutable
 	address: { type: String, unique: true, sparse: true },
 	image: String,
+	title: String,
 	description: String,
 	objectives: String,
 	judgesData: String, /** revisit */

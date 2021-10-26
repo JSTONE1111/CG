@@ -2,7 +2,6 @@ import { Request, Response } from "express";
 import moment from "moment";
 import { CommonGoodContract } from "../../service/contracts";
 import { CreateCommonGoodInput } from "../../service/contracts/types";
-import {CommonGood} from "../../database/schema";
 import * as cgDataService from "../../database/service/commonGood";
 import { CGCreateRequest, CGCreateResponse, CGMetadata } from "src/types";
 
@@ -12,9 +11,9 @@ export const get = async (req: Request, res: Response): Promise<Response> => {
     const address = getContractAdress(req)
     const contract = await CommonGoodContract.getCommonGood(address);
     const metadata = await cgDataService.get(address);
-    contract.metadata = formatMetadata(metadata); 
-
-    res.send(contract);
+    
+    // TODO: have get return data in the proper type
+    res.send({ ...contract, metadata: formatMetadata(metadata)});
 };
 
 
@@ -24,20 +23,8 @@ export const create = async (req: Request, res: Response): Promise<Response> => 
     const rebody = formatCreateResponse(response);
 
     // Update database
-    const commonGood = new CommonGood({
-        address: rebody.newCommonGood,
-        image: "String",
-        description: data.metadata.description,
-        objectives: "String",
-        judgesData: "String", /** revisit */
-        //mutable
-        subscribers: ["String"], //email
-        comments: [],
-        executersInfo: [{ address: "String", info: "String" }], //need timestamps
-        judgesInfo: [{ address: "String", info: "String" }] //need timestamps
-    });
+    await cgDataService.create(rebody.newCommonGood, data);
 
-    await commonGood.save();
 
     res.send(rebody);
 };
@@ -79,7 +66,8 @@ const formatCreateResponse = (data): CGCreateResponse => {
 const formatMetadata = (data): CGMetadata => {
     return {
         title: data?.title,
-        description: data?.description
+        description: data?.description,
+        objectives: data?.objectives,
     };
 }
 

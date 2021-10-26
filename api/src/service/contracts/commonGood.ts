@@ -1,10 +1,10 @@
-import { CGGetResponse } from "src/types";
+import { CGContractData } from "src/types";
 import { Contract } from "web3-eth-contract";
 import { formatCreateCommonGoodInput } from './formatters';
 import { CreateCommonGoodInput } from './types';
 import * as web3Service from './web3';
 
-export const getCommonGood = async (address: string): Promise<CGGetResponse> => {
+export const getCommonGood = async (address: string): Promise<CGContractData> => {
 	const contract: Contract = web3Service.getCommonGoodContract(address);
 	const creationEvent = await getCommonGoodCreationLogs(address);
 	if(!creationEvent) return
@@ -14,11 +14,7 @@ export const getCommonGood = async (address: string): Promise<CGGetResponse> => 
 	const minPledge = await contract.methods.minPledge().call();
 	const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
 	const totalPledge = await contract.methods.totalPledge().call();
-	const metadata = {
-		title: "Ethereum-Near Bridge",
-		description: "Develop a bridge between Ethereum and Near protocols"
-	}
-
+	
 	return {
 		status,
 		judge,
@@ -27,7 +23,6 @@ export const getCommonGood = async (address: string): Promise<CGGetResponse> => 
 		minPledge,
 		minPledgeDueTime: minPledgeDueTime,
 		totalPledge: totalPledge,
-		metadata
 	}
 }
 

@@ -3,12 +3,14 @@ import "./aliases";
 import "./env";
 import { getApp } from "./server";
 import startDatabase from "./database/";
+import { startWeb3Service } from "./service/contracts/web3";
 
 const PORT = process.env.PORT || 8000;
 const app = getApp();
 
 const runApp = () => {
 	startDatabase(() => {
+		startWeb3Service();
 		app.listen(PORT, () => {
 			console.log(
 				"NODE_ENV:",

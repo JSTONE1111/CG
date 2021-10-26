@@ -45,7 +45,7 @@ describe("Common Good", () => {
                 minPledge: 50000000,
                 pledgeTokenAmount: 90000000000000,
                 conditionDataId: "0x20160528",
-                metadata: { title: "title", description: "desc" }
+                metadata: { title: "title", description: "desc", objectives: "1. one 2. two" }
             };
         };
 
@@ -148,7 +148,8 @@ describe("Common Good", () => {
             initialiser: "static",
             metadata: {
                 title: "string",
-                description: "desc"
+                description: "desc",
+                objectives: "1. one 2. two"
 
             }
         };

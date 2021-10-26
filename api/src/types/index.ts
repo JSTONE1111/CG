@@ -1,22 +1,22 @@
 export interface CGGetRequest {
     adress: string,                  // CG Contract address
 };
-
-
 export interface CGMetadata {
     title: string,
-    description: string
+    description: string,
+    objectives: string
 };
-export interface CGGetResponse {
+export interface CGContractData {
     status: string,
     judge: string,
     processDueTime: number,         // Unix time
     minPledge: number,
     minPledgeDueTime: number,       // Unix time
     totalPledge: number,
-    initialiser: string,
-    metadata: CGMetadata
+    initialiser: string    
 };
+
+export declare type CGGetResponse = CGContractData & { metadata: CGMetadata };
 
 export interface CGCreateRequest {
     owner: string,
