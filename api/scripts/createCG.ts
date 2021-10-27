@@ -1,30 +1,48 @@
+import mongoose from "mongoose";
 import moment from "moment";
-import mongoose from 'mongoose';
+import Web3 from "web3";
+import HDWalletProvider from "@truffle/hdwallet-provider";
 import dotenv from "dotenv";
 dotenv.config();
 
 import { CommonGoodContract } from "../src/service/contracts";
 import * as cgDataService from "../src/database/service/commonGood";
-// import startDatabase from "../src/database";
 import { startWeb3Service } from "../src/service/contracts/web3";
 
 
 const deployContract = async (data) => {
-    console.log(`Deploying common good \n data = ${data}`);
-
+    console.log(`Deploying common good`);
     const response = await CommonGoodContract.createCommonGood(data);
-    console.log(response);
+    console.log(response)
     const address = response.events?.CommonGoodCreated?.returnValues?.newCommonGood;
     return address;
 };
 
-const main = async () => {
-    // var args = process.argv.slice(2);
+const saveMetadata = async (address, data) => {
+    console.log(`Updating metadata in database ${process.env.MONGO_DATABASE}`);
 
+    mongoose.set('useCreateIndex', true);
     await mongoose.connect(process.env.MONGO_URL + process.env.MONGO_DATABASE, { useNewUrlParser: true, useUnifiedTopology: true });
     const db = mongoose.connection;
-    console.log(`Connected to ${process.env.MONGO_DATABASE} database`)
-    const web3 = startWeb3Service();
+    const existing = await cgDataService.get(address);
+    if (existing) {
+        console.log(`metadata ${existing}`);
+        await cgDataService.update(address, data);
+    } else {
+        await cgDataService.create(address, data);
+    }
+    await db.close();
+}
+
+
+const main = async () => {
+    // This is for local dev (with ganache). For staging/production don't pass a provider
+    const provider = (process.env.NODE_ENV === "development") && (process.env.GANACHE_MNEMONIC) ?
+        new HDWalletProvider({
+            mnemonic: process.env.GANACHE_MNEMONIC,
+            providerOrUrl: new Web3.providers.HttpProvider(process.env.NODE_PROVIDER),
+        }) : null;
+    const web3 = startWeb3Service(provider);
 
     const accounts = await web3.eth.getAccounts();
 
@@ -33,7 +51,7 @@ const main = async () => {
 
     console.log(`Owner ${owner}\njudge ${judge} `);
 
-    let data = {
+    const data = {
         owner: owner,
         judge: judge,
         processDueTime: moment().add(5, "days").toDate().valueOf(),  // TODO 
@@ -50,24 +68,14 @@ const main = async () => {
 
     const address = await deployContract(data);
     console.log(`New common good address = ${address}`);
-    console.log(`Updating metadata in database ${process.env.MONGO_DATABASE}`);
-
-    const existing = await cgDataService.get(address);
-    if (existing) {
-        console.log(`metadata ${existing}`);
-        await cgDataService.update(address, data);
-    } else {
-        await cgDataService.create(address, data);
-    }
-    console.log("Closing db connection ");
-    await db.close();
+    
+    await saveMetadata(address, data);
     console.log("Done!");
-
 }
 
 main()
-    .then(text => {
-        console.log("Bye");
+    .then(() => {
+        process.exit(0);
     })
     .catch(err => {
         console.error(err);

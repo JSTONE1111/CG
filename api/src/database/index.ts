@@ -10,6 +10,7 @@ const startDatabase = (cb: () => void): void => {
 		return;
 	}
 	console.log(`Connecting to databse ${databaseURL}`);
+	mongoose.set('useCreateIndex', true);
 	mongoose.connect(databaseURL, { useNewUrlParser: true, useUnifiedTopology: true });
 	const db = mongoose.connection;
 	db.on('err', (error: unknown) => {

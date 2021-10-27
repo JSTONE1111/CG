@@ -1,32 +1,28 @@
 import Web3 from 'web3';
+import { provider } from 'web3-core';
 import { Contract } from "web3-eth-contract";
 import * as web3Utils from "web3-utils";
 import CommonGoodAbi from "./artifacts/CommonGood.abi.json";
 import CommonGoodFactoryAbi from "./artifacts/CommonGoodFactory.abi.json";
 import PledgeTokenAbi from "./artifacts/PledgeToken.abi.json";
 
-// const NODE_PROVIDER = process.env.PROVIDER || "https://ropsten.infura.io/v3/2b07ffe6591f40419b9f0dafc7ccddba";
 const NODE_PROVIDER = process.env.PROVIDER;
-const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD
+const FACTORY_ADDRESS = process.env.FACTORY_COMMON_GOOD;
 const PLEDGE_TOKEN_ADDRESS = process.env.PLEDGE_TOKEN;
 
 export let web3;
-export const startWeb3Service = () => {
-	const provider = new Web3.providers.HttpProvider(NODE_PROVIDER);
-	const localKeyProvider = new HDWalletProvider({
-		mnemonic: process.env.GANACHE_MNEMONIC,
-		providerOrUrl: provider,
-	});
-
-	web3 = new Web3(localKeyProvider);
+export const startWeb3Service = (w3provider: provider = null) : Web3 => {
+	if (w3provider) {
+		web3 = new Web3(w3provider);
+	} else {
+		web3 = new Web3(NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
+		? new Web3.providers.HttpProvider(NODE_PROVIDER, {
+			keepAlive: false,
+		})
+		: new Web3.providers.WebsocketProvider(NODE_PROVIDER));
+	}
 	return web3;
 }
-/**old implementation */
-// export const web3 = new Web3(NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
-// 	? new Web3.providers.HttpProvider(NODE_PROVIDER, {
-// 		keepAlive: false,
-// 	})
-// 	: new Web3.providers.WebsocketProvider(NODE_PROVIDER));
 
 export const getBlockCurrentTime = async (): Promise<string | number> => {
 	const blockNum = await web3.eth.getBlockNumber();

@@ -10,11 +10,10 @@ module.exports = (deployer, network, accounts) => {
     console.log(`Migrations address ${migrations.address}`)
     console.log('🚀 ~ network, accounts', network, accounts)
     // Deploy pledge token
-    const pledget = await deployer.deploy(PledgeToken, 9000000000000, owner)
-    console.log('🚀 ~ New Pledge Token Address', pledget.address)
+    const pledgeToken = await deployer.deploy(PledgeToken, 9000000000000, owner)
 
     // Transfer some tokens to pledger
-    await pledget.transfer(pledger, "100000000");
+    await pledgeToken.transfer(pledger, "100000000");
 
     // Deploy logic/implementation contracts
     const commonGood = await deployer.deploy(CommonGood)
@@ -22,6 +21,8 @@ module.exports = (deployer, network, accounts) => {
 
     // Deploy factory
     const commonGoodFactory = await deployer.deploy(CommonGoodFactory, commonGood.address)
+    console.log('🚀 ~ Copy the following to client/env and api/env')
     console.log('🚀 ~ Common Good Factory Contract Address', commonGoodFactory.address)
+    console.log('🚀 ~ New Pledge Token Address', pledgeToken.address)
   })
 }

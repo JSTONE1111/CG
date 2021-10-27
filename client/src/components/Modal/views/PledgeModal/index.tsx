@@ -46,6 +46,9 @@ const PledgeModal = () => {
                 const response = await pledge(amount, id);
                 if (!response.success) {
                     toast.error(response?.error?.message, { position: 'top-center' })
+                } else {
+                    toast.success(`Pledge successful`)
+                    handleClose();
                 }
             } catch (error) {
                 console.error(error);
