@@ -66,7 +66,7 @@ export const Web3ContextProvider = ({
 				console.log(errorMessage)
 				return { success: false, error: { message: errorMessage } };
 			}
-			const amountInHex = await ethers.BigNumber.from(accountBalanceInInt);
+			const amountInHex = await ethers.BigNumber.from(amount);
 			const signer = await ethersProvider.getSigner()
 			const pledgeSigner = pledgeToken.connect(signer);
 			await pledgeSigner.approve(selectedCommonGood, amountInHex, { from: account });
