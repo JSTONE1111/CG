@@ -1,17 +1,19 @@
+import { APIContext } from "api";
+import { QuestionIcon } from "components/AppBar/images";
+import { ModalContext } from "components/Modal";
 import React, { useContext, useState } from "react";
 import { useParams } from "react-router";
-import { APIContext } from "api";
-import { pledge } from "api/commonGood";
-import { ModalContext } from "components/Modal";
-import { QuestionIcon } from "components/AppBar/images";
-import { DonateIcon, CloseIcon } from "./images";
+import { toast } from "react-toastify";
+import { Web3Context } from "../../../../web3";
+import { CloseIcon, DonateIcon } from "./images";
 import * as SC from "./style";
 
-const MAX_COMMENT_LENGTH = 50;
+// const MAX_COMMENT_LENGTH = 50;
 
 const PledgeModal = () => {
     const { open, handleClose } = useContext(ModalContext);
     const { useCommonGood } = useContext(APIContext);
+    const { pledge } = useContext(Web3Context);
     const { id } = useParams<{ id: string }>();
     const { metadata } = useCommonGood(id);
 
@@ -41,9 +43,10 @@ const PledgeModal = () => {
         // TODO - success/error indications (missing design)
         if (validate()) {
             try {
-                const pledger = "CHANGEME";
-                await pledge(pledger, amount, comment);
-                handleClose();
+                const response = await pledge(amount, id);
+                if (!response.success) {
+                    toast.error(response?.error?.message, { position: 'top-center' })
+                }
             } catch (error) {
                 console.error(error);
             }
@@ -72,14 +75,14 @@ const PledgeModal = () => {
                                     variant="outlined"
                                     required
                                     inputProps={{ inputMode: 'numeric', pattern: '[0-9]*' }}
-                                    error={errors.amount !== ""}
+                                    error={Boolean(errors.amount)}
                                     helperText={errors.amount}
                                     onChange={handleAmountChange} />
                                 <SC.PledgeComment
                                     label="Comment"
                                     variant="outlined"
                                     multiline rows={4}
-                                    error={errors.comment !== ""}
+                                    error={Boolean(errors.comment)}
                                     helperText={errors.comment}
                                     onChange={handleCommentChange} />
                             </SC.PledgeAmountFrame>

@@ -18,6 +18,9 @@
     "eslint": "npx eslint src/**/*.ts src/**/**/*.ts",
     "prettier": "prettier --write ./src/**/**/*.ts ./src/**/*.ts"
   },
+  "engines": {
+    "node": "16.x"
+  },
   "dependencies": {
     "@truffle/hdwallet-provider": "^1.5.1",
     "axios": "^0.21.0",
