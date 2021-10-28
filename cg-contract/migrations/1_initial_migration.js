@@ -21,8 +21,11 @@ module.exports = (deployer, network, accounts) => {
 
     // Deploy factory
     const commonGoodFactory = await deployer.deploy(CommonGoodFactory, commonGood.address)
-    console.log('🚀 ~ Copy the following to client/env and api/env')
-    console.log('🚀 ~ Common Good Factory Contract Address', commonGoodFactory.address)
-    console.log('🚀 ~ New Pledge Token Address', pledgeToken.address)
+    console.log('🚀 ~ Copy the following to BACKEND env')
+    console.log(`COMMON_GOOD_FACTORY_ADDRESS="${commonGoodFactory.address}"`);
+    console.log(`COMMON_GOOD_PLEDGE_TOKEN_ADDRESS="${pledgeToken.address}"`);
+    console.log('🚀 ~ Copy the following to CLIENT env')
+    console.log(`REACT_APP_COMMON_GOOD_FACTORY_ADDRESS="${commonGoodFactory.address}"`);
+    console.log(`REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS="${pledgeToken.address}"`);
   })
 }

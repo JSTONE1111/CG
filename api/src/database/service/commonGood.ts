@@ -3,16 +3,15 @@ import { CommonGood } from "../schema";
 export const create = async (address, cg) => { 
     const commonGood = new CommonGood({
         address: address,
-        image: "Image uri",
+        image: "",
         description: cg.metadata.description,
         title: cg.metadata.title,
         objectives: cg.metadata.objectives,
-        judgesData: "Judges data??", /** revisit */
         //mutable
-        subscribers: ["subscriber emails"], //email
+        subscribers: [], //email
         comments: [],
-        executersInfo: [{ address: "excutor address", info: "executor info" }], //need timestamps
-        judgesInfo: [{ address: cg.judge, info: "Judge info" }] //need timestamps
+        executersInfo: [{ address: "", info: "" }], //need timestamps
+        judgesInfo: [{ address: cg.judge, info: "" }] //need timestamps
     });
 
     await commonGood.save();

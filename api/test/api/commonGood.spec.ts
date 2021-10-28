@@ -8,28 +8,29 @@ import mongoose from 'mongoose';
 
 import dotenv from "dotenv";
 dotenv.config();
+const { MONGO_URL, MONGO_DATABASE } = process.env;
+
 
 const app = express();
 app.use(express.json());
 app.use(commonGood);
-    
 
- 
+
 describe("Common Good", () => {
     let db;
-   
+
     beforeAll(async () => {
-        await mongoose.connect(process.env.MONGO_URL + process.env.MONGO_DATABASE,{useNewUrlParser: true, useUnifiedTopology: true });
+        await mongoose.connect(MONGO_URL + MONGO_DATABASE, { useNewUrlParser: true, useUnifiedTopology: true });
         db = mongoose.connection;
-        console.log(`Connected to ${process.env.MONGO_DATABASE} database`)
-     });
-    
-     afterAll(async () => {
+        console.log(`Connected to ${MONGO_DATABASE} database`)
+    });
+
+    afterAll(async () => {
         await db.dropDatabase();
         await db.close();
         console.log("Disconnected from db")
-     });
-    
+    });
+
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -138,7 +139,7 @@ describe("Common Good", () => {
     });
 
     describe("Get", () => {
-        const mockContract : CGGetResponse = {
+        const mockContract: CGGetResponse = {
             status: "",
             judge: "contract.judge",
             processDueTime: moment().add(5, "days").unix(),

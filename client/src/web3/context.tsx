@@ -8,7 +8,7 @@ import PledgeTokenAbi from "../artifacts/PledgeToken.abi.json";
 import { MetaMask } from "./connectors";
 import { useEagerConnect, useInactiveListener } from "./hooks";
 
-const PLEDGE_TOKEN_ADDRESS = process.env.REACT_APP_PLEDGE_TOKEN_ADDRESS;
+const PLEDGE_TOKEN_ADDRESS = process.env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
 
 interface Wallet { };
 
@@ -53,7 +53,7 @@ export const Web3ContextProvider = ({
 
 	const pledge = async (amount: number, to: string, from = account): Promise<PledgeResponse> => {
 		try {
-			if (!provider || !from || !to || !amount || !PLEDGE_TOKEN_ADDRESS) return { success: false };
+			if (!provider || !from || !to || !amount || !PLEDGE_TOKEN_ADDRESS) return { success: false, error: { message: "Invalid input" } };
 			const selectedCommonGood = to;
 			const ethersProvider = new ethers.providers.Web3Provider(provider)
 			const commonGood = new ethers.Contract(selectedCommonGood, CommonGoodAbi, ethersProvider)
@@ -76,7 +76,7 @@ export const Web3ContextProvider = ({
 			return { success: true, data: pledgeResponse };
 		} catch (err) {
 			console.log("error", err);
-			return { success: false };
+			return { success: false, error: { message: `${err}` } };
 		}
 	}
 

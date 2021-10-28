@@ -15,10 +15,10 @@ const runApp = () => {
 			console.log(
 				"NODE_ENV:",
 				process.env.NODE_ENV,
-				"\nCOMMON_GOOD_FACTOR_ADDRESS:",
-				process.env.FACTORY_COMMON_GOOD,
-				"\nPROVIDER_URL:",
-				process.env.PROVIDER,
+				"\nCOMMON_GOOD_FACTORY_ADDRESS:",
+				process.env.COMMON_GOOD_FACTORY_ADDRESS,
+				"\nWEB3_NODE_PROVIDER:",
+				process.env.WEB3_NODE_PROVIDER,
 			);
 			console.log(`App listening at http://localhost:${PORT}`);
 		});
