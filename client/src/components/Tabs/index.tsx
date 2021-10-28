@@ -7,6 +7,7 @@ import Typography from "@mui/material/Typography";
 import * as React from "react";
 import SwipeableViews from "react-swipeable-views";
 import styled from "styled-components";
+import { JudgementBoardPanel } from "./JudgementBoard";
 
 export const ProjeDetailsPanelWrapper = styled.div`
 	display: grid;
@@ -34,7 +35,6 @@ const ProjectDetailsPanel = () => {
 		</ProjeDetailsPanelWrapper>
 	)
 }
-
 interface TabPanelProps {
 	children?: React.ReactNode;
 	dir?: string;
@@ -92,9 +92,9 @@ const TabsComponent = () => {
 					variant="standard"
 					aria-label="full width tabs example"
 					centered={true}>
-					<Tab label="Item One" {...a11yProps(0)} />
-					<Tab label="Item Two" {...a11yProps(1)} />
-					<Tab label="Item Three" {...a11yProps(2)} />
+					<Tab label="Project Details" {...a11yProps(0)} />
+					<Tab label="Judgement Board" {...a11yProps(1)} />
+					<Tab label="Updates" {...a11yProps(2)} />
 				</Tabs>
 			</AppBar>
 			<SwipeableViews
@@ -105,7 +105,7 @@ const TabsComponent = () => {
 					<ProjectDetailsPanel />
 				</TabPanel>
 				<TabPanel value={value} index={1} dir={theme.direction}>
-					Item Two
+					<JudgementBoardPanel />
 				</TabPanel>
 				<TabPanel value={value} index={2} dir={theme.direction}>
 					Item Three
