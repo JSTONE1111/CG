@@ -1,10 +1,16 @@
 export interface CGGetRequest {
     adress: string,                  // CG Contract address
 };
+
+export interface UserInfo {
+    address: string,
+    info: string
+}
 export interface CGMetadata {
     title: string,
     description: string,
     objectives: string
+    judgeInfo?: UserInfo[]
 };
 export interface CGContractData {
     status: string,
@@ -13,7 +19,7 @@ export interface CGContractData {
     minPledge: number,
     minPledgeDueTime: number,       // Unix time
     totalPledge: number,
-    initialiser: string    
+    initialiser: string
 };
 
 export declare type CGGetResponse = CGContractData & { metadata: CGMetadata };

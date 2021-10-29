@@ -1,32 +1,31 @@
+import { CGMetadata } from "src/types";
 import { CommonGood } from "../schema";
 
-export const create = async (address, cg) => { 
+export const create = async (address: string, cg: CGMetadata) : Promise<CGMetadata> => { 
     const commonGood = new CommonGood({
         address: address,
         image: "",
-        description: cg.metadata.description,
-        title: cg.metadata.title,
-        objectives: cg.metadata.objectives,
+        description: cg.description,
+        title: cg.title,
+        objectives: cg.objectives,
         //mutable
         subscribers: [], //email
         comments: [],
         executersInfo: [{ address: "", info: "" }], //need timestamps
-        judgesInfo: [{ address: cg.judge, info: "" }] //need timestamps
+        judgesInfo: cg.judgeInfo
     });
 
-    await commonGood.save();
+    return commonGood.save();
 };
-export const update = async (address, cg) => { 
-    const updated = await CommonGood.findOneAndUpdate({ address: address }, cg, {
+
+export const update = async (address: string, cg: CGMetadata): Promise<CGMetadata> => { 
+    return CommonGood.findOneAndUpdate({ address: address }, cg, {
         new: true,
         upsert: true,
         useFindAndModify: false
       }).exec();
-    return updated;
  };
 
-export const get = async (address: string) => { 
-    const res = await CommonGood.findOne({address: address}).exec();
-
-    return res;
-};
+export const get = async (address: string) : Promise<CGMetadata> => { 
+    return CommonGood.findOne({address: address}).exec();
+ };

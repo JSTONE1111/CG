@@ -1,15 +1,19 @@
 import mongoose from 'mongoose';
+import { CGMetadata } from 'src/types';
 
 const Schema = mongoose.Schema;
 
-const CommonGoodSchema = new mongoose.Schema({
-	//Immutable
+const CommonGoodSchema = new mongoose.Schema<CGMetadata>({
+	// Index
 	address: { type: String, unique: true, sparse: true },
-	image: String,
+	// Metadata
 	title: String,
 	description: String,
 	objectives: String,
-	judgesData: String, /** revisit */
+
+	 /* revisit */
+	image: String,
+	judgesData: String,
 	//mutable
 	subscribers: [String], //email
 	comments: [{ type: Schema.Types.ObjectId, ref: 'Comment' }],
@@ -17,4 +21,4 @@ const CommonGoodSchema = new mongoose.Schema({
 	judgesInfo: [{ address: String, info: String }] //need timestamps
 }, { timestamps: true });
 
-export default mongoose.model('CommonGood', CommonGoodSchema);
+export default mongoose.model<CGMetadata>('CommonGood', CommonGoodSchema);

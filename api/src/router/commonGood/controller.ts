@@ -3,30 +3,31 @@ import moment from "moment";
 import { CommonGoodContract } from "../../service/contracts";
 import { CreateCommonGoodInput } from "../../service/contracts/types";
 import * as cgDataService from "../../database/service/commonGood";
-import { CGCreateRequest, CGCreateResponse, CGMetadata } from "src/types";
+import { CGCreateRequest, CGCreateResponse, CGGetResponse } from "src/types";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
 export const get = async (req: Request, res: Response): Promise<Response> => {
     const address = getContractAdress(req)
-    const contract = await CommonGoodContract.getCommonGood(address);
+    const contractData = await CommonGoodContract.getCommonGood(address);
     const metadata = await cgDataService.get(address);
     
-    // TODO: have get return data in the proper type
-    res.send({ ...contract, metadata: formatMetadata(metadata)});
+    const response: CGGetResponse = {
+        ...contractData,
+        metadata: metadata
+    }
+    res.send(response);
 };
 
 
 export const create = async (req: Request, res: Response): Promise<Response> => {
-    const data: CGCreateRequest = <CGCreateRequest>req.body;
-    const response = await CommonGoodContract.createCommonGood(formatCreateCommonGoodInput(data));
-    const rebody = formatCreateResponse(response);
+    const cgReq: CGCreateRequest = <CGCreateRequest>req.body;
+    const response = await CommonGoodContract.createCommonGood(formatCreateCommonGoodInput(cgReq));
+    const createResponse = formatCreateResponse(response);
+    const address = createResponse.newCommonGood;
 
-    // Update database
-    await cgDataService.create(rebody.newCommonGood, data);
-
-
-    res.send(rebody);
+    await cgDataService.create(address, cgReq.metadata);
+    res.send(createResponse);
 };
 
 export const judgeSuccess = async (req: Request, res: Response): Promise<Response> => {
@@ -60,14 +61,6 @@ const formatCreateResponse = (data): CGCreateResponse => {
         newCommonGood: data?.events?.CommonGoodCreated?.returnValues?.newCommonGood,
         conditionDataId: data?.events?.CommonGoodCreated?.returnValues?.conditionDataId,
         pledgeTokenAddress: data?.events?.CommonGoodCreated?.returnValues?.pledgeTokenAddress
-    };
-}
-
-const formatMetadata = (data): CGMetadata => {
-    return {
-        title: data?.title,
-        description: data?.description,
-        objectives: data?.objectives,
     };
 }
 
