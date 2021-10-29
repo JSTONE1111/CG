@@ -2,22 +2,32 @@ import { Request, Response } from "express";
 import moment from "moment";
 import { CommonGoodContract } from "../../service/contracts";
 import { CreateCommonGoodInput } from "../../service/contracts/types";
-import { CGCreateRequest, CGCreateResponse } from "../../types";
+import * as cgDataService from "../../database/service/commonGood";
+import { CGCreateRequest, CGCreateResponse, CGGetResponse } from "src/types";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
 export const get = async (req: Request, res: Response): Promise<Response> => {
     const address = getContractAdress(req)
-    const contract = await CommonGoodContract.getCommonGood(address);
-
-    res.send(contract);
+    const contractData = await CommonGoodContract.getCommonGood(address);
+    const metadata = await cgDataService.get(address);
+    
+    const response: CGGetResponse = {
+        ...contractData,
+        metadata: metadata
+    }
+    res.send(response);
 };
 
-export const create = async (req: Request, res: Response): Promise<Response> => {
-    const data: CGCreateRequest = <CGCreateRequest>req.body;
-    const response = await CommonGoodContract.createCommonGood(formatCreateCommonGoodInput(data));
 
-    res.send(formatCreateResponse(response));
+export const create = async (req: Request, res: Response): Promise<Response> => {
+    const cgReq: CGCreateRequest = <CGCreateRequest>req.body;
+    const response = await CommonGoodContract.createCommonGood(formatCreateCommonGoodInput(cgReq));
+    const createResponse = formatCreateResponse(response);
+    const address = createResponse.newCommonGood;
+
+    await cgDataService.create(address, cgReq.metadata);
+    res.send(createResponse);
 };
 
 export const judgeSuccess = async (req: Request, res: Response): Promise<Response> => {

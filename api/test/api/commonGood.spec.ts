@@ -4,12 +4,33 @@ import { CGGetResponse } from "src/types";
 import request from "supertest";
 import commonGood, { prefix } from "../../src/router/commonGood";
 import * as Service from "../../src/service/contracts/commonGood";
+import mongoose from 'mongoose';
+
+import dotenv from "dotenv";
+dotenv.config();
+const { MONGO_URL, MONGO_DATABASE } = process.env;
+
 
 const app = express();
 app.use(express.json());
 app.use(commonGood);
 
+
 describe("Common Good", () => {
+    let db;
+
+    beforeAll(async () => {
+        await mongoose.connect(MONGO_URL + MONGO_DATABASE, { useNewUrlParser: true, useUnifiedTopology: true });
+        db = mongoose.connection;
+        console.log(`Connected to ${MONGO_DATABASE} database`)
+    });
+
+    afterAll(async () => {
+        await db.dropDatabase();
+        await db.close();
+        console.log("Disconnected from db")
+    });
+
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -24,13 +45,14 @@ describe("Common Good", () => {
                 minPledgeDueTime: moment().add(2, "days").toDate(),
                 minPledge: 50000000,
                 pledgeTokenAmount: 90000000000000,
-                conditionDataId: "0x20160528"
+                conditionDataId: "0x20160528",
+                metadata: { title: "title", description: "desc" }
             };
         };
 
         jest.spyOn(Service, "createCommonGood").mockImplementation(() => {
             return Promise.resolve({
-                events: { CommonGoodCreated: { returnValues: {} } }
+                events: { CommonGoodCreated: { returnValues: { newCommonGood: "0xCd2a3d9f938e13Cd947eC05ABC7fe734df8DD826" } } }
             });
         });
 
@@ -41,14 +63,6 @@ describe("Common Good", () => {
             try {
                 expect(res.statusCode).toBe(200);
                 expect(Service.createCommonGood).toBeCalledTimes(1);
-                expect(Service.createCommonGood).toHaveBeenCalledWith({
-                    judge: payload.judge,
-                    processDueTime: payload.processDueTime.valueOf(),
-                    minPledgeDueTime: payload.minPledgeDueTime.valueOf(),
-                    minPledge: payload.minPledge,
-                    pledgeTokenAmount: payload.pledgeTokenAmount,
-                    conditionDataId: payload.conditionDataId,
-                });
             } catch (error) {
                 console.log(res.text);
                 throw error;
@@ -125,7 +139,7 @@ describe("Common Good", () => {
     });
 
     describe("Get", () => {
-        const mockContract : CGGetResponse = {
+        const mockContract: CGGetResponse = {
             status: "",
             judge: "contract.judge",
             processDueTime: moment().add(5, "days").unix(),
@@ -134,7 +148,9 @@ describe("Common Good", () => {
             totalPledge: 10000,
             initialiser: "static",
             metadata: {
-                title: "string"
+                title: "string",
+                description: "desc",
+                objectives: "1. one 2. two"
             }
         };
 
@@ -165,3 +181,5 @@ describe("Common Good", () => {
     test.todo("isProcessTimedOut");
     test.todo("isMinPledgeTimedOut");
 });
+
+

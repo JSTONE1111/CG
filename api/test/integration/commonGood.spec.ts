@@ -10,7 +10,7 @@ const app = express();
 app.use(express.json());
 app.use(commonGood);
 
-let accounts = [
+const accounts = [
     '0x94C7C67279c2D917F7eCF19d0477E4124baE7414',
     '0xAfD55cFEC1310cE4a7BaFFfeF066Ae61705EF16d',
     '0x8E9E584aFB26B703c55cAfE061074A1943C95743',
@@ -61,7 +61,8 @@ describe("Common Good", () => {
             minPledgeDueTime: moment().add(1, 'days').toDate(),
             minPledge: 50000000,
             pledgeTokenAmount: 90000000000000,
-            conditionDataId: "0x20160528"
+            conditionDataId: "0x20160528",
+            metadata: { title: 'title', description: 'description', objectives: "1. one 2. two" }
         };
 
         try {
@@ -77,10 +78,10 @@ describe("Common Good", () => {
             contractAddress = res.body.newCommonGood;
             console.log(`New CommonGood contract address ${contractAddress}`)
 
-            var { totalPledge } = await cgState(contractAddress)
+            let { totalPledge } = await cgState(contractAddress)
             console.log(`CG \n\t address ${contractAddress}\n\t totalPledge ${totalPledge}`);
 
-            var { pledgeTokenContract, totalSupply, ownerBalance, pledgerBalance } = await tokenState()
+            let { pledgeTokenContract, totalSupply, ownerBalance, pledgerBalance } = await tokenState()
             console.log(`Pledge token\n\t address ${pledgeTokenContract}\n\t totalSupply ${totalSupply}\n\t ownerBalance ${ownerBalance}\n\t pledgerBalance ${pledgerBalance}`);
 
             res = await request(app)
@@ -92,11 +93,11 @@ describe("Common Good", () => {
 
             expect(res.statusCode).toBe(200);
 
-            var { totalPledge } = await cgState(contractAddress)
+            ({ totalPledge } = await cgState(contractAddress));
             console.log(`CG \n\t address ${contractAddress}\n\t totalPledge ${totalPledge}`);
 
 
-            var { pledgeTokenContract, totalSupply, ownerBalance, pledgerBalance } = await tokenState()
+            ({ pledgeTokenContract, totalSupply, ownerBalance, pledgerBalance } = await tokenState());
             console.log(`Pledge token\n\t address ${pledgeTokenContract}\n\t totalSupply ${totalSupply}\n\t ownerBalance ${ownerBalance}\n\t pledgerBalance ${pledgerBalance}`);
         } catch (error) {
             console.error(error)
