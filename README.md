@@ -1,8 +1,8 @@
 # CG
 This is the repository for the Common Good project
 
-
 ## Instructions for setting up a local development environment (WIP)
+
 ### Prerequisites
 
 Ganache: `npm install -g ganache-cli`
@@ -62,4 +62,18 @@ Mongodb: If you have docker installed, you can just run  `docker run -d -p 27017
       *	Note: The pledger is the third (or number 2, zero-based) account created by ganache-cli. The local deployment script from step 2 already transferred tokens to this account. 
 
 8. Pledge away!
+
+
+
+## Instructions for working with Ropsten testnet
+
+Instructions are basically the same except factory and pledge token addresses change. See `api/.env.ropsten` for the correct addresses.
+
+Also, the backend .env file should include the following environment variables (**do not commit private keys**):
+
+```
+### DON'T COMMIT PRIVATE KEYS!
+OWNER_PRIVATE_KEY=<REPLACE WITH AN ACTUAL ROPSTEN ACCOUNT>
+DEV_JUDGE_ADDRESS=<REPLACE WITH AN ACTUAL ROPSTEN ACCOUNT>
+```
 
