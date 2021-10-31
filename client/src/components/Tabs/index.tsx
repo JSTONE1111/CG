@@ -4,7 +4,10 @@ import { useTheme } from "@mui/material/styles";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
+import { APIContext } from "api";
 import * as React from "react";
+import { useContext } from "react";
+import { useParams } from "react-router-dom";
 import SwipeableViews from "react-swipeable-views";
 import styled from "styled-components";
 import { JudgementBoardPanel } from "./JudgementBoard";
@@ -18,20 +21,25 @@ export const ProjeDetailsPanelWrapper = styled.div`
 `
 
 const ProjectDetailsPanel = () => {
+	const { id } = useParams<{ id: string }>();
+	const { useCommonGood } = useContext(APIContext);
+	const { initialiser, metadata } = useCommonGood(id);
+	const desc = metadata?.description;
+	const objectives = metadata?.objectives;
+	const address = metadata?.address;
+
 	return (
 		<ProjeDetailsPanelWrapper>
 			<div>General Description</div>
-			<div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.</div>
+			<div>{desc}</div>
 			<div>Initiator</div>
-			<div>0x0000000000000000000</div>
+			<div>{initialiser}</div>
 			<div>Project Contract</div>
-			<div>0x0000000000000000000</div>
+			<div>{address}</div>
 			<div>Project Channel</div>
 			<div>discord.gg/aglkj120234</div>
 			<div>Objectives</div>
-			<div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
-				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
-			</div>
+			<div>{objectives}</div>
 		</ProjeDetailsPanelWrapper>
 	)
 }

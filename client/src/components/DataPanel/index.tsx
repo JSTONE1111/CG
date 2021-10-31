@@ -1,13 +1,24 @@
+import { APIContext } from "api";
 import { DataBox } from "components";
+import moment from "moment";
+import { useContext } from "react";
+import { useParams } from "react-router-dom";
 import * as SC from "./style";
 
 const DataPanel = () => {
+	const { id } = useParams<{ id: string }>();
+	const { useCommonGood } = useContext(APIContext);
+	const { metadata, minPledge, totalPledge, minPledgeDueTime, processDueTime } = useCommonGood(id);
+	console.log("🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ ...abb", totalPledge)
+  console.log("🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ minPledge", minPledge)
+	const createdAt = metadata?.createdAt
+
 	const items = [
-		{key: 'Initiated at', value: '12/6/2021'},
-		{key: 'Raising target deadline', value: '121212', toEpochValue: 1646149714},
-		{key: 'Project deadline', value: '121212'},
-		{key: 'Minimal raising target', value: '121212', unit:'USDC'},
-		{key: 'Amount pledged', value: '121212', unit:'USDC'}
+		{ key: 'Initiated at', value: moment(createdAt).toLocaleString() },
+		{ key: 'Raising target deadline', value: moment.unix(minPledgeDueTime).toLocaleString() },
+		{ key: 'Project deadline', value: moment.unix(processDueTime).toLocaleString() },
+		{ key: 'Minimal raising target', value: minPledge, unit: 'USDC' },
+		{ key: 'Amount pledged', value: totalPledge, unit: 'USDC' }
 	];
 
 	return (
@@ -17,7 +28,8 @@ const DataPanel = () => {
 						value={item.value}
 						label={item.key}
 						key={item.key}
-						toEpochValue={item.toEpochValue}
+						//@ts-ignore
+						toEpochValue={item?.toEpochValue}
 						unit={item.unit}
 					/>
 				)
