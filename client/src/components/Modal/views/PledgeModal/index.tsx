@@ -77,7 +77,7 @@ const PledgeModal = () => {
                                     label="Amount"
                                     variant="outlined"
                                     required
-                                    inputProps={{ inputMode: 'numeric', pattern: '[0-9]*' }}
+                                    inputProps={{ inputMode: 'numeric', pattern: '^(([0-9]*)|(([0-9]*)\.([0-9]*)))$' }}
                                     error={Boolean(errors.amount)}
                                     helperText={errors.amount}
                                     onChange={handleAmountChange} />

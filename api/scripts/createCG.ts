@@ -43,8 +43,8 @@ const main = async () => {
     const contractData: CreateCommonGoodInput = {
         owner: owner,
         judge: judge,
-        processDueTime: moment().add(5, "days").toDate().valueOf(),  // TODO 
-        minPledgeDueTime: moment().add(2, "days").toDate().valueOf(),
+        processDueTime: moment().add(5, "days").unix(),  // TODO 
+        minPledgeDueTime: moment().add(2, "days").unix(),
         minPledge: 50000000,
         conditionDataId: "0x0000000000000000000000000000000000000000000000000000000000000123",
     }
