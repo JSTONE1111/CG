@@ -1,4 +1,5 @@
 import { APIContext } from "api";
+import moment from "moment";
 import { useContext } from "react";
 import { useParams } from "react-router";
 import { Web3Context } from "../../web3";
@@ -6,6 +7,10 @@ import { ModalContext } from "../Modal";
 import { PledgeModal } from "../Modal/views";
 import { AlertIcon, Logo, ShareIcon } from "./images";
 import * as SC from "./style";
+
+enum Status {
+	PROCESS_ACTIVE, PROCESS_SUCCESS, PROCESS_FAILURE
+};
 
 const Header = () => {
 	const { connectToMetaMask, context } = useContext(Web3Context);
@@ -32,10 +37,37 @@ const Header = () => {
 const SubHeader = () => {
 	const { id } = useParams<{ id: string }>();
 	const { useCommonGood } = useContext(APIContext);
-	const { metadata, minPledge, totalPledge } = useCommonGood(id);
+	const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = useCommonGood(id);
 	const { handleOpen } = useContext(ModalContext);
 
 	const percentPledge = Number(totalPledge) / Number(minPledge);
+
+	const checkActive = (): boolean => {
+		if (!status) return true;
+
+		const currentStatus: Status = Number(status);
+
+		if (currentStatus !== Status.PROCESS_ACTIVE) {
+			console.warn("Process not active!")
+			return false;
+		}
+
+		const currentTime = moment();
+		console.log(`current time: ${currentTime.toLocaleString()}, processDueTime time: ${moment.unix(processDueTime).toLocaleString()}, minPledgeDueTime time: ${moment.unix(minPledgeDueTime).toLocaleString()}, `)
+		if (currentTime.isAfter(moment.unix(processDueTime)))
+		{
+			console.warn("Process due time passed")
+			return false;
+		}
+
+		if (currentTime.isAfter(moment.unix(minPledgeDueTime)) && (percentPledge < 1))
+		{
+			console.warn("Min pledge not met")
+			return false;
+		}
+
+		return true;
+	}
 
 	return (
 		<SC.SubHeaderToolbar>
@@ -52,7 +84,10 @@ const SubHeader = () => {
 					<SC.IconButton disableRipple startIcon={<ShareIcon />}>Share</SC.IconButton>
 					<SC.IconButton disableRipple startIcon={<AlertIcon />}>Subscribe</SC.IconButton>
 				</SC.IconButtonsWrapper>
-				<SC.PledgeButton variant="contained" onClick={handleOpen}>Pledge To This Project</SC.PledgeButton>
+				{checkActive() ?
+					<SC.PledgeButton variant="contained" onClick={handleOpen}>Pledge To This Project</SC.PledgeButton> :
+					<SC.PledgeButton variant="contained" >Refund</SC.PledgeButton>
+				}
 				<SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
 			</SC.SubHeaderRightSideWrapper>
 			<PledgeModal />

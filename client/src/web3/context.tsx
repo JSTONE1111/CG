@@ -59,6 +59,7 @@ export const Web3ContextProvider = ({
 			const commonGood = new ethers.Contract(selectedCommonGood, CommonGoodAbi, ethersProvider)
 			const pledgeToken = new ethers.Contract(PLEDGE_TOKEN_ADDRESS, PledgeTokenAbi, ethersProvider)
 			const accountBalance = await pledgeToken.balanceOf(account)
+			const decimals = await pledgeToken.decimals();
 			const accountBalanceInHex = accountBalance._hex;
 			const accountBalanceInInt = parseInt(accountBalanceInHex, 16);
 			if (amount > accountBalanceInInt) {
@@ -66,12 +67,12 @@ export const Web3ContextProvider = ({
 				console.log(errorMessage)
 				return { success: false, error: { message: errorMessage } };
 			}
-			const amountInHex = await ethers.BigNumber.from(amount);
+			const amountToTransfer = ethers.utils.parseUnits(String(amount), decimals);
 			const signer = await ethersProvider.getSigner()
 			const pledgeSigner = pledgeToken.connect(signer);
-			await pledgeSigner.approve(selectedCommonGood, amountInHex, { from: account });
+			await pledgeSigner.approve(selectedCommonGood, amountToTransfer, { from: account });
 			const signedCommonGood = commonGood.connect(signer);
-			const pledgeResponse = await signedCommonGood.pledge(amountInHex, { from: account });
+			const pledgeResponse = await signedCommonGood.pledge(amountToTransfer, { from: account });
 
 			return { success: true, data: pledgeResponse };
 		} catch (err) {
