@@ -1,6 +1,6 @@
-import styled from "styled-components";
-import IconButton, { IconButtonProps } from '@mui/material/IconButton';
 import Collapse from '@mui/material/Collapse';
+import IconButton from '@mui/material/IconButton';
+import styled from "styled-components";
 
 export const JudgementBoardPanelWrapper = styled.div`
 	padding-left: 15rem;

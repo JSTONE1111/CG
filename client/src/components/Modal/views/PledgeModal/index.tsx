@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-escape */
 import { APIContext } from "api";
 import { QuestionIcon } from "components/AppBar/images";
 import { ModalContext } from "components/Modal";
@@ -19,6 +20,7 @@ const PledgeModal = () => {
 
     const [amount, setAmount] = useState(0);
     const [comment, setComment] = useState('');
+    console.log("comment", comment)
     const [errors, setErrors] = useState({ amount: '', comment: '' });
 
     const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
