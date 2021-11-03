@@ -1,13 +1,14 @@
 {
   "name": "client",
   "version": "0.1.0",
-		"main": "./build/index.html",
+  "main": "./build/index.html",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.4.1",
     "@emotion/styled": "^11.3.0",
     "@ethersproject/providers": "^5.1.2",
     "@ethersproject/units": "^5.1.0",
+    "@mui/icons-material": "^5.0.5",
     "@mui/material": "^5.0.1",
     "@testing-library/jest-dom": "^5.11.4",
     "@testing-library/react": "^11.1.0",
@@ -44,7 +45,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-				"postinstall": "react-scripts build"
+    "postinstall": "react-scripts build"
   },
   "eslintConfig": {
     "extends": [

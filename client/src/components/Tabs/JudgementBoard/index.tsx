@@ -1,8 +1,9 @@
 import { Tooltip } from "@mui/material";
-import { APIContext } from "api";
 import { useContext, useState } from "react";
-
 import { useParams } from "react-router";
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+
+import { APIContext } from "api";
 import { ExpandIcon } from "./images";
 import * as SC from "./style";
 
@@ -15,9 +16,11 @@ export const JudgementBoardPanel = () => {
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
                 </SC.JBSectionContent>
             </SC.JBSection>
+            <NewCaseSection />
             <SC.JBSection>
                 <SC.JBSectionTitle>Closed Cases</SC.JBSectionTitle>
                 <SC.JBSectionContent>
+                    <ClosedCasesList />
                 </SC.JBSectionContent>
             </SC.JBSection>
             <SC.JBSection>
@@ -37,6 +40,27 @@ export const JudgementBoardPanel = () => {
         </SC.JudgementBoardPanelWrapper>
     )
 }
+
+const NewCaseSection = () => {
+    return (
+        <SC.NewCaseSection>
+            <SC.JBSectionTitle></SC.JBSectionTitle>
+            <SC.JBSectionContent>
+                <SC.NewCaseButton variant="text" startIcon={<AddCircleOutlineIcon />}>
+                    Add a new case
+                </SC.NewCaseButton>
+            </SC.JBSectionContent>
+        </SC.NewCaseSection>
+    )
+}
+
+const ClosedCasesList = () => {
+    return (
+        <SC.ClosedCasesList>
+        </SC.ClosedCasesList>
+    )
+}
+
 
 const JudgeInfo = () => {
     const { id } = useParams<{ id: string }>();
@@ -63,7 +87,7 @@ const JudgeInfo = () => {
             <SC.JudgeData>
                 <Tooltip title={judge} placement="top-start">
                     <SC.JudgeAddress>
-                            {formatAddress(judge)}
+                        {formatAddress(judge)}
                     </SC.JudgeAddress>
                 </Tooltip>
                 <SC.ExpandDetails in={expanded} unmountOnExit>

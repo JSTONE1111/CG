@@ -1,6 +1,8 @@
+import styled from "styled-components";
+import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import IconButton from '@mui/material/IconButton';
-import styled from "styled-components";
+
 
 export const JudgementBoardPanelWrapper = styled.div`
 	padding-left: 15rem;
@@ -37,10 +39,10 @@ export const JBSectionContent = styled.div`
   justify-content: center;
   text-align: left;
   align-items: center;
-  gap: 24px;
-  padding: 16px 24px 24px;
-  border-radius: 8px;
-  border: solid 1px #7786ff;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem 1.5rem;
+  border-radius: 0.5rem;
+  border: solid 1px #e5e5e5;
   background-color: #fff;
   overflow: hidden;
 
@@ -53,6 +55,41 @@ export const JBSectionContent = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: rgba(0, 26, 47, 0.77);
+
+  &:hover {
+    border: solid 1px #7786ff;
+  }
+`
+
+export const ClosedCasesList = styled.div`
+`
+
+export const NewCaseSection = styled(JBSection)`
+  margin-top: -2.125rem;
+  grid-template-columns: 1fr 6fr;
+
+  > ${JBSectionContent} {
+    padding-bottom: 1rem;
+  }
+`
+
+export const NewCaseButton = styled(Button)`
+&& {
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  flex-grow: 0;
+  opacity: 0.8;
+  font-family: 'Avenir', sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  color: var(--common-dark-blue);
+}
 `
 
 export const JBSeparator = styled.div`
