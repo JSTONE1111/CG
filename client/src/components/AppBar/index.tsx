@@ -5,6 +5,7 @@ import { useParams } from "react-router";
 import { Web3Context } from "../../web3";
 import { ModalContext } from "../Modal";
 import { PledgeModal } from "../Modal/views";
+import { ModalContextProvider } from "components/Modal";
 import { AlertIcon, Logo, ShareIcon } from "./images";
 import * as SC from "./style";
 
@@ -54,14 +55,12 @@ const SubHeader = () => {
 
 		const currentTime = moment();
 		console.log(`current time: ${currentTime.toLocaleString()}, processDueTime time: ${moment.unix(processDueTime).toLocaleString()}, minPledgeDueTime time: ${moment.unix(minPledgeDueTime).toLocaleString()}, `)
-		if (currentTime.isAfter(moment.unix(processDueTime)))
-		{
+		if (currentTime.isAfter(moment.unix(processDueTime))) {
 			console.warn("Process due time passed")
 			return false;
 		}
 
-		if (currentTime.isAfter(moment.unix(minPledgeDueTime)) && (percentPledge < 1))
-		{
+		if (currentTime.isAfter(moment.unix(minPledgeDueTime)) && (percentPledge < 1)) {
 			console.warn("Min pledge not met")
 			return false;
 		}
@@ -99,7 +98,9 @@ const AppBar = () => {
 	return (
 		<SC.AppBarWrapper>
 			<Header />
-			<SubHeader />
+			<ModalContextProvider>
+				<SubHeader />
+			</ModalContextProvider>
 		</SC.AppBarWrapper>
 	);
 };

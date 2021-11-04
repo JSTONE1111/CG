@@ -7,16 +7,13 @@ import "./index.css";
 import "./fonts.css";
 import reportWebVitals from "./reportWebVitals";
 import { getLibrary, Web3ContextProvider } from "./web3";
-import { ModalContextProvider } from "./components/Modal";
 
 ReactDOM.render(
     <React.StrictMode>
         <Web3ReactProvider getLibrary={getLibrary}>
             <Web3ContextProvider>
                 <APIContextProvider>
-                    <ModalContextProvider>
                         <App />
-                    </ModalContextProvider>
                 </APIContextProvider>
             </Web3ContextProvider>
         </Web3ReactProvider>

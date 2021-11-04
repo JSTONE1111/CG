@@ -2,8 +2,9 @@ import { Tooltip } from "@mui/material";
 import { useContext, useState } from "react";
 import { useParams } from "react-router";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-
 import { APIContext } from "api";
+import { ModalContext, ModalContextProvider } from "components/Modal";
+import { NewCaseModal } from "components/Modal/views/NewCaseModal";
 import { ExpandIcon } from "./images";
 import * as SC from "./style";
 
@@ -16,7 +17,11 @@ export const JudgementBoardPanel = () => {
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
                 </SC.JBSectionContent>
             </SC.JBSection>
-            <NewCaseSection />
+
+            <ModalContextProvider>
+                <NewCaseSection />
+			</ModalContextProvider>
+
             <SC.JBSection>
                 <SC.JBSectionTitle>Closed Cases</SC.JBSectionTitle>
                 <SC.JBSectionContent>
@@ -42,14 +47,17 @@ export const JudgementBoardPanel = () => {
 }
 
 const NewCaseSection = () => {
+    const { handleOpen } = useContext(ModalContext);
+
     return (
         <SC.NewCaseSection>
             <SC.JBSectionTitle></SC.JBSectionTitle>
             <SC.JBSectionContent>
-                <SC.NewCaseButton variant="text" startIcon={<AddCircleOutlineIcon />}>
+                <SC.NewCaseButton disableRipple onClick={handleOpen} variant="text" startIcon={<AddCircleOutlineIcon />}>
                     Add a new case
                 </SC.NewCaseButton>
             </SC.JBSectionContent>
+            <NewCaseModal />
         </SC.NewCaseSection>
     )
 }
