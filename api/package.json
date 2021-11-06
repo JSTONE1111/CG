@@ -13,14 +13,11 @@
     "test:integration": "jest --runInBand --passWithNoTests --forceExit --detectOpenHandles --testPathPattern='test/integration/*' --config=jest.config.js",
     "build:watch": "tsc --watch",
     "build": "tsc",
-    "start": "yarn build && node ./dist/src/index.js",
+    "start": "node ./dist/src/index.js",
     "start:watch": "ts-node-dev  --respawn --transpile-only src/index.ts",
     "eslint": "npx eslint src/**/*.ts src/**/**/*.ts",
     "createCG": "npx ts-node scripts/createCG.ts",
     "prettier": "prettier --write ./src/**/**/*.ts ./src/**/*.ts"
-  },
-  "engines": {
-    "node": "16.x"
   },
   "dependencies": {
     "@truffle/hdwallet-provider": "^1.5.1",
