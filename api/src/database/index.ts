@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 // mongoose.connect('mongodb://username:password@host:port/database?options...', {useNewUrlParser: true});
 // cb(callback) input will be executed after database started
 const startDatabase = (cb: () => void): void => {
-	const databaseURL = process.env.MONGO_URL + process.env.MONGO_DATABASE;
+	const databaseURL = process.env.MONGO_URL;
 	if (!databaseURL) {
 		console.log("Databse URL is not set. Aborting.");
 
