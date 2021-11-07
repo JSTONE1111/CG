@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { APIContext } from "api";
 import { ModalContext, ModalContextProvider } from "components/Modal";
-import { JudgementContext, JudgementProvider } from "./JudgementContext";
+import { JudgementContext } from "./JudgementContext";
 import { NewCaseModal } from "components/Modal/views/NewCaseModal";
 import { ExpandIcon } from "./images";
 import * as SC from "./style";
@@ -19,7 +19,12 @@ export const JudgementBoardPanel = () => {
             <SC.JBSection>
                 <SC.JBSectionTitle>Open Cases</SC.JBSectionTitle>
                 <SC.JBSectionContent>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
+                    {judgements ? judgements.map(j => (
+                        <div key={j.id}>
+                            <div>{j.judgeAddress}</div>
+                            <div>{j.caseType}</div>
+                        </div>
+                    )) : null}
                 </SC.JBSectionContent>
             </SC.JBSection>
 
@@ -62,9 +67,7 @@ const NewCaseSection = () => {
                     Add a new case
                 </SC.NewCaseButton>
             </SC.JBSectionContent>
-            <JudgementProvider>
-                <NewCaseModal />
-            </JudgementProvider>
+            <NewCaseModal />
         </SC.NewCaseSection>
     )
 }

@@ -11,6 +11,7 @@ import { useParams } from "react-router-dom";
 import SwipeableViews from "react-swipeable-views";
 import styled from "styled-components";
 import { JudgementBoardPanel } from "./JudgementBoard";
+import { JudgementProvider } from "./JudgementBoard/JudgementContext";
 
 export const ProjeDetailsPanelWrapper = styled.div`
 	display: grid;
@@ -113,7 +114,9 @@ const TabsComponent = () => {
 					<ProjectDetailsPanel />
 				</TabPanel>
 				<TabPanel value={value} index={1} dir={theme.direction}>
-					<JudgementBoardPanel />
+					<JudgementProvider>
+						<JudgementBoardPanel />
+					</JudgementProvider>
 				</TabPanel>
 				<TabPanel value={value} index={2} dir={theme.direction}>
 					Item Three

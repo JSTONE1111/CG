@@ -84,8 +84,7 @@ export const createJudgement = async (req: Request, res: Response): Promise<Resp
 
 export const getJudgements = async (req: Request, res: Response): Promise<Response> => {
     const address = getContractAdress(req)
-
     const judgements = await JudgementData.getJudgements(address);
-    
-    return judgements;
+
+    res.send(judgements);
 };
