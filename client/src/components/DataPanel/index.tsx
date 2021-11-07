@@ -17,8 +17,8 @@ const DataPanel = () => {
 		{ key: 'Initiated at', value: moment(createdAt).toLocaleString() },
 		{ key: 'Raising target deadline', value: moment.unix(minPledgeDueTime).toLocaleString() },
 		{ key: 'Project deadline', value: moment.unix(processDueTime).toLocaleString() },
-		{ key: 'Minimal raising target', value: minPledge, unit: 'USDC' },
-		{ key: 'Amount pledged', value: totalPledge, unit: 'USDC' }
+		{ key: 'Minimal raising target', value: minPledge.toString(), unit: 'USDC' },
+		{ key: 'Amount pledged', value: totalPledge.toString(), unit: 'USDC' }
 	];
 
 	return (

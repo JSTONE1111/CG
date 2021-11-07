@@ -26,7 +26,7 @@ const ProjectDetailsPanel = () => {
 	const { initialiser, metadata } = useCommonGood(id);
 	const desc = metadata?.description;
 	const objectives = metadata?.objectives;
-	const address = metadata?.address;
+	const address = id;
 
 	return (
 		<ProjeDetailsPanelWrapper>
@@ -63,7 +63,7 @@ const TabPanel = (props: TabPanelProps) => {
 			{...other}>
 			{value === index && (
 				<Box sx={{ p: 3 }}>
-					<Typography>{children}</Typography>
+					<Typography component={'div'}>{children}</Typography>
 				</Box>
 			)}
 		</div>

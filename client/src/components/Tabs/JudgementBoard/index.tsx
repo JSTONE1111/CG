@@ -94,7 +94,7 @@ const JudgeInfo = () => {
         return "";
     }
 
-    return (
+    return (judge) ? (
         <SC.JudgeInfoWrapper>
             <SC.ExpandButton expand={expanded} onClick={handleExpandClick} size="small" disableRipple={true} disableFocusRipple={true} >
                 <ExpandIcon />
@@ -117,5 +117,5 @@ const JudgeInfo = () => {
             </SC.VerifiedStatus>
         </SC.JudgeInfoWrapper>
 
-    )
+    ) : null;
 }

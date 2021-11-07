@@ -11,6 +11,7 @@ export interface CGMetadata {
     description: string,
     objectives: string
     judgeInfo?: UserInfo[]
+    createdAt?: number // date
 };
 export interface CGContractData {
     status: string,

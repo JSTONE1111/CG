@@ -1,17 +1,53 @@
 import React, { createContext, useEffect, useState } from "react";
 import { CommonGoodAPI } from ".";
 
-type CommonGood =any; 
+
+// TODO: Share with server side!
+
+export interface UserInfo {
+    address: string,
+    info: string
+}
+export interface CGMetadata {
+    title: string,
+    description: string,
+    objectives: string
+    judgeInfo?: UserInfo[],
+    createdAt?: number // date
+};
+export interface CGContractData {
+    status: string,
+    judge: string,
+    processDueTime: number,         // Unix time
+    minPledge: number,
+    minPledgeDueTime: number,       // Unix time
+    totalPledge: number,
+    initialiser: string
+};
+
+export declare type CGGetResponse = CGContractData & { metadata: CGMetadata };
+
+
+type CommonGood = CGGetResponse; 
 
 interface APIState {
 	useCommonGood: (address: string) => CommonGood;
 }
 
 const initialCommonGood: CommonGood = {
-	title: "",
-	initiator: "",
-	raised: 0,
-	totalPledge: 0,
+	
+	status: "",
+    judge: "",
+    processDueTime: 0,
+    minPledge: 0,
+    minPledgeDueTime: 0,
+    totalPledge: 0,
+    initialiser: "",
+	metadata: { 
+		title: "",
+		description: "",
+		objectives: ""
+	}
 };
 
 const initialAPIState: APIState = {
