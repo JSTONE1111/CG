@@ -21,8 +21,8 @@ export const JudgementBoardPanel = () => {
                 <SC.JBSectionContent>
                     {judgements ? judgements.map(j => (
                         <div key={j.id}>
-                            <div>{j.judgeAddress}</div>
-                            <div>{j.caseType}</div>
+                            <div>Judge: {j.judgeAddress}</div>
+                            <div>Type: {j.caseType}</div>
                         </div>
                     )) : null}
                 </SC.JBSectionContent>

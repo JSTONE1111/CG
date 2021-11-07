@@ -7,17 +7,20 @@ import { useParams } from "react-router";
 
 import { CGCaseType, CGJudgement, JudgementContext } from "components/Tabs/JudgementBoard/JudgementContext";
 import * as SC from "./style"
+import { APIContext } from "api";
 
 export const NewCaseModal = () => {
     const { open, handleClose } = useContext(ModalContext);
 
     const { id } = useParams<{ id: string }>();
     const { newJudgement } = useContext(JudgementContext);
+    const { useCommonGood } = useContext(APIContext);
+    const { judge } = useCommonGood(id);
 
     const newCase = async (caseType: CGCaseType) => {
         const newCase: CGJudgement = {
             caseType: caseType,
-            judgeAddress: "fill me",
+            judgeAddress: judge,
             contractAddress: id
         }
 
