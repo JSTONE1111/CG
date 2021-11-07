@@ -2,15 +2,15 @@ import { Request, Response } from "express";
 import moment from "moment";
 import { CommonGoodContract } from "../../service/contracts";
 import { CreateCommonGoodInput } from "../../service/contracts/types";
-import * as cgDataService from "../../database/service/commonGood";
-import { CGCreateRequest, CGCreateResponse, CGGetResponse } from "src/types";
+import { CommonGoodData, JudgementData } from "../../database/service";
+import { CGCreateRequest, CGCreateResponse, CGGetResponse, CGJudgement } from "src/types";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
 export const get = async (req: Request, res: Response): Promise<Response> => {
     const address = getContractAdress(req)
     const contractData = await CommonGoodContract.getCommonGood(address);
-    const metadata = await cgDataService.get(address);
+    const metadata = await CommonGoodData.get(address);
     
     const response: CGGetResponse = {
         ...contractData,
@@ -26,7 +26,7 @@ export const create = async (req: Request, res: Response): Promise<Response> => 
     const createResponse = formatCreateResponse(response);
     const address = createResponse.newCommonGood;
 
-    await cgDataService.create(address, cgReq.metadata);
+    await CommonGoodData.create(address, cgReq.metadata);
     res.send(createResponse);
 };
 
@@ -71,4 +71,21 @@ const formatCreateCommonGoodInput = (data: CGCreateRequest): CreateCommonGoodInp
         processDueTime: moment(processDueTime).valueOf(),   // todo: use unix? Should time be seconds or milliseconds?
         minPledgeDueTime: moment(minPledgeDueTime).valueOf(),
     }
+};
+
+
+export const createJudgement = async (req: Request, res: Response): Promise<Response> => {
+    const judgement: CGJudgement = <CGJudgement>req.body;
+    // TODO: Verify, handle duplicates, etc.
+    const newJudgement = await JudgementData.create(judgement); 
+
+    res.send(newJudgement);
+};
+
+export const getJudgements = async (req: Request, res: Response): Promise<Response> => {
+    const address = getContractAdress(req)
+
+    const judgements = await JudgementData.getJudgements(address);
+    
+    return judgements;
 };
