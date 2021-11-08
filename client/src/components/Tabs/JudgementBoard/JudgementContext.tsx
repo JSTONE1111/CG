@@ -4,14 +4,22 @@ import { CommonGoodAPI } from "api";
 // TODO: share this with server code?
 
 export enum CGCaseType {
-    JUDGE_SUCCESS, ABORT
+    JUDGE_SUCCESS = "verdict",
+    ABORT = "abort"
 };
 
+export enum CGCaseStatus {
+    OPEN = "open",
+    ACCEPTED = "accepted",
+    REJECTED = "rejected"
+};
 export interface CGJudgement {
     id?: string,
     judgeAddress: string,
     caseType: CGCaseType,
-    contractAddress: string
+    contractAddress: string,
+    status?: CGCaseStatus,
+    createdAt?: number
 }
 
 type InitialState = CGJudgement[]

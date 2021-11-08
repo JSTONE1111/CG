@@ -1,13 +1,12 @@
-import { CGJudgement } from "src/types";
+import { CGCaseStatus, CGJudgement } from "src/types";
 import { Judgement } from "../schema";
 
 export const create = async (newCase: CGJudgement) : Promise<CGJudgement> => { 
     const judgement = new Judgement({
         judgeAddress: newCase.judgeAddress,
         contractAddress: newCase.contractAddress,
-        caseType: ['judgeSuccess', 'abort'][newCase.caseType],
-        status: 'open',
-        isAccepted: false
+        caseType: newCase.caseType,
+        status: CGCaseStatus.OPEN,
     });
 
     return judgement.save();

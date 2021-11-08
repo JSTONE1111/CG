@@ -1,25 +1,23 @@
 import mongoose from 'mongoose';
-import { CGJudgement } from 'src/types';
+import { CGCaseStatus, CGCaseType, CGJudgement } from 'src/types';
 
 const JudgementSchema = new mongoose.Schema({
     contractAddress: { type: String, unique: false, sparse: true },
     judgeAddress: String,
     caseType: {
         type: String,
-        enum : ['judgeSuccess', 'abort'],
-        default: 'judgeSuccess'
+        enum: [CGCaseType.JUDGE_SUCCESS, CGCaseType.ABORT],
+        default: CGCaseType.JUDGE_SUCCESS
     },
     status: {
         type: String,
-        enum : ['open', 'closed'],
-        default: 'open'
+        enum: [CGCaseStatus.OPEN, CGCaseStatus.ACCEPTED, CGCaseStatus.REJECTED],
+        default: CGCaseStatus.OPEN
     },
-    isAccepted: Boolean
-
 }, { timestamps: true });
 
 // Duplicate the ID field.
-JudgementSchema.virtual('id').get(function(){
+JudgementSchema.virtual('id').get(function () {
     return this._id.toHexString();
 });
 

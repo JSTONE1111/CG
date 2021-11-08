@@ -61,8 +61,46 @@ export const JBSectionContent = styled.div`
   }
 `
 
-export const ClosedCasesList = styled.div`
+export const CasesList = styled.div`
 `
+export const CaseWrapper = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 1.5rem;
+`
+
+export const CaseDate = styled.div`
+  flex-grow: 0;
+  font-family: 'Avenir', sans-serif;
+  font-size: 0.75rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 2.33;
+  letter-spacing: normal;
+  text-align: left;
+  color: rgba(49, 49, 49, 0.8);
+`
+
+export const CaseType = styled.div`
+  flex-grow: 0;
+  font-family: 'Avenir', sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--turquoise-blue);
+`
+
+export const CaseInitiator = styled.div`
+`
+
+export const CaseStatus = styled.div`
+`
+
 
 export const NewCaseSection = styled(JBSection)`
   margin-top: -2.125rem;
@@ -113,7 +151,7 @@ type ExpandButtonProps = {
   expand: boolean;
 }
 
-export const ExpandButton = styled(IconButton)<ExpandButtonProps>`
+export const ExpandButton = styled(IconButton) <ExpandButtonProps>`
   background-color: 'transparent';
   transform: ${(props) => (props.expand ? 'rotate(90deg)' : 'rotate(0deg)')};
 `

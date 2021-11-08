@@ -43,13 +43,22 @@ export interface CGCreateResponse {
     pledgeTokenAddress: string
 };
 
-enum CGCaseType {
-    JUDGE_SUCCESS, ABORT
+export enum CGCaseType {
+    JUDGE_SUCCESS = "verdict",
+    ABORT = "abort"
+};
+
+export enum CGCaseStatus {
+    OPEN = "open",
+    ACCEPTED = "accepted",
+    REJECTED = "rejected"
 };
 
 export interface CGJudgement {
     id?: string,
     judgeAddress: string,
     caseType: CGCaseType,
-    contractAddress: string
+    contractAddress: string,
+    status?: CGCaseStatus,
+    createdAt?: number
 }

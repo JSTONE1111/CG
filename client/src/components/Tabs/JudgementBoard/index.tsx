@@ -1,43 +1,28 @@
 import { Tooltip } from "@mui/material";
+import moment from "moment";
+import React from "react";
 import { useContext, useState } from "react";
 import { useParams } from "react-router";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { APIContext } from "api";
 import { ModalContext, ModalContextProvider } from "components/Modal";
-import { JudgementContext } from "./JudgementContext";
+import { CGCaseStatus, CGJudgement, JudgementContext } from "./JudgementContext";
 import { NewCaseModal } from "components/Modal/views/NewCaseModal";
 import { ExpandIcon } from "./images";
 import * as SC from "./style";
 
 export const JudgementBoardPanel = () => {
-    const { id } = useParams<{ id: string }>();
-    const { useJudgements } = useContext(JudgementContext);
-    const judgements = useJudgements(id);
-
     return (
         <SC.JudgementBoardPanelWrapper>
-            <SC.JBSection>
-                <SC.JBSectionTitle>Open Cases</SC.JBSectionTitle>
-                <SC.JBSectionContent>
-                    {judgements ? judgements.map(j => (
-                        <div key={j.id}>
-                            <div>Judge: {j.judgeAddress}</div>
-                            <div>Type: {j.caseType}</div>
-                        </div>
-                    )) : null}
-                </SC.JBSectionContent>
-            </SC.JBSection>
+
+            <CasesList title="Open Cases" statusFilters={[CGCaseStatus.OPEN]} />
 
             <ModalContextProvider>
                 <NewCaseSection />
             </ModalContextProvider>
 
-            <SC.JBSection>
-                <SC.JBSectionTitle>Closed Cases</SC.JBSectionTitle>
-                <SC.JBSectionContent>
-                    <ClosedCasesList />
-                </SC.JBSectionContent>
-            </SC.JBSection>
+            <CasesList title="Closed Cases" statusFilters={[CGCaseStatus.ACCEPTED, CGCaseStatus.REJECTED]} />
+
             <SC.JBSection>
                 <SC.JBSectionTitle>Project Judges</SC.JBSectionTitle>
                 <SC.JBSectionContent>
@@ -56,6 +41,13 @@ export const JudgementBoardPanel = () => {
     )
 }
 
+const formatAddress = (address: string) => {
+    if (address)
+        return address.substr(0, 6) + '...' + address.substr(address.length - 4, address.length);
+    return "";
+}
+
+
 const NewCaseSection = () => {
     const { handleOpen } = useContext(ModalContext);
 
@@ -72,11 +64,47 @@ const NewCaseSection = () => {
     )
 }
 
-const ClosedCasesList = () => {
+const CasesList: React.FC<{ statusFilters: CGCaseStatus[] , title: string }> = ({ statusFilters, title }) => {
+    const { id } = useParams<{ id: string }>();
+    const { useJudgements } = useContext(JudgementContext);
+    const judgements: CGJudgement[] = useJudgements(id);
+
+    const getList = () => {
+        const res = judgements.filter(j => (j.status) && statusFilters.indexOf(j.status) >= 0);
+        return res;
+    }
+
     return (
-        <SC.ClosedCasesList>
-        </SC.ClosedCasesList>
+        <React.Fragment>
+            {judgements ? getList().map((j, i) => (
+                <SC.NewCaseSection key={j.id}>
+                    <SC.JBSectionTitle>{(i == 0) ? title : null}</SC.JBSectionTitle>
+                    <SC.JBSectionContent>
+                        <SC.CaseWrapper>
+                            <SC.CaseDate>{moment(j.createdAt).format('DD/MM/YYYY')}</SC.CaseDate>
+                            <SC.CaseType>{j.caseType}</SC.CaseType>
+                            <SC.CaseInitiator>{formatAddress(j.judgeAddress)}</SC.CaseInitiator>
+                            <SC.CaseStatus>{j.status}</SC.CaseStatus>
+                        </SC.CaseWrapper>
+                    </SC.JBSectionContent>
+                </SC.NewCaseSection>
+            )) : null}
+        </React.Fragment>
     )
+
+    // return (
+    //     <SC.CasesList>
+    //         {judgements ? getList().map(j => (
+    //             <SC.JBSectionContent key={j.id}>
+    //                 <SC.CaseDate>{moment(j.createdAt).format('DD/MM/YYYY')}</SC.CaseDate>
+    //                 <SC.CaseType>{j.caseType}</SC.CaseType>
+    //                 <SC.CaseInitiator>{formatAddress(j.judgeAddress)}</SC.CaseInitiator>
+    //                 <SC.CaseStatus>{j.status}</SC.CaseStatus>
+    //             </SC.JBSectionContent>
+    //         )) : null}
+
+    //     </SC.CasesList>
+    // )
 }
 
 
@@ -90,12 +118,6 @@ const JudgeInfo = () => {
     const handleExpandClick = () => {
         setExpanded(!expanded);
     };
-
-    const formatAddress = (address: string) => {
-        if (address)
-            return address.substr(0, 6) + '...' + address.substr(address.length - 4, address.length);
-        return "";
-    }
 
     return (judge) ? (
         <SC.JudgeInfoWrapper>
