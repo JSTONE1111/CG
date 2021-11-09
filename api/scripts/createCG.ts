@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
-const { MONGO_URL, MONGO_DATABASE, WEB3_NODE_PROVIDER, GANACHE_MNEMONIC, OWNER_PRIVATE_KEY, DEV_JUDGE_ADDRESS } = process.env;
+const { MONGO_URL, WEB3_NODE_PROVIDER, GANACHE_MNEMONIC, OWNER_PRIVATE_KEY, DEV_JUDGE_ADDRESS } = process.env;
 
 import mongoose from "mongoose";
 import moment from "moment";
@@ -73,10 +73,10 @@ const deployContract = async (data) => {
 };
 
 const saveMetadata = async (address, data) => {
-    console.log(`Updating metadata in database ${MONGO_DATABASE}`);
+    console.log(`Updating metadata in database ${MONGO_URL}`);
 
     mongoose.set('useCreateIndex', true);
-    await mongoose.connect(MONGO_URL + MONGO_DATABASE, { useNewUrlParser: true, useUnifiedTopology: true });
+    await mongoose.connect(MONGO_URL, { useNewUrlParser: true, useUnifiedTopology: true });
     const db = mongoose.connection;
     const existing = await cgDataService.get(address);
     if (existing) {

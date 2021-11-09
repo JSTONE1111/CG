@@ -8,7 +8,7 @@ import mongoose from 'mongoose';
 
 import dotenv from "dotenv";
 dotenv.config();
-const { MONGO_URL, MONGO_DATABASE } = process.env;
+const { MONGO_URL } = process.env;
 
 
 const app = express();
@@ -20,9 +20,9 @@ describe("Common Good", () => {
     let db;
 
     beforeAll(async () => {
-        await mongoose.connect(MONGO_URL + MONGO_DATABASE, { useNewUrlParser: true, useUnifiedTopology: true });
+        await mongoose.connect(MONGO_URL, { useNewUrlParser: true, useUnifiedTopology: true });
         db = mongoose.connection;
-        console.log(`Connected to ${MONGO_DATABASE} database`)
+        console.log(`Connected to database: ${MONGO_URL}`)
     });
 
     afterAll(async () => {
