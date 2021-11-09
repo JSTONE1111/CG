@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
-import { CGMetadata } from 'src/types';
+import mongoose from "mongoose";
+import { CGMetadata } from "../../types";
 
 const Schema = mongoose.Schema;
 

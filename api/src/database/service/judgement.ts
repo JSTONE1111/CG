@@ -1,4 +1,4 @@
-import { CGCaseStatus, CGJudgement } from "src/types";
+import { CGCaseStatus, CGJudgement } from "../../types";
 import { Judgement } from "../schema";
 
 export const create = async (newCase: CGJudgement) : Promise<CGJudgement> => { 

@@ -6,11 +6,11 @@ import mongoose from "mongoose";
 import moment from "moment";
 import Web3 from "web3";
 import HDWalletProvider from "@truffle/hdwallet-provider";
-import { CommonGoodContract } from "../src/service/contracts";
-import * as cgDataService from "../src/database/service/commonGood";
-import { startWeb3Service } from "../src/service/contracts/web3";
-import { CreateCommonGoodInput } from "../src/service/contracts/types";
-import { CGMetadata } from "../src/types" 
+import { CommonGoodContract } from "../service/contracts";
+import * as cgDataService from "../database/service/commonGood";
+import { startWeb3Service } from "../service/contracts/web3";
+import { CreateCommonGoodInput } from "../service/contracts/types";
+import { CGMetadata } from "../types" 
 
 const main = async () => {
     // This is for local dev (with ganache). For staging/production don't pass a provider
@@ -50,7 +50,7 @@ const main = async () => {
     }
 
     const DEPLOY_CONTRACT = true;
-    const address = DEPLOY_CONTRACT ? await deployContract(contractData) : '0xc557acc3c506D48519a9e03D2673e2AD9338e1f5';
+    const address = DEPLOY_CONTRACT ? await deployContract(contractData) : '0xaB076a7798C4999123095c9d50BC4F475891C499';
     console.log(`New common good address = ${address}`);
 
     const metadata: CGMetadata = {

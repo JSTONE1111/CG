@@ -24,7 +24,7 @@ export const NewCaseModal = () => {
             contractAddress: id
         }
 
-        const res = await newJudgement(newCase);
+        await newJudgement(newCase);
 
         handleClose();
     }
@@ -38,11 +38,11 @@ export const NewCaseModal = () => {
                 <SC.ModalGutter>
                     <SC.ModalTitle>Add a new case</SC.ModalTitle>
                     <SC.ButtonRow>
-                        <SC.IconButton disableRipple variant="outlined" iconColor="#7786ff" startIcon={<GavelIcon />}
+                        <SC.IconButton disableRipple variant="outlined" $iconColor="#7786ff" startIcon={<GavelIcon />}
                             onClick={() => newCase(CGCaseType.JUDGE_SUCCESS)}>
                             Verdict
                         </SC.IconButton>
-                        <SC.IconButton disableRipple variant="outlined" iconColor="#e86a6a" startIcon={<CancelOutlinedIcon />}
+                        <SC.IconButton disableRipple variant="outlined" $iconColor="#e86a6a" startIcon={<CancelOutlinedIcon />}
                             onClick={() => newCase(CGCaseType.ABORT)}>
                             Abort
                         </SC.IconButton>

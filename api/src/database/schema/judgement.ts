@@ -1,5 +1,6 @@
-import mongoose from 'mongoose';
-import { CGCaseStatus, CGCaseType, CGJudgement } from 'src/types';
+import mongoose from "mongoose";
+
+import { CGCaseStatus, CGCaseType, CGJudgement } from '../../types';
 
 const JudgementSchema = new mongoose.Schema({
     contractAddress: { type: String, unique: false, sparse: true },

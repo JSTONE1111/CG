@@ -78,7 +78,7 @@ const CasesList: React.FC<{ statusFilters: CGCaseStatus[] , title: string }> = (
         <React.Fragment>
             {judgements ? getList().map((j, i) => (
                 <SC.NewCaseSection key={j.id}>
-                    <SC.JBSectionTitle>{(i == 0) ? title : null}</SC.JBSectionTitle>
+                    <SC.JBSectionTitle>{(i === 0) ? title : null}</SC.JBSectionTitle>
                     <SC.JBSectionContent>
                         <SC.CaseWrapper>
                             <SC.CaseDate>{moment(j.createdAt).format('DD/MM/YYYY')}</SC.CaseDate>
@@ -121,7 +121,7 @@ const JudgeInfo = () => {
 
     return (judge) ? (
         <SC.JudgeInfoWrapper>
-            <SC.ExpandButton expand={expanded} onClick={handleExpandClick} size="small" disableRipple={true} disableFocusRipple={true} >
+            <SC.ExpandButton $expand={expanded} onClick={handleExpandClick} size="small" disableRipple={true} disableFocusRipple={true} >
                 <ExpandIcon />
             </SC.ExpandButton>
             <SC.JudgeData>

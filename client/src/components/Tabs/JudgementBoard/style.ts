@@ -148,12 +148,12 @@ export const JudgeInfoWrapper = styled.div`
 `
 
 type ExpandButtonProps = {
-  expand: boolean;
+  $expand: boolean;
 }
 
 export const ExpandButton = styled(IconButton) <ExpandButtonProps>`
   background-color: 'transparent';
-  transform: ${(props) => (props.expand ? 'rotate(90deg)' : 'rotate(0deg)')};
+  transform: ${(props) => (props.$expand ? 'rotate(90deg)' : 'rotate(0deg)')};
 `
 
 export const JudgeData = styled.div`

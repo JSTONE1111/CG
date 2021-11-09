@@ -1,6 +1,6 @@
 import express from "express";
 import moment from "moment";
-import { CGGetResponse } from "src/types";
+import { CGGetResponse } from "../../src/types";
 import request from "supertest";
 import commonGood, { prefix } from "../../src/router/commonGood";
 import * as Service from "../../src/service/contracts/commonGood";

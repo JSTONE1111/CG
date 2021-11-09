@@ -1,20 +1,20 @@
-import { CGContractData } from "src/types";
 import { Contract } from "web3-eth-contract";
-import { formatCreateCommonGoodInput } from './formatters';
-import { CreateCommonGoodInput } from './types';
+import { formatCreateCommonGoodInput } from "./formatters";
+import { CreateCommonGoodInput } from "./types";
+import { CGContractData } from "../../types";
 import * as web3Service from './web3';
 
 export const getCommonGood = async (address: string): Promise<CGContractData> => {
 	const contract: Contract = web3Service.getCommonGoodContract(address);
 	const creationEvent = await getCommonGoodCreationLogs(address);
-	if(!creationEvent) return
+	if (!creationEvent) return
 	const status = await contract.methods.status().call();
 	const judge = await contract.methods.judge().call();
 	const processDueTime = await contract.methods.processDueTime().call();
 	const minPledge = await contract.methods.minPledge().call();
 	const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
 	const totalPledge = await contract.methods.totalPledge().call();
-	
+
 	return {
 		status,
 		judge,
@@ -30,7 +30,7 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 	try {
 		const formattedInput = formatCreateCommonGoodInput(i);
 		const { owner, conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge } = formattedInput;
-		const nonce = await web3Service.web3.eth.getTransactionCount(owner) ;
+		const nonce = await web3Service.web3.eth.getTransactionCount(owner);
 		const factoryContract: Contract = web3Service.getFactoryCommonGoodContract();
 		const pledgeTokenAddress = getPledgeTokenAddress();
 		const gasLimit = await web3Service.getLatestBlockGasLimit();
@@ -41,11 +41,11 @@ export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> =
 			minPledge,//uint256
 			minPledgeDueTime,//uint256
 			pledgeTokenAddress, //address
-		).send({ from: owner, nonce: nonce,  gasLimit, gasPrice: 10000000000 })
+		).send({ from: owner, nonce: nonce, gasLimit, gasPrice: 10000000000 })
 
 		return response;
 	} catch (err) {
-		console.error("Error in createCommonGood", err); 
+		console.error("Error in createCommonGood", err);
 	}
 }
 
@@ -120,7 +120,7 @@ const getCommonGoodCreationLogs = async (address: string): Promise<CommonGoodCre
 	return data;
 }
 
-const getPledgeTokenAddress =  (): string => {
+const getPledgeTokenAddress = (): string => {
 	const pledgeToken: Contract = web3Service.getPledgeToken()
 	const pledgeTokenAddress = pledgeToken?.options?.address;
 

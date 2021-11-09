@@ -48,7 +48,7 @@ export const ButtonRow = styled.div`
 
 
 type ButtonProps = {
-  iconColor: string;
+  $iconColor: string;
 }
 
 export const IconButton = styled(Button)<ButtonProps>`
@@ -80,7 +80,7 @@ export const IconButton = styled(Button)<ButtonProps>`
 
   & .MuiButton-startIcon {
       margin: 0;
-      color: ${(props) => props.iconColor};
+      color: ${(props) => props.$iconColor};
   }
 }
 `

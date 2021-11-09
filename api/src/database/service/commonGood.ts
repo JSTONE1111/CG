@@ -1,4 +1,4 @@
-import { CGMetadata } from "src/types";
+import { CGMetadata } from "../../types";
 import { CommonGood } from "../schema";
 
 export const create = async (address: string, cg: CGMetadata) : Promise<CGMetadata> => { 

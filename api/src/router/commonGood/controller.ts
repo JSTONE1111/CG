@@ -3,7 +3,7 @@ import moment from "moment";
 import { CommonGoodContract } from "../../service/contracts";
 import { CreateCommonGoodInput } from "../../service/contracts/types";
 import { CommonGoodData, JudgementData } from "../../database/service";
-import { CGCreateRequest, CGCreateResponse, CGGetResponse, CGJudgement } from "src/types";
+import { CGCreateRequest, CGCreateResponse, CGGetResponse, CGJudgement } from "../../types";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
