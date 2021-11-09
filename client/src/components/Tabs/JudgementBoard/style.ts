@@ -68,8 +68,9 @@ export const CasesList = styled.div`
 `
 export const CaseWrapper = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   column-gap: 1.5rem;
+  align-items: center;
 `
 
 export const CaseDate = styled.div`
@@ -102,6 +103,35 @@ export const CaseInitiator = styled.div`
 `
 
 export const CaseStatus = styled.div`
+`
+
+export const VerdictButton = styled(Button)`
+&& {
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  flex-grow: 0;
+  opacity: 0.8;
+  font-size: 1rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--common-dark-blue);
+
+
+  font-family: 'Avenir', sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-align: right;
+  text-transform: none;
+  color: #333;
+}
 `
 
 

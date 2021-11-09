@@ -8,14 +8,16 @@ import { APIContext } from "api";
 import { ModalContext, ModalContextProvider } from "components/Modal";
 import { CGCaseStatus, CGJudgement, JudgementContext } from "./JudgementContext";
 import { NewCaseModal } from "components/Modal/views/NewCaseModal";
+import { VerdictModal } from "components/Modal/views/VerdictModal";
 import { ExpandIcon } from "./images";
 import * as SC from "./style";
 
 export const JudgementBoardPanel = () => {
     return (
         <SC.JudgementBoardPanelWrapper>
-
-            <CasesList title="Open Cases" statusFilters={[CGCaseStatus.OPEN]} />
+            <ModalContextProvider>
+                <CasesList title="Open Cases" statusFilters={[CGCaseStatus.OPEN]} />
+            </ModalContextProvider>
 
             <ModalContextProvider>
                 <NewCaseSection />
@@ -70,6 +72,13 @@ const CasesList: React.FC<{ statusFilters: CGCaseStatus[], title: string }> = ({
     const judgements: CGJudgement[] = useJudgements(id);
     const filteredCases = judgements ? judgements.filter(j => (j.status) && statusFilters.indexOf(j.status) >= 0) : [];
 
+
+    const { handleOpen } = useContext(ModalContext);
+    const openVerdictModal = (judgementId?: string) => {
+        console.log(`opening verdict for ${judgementId}`);
+        handleOpen();
+    }
+
     return (
         <React.Fragment>
             {(filteredCases.length > 0) ? filteredCases.map((j, i) => (
@@ -81,6 +90,9 @@ const CasesList: React.FC<{ statusFilters: CGCaseStatus[], title: string }> = ({
                             <SC.CaseType>{j.caseType}</SC.CaseType>
                             <SC.CaseInitiator>{formatAddress(j.judgeAddress)}</SC.CaseInitiator>
                             <SC.CaseStatus>{j.status}</SC.CaseStatus>
+                            {(j.status === CGCaseStatus.OPEN) ?
+                                <SC.VerdictButton disableRipple onClick={() => openVerdictModal(j.id)} variant="outlined">Verdict</SC.VerdictButton> :
+                                null}
                         </SC.CaseWrapper>
                     </SC.JBSectionContent>
                 </SC.NewCaseSection>
@@ -92,6 +104,7 @@ const CasesList: React.FC<{ statusFilters: CGCaseStatus[], title: string }> = ({
                     </SC.JBEmptySection>
                 </SC.NewCaseSection>
             )}
+            <VerdictModal />
         </React.Fragment>
     )
 }
