@@ -64,19 +64,15 @@ const NewCaseSection = () => {
     )
 }
 
-const CasesList: React.FC<{ statusFilters: CGCaseStatus[] , title: string }> = ({ statusFilters, title }) => {
+const CasesList: React.FC<{ statusFilters: CGCaseStatus[], title: string }> = ({ statusFilters, title }) => {
     const { id } = useParams<{ id: string }>();
     const { useJudgements } = useContext(JudgementContext);
     const judgements: CGJudgement[] = useJudgements(id);
-
-    const getList = () => {
-        const res = judgements.filter(j => (j.status) && statusFilters.indexOf(j.status) >= 0);
-        return res;
-    }
+    const filteredCases = judgements ? judgements.filter(j => (j.status) && statusFilters.indexOf(j.status) >= 0) : [];
 
     return (
         <React.Fragment>
-            {judgements ? getList().map((j, i) => (
+            {(filteredCases.length > 0) ? filteredCases.map((j, i) => (
                 <SC.NewCaseSection key={j.id}>
                     <SC.JBSectionTitle>{(i === 0) ? title : null}</SC.JBSectionTitle>
                     <SC.JBSectionContent>
@@ -88,23 +84,16 @@ const CasesList: React.FC<{ statusFilters: CGCaseStatus[] , title: string }> = (
                         </SC.CaseWrapper>
                     </SC.JBSectionContent>
                 </SC.NewCaseSection>
-            )) : null}
+            )) : (
+                <SC.NewCaseSection>
+                    <SC.JBSectionTitle>{title}</SC.JBSectionTitle>
+                    <SC.JBEmptySection>
+                        No {title} at the moment
+                    </SC.JBEmptySection>
+                </SC.NewCaseSection>
+            )}
         </React.Fragment>
     )
-
-    // return (
-    //     <SC.CasesList>
-    //         {judgements ? getList().map(j => (
-    //             <SC.JBSectionContent key={j.id}>
-    //                 <SC.CaseDate>{moment(j.createdAt).format('DD/MM/YYYY')}</SC.CaseDate>
-    //                 <SC.CaseType>{j.caseType}</SC.CaseType>
-    //                 <SC.CaseInitiator>{formatAddress(j.judgeAddress)}</SC.CaseInitiator>
-    //                 <SC.CaseStatus>{j.status}</SC.CaseStatus>
-    //             </SC.JBSectionContent>
-    //         )) : null}
-
-    //     </SC.CasesList>
-    // )
 }
 
 

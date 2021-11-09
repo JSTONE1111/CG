@@ -4,6 +4,7 @@ import GavelIcon from '@mui/icons-material/Gavel';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import { useContext } from "react";
 import { useParams } from "react-router";
+import { toast } from "react-toastify";
 
 import { CGCaseType, CGJudgement, JudgementContext } from "components/Tabs/JudgementBoard/JudgementContext";
 import * as SC from "./style"
@@ -24,9 +25,13 @@ export const NewCaseModal = () => {
             contractAddress: id
         }
 
-        await newJudgement(newCase);
-
-        handleClose();
+        try {
+            await newJudgement(newCase);
+            handleClose();
+        } catch (err) {
+            console.error(err);
+            toast.error(`Error creating new case`)
+        }
     }
 
     return (

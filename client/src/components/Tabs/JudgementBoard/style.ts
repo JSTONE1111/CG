@@ -37,7 +37,7 @@ export const JBSectionTitle = styled.div`
 export const JBSectionContent = styled.div`
   align-self: stretch;
   justify-content: center;
-  text-align: left;
+  
   align-items: center;
   gap: 1.5rem;
   padding: 1rem 1.5rem 1.5rem;
@@ -59,6 +59,9 @@ export const JBSectionContent = styled.div`
   &:hover {
     border: solid 1px #7786ff;
   }
+`
+export const JBEmptySection = styled(JBSectionContent)`
+  text-align: center;
 `
 
 export const CasesList = styled.div`
