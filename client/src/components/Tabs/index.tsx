@@ -12,6 +12,7 @@ import SwipeableViews from "react-swipeable-views";
 import styled from "styled-components";
 import { JudgementBoardPanel } from "./JudgementBoard";
 import { JudgementProvider } from "./JudgementBoard/JudgementContext";
+import * as SC from "./style";
 
 export const ProjeDetailsPanelWrapper = styled.div`
 	display: grid;
@@ -27,21 +28,42 @@ const ProjectDetailsPanel = () => {
 	const { initialiser, metadata } = useCommonGood(id);
 	const desc = metadata?.description;
 	const objectives = metadata?.objectives;
+	const projectChannel = metadata?.projectChannel;
 	const address = id;
 
 	return (
-		<ProjeDetailsPanelWrapper>
-			<div>General Description</div>
-			<div>{desc}</div>
-			<div>Initiator</div>
-			<div>{initialiser}</div>
-			<div>Project Contract</div>
-			<div>{address}</div>
-			<div>Project Channel</div>
-			<div>discord.gg/aglkj120234</div>
-			<div>Objectives</div>
-			<div>{objectives}</div>
-		</ProjeDetailsPanelWrapper>
+		<SC.TabPanelWrapper>
+			<SC.TabSection>
+                <SC.TabSectionTitle>General Description</SC.TabSectionTitle>
+                <SC.TabSectionContent>
+					{desc}
+                </SC.TabSectionContent>
+            </SC.TabSection>
+			<SC.TabSection>
+                <SC.TabSectionTitle>Initiator</SC.TabSectionTitle>
+                <SC.TabSectionContent>
+					{initialiser}
+                </SC.TabSectionContent>
+            </SC.TabSection>
+			<SC.TabSection>
+                <SC.TabSectionTitle>Project Contract</SC.TabSectionTitle>
+                <SC.TabSectionContent>
+					{address}
+                </SC.TabSectionContent>
+            </SC.TabSection>
+			<SC.TabSection>
+                <SC.TabSectionTitle>Project Channel</SC.TabSectionTitle>
+                <SC.TabSectionContent>
+					{projectChannel}
+                </SC.TabSectionContent>
+            </SC.TabSection>
+			<SC.TabSection>
+                <SC.TabSectionTitle>Objectives</SC.TabSectionTitle>
+                <SC.TabSectionContent>
+					{objectives}
+                </SC.TabSectionContent>
+            </SC.TabSection>
+		</SC.TabPanelWrapper>
 	)
 }
 interface TabPanelProps {

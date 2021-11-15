@@ -7,11 +7,12 @@ export interface UserInfo {
     info: string
 }
 export interface CGMetadata {
-    title: string,
-    description: string,
-    objectives: string
-    judgeInfo?: UserInfo[]
-    createdAt?: number // date
+    title: string;
+    description: string;
+    objectives: string;
+    judgeInfo?: UserInfo[];
+    projectChannel?: string;
+    createdAt?: number; // date
 };
 export interface CGContractData {
     status: string,

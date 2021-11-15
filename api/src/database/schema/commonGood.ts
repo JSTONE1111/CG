@@ -10,10 +10,7 @@ const CommonGoodSchema = new mongoose.Schema<CGMetadata>({
 	title: String,
 	description: String,
 	objectives: String,
-
-	 /* revisit */
-	image: String,
-	judgesData: String,
+	projectChannel: String,
 	//mutable
 	subscribers: [String], //email
 	comments: [{ type: Schema.Types.ObjectId, ref: 'Comment' }],

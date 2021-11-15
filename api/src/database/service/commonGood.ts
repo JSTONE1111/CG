@@ -4,10 +4,10 @@ import { CommonGood } from "../schema";
 export const create = async (address: string, cg: CGMetadata) : Promise<CGMetadata> => { 
     const commonGood = new CommonGood({
         address: address,
-        image: "",
-        description: cg.description,
         title: cg.title,
+        description: cg.description,
         objectives: cg.objectives,
+        projectChannel: cg.projectChannel,
         //mutable
         subscribers: [], //email
         comments: [],

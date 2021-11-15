@@ -56,7 +56,8 @@ const main = async () => {
     const metadata: CGMetadata = {
         title: "Ethereum-Near Bridge",
         description: "Develop a bridge between Ethereum and Near protocols",
-        objectives: "1. Build a brige 2. format this string 3. profit"
+        objectives: "1. Build a brige 2. format this string 3. profit",
+        projectChannel: "discord.gg/aglkj120234"
     }
 
     await saveMetadata(address, metadata);
