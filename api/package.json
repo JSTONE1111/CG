@@ -2,7 +2,7 @@
   "name": "common-good-api",
   "version": "0.0.1",
   "description": "API to query CG smart contracts",
-  "main": "index.js",
+  "main": "./dist/src/index.js",
   "author": "Esraa",
   "license": "MIT",
   "scripts": {

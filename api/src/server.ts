@@ -5,7 +5,6 @@ import router from "./router";
 
 export const getApp = (): Express => {
   const app = express();
-
   app.use(
     morgan(":method :url :status :res[content-length] - :response-time ms")
   );
@@ -13,9 +12,9 @@ export const getApp = (): Express => {
   app.use(cors());
   app.set("x-powered-by", false);
   app.use(router);
+  app.get('/health', (request, response) => {
+    response.sendStatus(200);
+  });
 
-  app.get('/health', (req, res) => {
-    res.status(200);
-  })
   return app;
 };
