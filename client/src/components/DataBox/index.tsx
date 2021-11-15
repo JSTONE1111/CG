@@ -27,12 +27,18 @@ const DataBox = (props: DataBoxProps) => {
 
     return (
         <SC.DataBox fullWidth={fullWidth}>
-            {label}{tooltip}
-            <br/>
+            <SC.DataBoxLabel>{label}{tooltip}</SC.DataBoxLabel>
+            
             {toEpochValue ? secondsToDhm(toEpochValue)
-                : unit ? `${value} ${unit}`
-                : `${value}`
+                : unit ? 
+                <SC.DataBoxValueWrapper>
+                    <SC.DataBoxValue>{value}</SC.DataBoxValue>
+                    <SC.DataBoxUnit>{unit}</SC.DataBoxUnit>
+                </SC.DataBoxValueWrapper>
+                : 
+                <SC.DataBoxValue>{value}</SC.DataBoxValue>
             }
+            
         </SC.DataBox>
     );
 };

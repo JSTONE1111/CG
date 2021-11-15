@@ -12,3 +12,40 @@ export const DataBox = styled.div<{ fullWidth: boolean | undefined }>`
       border-top: 1px solid #E6E6E6;
   `}
 `;
+
+
+export const DataBoxLabel = styled.div`
+  font-family: 'Avenir', sans-serif;
+  font-size: 0.75rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.67;
+  letter-spacing: normal;
+  text-align: left;
+  color: #0a4473;
+`
+
+export const DataBoxValueWrapper = styled.div`
+display: flex;
+align-items: baseline;
+`
+export const DataBoxValue = styled.div`
+  font-family: 'Avenir', sans-serif;
+  font-size: 1.375rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.27;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--common-dark-blue);
+`
+
+export const DataBoxUnit = styled.div`
+  font-family: 'Avenir', sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.83;
+  color: rgba(0, 26, 47, 0.6);
+  margin-left: 0.2rem;
+`
