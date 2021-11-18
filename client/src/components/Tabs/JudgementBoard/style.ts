@@ -129,7 +129,7 @@ export const JudgeInfoWrapper = styled.div`
 	  grid-template-columns: min-content 1fr min-content;
     gap: 0.5rem;
     align-items: start;
-
+    margin: 0.75rem 0 0;
 `
 
 type ExpandButtonProps = {

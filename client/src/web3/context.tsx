@@ -2,7 +2,7 @@ import { Web3Provider } from "@ethersproject/providers";
 import { useWeb3React } from "@web3-react/core";
 import { Web3ReactContextInterface } from "@web3-react/core/dist/types";
 import { ethers } from "ethers";
-import React, { createContext, useState } from "react";
+import React, { createContext } from "react";
 import CommonGoodAbi from "../artifacts/CommonGood.abi.json";
 import PledgeTokenAbi from "../artifacts/PledgeToken.abi.json";
 import { MetaMask } from "./connectors";
@@ -10,27 +10,21 @@ import { useEagerConnect, useInactiveListener } from "./hooks";
 
 const PLEDGE_TOKEN_ADDRESS = process.env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
 
-interface Wallet { };
-
 type PledgeResponse = { success: boolean, error?: { message?: string, code?: number }, data?: any };
 
-type PledgeFunction = (amount: number, to: string, from?: string) => Promise<PledgeResponse>;
+type PledgeFunction = (amount: number, comment: string, to: string, from?: string) => Promise<PledgeResponse>;
 
 interface Web3State {
 	connectToMetaMask: () => void,
 	pledge: PledgeFunction,
-	wallet: Wallet,
-	context: Web3ReactContextInterface<Web3Provider>
+	context: Web3ReactContextInterface<Web3Provider>,
 };
 
 const initialWeb3State: Web3State = {
 	connectToMetaMask: () => { },
-	pledge: async (amount: number, to: string, from?: string) => ({ success: false }) as PledgeResponse,
-	wallet: {} as Wallet,
-	context: {} as Web3ReactContextInterface<Web3Provider>
+	pledge: async (amount: number, comment: string, to: string, from?: string) => ({ success: false }) as PledgeResponse,
+	context: {} as Web3ReactContextInterface<Web3Provider>,
 };
-
-const initialWalletState: Wallet = {};
 
 export const Web3Context = createContext(initialWeb3State);
 
@@ -42,7 +36,6 @@ export const Web3ContextProvider = ({
 	const context = useWeb3React<Web3Provider>();
 	const { library, account } = useWeb3React<Web3Provider>();
 	const [activatingConnector, setActivatingConnector] = React.useState<any>();
-	const [wallet,] = useState(initialWalletState);
 	const { connector } = context;
 	const provider = library?.provider;
 	// handle logic to eagerly connect to the injected ethereum provider, if it exists and has granted access already
@@ -51,7 +44,7 @@ export const Web3ContextProvider = ({
 	// handle logic to connect in reaction to certain events on the injected ethereum provider, if it exists
 	useInactiveListener(!triedEager || !!activatingConnector);
 
-	const pledge = async (amount: number, to: string, from = account): Promise<PledgeResponse> => {
+	const pledge = async (amount: number, comment: string, to: string, from = account): Promise<PledgeResponse> => {
 		try {
 			if (!provider || !from || !to || !amount || !PLEDGE_TOKEN_ADDRESS) return { success: false, error: { message: "Invalid input" } };
 			const selectedCommonGood = to;
@@ -70,10 +63,14 @@ export const Web3ContextProvider = ({
 			const amountToTransfer = ethers.utils.parseUnits(String(amount), decimals);
 			const signer = await ethersProvider.getSigner()
 			const pledgeSigner = pledgeToken.connect(signer);
-			await pledgeSigner.approve(selectedCommonGood, amountToTransfer, { from: account });
+			const approvalTx = await pledgeSigner.approve(selectedCommonGood, amountToTransfer, { from: account });
+			// wait for the approval to be mined
+			await approvalTx.wait();
 			const signedCommonGood = commonGood.connect(signer);
 			const pledgeResponse = await signedCommonGood.pledge(amountToTransfer, { from: account });
-
+			// wait for the pledge to be mined (TODO: check receipt)
+			const receipt = await pledgeResponse.wait();
+			console.log(receipt);
 			return { success: true, data: pledgeResponse };
 		} catch (err) {
 			console.log("error", err);
@@ -98,9 +95,8 @@ export const Web3ContextProvider = ({
 
 	const web3: Web3State = {
 		connectToMetaMask,
-		wallet,
-		context,
 		pledge,
+		context
 	};
 
 	return <Web3Context.Provider value={web3}>{children}</Web3Context.Provider>;

@@ -19,8 +19,16 @@ export const VerdictModal = () => {
         setExplanation(event.target.value);
     };
 
-    const approve = () => { }
-    const reject = () => { }
+    const approve = () => { 
+        console.log(`APPROVE!`)
+        console.log(`executor: ${executor}`)
+        console.log(`explanation: ${explanation}`)
+    }
+    const reject = () => {
+        console.log(`REJECT!`)
+        console.log(`executor: ${executor}`)
+        console.log(`explanation: ${explanation}`)
+     }
 
 
     return (

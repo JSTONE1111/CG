@@ -1,7 +1,9 @@
 import { Web3ReactProvider } from "@web3-react/core";
 import React from "react";
 import ReactDOM from "react-dom";
-import { APIContextProvider } from "./api";
+import { CommonGoodContextProvider } from "context/CommonGoodContext";
+import {SafeProvider} from "context/SafeContext";
+
 import App from "./App";
 import "./index.css";
 import "./fonts.css";
@@ -12,9 +14,11 @@ ReactDOM.render(
     <React.StrictMode>
         <Web3ReactProvider getLibrary={getLibrary}>
             <Web3ContextProvider>
-                <APIContextProvider>
+                <SafeProvider>
+                    <CommonGoodContextProvider>
                         <App />
-                </APIContextProvider>
+                    </CommonGoodContextProvider>
+                </SafeProvider>
             </Web3ContextProvider>
         </Web3ReactProvider>
     </React.StrictMode>,

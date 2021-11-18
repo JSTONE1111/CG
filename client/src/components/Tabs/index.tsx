@@ -1,11 +1,11 @@
+import React from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import { useTheme } from "@mui/material/styles";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import Typography from "@mui/material/Typography";
-import { APIContext } from "api";
-import * as React from "react";
+import { CommonGoodContext } from "context/CommonGoodContext";
 import { useContext } from "react";
 import { useParams } from "react-router-dom";
 import SwipeableViews from "react-swipeable-views";
@@ -24,8 +24,8 @@ export const ProjeDetailsPanelWrapper = styled.div`
 
 const ProjectDetailsPanel = () => {
 	const { id } = useParams<{ id: string }>();
-	const { useCommonGood } = useContext(APIContext);
-	const { initialiser, metadata } = useCommonGood(id);
+	const commonGood = useContext(CommonGoodContext);
+	const { initialiser, metadata } = commonGood.state;
 	const desc = metadata?.description;
 	const objectives = metadata?.objectives;
 	const projectChannel = metadata?.projectChannel;

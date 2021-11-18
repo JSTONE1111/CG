@@ -1,10 +1,9 @@
-/* eslint-disable no-useless-escape */
-import { APIContext } from "api";
-import { QuestionIcon } from "components/AppBar/images";
-import { ModalContext } from "components/Modal";
 import React, { useContext, useState } from "react";
 import { useParams } from "react-router";
 import { toast } from "react-toastify";
+import { CommonGoodContext } from "context/CommonGoodContext";
+import { QuestionIcon } from "components/AppBar/images";
+import { ModalContext } from "components/Modal";
 import { Web3Context } from "../../../../web3";
 import { CloseIcon, DonateIcon } from "./images";
 import * as SC from "./style";
@@ -13,18 +12,18 @@ import * as SC from "./style";
 
 const PledgeModal = () => {
     const { open, handleClose } = useContext(ModalContext);
-    const { useCommonGood } = useContext(APIContext);
+    const commonGood = useContext(CommonGoodContext);
     const { pledge } = useContext(Web3Context);
     const { id } = useParams<{ id: string }>();
-    const { metadata } = useCommonGood(id);
+    const { metadata } = commonGood.state;
 
-    const [amount, setAmount] = useState(0);
+    const [amount, setAmount] = useState(0.0);
     const [comment, setComment] = useState('');
-    console.log("comment", comment)
     const [errors, setErrors] = useState({ amount: '', comment: '' });
+    const [pledging, setPledging] = useState(false);
 
     const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setAmount(parseInt(event.target.value));
+        setAmount(parseFloat(event.target.value));
     };
 
     const handleCommentChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -42,20 +41,22 @@ const PledgeModal = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // TODO - success/error indications (missing design)
+        setPledging(true);
         if (validate()) {
             try {
-                const response = await pledge(amount, id);
+                const response = await pledge(amount, comment, id);
                 if (!response.success) {
                     toast.error(response?.error?.message, { position: 'top-center' })
                 } else {
                     toast.success(`Pledge successful`)
+                    commonGood.refresh();
                     handleClose();
                 }
             } catch (error) {
                 console.error(error);
             }
         }
+        setPledging(false);
     }
 
     return (
@@ -79,6 +80,7 @@ const PledgeModal = () => {
                                     label="Amount"
                                     variant="outlined"
                                     required
+                                    // eslint-disable-next-line no-useless-escape
                                     inputProps={{ inputMode: 'numeric', pattern: '^(([0-9]*)|(([0-9]*)\.([0-9]*)))$' }}
                                     error={Boolean(errors.amount)}
                                     helperText={errors.amount}
@@ -91,7 +93,7 @@ const PledgeModal = () => {
                                     helperText={errors.comment}
                                     onChange={handleCommentChange} />
                             </SC.PledgeAmountFrame>
-                            <SC.ModalPledgeButton variant="contained" type="submit">Pledge To This Project</SC.ModalPledgeButton>
+                            <SC.ModalPledgeButton disabled={pledging} variant="contained" type="submit">Pledge To This Project</SC.ModalPledgeButton>
                         </form>
                     </SC.ModalGutter>
                 </SC.ModalLeftPanel>

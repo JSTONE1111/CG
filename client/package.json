@@ -8,6 +8,8 @@
     "@emotion/styled": "^11.3.0",
     "@ethersproject/providers": "^5.1.2",
     "@ethersproject/units": "^5.1.0",
+    "@gnosis.pm/safe-core-sdk": "^1.0.0",
+    "@gnosis.pm/safe-core-sdk-types": "^0.1.1",
     "@mui/icons-material": "^5.0.5",
     "@mui/material": "^5.0.1",
     "@testing-library/jest-dom": "^5.11.4",
@@ -24,9 +26,10 @@
     "@web3-react/core": "^6.1.9",
     "@web3-react/injected-connector": "latest",
     "@web3-react/network-connector": "latest",
-    "@web3-react/walletconnect-connector": "latest",
-    "@web3-react/walletlink-connector": "latest",
+    "@web3-react/walletconnect-connector": "^6.2.8",
+    "@web3-react/walletlink-connector": "^6.2.8",
     "axios": "^0.21.1",
+    "caniuse-lite": "^1.0.30001280",
     "ethers": "^5.5.1",
     "moment": "^2.29.1",
     "react": "^17.0.2",
@@ -64,5 +67,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "eslint-plugin-react-hooks": "^4.3.0"
   }
 }

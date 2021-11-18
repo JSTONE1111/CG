@@ -1,7 +1,6 @@
-import { APIContext } from "api";
 import moment from "moment";
 import { useContext } from "react";
-import { useParams } from "react-router";
+import { CommonGoodContext } from "context/CommonGoodContext";
 import { Web3Context } from "../../web3";
 import { ModalContext } from "../Modal";
 import { PledgeModal } from "../Modal/views";
@@ -36,9 +35,8 @@ const Header = () => {
 };
 
 const SubHeader = () => {
-	const { id } = useParams<{ id: string }>();
-	const { useCommonGood } = useContext(APIContext);
-	const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = useCommonGood(id);
+	const commonGood = useContext(CommonGoodContext);
+	const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = commonGood.state;
 	const { handleOpen } = useContext(ModalContext);
 
 	const percentPledge = Number(totalPledge) / Number(minPledge);
@@ -74,7 +72,7 @@ const SubHeader = () => {
 				<SC.Title>{metadata?.title}</SC.Title>
 				<SC.RaisingStageWrapper>
 					<SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
-					<SC.RaisingStageValue medium={false}>{`${percentPledge}% Pledged`}</SC.RaisingStageValue>
+					<SC.RaisingStageValue medium={false}>{`${percentPledge * 100}% Pledged`}</SC.RaisingStageValue>
 				</SC.RaisingStageWrapper>
 			</SC.SubHeaderLeftSideWrapper>
 

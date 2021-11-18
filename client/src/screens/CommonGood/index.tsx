@@ -1,8 +1,19 @@
+import { useContext, useEffect } from "react";
+import { useParams } from "react-router";
+
+import { CommonGoodContext } from "context/CommonGoodContext";
 import AppBar from "components/AppBar";
 import DataPanel from "components/DataPanel";
 import Tabs from "components/Tabs";
 
 const CommonGood = (): JSX.Element => {
+	const { id } = useParams<{ id: string }>();
+	const commonGood  = useContext(CommonGoodContext);
+
+	useEffect(() => {
+		commonGood.useCommonGood(id);
+	});
+
 	return (
 		<>
 			<AppBar />
