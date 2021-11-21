@@ -2,7 +2,7 @@
   "name": "common-good-api",
   "version": "0.0.1",
   "description": "API to query CG smart contracts",
-  "main": "./dist/src/index.js",
+  "main": "./dist/index.js",
   "author": "Esraa",
   "license": "MIT",
   "scripts": {
@@ -13,7 +13,7 @@
     "test:integration": "jest --runInBand --passWithNoTests --forceExit --detectOpenHandles --testPathPattern='test/integration/*' --config=jest.config.js",
     "build:watch": "tsc --watch",
     "build": "tsc",
-    "start": "yarn build && node ./dist/index.js",
+    "start": "node ./dist/index.js",
     "start:watch": "ts-node-dev  --respawn --transpile-only src/index.ts",
     "eslint": "npx eslint src/**/*.ts src/**/**/*.ts",
     "createCG": "npx ts-node src/scripts/createCG.ts",
@@ -38,6 +38,7 @@
     "web3-utils": "^1.5.2"
   },
   "devDependencies": {
+    "@babel/core": "^7.16.0",
     "@jest-mock/express": "^1.4.5",
     "@types/faker": "^5.5.6",
     "@types/jest": "^27.0.2",

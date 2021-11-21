@@ -1,5 +1,5 @@
 import CommonGood from "./commonGood";
-import Judgement from "./Judgement";
+import Judgement from "./judgement";
 import Comment from "./comment";
 
 
