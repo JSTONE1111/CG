@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useEffect, useState } from "react";
 import { CommonGoodAPI } from "../api";
 
 
@@ -31,7 +31,7 @@ export declare type CGGetResponse = CGContractData & { metadata: CGMetadata };
 
 type CommonGood = CGGetResponse;
 
-interface CommonGoodState {
+export interface CommonGoodState {
 	state: CommonGood,
 	useCommonGood: (address: string) => void,
 	refresh: () => void
@@ -64,16 +64,16 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
 	const [state, setState] = useState<CommonGood>(initialCommonGood);
 	const [address, setAddress] = useState('');
 
-	const fetchCommonGood = async (): Promise<void> => {
+	const fetchCommonGood = useCallback(async (): Promise<void> => {
 		if (address) {
 			const response = await CommonGoodAPI.get(address);
 			setState(response?.data || initialCommonGood);
 		}
-	};
+	}, [address]);
 
 	useEffect(() => {
 		fetchCommonGood();
-	});
+	},[fetchCommonGood]);
 
 	const useCommonGood = (address: string) => {
 		setAddress(address);
