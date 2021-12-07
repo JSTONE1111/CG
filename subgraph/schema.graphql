@@ -1,0 +1,30 @@
+type Factory @entity {
+  id: ID!
+  count: BigInt!
+  commonGoods: [CommonGoodProcess!]! @derivedFrom(field: "factory") 
+}
+
+type CommonGoodProcess @entity {
+  id: ID! #address
+  contractAddress: Bytes!
+  initialiser: Bytes!
+  judge: Bytes!
+  contentId: Bytes!
+  minPledge: BigInt!
+  minPledgeDueTime: BigInt!
+  processDueTime: BigInt!
+  pledgeToken: Bytes!
+  status: String!
+  factory: Factory!
+  totalPledge: BigInt!
+  pledges: [PledgeCG!] @derivedFrom(field: "commonGood")
+  winner: Bytes
+  lastUpdateTime: BigInt!
+}
+
+type PledgeCG @entity {
+  id: ID!
+  pledger: Bytes!
+  amount: BigInt!
+  commonGood: CommonGoodProcess!
+}

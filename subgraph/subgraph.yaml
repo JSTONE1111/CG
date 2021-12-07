@@ -1,0 +1,53 @@
+specVersion: 0.0.2
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: CommonGoodFactory
+    network: rinkeby
+    source:
+      address: "0x618fB94a92Ed58C108a19c66A9cc2355e8A7faf1"
+      abi: CommonGoodFactory
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.5
+      language: wasm/assemblyscript
+      entities:
+        - Factory
+      abis:
+        - name: CommonGoodFactory
+          file: ./abis/CommonGoodFactory.json
+        - name: CommonGood
+          file: ./abis/CommonGood.json
+      eventHandlers:
+        - event: CommonGoodCreated(address,address,bytes32)
+          handler: handleCommonGoodCreated
+      file: ./src/factory.ts
+templates:
+  - kind: ethereum/contract
+    name: CommonGood
+    network: rinkeby
+    source:
+      abi: CommonGood
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.5
+      language: wasm/assemblyscript
+      entities:
+        - CommonGoodProcess
+        - Pledge
+      abis:
+        - name: CommonGood
+          file: ./abis/CommonGood.json
+      eventHandlers:
+        - event: Pledge(indexed address,uint256)
+          handler: handlePledge
+        - event: Verdict(address)
+          handler: handleVerdict
+        - event: TimeOutProcess(uint256)
+          handler: handleTimeOutProcess
+        - event: TimeOutMinPledge(uint256,uint256)
+          handler: handleTimeOutMinPledge
+        - event: WithrawPledge(indexed address,uint256)
+          handler: handleWithrawPledge
+      file: ./src/commonGood.ts
