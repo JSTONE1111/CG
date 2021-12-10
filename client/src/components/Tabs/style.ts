@@ -52,10 +52,6 @@ export const TabSectionContent = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: rgba(0, 26, 47, 0.77);
-
-  &:hover {
-    border: solid 1px #7786ff;
-  }
 `
 
 export const TabSeparator = styled.div`

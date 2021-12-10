@@ -10,10 +10,10 @@ module.exports = (deployer, network, accounts) => {
     console.log(`Migrations address ${migrations.address}`)
     console.log('🚀 ~ network, accounts', network, accounts)
     // Deploy pledge token
-    const pledgeToken = await deployer.deploy(PledgeToken, 9000000000000, owner)
+    const pledgeToken = await deployer.deploy(PledgeToken, web3.utils.toBN("1000000000000000000000"), owner)
 
     // Transfer some tokens to pledger
-    await pledgeToken.transfer(pledger, "100000000");
+    await pledgeToken.transfer(pledger, web3.utils.toBN("100000000000000000000"));
 
     // Deploy logic/implementation contracts
     const commonGood = await deployer.deploy(CommonGood)

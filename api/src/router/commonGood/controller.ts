@@ -88,3 +88,18 @@ export const getJudgements = async (req: Request, res: Response): Promise<Respon
 
     res.send(judgements);
 };
+
+export const getJudgement = async (req: Request, res: Response): Promise<Response> => {
+    const id = req?.params?.id;
+    const judgement = await JudgementData.get(id);
+
+    res.send(judgement);
+};
+
+export const updateJudgement = async (req: Request, res: Response): Promise<Response> => {
+    const id = req?.params?.id;
+    const judgement: CGJudgement = <CGJudgement>req.body;
+    const updated = await JudgementData.update(id, judgement);
+
+    res.send(updated);
+};

@@ -11,7 +11,7 @@ const DataPanel = () => {
 	console.log("🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ ...abb", totalPledge)
 	console.log("🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ minPledge", minPledge)
 	const createdAt = metadata?.createdAt
-	const updates: string[] = ["Update"];
+	const updates: string[] = [];
 
 	const formatUSDC = (amount: number) => {
 		const val = amount || 0;

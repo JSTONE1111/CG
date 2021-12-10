@@ -36,7 +36,7 @@ const main = async () => {
     const accounts = await web3.eth.getAccounts();
 
     const owner = accounts[0];
-    const judge = accounts[1] || DEV_JUDGE_ADDRESS;
+    const judge = DEV_JUDGE_ADDRESS || accounts[1];
 
     console.log(`Owner ${owner}\njudge ${judge} `);
 
@@ -44,19 +44,19 @@ const main = async () => {
         owner: owner,
         judge: judge,
         processDueTime: moment().add(5, "days").unix(),  // TODO 
-        minPledgeDueTime: moment().add(2, "days").unix(),
+        minPledgeDueTime: moment().add(2, "minutes").unix(),
         minPledge: 50000000,
         conditionDataId: "0x0000000000000000000000000000000000000000000000000000000000000123",
     }
 
     const DEPLOY_CONTRACT = true;
-    const address = DEPLOY_CONTRACT ? await deployContract(contractData) : '0xaB076a7798C4999123095c9d50BC4F475891C499';
+    const address = DEPLOY_CONTRACT ? await deployContract(contractData) : '0x565789954434D7a045515dafccD9Cb9DDB9C4f80';
     console.log(`New common good address = ${address}`);
 
     const metadata: CGMetadata = {
-        title: "Ethereum-Near Bridge",
-        description: "Develop a bridge between Ethereum and Near protocols",
-        objectives: "1. Build a brige 2. format this string 3. profit",
+        title: "Multi-judge playground",
+        description: "Play with safe sdk",
+        objectives: "1. one 2. two 3. three",
         projectChannel: "discord.gg/aglkj120234"
     }
 

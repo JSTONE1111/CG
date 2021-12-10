@@ -6,14 +6,17 @@ import { useContext } from "react";
 import { useParams } from "react-router";
 import { toast } from "react-toastify";
 
-import { CGCaseType, CGJudgement, JudgementContext } from "components/Tabs/JudgementBoard/JudgementContext";
+import { JudgementContext } from "components/Tabs/JudgementBoard/JudgementContext";
+import { CGCaseType, CGJudgement } from "api/types";
+
 import * as SC from "./style"
 import { Web3Context } from "../../../../web3";
+import { CommonGoodContext } from "context/CommonGoodContext";
 
 
 export const NewCaseModal = () => {
     const { open, handleClose } = useContext(ModalContext);
-
+    const commonGood = useContext(CommonGoodContext);
     const { id } = useParams<{ id: string }>();
     const { newJudgement } = useContext(JudgementContext);
     const { context } = useContext(Web3Context);
@@ -29,6 +32,7 @@ export const NewCaseModal = () => {
 
         try {
             await newJudgement(newCase);
+            commonGood.refresh();
             handleClose();
         } catch (err) {
             console.error(err);

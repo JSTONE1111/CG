@@ -16,6 +16,8 @@ commonGood.post(`${prefix}/:address/timeout`, controller.isProcessTimedOut);
 // Judgements
 commonGood.get(`${prefix}/:address/judgements`, validators.get, wrap(controller.getJudgements));
 commonGood.post(`${prefix}/:address/judgements`, wrap(controller.createJudgement));
+commonGood.get(`${prefix}/:address/judgements/:id`, validators.get, wrap(controller.getJudgement));
+commonGood.post(`${prefix}/:address/judgements/:id`, wrap(controller.updateJudgement));
 
 
 export default commonGood;

@@ -15,6 +15,9 @@ const JudgementSchema = new mongoose.Schema({
         enum: [CGCaseStatus.OPEN, CGCaseStatus.ACCEPTED, CGCaseStatus.REJECTED],
         default: CGCaseStatus.OPEN
     },
+    approveTx:  String,
+    rejectTx:  String
+
 }, { timestamps: true });
 
 // Duplicate the ID field.

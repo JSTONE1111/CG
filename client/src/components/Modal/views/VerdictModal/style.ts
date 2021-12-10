@@ -39,9 +39,10 @@ export const ModalTitle = styled.h2`
   font-size: 1.8rem;
   line-height: 1.8rem;
   color: #001A2F;
+  text-transform: capitalize;
 `
 
-export const JudgementForm = styled.div`
+export const JudgementForm = styled.form`
 display: grid;
 grid-template-rows: repeat(5, min-content);
 gap: 1.5rem;

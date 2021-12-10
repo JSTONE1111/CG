@@ -3,6 +3,7 @@ import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import IconButton from '@mui/material/IconButton';
 import { TabPanelWrapper, TabSection, TabSectionTitle, TabSectionContent } from "../style";
+import { Verdict } from "./JudgementContext";
 
 export const JudgementBoardPanelWrapper = styled(TabPanelWrapper)`
 `
@@ -20,7 +21,7 @@ export const CasesList = styled.div`
 `
 export const CaseWrapper = styled.div`
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr) minmax(min-content, 10ch);
   column-gap: 1.5rem;
   align-items: center;
 `
@@ -55,6 +56,7 @@ export const CaseInitiator = styled.div`
 `
 
 export const CaseStatus = styled.div`
+justify-self: end;
 `
 
 export const VerdictButton = styled(Button)`
@@ -72,7 +74,6 @@ export const VerdictButton = styled(Button)`
   text-align: left;
   color: var(--common-dark-blue);
 
-
   font-family: 'Avenir', sans-serif;
   font-size: 1rem;
   font-weight: normal;
@@ -83,6 +84,8 @@ export const VerdictButton = styled(Button)`
   text-align: right;
   text-transform: none;
   color: #333;
+
+  padding: 1px 10px 1px !important;
 }
 `
 
@@ -123,14 +126,22 @@ export const JBSeparator = styled.div`
   background-color: rgba(0, 0, 0, 0.16);
 `
 
-export const JudgeInfoWrapper = styled.div`
-    width: 100%;
-    display: grid;
-	  grid-template-columns: min-content 1fr min-content;
-    gap: 0.5rem;
-    align-items: start;
-    margin: 0.75rem 0 0;
+
+export const SafeDetailsWrapper = styled.div`
+  display: grid;
+  grid-auto-flow: row;
+  grid-auto-rows: min-content;
+  gap: 0.5rem;
 `
+
+export const JudgeInfoWrapper = styled.div`
+  width: 100%;
+  display: grid;
+	grid-template-columns: min-content 1fr minmax(10ch, max-content);
+  gap: 0.5rem;
+  align-items: start;
+  padding-top: 0.75rem;
+  `
 
 type ExpandButtonProps = {
   $expand: boolean;
@@ -181,6 +192,49 @@ export const VerifiedStatus = styled.div`
   font-style: normal;
   line-height: 1.75;
   letter-spacing: normal;
-  text-align: right;
+  text-align: left;
   color: #058d9c;
+`
+
+export const CaseDetailsWrapper = styled.div`
+`
+
+export const JudgeVerdictList = styled.div`
+  display: grid;
+  grid-auto-flow: row;
+  grid-auto-rows: min-content;
+  gap: 0.5rem;
+`
+
+type VerdictStatusProps = {
+  $status: Verdict | undefined;
+}
+
+export const VerdictColor = styled.div<VerdictStatusProps> `
+  color: ${(props) => (props.$status === Verdict.ACCEPT ? '#2ca87b' : 
+                       props.$status === Verdict.REJECT ? '#e24369' : '#c4c4c4')};
+`
+
+export const VerdictStatus = styled(VerdictColor) `
+  font-family: 'Avenir', sans-serif;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-align: left;
+`
+
+export const VerdictVisual = styled.div`
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.5rem;
+`
+
+export const VerdictIndicator = styled.div<VerdictStatusProps> `
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: ${(props) => (props.$status === Verdict.ACCEPT ? '#74e6bd' : 
+  props.$status === Verdict.REJECT ? '#fe6f91' : '#c4c4c4')};
 `

@@ -61,5 +61,7 @@ export interface CGJudgement {
     caseType: CGCaseType,
     contractAddress: string,
     status?: CGCaseStatus,
+    approveTx?: string,
+    rejectTx?: string,
     createdAt?: number
 }

@@ -10,19 +10,32 @@ import { useEagerConnect, useInactiveListener } from "./hooks";
 
 const PLEDGE_TOKEN_ADDRESS = process.env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
 
-type PledgeResponse = { success: boolean, error?: { message?: string, code?: number }, data?: any };
+interface IError {
+	code?: number
+	message: string,
+	data?: any
+}
+interface Response {
+	success: boolean,
+	error?: IError,
+	data?: any
+}
 
-type PledgeFunction = (amount: number, comment: string, to: string, from?: string) => Promise<PledgeResponse>;
+type PledgeFunction = (amount: number, comment: string, to: string, from?: string) => Promise<Response>;
+
+type JudgeFunction = (cg: string, executor: string) => Promise<Response>;
 
 interface Web3State {
 	connectToMetaMask: () => void,
 	pledge: PledgeFunction,
+	judgeSuccess: JudgeFunction,
 	context: Web3ReactContextInterface<Web3Provider>,
 };
 
 const initialWeb3State: Web3State = {
 	connectToMetaMask: () => { },
-	pledge: async (amount: number, comment: string, to: string, from?: string) => ({ success: false }) as PledgeResponse,
+	pledge: async (amount: number, comment: string, to: string, from?: string) => ({ success: false }) as Response,
+	judgeSuccess: async () => ({ success: false }) as Response,
 	context: {} as Web3ReactContextInterface<Web3Provider>,
 };
 
@@ -44,7 +57,7 @@ export const Web3ContextProvider = ({
 	// handle logic to connect in reaction to certain events on the injected ethereum provider, if it exists
 	useInactiveListener(!triedEager || !!activatingConnector);
 
-	const pledge = async (amount: number, comment: string, to: string, from = account): Promise<PledgeResponse> => {
+	const pledge = async (amount: number, comment: string, to: string, from = account): Promise<Response> => {
 		try {
 			if (!provider || !from || !to || !amount || !PLEDGE_TOKEN_ADDRESS) return { success: false, error: { message: "Invalid input" } };
 			const selectedCommonGood = to;
@@ -78,6 +91,30 @@ export const Web3ContextProvider = ({
 		}
 	}
 
+	const judgeSuccess = async (cg: string, executor: string): Promise<Response> => {
+		if (!provider || !executor || !cg) return { success: false, error: { message: "Invalid input" } };
+		const ethersProvider = new ethers.providers.Web3Provider(provider)
+		try {
+			const selectedCommonGood = cg;
+			const commonGood = new ethers.Contract(selectedCommonGood, CommonGoodAbi, ethersProvider)
+			const signer = ethersProvider.getSigner()
+			const signedCommonGood = commonGood.connect(signer);
+			const judgeResponse = await signedCommonGood.judgeSuccess(executor);
+			// wait for the pledge to be mined (TODO: check receipt)
+			const receipt = await judgeResponse.wait();
+			console.log(receipt);
+			return { success: true, data: judgeResponse };
+		} catch (err) {
+			console.log("error", err);
+			const network = await ethersProvider.getNetwork();
+			if (network.chainId === 1337) {
+				const e = err as IError;
+				return { success: false, error: e.data };
+			}
+			return { success: false, error: { message: `${err}` } };
+		}
+	}
+
 	// handle logic to recognize the connector currently being activated
 	React.useEffect(() => {
 		if (activatingConnector && activatingConnector === connector) {
@@ -96,34 +133,34 @@ export const Web3ContextProvider = ({
 	const web3: Web3State = {
 		connectToMetaMask,
 		pledge,
+		judgeSuccess,
 		context
 	};
 
 	return <Web3Context.Provider value={web3}>{children}</Web3Context.Provider>;
 };
 
-// const params = [
-// 	commonGoodFactoryAddress
-// ];
-// // const params = [ 
-// // 	to: "0x8e30d731d827b41ffff6e55bc1624b96833d5c89", gasLimit: 8000000,
-// // 	gasPrice: 9000000000,  ];
-// // const gas = await library?.estimateGas(params);
-// // console.log("🚀 ~ file: context.tsx ~ line 43 ~ getAccountBalance ~ gas", gas)
-// // const so = await library?.getSigner()
+export const encodeJudgementTransaction = (ethersProvider: Web3Provider, id: string, value: string) => {
+		const selectedCommonGood = id;
+		const commonGood = new ethers.Contract(selectedCommonGood, CommonGoodAbi, ethersProvider)
+		const signer = ethersProvider.getSigner()
+		const signedCommonGood = commonGood.connect(signer);
+		return signedCommonGood.interface.encodeFunctionData("judgeSuccess", [value]);
+}
 
-// const nonce = await library?.getTransactionCount(account);
-// const gasPrice =  await library?.getGasPrice();
+const errorMessages: Record<string, string> = {
+    "Only judge": "Only judges can pass verdict",
+    "Minimal pledge timeout": "Project inactive (minimal pledge timeout)",
+    "Process timeout": "Project inactive (execution timeout)",
+    "Only after minimal pledge time": "Only after minimal pledge time",
+    "Process is not active anymore": "Process is not active anymore",
+}
 
-// const prov = library?.provider;
-// console.log("🚀 ~ file: context.tsx ~ line 49 ~ getAccountBalance ~ prov", prov)
-// const accounts = await library?.listAccounts()
-// console.log("🚀 ~ file: context.tsx ~ line 49 ~ getAccountBalance ~ accounts", accounts)
-// // console.log("🚀 ~ file: context.tsx ~ line 47 ~ getAccountBalance ~ so", so)
-// console.log("🚀 ~ file: context.tsx ~ line 48 ~ getAccountBalance ~ nonce", nonce)
-// const accountBalance = await library?.getBalance(account);
-// console.log("🚀 ~ file: context.tsx ~ line 48 ~ getAccountBalance ~ gasPrice", gasPrice?.toBigInt())
-// // const contract = await library?.getCode("0x8e30d731D827b41FfFF6E55BC1624B96833D5C89")
-// // console.log("🚀 ~ file: context.tsx ~ line 48 ~ getAccountBalance ~ contract", contract)
-// console.log("🚀 ~ file: context.tsx ~ line 32 ~ account", account)
-// console.log("🚀 ~ file: context.tsx ~ line 39 ~ accountBalance", accountBalance?.toBigInt().toString())
+export const resolveError = (error: unknown) => {
+	const err = error as IError;
+	if (!err) return "Undefined error";
+
+	const f = (s: string) => Object.keys(errorMessages).find(x => s.indexOf(x) >= 0)
+    const errorMessage = f(err.message) || f(err.data.message); 
+    return errorMessage ? errorMessages[errorMessage] : "Undefined error";
+}
