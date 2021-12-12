@@ -1,6 +1,4 @@
-
 FROM node:16 AS builder
-LABEL "maintainer"="Esra"
 
 WORKDIR /app
 COPY package.json yarn.lock /app/

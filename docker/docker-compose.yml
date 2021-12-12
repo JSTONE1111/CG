@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  mongo:
+    container_name: cg_db
+    image: mongo
+    ports:
+      - "27017:27017"
+
+  api:
+    container_name: cg_api
+    image: cg/api
+    build:
+      context: .
+      dockerfile: ../api/Dockerfile
+    env_file:
+      - ../../../api/.env
+    depends_on:
+      - mongo
+      - ganache
+    working_dir: /app
+    ports:
+      - "8001:8000"
+    #command: docker/web/run_web.sh
+
+  client:
+    container_name: cg_client
+    image: cg/client
+    build:
+      context: .
+      dockerfile: ../client/Dockerfile
+    env_file:
+      - ../../../client/.env
+    ports:
+      - 3000:3000
+
