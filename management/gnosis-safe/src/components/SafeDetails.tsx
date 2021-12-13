@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from "react";
+import { Link } from 'react-router-dom';
 import {useSafeContext} from "../context/SafeContext";
 import { useWeb3Context } from "../context/Web3Context";
 import { getSafeDetails } from "../api/Safe";
@@ -50,11 +51,12 @@ export function ContractDetails(){
         )
     });
     
-
+    const cgAddress = `/cg?judge=${safeAdress}`
     return(
         <div>
             <h2>Safe Details:</h2>
             <div>address: {safeAdress}</div>
+            <Link to={cgAddress}>Create CG with Safe</Link>
             <div>
                 Owners:
                 <ul>

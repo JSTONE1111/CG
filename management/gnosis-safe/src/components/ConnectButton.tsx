@@ -20,7 +20,7 @@ export default function ConnectButton(){
           updateAccount(data);
           onAccountChange(signer, updateAccount);
         }
-        setState("Conncted");
+        setState("Connected");
     }
 
     return(
