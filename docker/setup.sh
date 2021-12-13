@@ -14,8 +14,7 @@ else
     git clone git@github.com:gnosis/safe-transaction-service.git
     pushd safe-transaction-service
     cp .env.dev .env
-    sed -i.bak 's/-networkId 1337$/-networkId 1337 --mnemonic "'${MNEMONIC}'"/g' docker-compose.dev.yml 
-    #docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+    sed -i.bak 's/-networkId 1337$/-networkId 1337 --mnemonic "'"${MNEMONIC}"'"/g' docker-compose.dev.yml
     popd
 
     echo -e "Gnosis safe contracts ...\n"
@@ -23,10 +22,6 @@ else
     pushd safe-contracts
     echo MNEMONIC="${MNEMONIC}" > .env
     echo NODE_URL="http://127.0.0.1:8545" >> .env
-    #yarn && yarn deploy custom
+    yarn
     popd
 fi
-
-
-
-# docker run -d -p 27017:27017 --restart=always mongo

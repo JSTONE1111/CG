@@ -11,26 +11,33 @@ services:
     container_name: cg_api
     image: cg/api
     build:
-      context: .
-      dockerfile: ../api/Dockerfile
+      context: ${PWD}/../api
+      #dockerfile: ./api/Dockerfile
     env_file:
-      - ../../../api/.env
+      - env.api
     depends_on:
       - mongo
-      - ganache
     working_dir: /app
     ports:
       - "8001:8000"
-    #command: docker/web/run_web.sh
 
   client:
     container_name: cg_client
     image: cg/client
     build:
-      context: .
-      dockerfile: ../client/Dockerfile
+      context: ${PWD}/../client
+      #dockerfile: ./client/Dockerfile
     env_file:
-      - ../../../client/.env
+      - env.client
     ports:
       - 3000:3000
 
+  management:
+    container_name: cg_mgmt
+    image: cg/mgmt
+    build:
+      context: ${PWD}/../management
+    env_file:
+      - env.client
+    ports:
+      - 3001:3000

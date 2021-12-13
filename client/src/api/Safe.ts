@@ -4,14 +4,18 @@ import { SafeTransaction, SafeTransactionDataPartial } from "@gnosis.pm/safe-cor
 import { defaultContractNetworks } from '@gnosis.pm/safe-core-sdk/dist/src/configuration/contracts';
 import { BigNumber, utils } from 'ethers';
 
-const SAFE_SERVICE_URL = process.env.REACT_APP_SAFE_SERVICE_URL || 'https://safe-transaction.gnosis.io'
+const SAFE_SERVICE_URL = process.env.REACT_APP_SAFE_SERVICE_URL || 'https://safe-transaction.gnosis.io';
+const SAFE_MASTER_COPY = process.env.REACT_APP_SAFE_MASTER_COPY || '';
+const SAFE_MULTI_SEND = process.env.REACT_APP_SAFE_MULTI_SEND || '';
+const SAFE_PROXY = process.env.REACT_APP_SAFE_PROXY || '';
+
 
 // For local debug purposes
 defaultContractNetworks["1337"] = {
-    multiSendAddress: '0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761',
-    safeMasterCopyAddress: '0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552',
-    safeProxyFactoryAddress: '0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2'
-}
+    multiSendAddress: SAFE_MULTI_SEND,
+    safeMasterCopyAddress: SAFE_MASTER_COPY,
+    safeProxyFactoryAddress: SAFE_PROXY
+};
 
 // TODO - initialize elsewhere
 const safeService = new SafeServiceClient(SAFE_SERVICE_URL);
