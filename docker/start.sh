@@ -40,7 +40,9 @@ REACT_APP_SAFE_MASTER_COPY=$REACT_APP_SAFE_MASTER_COPY
 REACT_APP_SAFE_MULTI_SEND=$REACT_APP_SAFE_MULTI_SEND
 EOD
 
-    echo "DONE!"
+
+    #docker-compose -f docker-compose.yml up 
+
 else
     echo -e "build directory doest exit, run setup.sh ...\n"
 fi
