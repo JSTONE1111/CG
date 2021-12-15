@@ -5,7 +5,7 @@ setupDir=build
 
 if [ -d $setupDir ]; then 
     pushd $setupDir/safe-transaction-service
-    echo -e "Running safe transaction service"
+    echo -e "Starting safe transaction service"
     docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d
     popd
 
@@ -17,9 +17,9 @@ if [ -d $setupDir ]; then
     REACT_APP_SAFE_PROXY=$(echo -e "${DEPLOYMENT}" | grep '"GnosisSafeProxyFactory"' | awk -F 'at' '{print $2}' | cut -d' ' -f2)
     REACT_APP_SAFE_MASTER_COPY=$(echo -e "${DEPLOYMENT}"| grep '"GnosisSafe"' | awk -F 'at' '{print $2}' | cut -d' ' -f2)
     REACT_APP_SAFE_MULTI_SEND=$(echo -e "${DEPLOYMENT}" | grep '"MultiSend"' | awk -F 'at' '{print $2}' | cut -d' ' -f2)
-    echo -e "REACT_APP_SAFE_PROXY ${REACT_APP_SAFE_PROXY}<-"
-    echo -e "REACT_APP_SAFE_MASTER_COPY ${REACT_APP_SAFE_MASTER_COPY}<-"
-    echo -e "REACT_APP_SAFE_MULTI_SEND ${REACT_APP_SAFE_MULTI_SEND}<-"
+    echo -e "REACT_APP_SAFE_PROXY ${REACT_APP_SAFE_PROXY}"
+    echo -e "REACT_APP_SAFE_MASTER_COPY ${REACT_APP_SAFE_MASTER_COPY}"
+    echo -e "REACT_APP_SAFE_MULTI_SEND ${REACT_APP_SAFE_MULTI_SEND}"
     
     popd
 
@@ -40,9 +40,10 @@ REACT_APP_SAFE_MASTER_COPY=$REACT_APP_SAFE_MASTER_COPY
 REACT_APP_SAFE_MULTI_SEND=$REACT_APP_SAFE_MULTI_SEND
 EOD
 
+    echo -e "Starting CG servics ..."
+    docker-compose -f docker-compose.yml up -d
 
-    #docker-compose -f docker-compose.yml up 
-
+    echo -e "Done!"
 else
     echo -e "build directory doest exit, run setup.sh ...\n"
 fi
