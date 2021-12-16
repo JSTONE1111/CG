@@ -3,11 +3,12 @@ import SafeServiceClient, {SafeMultisigTransactionResponse} from '@gnosis.pm/saf
 import { SafeTransaction, SafeTransactionDataPartial } from "@gnosis.pm/safe-core-sdk-types";
 import { defaultContractNetworks } from '@gnosis.pm/safe-core-sdk/dist/src/configuration/contracts';
 import { BigNumber, utils } from 'ethers';
+import { env } from 'env';
 
-const SAFE_SERVICE_URL = process.env.REACT_APP_SAFE_SERVICE_URL || 'https://safe-transaction.gnosis.io';
-const SAFE_MASTER_COPY = process.env.REACT_APP_SAFE_MASTER_COPY || '';
-const SAFE_MULTI_SEND = process.env.REACT_APP_SAFE_MULTI_SEND || '';
-const SAFE_PROXY = process.env.REACT_APP_SAFE_PROXY || '';
+const SAFE_SERVICE_URL = env.REACT_APP_SAFE_SERVICE_URL || 'https://safe-transaction.gnosis.io';
+const SAFE_MASTER_COPY = env.REACT_APP_SAFE_MASTER_COPY || '';
+const SAFE_MULTI_SEND = env.REACT_APP_SAFE_MULTI_SEND || '';
+const SAFE_PROXY = env.REACT_APP_SAFE_PROXY || '';
 
 
 // For local debug purposes

@@ -7,8 +7,9 @@ import CommonGoodAbi from "../artifacts/CommonGood.abi.json";
 import PledgeTokenAbi from "../artifacts/PledgeToken.abi.json";
 import { MetaMask } from "./connectors";
 import { useEagerConnect, useInactiveListener } from "./hooks";
+import { env } from 'env';
 
-const PLEDGE_TOKEN_ADDRESS = process.env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
+const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
 
 interface IError {
 	code?: number

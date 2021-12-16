@@ -1,12 +1,17 @@
-FROM node:16 AS builder
-
-ENV NODE_ENV development
-
+FROM node:lts-alpine as builder
 WORKDIR /app
 COPY . .
-RUN yarn 
+RUN apk update && apk add git
+RUN yarn
 RUN yarn build
 
-EXPOSE 3000
+FROM nginx:stable-alpine
+COPY --from=builder /app/build /usr/share/nginx/html/
+RUN apk add --update nodejs
+RUN apk add --update npm
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
 
-CMD ["yarn", "start"]
+#CMD ["nginx", "-g", "daemon off;"]
+CMD ["/bin/sh", "-c", "npx react-inject-env set -d /usr/share/nginx/html/ && nginx -g \"daemon off;\""]
+

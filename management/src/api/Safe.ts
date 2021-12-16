@@ -4,10 +4,11 @@ import Safe, { SafeFactory, SafeAccountConfig, EthersAdapter } from '@gnosis.pm/
 import { SafeTransaction } from "@gnosis.pm/safe-core-sdk-types";
 import { BigNumber, utils } from 'ethers';
 import { ContractNetworksConfig } from '@gnosis.pm/safe-core-sdk'
+import { env } from 'env';
 
-const SAFE_MASTER_COPY = process.env.REACT_APP_SAFE_MASTER_COPY || ''
-const SAFE_MULTI_SEND = process.env.REACT_APP_SAFE_MULTI_SEND || ''
-const SAFE_PROXY = process.env.REACT_APP_SAFE_PROXY || ''
+const SAFE_MASTER_COPY = env.REACT_APP_SAFE_MASTER_COPY || ''
+const SAFE_MULTI_SEND = env.REACT_APP_SAFE_MULTI_SEND || ''
+const SAFE_PROXY = env.REACT_APP_SAFE_PROXY || ''
 
 
 // For local debug purposes
