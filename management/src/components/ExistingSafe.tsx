@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
-import ethers from 'ethers';
 import { useWeb3Context } from '../context/Web3Context';
 import {connectExistingSafe} from '../api/Safe';
 import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
@@ -13,8 +12,6 @@ export function ExistingSafe(){
     const [disabled, setDisabled] = useState(false);
 
     const web3Context = useWeb3Context();
-    const signer = web3Context.state.signer as ethers.providers.JsonRpcSigner;
-    const account = web3Context.state.account;
     const ethersAdapter = web3Context.state.ethersAdapter as EthersAdapter;;
 
     const safeContext = useSafeContext();

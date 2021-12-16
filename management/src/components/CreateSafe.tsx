@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
-import ethers, { BigNumber, Contract } from 'ethers';
 import { useWeb3Context } from '../context/Web3Context';
 import {deployNewSafe} from '../api/Safe';
 import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
@@ -14,8 +13,6 @@ export function CreateSafe(){
     const [disabled, setDisabled] = useState(false);
 
     const web3Context = useWeb3Context();
-    const signer = web3Context.state.signer as ethers.providers.JsonRpcSigner;
-    const account = web3Context.state.account;
     const ethersAdapter = web3Context.state.ethersAdapter as EthersAdapter;;
 
     const safeContext = useSafeContext();
@@ -25,7 +22,7 @@ export function CreateSafe(){
         e.preventDefault();
         setDisabled(true);
 
-        let owners: string[] = new Array();
+        let owners: string[] = [];
         let startIndex: number = 2;
         let endIndex: number = startIndex + +numOwners;
 
@@ -48,7 +45,7 @@ export function CreateSafe(){
     let tempArr : number[];
     let ownerInputs = null; 
 
-    tempArr = new Array();
+    tempArr = [];
     for (let i = 0; i < numOwners; i++){
         tempArr.push(i);
     }

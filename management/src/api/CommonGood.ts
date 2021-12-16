@@ -1,4 +1,4 @@
-import axios, { AxiosResponse } from "axios";
+import axios from "axios";
 import { CGCreateData, CGCreateRequest, CGMetadata } from "./types";
 import { env } from 'env';
 

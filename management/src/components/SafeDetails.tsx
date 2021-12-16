@@ -17,7 +17,6 @@ export function ContractDetails(){
 
     let web3Context = useWeb3Context();
     let account = web3Context.state.account;
-    let signer = web3Context.state.signer;
 
     useEffect(() => {
         setConnectedAccount(account);
@@ -40,7 +39,7 @@ export function ContractDetails(){
     
     let OwnersList = owners.map((val) => {
         return(
-            (connectedAccount.toLocaleLowerCase() == val.toLocaleLowerCase()) ?
+            (connectedAccount.toLocaleLowerCase() === val.toLocaleLowerCase()) ?
             <li key={val.toString()} style={highlight}>
                 {val}
             </li>

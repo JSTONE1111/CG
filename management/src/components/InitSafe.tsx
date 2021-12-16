@@ -20,7 +20,7 @@ export function InitSafe(){
               Existing
             </ToggleButton>
           </ToggleButtonGroup>
-          {value == 1 ? <CreateSafe/> : <ExistingSafe/>}
+          {value === 1 ? <CreateSafe/> : <ExistingSafe/>}
       </div>
       
       

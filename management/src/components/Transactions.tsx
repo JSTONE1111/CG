@@ -1,8 +1,7 @@
-import React, {useState, useEffect} from "react";
+import {useState, useEffect} from "react";
 import { SafeTransaction } from "@gnosis.pm/safe-core-sdk-types";
 import Safe from "@gnosis.pm/safe-core-sdk";
 import {useSafeContext} from '../context/SafeContext';
-import {useWeb3Context} from '../context/Web3Context';
 import { getSafeDetails } from "../api/Safe";
 import { CreateTransaction } from "./CreateTransaction";
 import { Transaction } from "./Transaction";
@@ -15,10 +14,7 @@ export function Transactions(){
 
     let safeContext = useSafeContext();
     let safe = safeContext.state.safe as Safe;
-    
-    let web3Context = useWeb3Context();
-    let currentAccount = web3Context.state.account;
-
+ 
     useEffect(() => {
         const init = async () => {
             let safeDetails = await getSafeDetails(safe);

@@ -4,7 +4,6 @@ declare global {
     }
   }
   
-  // change with your own variables
   type EnvType = {
     REACT_APP_API_URL: string,
     REACT_APP_COMMON_GOOD_FACTORY_ADDRESS: string,

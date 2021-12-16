@@ -13,7 +13,7 @@ const SAFE_PROXY = env.REACT_APP_SAFE_PROXY || ''
 
 // For local debug purposes
 const contractNetworks: ContractNetworksConfig = {
-    ["1337"]: {
+    "1337": {
         multiSendAddress: SAFE_MULTI_SEND,
         safeMasterCopyAddress: SAFE_MASTER_COPY,
         safeProxyFactoryAddress: SAFE_PROXY

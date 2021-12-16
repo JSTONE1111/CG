@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import {useState} from 'react';
 import {Button} from 'react-bootstrap';
 import {useWeb3Context} from '../context/Web3Context';
 import {getWeb3, onAccountChange} from '../api/Web3';
@@ -27,7 +27,7 @@ export default function ConnectButton(){
         <div>
             <Button 
                 variant="primary"
-                disabled={state != "Connect"}
+                disabled={state !== "Connect"}
                 onClick={onClickConnect}
             >
                 {state}

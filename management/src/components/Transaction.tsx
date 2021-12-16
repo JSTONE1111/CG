@@ -25,7 +25,7 @@ export const Transaction: React.FC<TransactionProps> = ({transaction, owners, th
     const [canApprove, setCanApprove] = useState(() => {
         let isOwner : boolean = owners.map((val) => val.toLowerCase()).includes(currentAccount.toLowerCase());
         let alreadyApproved : boolean = ownersApproved.map((val) => val.toLowerCase()).includes(currentAccount.toLowerCase());
-        if (isOwner && !alreadyApproved && transactionStatus != 'executed'){
+        if (isOwner && !alreadyApproved && transactionStatus !== 'executed'){
             return true;
         }
         else{
@@ -38,18 +38,18 @@ export const Transaction: React.FC<TransactionProps> = ({transaction, owners, th
     useEffect(() => {
         let isOwner : boolean = owners.map((val) => val.toLowerCase()).includes(currentAccount.toLowerCase());
         let alreadyApproved : boolean = ownersApproved.map((val) => val.toLowerCase()).includes(currentAccount.toLowerCase());
-        if (isOwner && !alreadyApproved && transactionStatus != 'executed'){
+        if (isOwner && !alreadyApproved && transactionStatus !== 'executed'){
             setCanApprove(true);
         }
         else{
             setCanApprove(false);
         }
-    }, [transactionStatus, currentAccount, ownersApproved]);
+    }, [transactionStatus, currentAccount, ownersApproved, owners]);
 
 
     const handleApprove = async (e : any) => {
         e.preventDefault();
-        let signature = await approveTransaction(safe, transaction);
+        await approveTransaction(safe, transaction);
         let numOwnersApproved = ownersApproved.length + 1;
         setOwnersApproved([...ownersApproved, currentAccount]);
         if (numOwnersApproved >= threshold){
@@ -60,7 +60,7 @@ export const Transaction: React.FC<TransactionProps> = ({transaction, owners, th
 
     const handleExecute = async (e : any) => {
         e.preventDefault();
-        let receipt = await executeTransaction(safe, transaction);
+        await executeTransaction(safe, transaction);
         setTransactionStatus('executed');
         setCanExecute(false);
         setCanApprove(false);
