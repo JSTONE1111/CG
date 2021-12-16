@@ -1,23 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from "react-router-dom";
 
-import Button from 'react-bootstrap/Button';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import moment from 'moment';
-import ethers, { BigNumber, Contract } from 'ethers';
+import ethers, {  } from 'ethers';
 import { useWeb3Context } from '../context/Web3Context';
-import {deployNewSafe} from '../api/Safe';
 import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
-import {useSafeContext} from '../context/SafeContext';
+import { CGCreateData } from 'api/types';
+import { newCommonGood } from 'api/CommonGood';
+import { deployCommonGood } from 'api/Web3';
+import { env } from 'env';
 
-export interface CreateCommonGoodInput {
-	owner: string,
-	conditionDataId: string,
-	processDueTime: number,
-	minPledgeDueTime: number,
-	minPledge: number,
-	judge: string,
-}
+const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
 
 const validAddress = (address: string): boolean => /^0x[a-fA-F0-9]{40}$/i.test(address)
 
@@ -25,33 +19,52 @@ interface CreateCGProps {
     judge: string
 }
 export const CreateCG: React.VFC<CreateCGProps> =  (props) => {
-    const [numOwners, setNumOwners] = useState(0);
-    const [formValue, setFormValue] = useState('');
-    const [disabled, setDisabled] = useState(false);
-
+    const [result, setResult] = useState('');
     const web3Context = useWeb3Context();
     const signer = web3Context.state.signer as ethers.providers.JsonRpcSigner;
     const account = web3Context.state.account;
     const ethersAdapter = web3Context.state.ethersAdapter as EthersAdapter;;
+    const provider = ethersAdapter.getProvider();
 
-    const safeContext = useSafeContext();
-    const updateSafe = safeContext.updateSafe; 
+    const createCommonGood = async (data: CGCreateData) => {
+        try {
+            const address = await deployCommonGood(provider, signer, COMMON_GOOD_FACTORY_ADDRESS, data);
+            const meta = await newCommonGood(address, data);
+            if (!meta) {
+                throw new Error('Error saving metadata');
+            }
+            setResult(`New CG deployed in address ${address}`);
+        } catch (err) {
+            console.error(err);
+            setResult(`${err}`);
+        }
+        
+    }
 
-    
+    const initialValues: CGCreateData = {
+        owner: account,
+        conditionDataId: '0x0000000000000000000000000000000000000000000000000000000000000123',
+        processDueTime: moment().add(5, "days").unix(),
+        minPledgeDueTime: moment().add(2, "minutes").unix(),
+        minPledge: 0,
+        judge: props.judge,
+        pledgeToken: '',
+        metadata: {
+            title: '',
+            description: '',
+            objectives: '',
+            judgeInfo: [],
+            projectChannel: ''
+        }
+    }
+
     return(
         <>
         <h1>Create Common Good</h1>
         <Formik
-            initialValues={{
-                owner: account,
-            	conditionDataId: '0x0000000000000000000000000000000000000000000000000000000000000123',
-            	processDueTime: moment().add(5, "days").unix(),
-	            minPledgeDueTime: moment().add(2, "minutes").unix(),
-	            minPledge: 0,
-	            judge: props.judge,
-            }}
+            initialValues={initialValues}
             validate={values => {
-                const errors  = {} as CreateCommonGoodInput;
+                const errors  = {} as CGCreateData;
                 if (!values.judge) {
                     errors.judge = 'Required';
                 } else if (
@@ -62,14 +75,18 @@ export const CreateCG: React.VFC<CreateCGProps> =  (props) => {
                 return errors;
             }}
             onSubmit={(values, { setSubmitting }) => {
-                setTimeout(() => {
-                alert(JSON.stringify(values, null, 2));
+                createCommonGood(values);
                 setSubmitting(false);
-                }, 400);
             }}
             >
             {({ isSubmitting , isValid, dirty }) => (
                 <Form>
+                    <div>
+                        Title: 
+                        <Field name="metadata.title" />
+                        <ErrorMessage name="metadata.title" component="div" />
+                    </div>
+
                     <div>
                         Owner: {account}
                     </div>
@@ -98,6 +115,11 @@ export const CreateCG: React.VFC<CreateCGProps> =  (props) => {
                         <Field name="conditionDataId" />
                         <ErrorMessage name="conditionDataId" component="div" />
                     </div>
+                    <div>
+                        Pledge Token: 
+                        <Field name="pledgeToken" />
+                        <ErrorMessage name="pledgeToken" component="div" />
+                    </div>
 
                     <button type="submit" disabled={isSubmitting || !(isValid && dirty)}>
                         Submit
@@ -105,6 +127,7 @@ export const CreateCG: React.VFC<CreateCGProps> =  (props) => {
                 </Form>
             )}
             </Formik>
+            <div>{result}</div>
             <Link to="/">Back</Link>
         </>
     );
