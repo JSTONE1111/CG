@@ -1,9 +1,7 @@
 import { Request, Response } from "express";
-import moment from "moment";
 import { CommonGoodContract } from "../../service/contracts";
-import { CreateCommonGoodInput } from "../../service/contracts/types";
 import { CommonGoodData, JudgementData } from "../../database/service";
-import { CGCreateRequest, CGCreateResponse, CGGetResponse, CGJudgement } from "../../types";
+import { CGCreateRequest, CGGetResponse, CGJudgement } from "../../types";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
@@ -22,12 +20,9 @@ export const get = async (req: Request, res: Response): Promise<Response> => {
 
 export const create = async (req: Request, res: Response): Promise<Response> => {
     const cgReq: CGCreateRequest = <CGCreateRequest>req.body;
-    const response = await CommonGoodContract.createCommonGood(formatCreateCommonGoodInput(cgReq));
-    const createResponse = formatCreateResponse(response);
-    const address = createResponse.newCommonGood;
+    const response = await CommonGoodData.create(cgReq.address, cgReq.metadata);
 
-    await CommonGoodData.create(address, cgReq.metadata);
-    res.send(createResponse);
+    res.send(response);
 };
 
 export const judgeSuccess = async (req: Request, res: Response): Promise<Response> => {
@@ -54,25 +49,6 @@ export const isMinPledgeTimedOut = async (req: Request, res: Response): Promise<
 
     res.send(response);
 };
-
-const formatCreateResponse = (data): CGCreateResponse => {
-    return {
-        initialiser: data?.events?.CommonGoodCreated?.returnValues?.initialiser,
-        newCommonGood: data?.events?.CommonGoodCreated?.returnValues?.newCommonGood,
-        conditionDataId: data?.events?.CommonGoodCreated?.returnValues?.conditionDataId,
-        pledgeTokenAddress: data?.events?.CommonGoodCreated?.returnValues?.pledgeTokenAddress
-    };
-}
-
-const formatCreateCommonGoodInput = (data: CGCreateRequest): CreateCommonGoodInput => {
-    const { processDueTime, minPledgeDueTime } = data;
-    return {
-        ...data,
-        processDueTime: moment(processDueTime).valueOf(),   // todo: use unix? Should time be seconds or milliseconds?
-        minPledgeDueTime: moment(minPledgeDueTime).valueOf(),
-    }
-};
-
 
 export const createJudgement = async (req: Request, res: Response): Promise<Response> => {
     const judgement: CGJudgement = <CGJudgement>req.body;

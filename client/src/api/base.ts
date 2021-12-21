@@ -1,6 +1,7 @@
 import axios from "axios";
+import { env } from 'env';
 
-const CORE_API_URL = process.env.REACT_APP_API_URL
+const CORE_API_URL = env.REACT_APP_API_URL;
 console.log("🚀 ~ file: base.ts ~ line 4 ~ CORE_API_URL", CORE_API_URL)
 
 const httpRequest = axios.create({

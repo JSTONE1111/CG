@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  mongo:
+    container_name: cg_db
+    image: mongo
+    ports:
+      - "27017:27017"
+
+  api:
+    container_name: cg_api
+    image: cg/api
+    build:
+      context: ${PWD}/../api
+    env_file:
+      - env.api
+    depends_on:
+      - mongo
+    working_dir: /app
+    ports:
+      - "8001:8000"
+
+  client:
+    container_name: cg_client
+    image: cg/client
+    build:
+      context: ${PWD}/../client
+    env_file:
+      - env.client
+    ports:
+      - 3000:80
+
+  management:
+    container_name: cg_mgmt
+    image: cg/mgmt
+    build:
+      context: ${PWD}/../management
+    env_file:
+      - env.client
+    ports:
+      - 3001:80

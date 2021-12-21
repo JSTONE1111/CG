@@ -1,4 +1,4 @@
-import { Contract } from "web3-eth-contract";
+import { Contract, EventData } from "web3-eth-contract";
 import { formatCreateCommonGoodInput } from "./formatters";
 import { CreateCommonGoodInput } from "./types";
 import { CGContractData } from "../../types";
@@ -26,7 +26,7 @@ export const getCommonGood = async (address: string): Promise<CGContractData> =>
 	}
 }
 
-export const createCommonGood = async (i: CreateCommonGoodInput): Promise<any> => {
+export const createCommonGood = async (i: CreateCommonGoodInput): Promise<Contract> => {
 	try {
 		const formattedInput = formatCreateCommonGoodInput(i);
 		const { owner, conditionDataId, processDueTime, minPledgeDueTime, minPledge, judge } = formattedInput;
@@ -112,7 +112,7 @@ interface CommonGoodCreationEvent {
 const getCommonGoodCreationLogs = async (address: string): Promise<CommonGoodCreationEvent> => {
 	const factory = web3Service.getFactoryCommonGoodContract();
 	const events = await factory.getPastEvents('CommonGoodCreated', { fromBlock: 0, toBlock: 'latest' });
-	const data: CommonGoodCreationEvent = events.map((c: any) => ({
+	const data: CommonGoodCreationEvent = events.map((c: EventData) => ({
 		initialiser: c?.returnValues?.initialiser,
 		address: c?.returnValues?.newCommonGood,
 	})).find(e => e?.address === address);

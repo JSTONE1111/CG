@@ -1,7 +1,24 @@
 # CG
 This is the repository for the Common Good project
 
-## Instructions for setting up a local development environment (WIP)
+## Instructions for running the application locally (requires docker)
+
+
+Inside the `docker` directory run `setup.sh` to set-up required dependencies and configuration (you only need to do this once).
+
+To start all service run `start.sh`, to stop run `stop.sh`
+
+The managment service should be available on`localhost:3001` and the application on `localhost:3000`.
+
+###Known issues /  Troubleshooting
+
+* If there are errors in pulling images just retry running the script :frowning_face:
+
+* If you can't create a safe, make sure that the the `safe-transaction-service_web` container isn't running. If not re-run it with :
+
+  `docker-compose -f build/safe-transaction-service/docker-compose.yml -f build/safe-transaction-service/docker-compose.dev.yml up -d web`
+## Instructions for setting up a local development environment (deprecated)
+
 
 ### Prerequisites
 
