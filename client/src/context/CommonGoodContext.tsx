@@ -55,12 +55,11 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
 	const fetchCommonGood = useCallback(async (): Promise<void> => {
 		if (address) {
 			let newState: CommonGood = initialCommonGood;
-			const response = await CommonGoodAPI.get(address);
-			if (response.data) {
-				const apiResponse: CGGetResponse = response.data;
+			const apiResponse = await CommonGoodAPI.get(address);
+			if (apiResponse) {
 				newState = { ...apiResponse, safe: undefined, judges: [apiResponse.judge], majority: 0 };
+				setState(newState);
 			}
-			setState(newState);
 		}
 	}, [address]);
 	

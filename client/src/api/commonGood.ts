@@ -1,41 +1,40 @@
-import { getRequest, postRequest } from "./base";
-import { CGJudgement } from "./types";
+import axios, { AxiosResponse } from "axios";
+import { env } from "env";
+import { CGGetResponse, CGJudgement } from "./types";
 
-export const get = async (address: string): Promise<any> => {
-	try {
-		const response = await getRequest(`/common-good/${address}`);
+const CORE_API_URL = env.REACT_APP_API_URL;
+console.log("🚀 ~ file: base.ts ~ line 4 ~ CORE_API_URL", CORE_API_URL);
 
-		return response;
-	} catch (err) {
-		console.log("Error in createCommonGood", err);
-	}
-}
+const api = axios.create({
+  baseURL: CORE_API_URL,
+});
 
-export const getJudgements = async (address: string): Promise<CGJudgement[]> => {
-		const response = await getRequest(`/common-good/${address}/judgements`);
-		if (response.data)
-			return response.data as CGJudgement[];
-		
-		throw new Error(response);
-}
+api.interceptors.response.use(undefined, (error) => {
+  console.log("Errors In Http Request: ", error?.response?.data?.errors);
+  const readableError = error?.toJSON().message;
+  console.log(`Errors Message: ${readableError}`);
+  throw error;
+});
 
-export const newJudgement = async (judgement: any): Promise<CGJudgement> => {
-	const address = judgement.contractAddress;
-	const response = await postRequest(`/common-good/${address}/judgements`, judgement);
-	if (response.data)
-		return response.data as CGJudgement;
+const _getData = <T>(response: AxiosResponse<T>) => response.data;
 
-	// Error in post request
-	throw new Error(response);
-}
+export const get = (address: string) =>
+  api.get<CGGetResponse>(`/common-good/${address}`).then(_getData);
 
-export const updateJudgement = async (judgement: CGJudgement): Promise<CGJudgement> => {
-	const address = judgement.contractAddress;
-	const id = judgement.id;
-	const response = await postRequest(`/common-good/${address}/judgements/${id}`, judgement);
-	if (response.data)
-		return response.data as CGJudgement;
+export const getJudgements = async (address: string) =>
+  api.get<CGJudgement[]>(`/common-good/${address}/judgements`).then(_getData);
 
-	// Error in post request
-	throw new Error(response);
-}
+export const newJudgement = async (judgement: any): Promise<CGJudgement> =>
+  api
+    .post<CGJudgement>(
+      `/common-good/${judgement.contractAddress}/judgements`,
+      judgement
+    )
+    .then(_getData);
+
+export const updateJudgement = async (
+  judgement: CGJudgement
+) => api.post<CGJudgement>(
+    `/common-good/${judgement.contractAddress}/judgements/${judgement.id}`,
+    judgement
+  ).then(_getData)
