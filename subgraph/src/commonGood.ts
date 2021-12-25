@@ -4,12 +4,12 @@ import { CommonGoodProcess, PledgeCG } from "../generated/schema"
 
 export function handlePledge(event: Pledge):void {
   let cg = CommonGoodProcess.load(event.address.toHexString());
-  if (cg){
+  if (cg != null){
     let newPledgeAmount = cg.totalPledge.plus(event.params.amount);
     cg.totalPledge = newPledgeAmount;
     cg.lastUpdateTime = event.block.timestamp;
 
-    let newPledgeId = event.address + "-" + event.params.from + "-" + event.transaction.hash.toHexString();
+    let newPledgeId = event.transaction.hash.toHexString();
     let newPledge = new PledgeCG(newPledgeId);
     newPledge.amount = event.params.amount;
     newPledge.commonGood = event.address.toHexString();
@@ -23,7 +23,7 @@ export function handlePledge(event: Pledge):void {
 
 export function handleVerdict(event: Verdict):void {
     let cg = CommonGoodProcess.load(event.address.toHexString());
-    if (cg){
+    if (cg != null){
       cg.winner = event.params.winner;
       cg.lastUpdateTime = event.block.timestamp;
       if (event.params.winner.toString() == Address.zero().toString()){
@@ -39,7 +39,7 @@ export function handleVerdict(event: Verdict):void {
 
 export function handleTimeOutProcess(event: TimeOutProcess):void {
     let cg = CommonGoodProcess.load(event.address.toHexString());
-    if (cg){
+    if (cg != null){
       cg.lastUpdateTime = event.block.timestamp;
       cg.status = "FAILED_TIMEOUT_PROCESS";
       cg.save();
@@ -49,7 +49,7 @@ export function handleTimeOutProcess(event: TimeOutProcess):void {
 
 export function handleTimeOutMinPledge(event: TimeOutMinPledge):void {
     let cg = CommonGoodProcess.load(event.address.toHexString());
-    if (cg){
+    if (cg != null){
       cg.lastUpdateTime = event.block.timestamp;
       cg.status = "FAILED_TIMEOUT_MIN_PLEDGE";
       cg.save();
@@ -59,7 +59,7 @@ export function handleTimeOutMinPledge(event: TimeOutMinPledge):void {
 
 export function handleWithrawPledge(event: WithrawPledge):void {
     let cg = CommonGoodProcess.load(event.address.toHexString());
-    if (cg){
+    if (cg != null){
       cg.lastUpdateTime = event.block.timestamp;
       cg.totalPledge = cg.totalPledge.minus(event.params.amount);
       cg.save();
