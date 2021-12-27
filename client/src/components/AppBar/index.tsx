@@ -42,7 +42,7 @@ const Header = () => {
 
 const SubHeader = () => {
   const commonGood = useContext(CommonGoodContext);
-  const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = commonGood.state;
+  const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = commonGood.data;
   const { handleOpen } = useContext(ModalContext);
 
   const percentPledge = Number(totalPledge) / Number(minPledge);

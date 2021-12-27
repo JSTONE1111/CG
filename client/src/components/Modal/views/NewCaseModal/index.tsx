@@ -3,7 +3,6 @@ import CloseIcon from '@mui/icons-material/Close';
 import GavelIcon from '@mui/icons-material/Gavel';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import { useContext } from 'react';
-import { useParams } from 'react-router';
 import { toast } from 'react-toastify';
 
 import { JudgementContext } from 'components/Tabs/JudgementBoard/JudgementContext';
@@ -16,7 +15,6 @@ import { CommonGoodContext } from 'context/CommonGoodContext';
 export const NewCaseModal = () => {
   const { open, handleClose } = useContext(ModalContext);
   const commonGood = useContext(CommonGoodContext);
-  const { id } = useParams<{ id: string }>();
   const { newJudgement } = useContext(JudgementContext);
   const { context } = useContext(Web3Context);
   const initiator = context.account;
@@ -25,7 +23,7 @@ export const NewCaseModal = () => {
     const newCase: CGJudgement = {
       caseType: caseType,
       judgeAddress: initiator,
-      contractAddress: id
+      contractAddress: commonGood.address
     };
 
     try {

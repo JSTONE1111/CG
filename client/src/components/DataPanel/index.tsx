@@ -8,7 +8,7 @@ import { DataBoxProps } from 'components/DataBox';
 
 const DataPanel = () => {
   const commonGood = useContext(CommonGoodContext);
-  const { metadata, minPledge, totalPledge, minPledgeDueTime, processDueTime } = commonGood.state;
+  const { metadata, minPledge, totalPledge, minPledgeDueTime, processDueTime } = commonGood.data;
   console.log('🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ ...abb', totalPledge);
   console.log('🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ minPledge', minPledge);
   const createdAt = metadata?.createdAt;

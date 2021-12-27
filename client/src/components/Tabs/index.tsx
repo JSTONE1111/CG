@@ -7,7 +7,6 @@ import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import { CommonGoodContext } from 'context/CommonGoodContext';
 import { useContext } from 'react';
-import { useParams } from 'react-router-dom';
 import SwipeableViews from 'react-swipeable-views';
 import styled from 'styled-components';
 import { JudgementBoardPanel } from './JudgementBoard';
@@ -23,13 +22,12 @@ export const ProjeDetailsPanelWrapper = styled.div`
 `;
 
 const ProjectDetailsPanel = () => {
-  const { id } = useParams<{ id: string }>();
   const commonGood = useContext(CommonGoodContext);
-  const { initialiser, metadata } = commonGood.state;
+  const { initialiser, metadata } = commonGood.data;
   const desc = metadata?.description;
   const objectives = metadata?.objectives;
   const projectChannel = metadata?.projectChannel;
-  const address = id;
+  const address = commonGood.address;
 
   return (
     <SC.TabPanelWrapper>

@@ -1,5 +1,4 @@
 import React, { useContext } from 'react';
-import { useParams } from 'react-router';
 import { toast } from 'react-toastify';
 import { ethers } from 'ethers';
 import CloseIcon from '@mui/icons-material/Close';
@@ -45,13 +44,12 @@ interface FormValues {
 }
 
 export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
-  const { id } = useParams<{ id: string }>();
   const { open, handleClose } = useContext(ModalContext);
   const { judgeSuccess, context: web3Context } = useContext(Web3Context);
   const ethersProvider = web3Context.library!;
   const commonGood = useContext(CommonGoodContext);
   const { updateJudgement } = useContext(JudgementContext);
-  const { safe, majority } = commonGood.state;
+  const { safe, majority } = commonGood;
 
   const validate = (values: FormValues) => {
     if (!ethersProvider) return false;
@@ -70,14 +68,14 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
 
   const passVerdict = async (judgement: CGJudgement, value: string, verdict: Verdict) => {
     assert(safe);
-    const data = encodeJudgementTransaction(ethersProvider, id, value);
+    const data = encodeJudgementTransaction(ethersProvider, commonGood.address, value);
     const accept = verdict === Verdict.ACCEPT;
     let txHash = accept ? judgement.approveTx : judgement.rejectTx;
     let transaction: SafeTransaction;
     if (!txHash) {
       // TODO - race condition: two judges creating a transaction simultanaeously
       const createTransactionFn = accept ? createApprovalTransaction : createRejectionTransaction;
-      transaction = await createTransactionFn(safe, id, data);
+      transaction = await createTransactionFn(safe, commonGood.address, data);
       txHash = await getTransactionHash(safe, transaction);
       await proposeTransaction(safe.getAddress(), transaction, txHash, web3Context.account!);
     } else {
@@ -113,7 +111,7 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
         setSubmitting(true);
         try {
           if (!safe) {
-            const response = await judgeSuccess(id, values.executor);
+            const response = await judgeSuccess(commonGood.address, values.executor);
             if (!response.success) {
               throw new Error(response.error?.message);
             } else {
