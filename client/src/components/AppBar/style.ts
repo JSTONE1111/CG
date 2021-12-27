@@ -191,6 +191,9 @@ export const PledgeButton = styled(MuiButton)`
       background-color: #ffceca;
       color: #001a2f;
     }
+    &:disabled {
+      background-color: #ffceca;
+    }
   }
 `;
 export const JoinButton = styled(MuiButton)`

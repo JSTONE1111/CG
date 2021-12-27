@@ -46,6 +46,7 @@ const SubHeader = () => {
   const { handleOpen } = useContext(ModalContext);
   const [acceptingPledges, setAcceptingPledges] = useState(false);
   const [stage, setStage] = useState('Raising stage');
+  const { context } = useContext(Web3Context);
 
   useEffect(() => {
     const currentStatus: Status = Number(status);
@@ -96,7 +97,7 @@ const SubHeader = () => {
           </SC.IconButton>
         </SC.IconButtonsWrapper>
         {acceptingPledges ? (
-          <SC.PledgeButton variant="contained" onClick={handleOpen}>
+          <SC.PledgeButton variant="contained" onClick={handleOpen} disabled={!context.active}>
             Pledge To This Project
           </SC.PledgeButton>
         ) : (
