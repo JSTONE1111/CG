@@ -1,76 +1,76 @@
 [
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_master",
-        "type": "address"
-      }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "constructor"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "address",
-        "name": "initialiser",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "address",
-        "name": "newCommonGood",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "bytes32",
-        "name": "conditionDataId",
-        "type": "bytes32"
-      }
-    ],
-    "name": "CommonGoodCreated",
-    "type": "event"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_judge",
-        "type": "address"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "_conditionDataId",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_processDueTime",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_minPledge",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "_minPledgeDueTime",
-        "type": "uint256"
-      },
-      {
-        "internalType": "address",
-        "name": "_pledgeToken",
-        "type": "address"
-      }
-    ],
-    "name": "createCommonGood",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  }
+    {
+        "inputs": [
+            {
+                "internalType": "address",
+                "name": "_master",
+                "type": "address"
+            }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+    },
+    {
+        "anonymous": false,
+        "inputs": [
+            {
+                "indexed": false,
+                "internalType": "address",
+                "name": "initialiser",
+                "type": "address"
+            },
+            {
+                "indexed": false,
+                "internalType": "address",
+                "name": "newCommonGood",
+                "type": "address"
+            },
+            {
+                "indexed": false,
+                "internalType": "bytes32",
+                "name": "conditionDataId",
+                "type": "bytes32"
+            }
+        ],
+        "name": "CommonGoodCreated",
+        "type": "event"
+    },
+    {
+        "inputs": [
+            {
+                "internalType": "address",
+                "name": "_judge",
+                "type": "address"
+            },
+            {
+                "internalType": "bytes32",
+                "name": "_conditionDataId",
+                "type": "bytes32"
+            },
+            {
+                "internalType": "uint256",
+                "name": "_processDueTime",
+                "type": "uint256"
+            },
+            {
+                "internalType": "uint256",
+                "name": "_minPledge",
+                "type": "uint256"
+            },
+            {
+                "internalType": "uint256",
+                "name": "_minPledgeDueTime",
+                "type": "uint256"
+            },
+            {
+                "internalType": "address",
+                "name": "_pledgeToken",
+                "type": "address"
+            }
+        ],
+        "name": "createCommonGood",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+    }
 ]

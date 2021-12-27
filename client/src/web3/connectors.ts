@@ -1,4 +1,4 @@
-import { InjectedConnector } from '@web3-react/injected-connector'
+import { InjectedConnector } from '@web3-react/injected-connector';
 
 // const RPC_URLS: { [chainId: number]: string } = {
 // 	1337: "ws://localhost:8545",
@@ -9,4 +9,4 @@ import { InjectedConnector } from '@web3-react/injected-connector'
 // 	defaultChainId: 3
 // })
 
-export const MetaMask = new InjectedConnector({ supportedChainIds: [1, 3, 4, 5, 42, 1337]  })
+export const MetaMask = new InjectedConnector({ supportedChainIds: [1, 3, 4, 5, 42, 1337] });

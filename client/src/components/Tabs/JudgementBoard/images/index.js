@@ -1,5 +1,3 @@
-import { ReactComponent as ExpandIcon } from "./expand.svg";
+import { ReactComponent as ExpandIcon } from './expand.svg';
 
-export {
-    ExpandIcon
-}
+export { ExpandIcon };

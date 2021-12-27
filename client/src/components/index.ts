@@ -1,5 +1,3 @@
 import DataBox from './DataBox';
 
-export {
-    DataBox
-};
+export { DataBox };

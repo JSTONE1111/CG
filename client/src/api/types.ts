@@ -1,46 +1,45 @@
 // TODO - this should be shared with server code. At least make sure that types are compatible!
 export interface UserInfo {
-	address: string,
-	info: string
+  address: string;
+  info: string;
 }
 export interface CGMetadata {
-	title: string;
-	description: string;
-	objectives: string;
-	judgeInfo?: UserInfo[];
-	projectChannel?: string;
-	createdAt?: number; // date
-};
+  title: string;
+  description: string;
+  objectives: string;
+  judgeInfo?: UserInfo[];
+  projectChannel?: string;
+  createdAt?: number; // date
+}
 export interface CGContractData {
-	status: string,
-	judge: string,
-	processDueTime: number,         // Unix time
-	minPledge: number,
-	minPledgeDueTime: number,       // Unix time
-	totalPledge: number,
-	initialiser: string
-};
+  status: string;
+  judge: string;
+  processDueTime: number; // Unix time
+  minPledge: number;
+  minPledgeDueTime: number; // Unix time
+  totalPledge: number;
+  initialiser: string;
+}
 
 export declare type CGGetResponse = CGContractData & { metadata: CGMetadata };
 
-
 export enum CGCaseType {
-    JUDGE_SUCCESS = "verdict",
-    ABORT = "abort"
-};
+  JUDGE_SUCCESS = 'verdict',
+  ABORT = 'abort'
+}
 
 export enum CGCaseStatus {
-    OPEN = "open",
-    ACCEPTED = "accepted",
-    REJECTED = "rejected"
-};
+  OPEN = 'open',
+  ACCEPTED = 'accepted',
+  REJECTED = 'rejected'
+}
 export interface CGJudgement {
-    id?: string,
-    judgeAddress: string,
-    caseType: CGCaseType,
-    contractAddress: string,
-    status?: CGCaseStatus,
-    approveTx?: string,
-    rejectTx?: string,
-    createdAt?: number
+  id?: string;
+  judgeAddress: string;
+  caseType: CGCaseType;
+  contractAddress: string;
+  status?: CGCaseStatus;
+  approveTx?: string;
+  rejectTx?: string;
+  createdAt?: number;
 }

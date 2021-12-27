@@ -1,3 +1,3 @@
-import * as CommonGoodAPI from "./commonGood";
+import * as CommonGoodAPI from './commonGood';
 
 export { CommonGoodAPI };

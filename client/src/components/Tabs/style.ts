@@ -1,9 +1,8 @@
-import styled from "styled-components";
-
+import styled from 'styled-components';
 
 export const TabPanelWrapper = styled.div`
-	padding-left: 15rem;
-	padding-right: 15rem;
+  padding-left: 15rem;
+  padding-right: 15rem;
   flex-grow: 0;
   display: flex;
   flex-direction: column;
@@ -14,13 +13,13 @@ export const TabPanelWrapper = styled.div`
   padding: 2.5rem 0;
 
   font-family: 'Avenir', sans-serif;
-`
+`;
 export const TabSection = styled.div`
-    width: 100%;
-    display: grid;
-	  grid-template-columns: 1fr 6fr;
-	  grid-gap: 2.5em;
-`
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 6fr;
+  grid-gap: 2.5em;
+`;
 export const TabSectionTitle = styled.div`
   font-size: 1rem;
   font-weight: 500;
@@ -30,11 +29,11 @@ export const TabSectionTitle = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: var(--common-dark-blue);
-`
+`;
 export const TabSectionContent = styled.div`
   align-self: stretch;
   justify-content: center;
-  
+
   align-items: center;
   gap: 1.5rem;
   padding: 1rem 1.5rem 1.5rem;
@@ -52,7 +51,7 @@ export const TabSectionContent = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: rgba(0, 26, 47, 0.77);
-`
+`;
 
 export const TabSeparator = styled.div`
   width: 100%;
@@ -60,5 +59,4 @@ export const TabSeparator = styled.div`
   flex-grow: 0;
   margin: 39px 8px 0 0;
   background-color: rgba(0, 0, 0, 0.16);
-`
-
+`;

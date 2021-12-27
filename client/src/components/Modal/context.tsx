@@ -1,38 +1,37 @@
-import React, { createContext, useState } from "react";
+import React, { createContext, useState } from 'react';
 
 interface ModalState {
-    handleOpen: () => void;
-    handleClose: () => void;
-    open: boolean;
+  handleOpen: () => void;
+  handleClose: () => void;
+  open: boolean;
 }
 
 const initialModalState: ModalState = {
-	handleOpen: () => {},
-	handleClose: () => {},
-    open: false,
+  handleOpen: () => {
+    /* do nothing */
+  },
+  handleClose: () => {
+    /* do nothing */
+  },
+  open: false
 };
 
 export const ModalContext = createContext(initialModalState);
 
-export const ModalContextProvider = ({
-	children,
-}: {
-	children: React.ReactElement;
-}) => {
-    const [open, setOpen] = useState(false);
-	const handleOpen = () => {
-        setOpen(true);
-    }
-	const handleClose = () => {
-        setOpen(false);
-    }
+export const ModalContextProvider = ({ children }: { children: React.ReactElement }) => {
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => {
+    setOpen(true);
+  };
+  const handleClose = () => {
+    setOpen(false);
+  };
 
-    const modal: ModalState = {
-		handleOpen,
-		handleClose,
-        open
-	};
+  const modal: ModalState = {
+    handleOpen,
+    handleClose,
+    open
+  };
 
-    return <ModalContext.Provider value={modal}> {children} </ModalContext.Provider>;
-
+  return <ModalContext.Provider value={modal}> {children} </ModalContext.Provider>;
 };

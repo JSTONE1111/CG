@@ -1,18 +1,19 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 export const DataBox = styled.div<{ fullWidth: boolean | undefined }>`
   padding: 1.5rem 2rem;
-  &:not(:first-of-type)  {
-    border-left: 1px solid #E5E5E5;
+  &:not(:first-of-type) {
+    border-left: 1px solid #e5e5e5;
   }
-  
-  ${({ fullWidth }) => fullWidth && `
+
+  ${({ fullWidth }) =>
+    fullWidth &&
+    `
       grid-column: 1 / -1;
       border-left: 0 !important;
       border-top: 1px solid #E6E6E6;
   `}
 `;
-
 
 export const DataBoxLabel = styled.div`
   font-family: 'Avenir', sans-serif;
@@ -24,12 +25,12 @@ export const DataBoxLabel = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: #0a4473;
-`
+`;
 
 export const DataBoxValueWrapper = styled.div`
-display: flex;
-align-items: baseline;
-`
+  display: flex;
+  align-items: baseline;
+`;
 export const DataBoxValue = styled.div`
   font-family: 'Avenir', sans-serif;
   font-size: 1.375rem;
@@ -40,7 +41,7 @@ export const DataBoxValue = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: var(--common-dark-blue);
-`
+`;
 
 export const DataBoxUnit = styled.div`
   font-family: 'Avenir', sans-serif;
@@ -48,4 +49,4 @@ export const DataBoxUnit = styled.div`
   line-height: 1.83;
   color: rgba(0, 26, 47, 0.6);
   margin-left: 0.2rem;
-`
+`;

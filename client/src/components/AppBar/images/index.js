@@ -1,11 +1,6 @@
-import { ReactComponent as ShareIcon } from "./share.svg";
-import { ReactComponent as QuestionIcon } from "./question.svg";
-import { ReactComponent as Logo } from "./logo.svg";
-import { ReactComponent as AlertIcon } from "./alert.svg";
+import { ReactComponent as ShareIcon } from './share.svg';
+import { ReactComponent as QuestionIcon } from './question.svg';
+import { ReactComponent as Logo } from './logo.svg';
+import { ReactComponent as AlertIcon } from './alert.svg';
 
-export {
-    ShareIcon,
-    QuestionIcon,
-    Logo,
-    AlertIcon,
-}
+export { ShareIcon, QuestionIcon, Logo, AlertIcon };

@@ -1,7 +1,7 @@
-import { Button as MuiButton, Link, Toolbar } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
-import styled from "styled-components";
-import HeaderBackground from "./images/header-background.png";
+import { Button as MuiButton, Link, Toolbar } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
+import styled from 'styled-components';
+import HeaderBackground from './images/header-background.png';
 
 /**AppBar Styles */
 
@@ -9,7 +9,7 @@ export const AppBarWrapper = styled.div`
   position: relative;
   background-image: url(${HeaderBackground});
   background-position: bottom;
-  background-color: #001A2F;
+  background-color: #001a2f;
   padding: 1.5rem 0 2.1rem;
   z-index: 1;
 
@@ -23,7 +23,7 @@ export const AppBarWrapper = styled.div`
     background: rgb(0 26 47 / 90%);
     z-index: -1;
   }
-`
+`;
 
 /**Header Styles */
 
@@ -33,15 +33,15 @@ export const HeaderToolbar = styled(Toolbar)`
     margin: 0 auto 5rem;
     min-height: 0;
   }
-`
+`;
 
-export const HeaderLogoWrapper = styled(RouterLink)``
+export const HeaderLogoWrapper = styled(RouterLink)``;
 
 export const HeaderHowItWorksWrapper = styled.div`
   justify-self: start;
   align-self: center;
   cursor: pointer;
-`
+`;
 
 export const HeaderNavWrapper = styled.div`
   flex-grow: 1;
@@ -49,10 +49,10 @@ export const HeaderNavWrapper = styled.div`
 
   a {
     color: white;
-    margin-right: .75rem;
-    margin-left: .75rem;
+    margin-right: 0.75rem;
+    margin-left: 0.75rem;
   }
-`
+`;
 export const NavItem = styled(Link)`
   && {
     font-family: 'Avenir', sans-serif;
@@ -60,7 +60,7 @@ export const NavItem = styled(Link)`
     font-weight: 400;
     line-height: 28px;
   }
-`
+`;
 
 export const HeaderButton = styled(MuiButton)`
   && {
@@ -77,10 +77,10 @@ export const HeaderButton = styled(MuiButton)`
       background-color: white;
     }
   }
-`
+`;
 
 export const RaisingStageKey = styled.span`
-  color: #B8BFFF;
+  color: #b8bfff;
   border: 1px solid;
   border-radius: 7px;
   padding: 0 0.6rem;
@@ -89,34 +89,32 @@ export const RaisingStageKey = styled.span`
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 20px;
-`
+`;
 
-export const RaisingStageValue = styled.span<{medium: boolean}>`
+export const RaisingStageValue = styled.span<{ medium: boolean }>`
   font-family: 'Avenir', sans-serif;
   font-size: 0.875rem;
   line-height: 20px;
   font-weight: ${(props) => (props.medium ? '500' : '400')};
-  color: #FFCECA;
-  margin-left: .7rem;
-`
+  color: #ffceca;
+  margin-left: 0.7rem;
+`;
 
 export const RaisingStageWrapper = styled.div`
   display: flex;
   align-items: center;
-`
-
+`;
 
 /** SubHeader Styles (Project Info) */
-
 
 export const Title = styled.h1`
   font-family: 'Avenir', sans-serif;
   font-size: 3rem;
   font-weight: 700;
   line-height: 50px;
-  color: #00BACF;
+  color: #00bacf;
   margin-bottom: 1rem;
-`
+`;
 
 export const SubHeaderToolbar = styled(Toolbar)`
   && {
@@ -125,7 +123,7 @@ export const SubHeaderToolbar = styled(Toolbar)`
     margin: 0 auto 5rem;
     min-height: 0;
   }
-`
+`;
 
 export const SubHeaderTitleWrapper = styled.div`
   display: grid;
@@ -133,22 +131,22 @@ export const SubHeaderTitleWrapper = styled.div`
   grid-gap: 1.2em;
   width: 100%;
   grid-template-columns: 0.7fr 0.3fr;
-`
+`;
 
 export const SubHeaderLeftSideWrapper = styled.div`
   flex: 0 0 57%;
   padding-left: 2.9rem;
-`
+`;
 
 export const SubHeaderRightSideWrapper = styled.div`
   flex: 0 0 15rem;
-`
+`;
 
 export const IconButtonsWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   margin-bottom: 1.5rem;
-`
+`;
 
 export const IconButton = styled(MuiButton)`
   && {
@@ -174,27 +172,27 @@ export const IconButton = styled(MuiButton)`
       outline: 1px dotted;
     }
   }
-`
+`;
 
 export const PledgeButton = styled(MuiButton)`
   && {
     width: 100%;
     height: 48px;
     border-radius: 8px;
-    background-color: #FFCECA;
-    color: #001A2F;
+    background-color: #ffceca;
+    color: #001a2f;
     font-family: 'Avenir', sans-serif;
     font-size: 1rem;
     font-weight: 500;
     text-transform: inherit;
     margin-bottom: 1rem;
-  
+
     &:hover {
-      background-color: #FFCECA;
-      color: #001A2F;
+      background-color: #ffceca;
+      color: #001a2f;
     }
   }
-`
+`;
 export const JoinButton = styled(MuiButton)`
   && {
     width: 100%;
@@ -211,4 +209,4 @@ export const JoinButton = styled(MuiButton)`
       border-color: #ffffff;
     }
   }
-`
+`;
