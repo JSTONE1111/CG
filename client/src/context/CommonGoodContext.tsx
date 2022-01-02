@@ -8,19 +8,18 @@ import { Web3Context } from '../web3';
 import { connectExistingSafe } from '../api/Safe';
 import { CGGetResponse } from 'api/types';
 
-type CommonGood = CGGetResponse & {
+export interface CommonGood {
+  data: CGGetResponse;
+  address: string;
   safe: Safe | undefined;
   judges: string[];
   majority: number;
-};
 
-export interface CommonGoodState {
-  state: CommonGood;
-  useCommonGood: (address: string) => void;
+  updateState: (address: string, state: CGGetResponse) => void;
   refresh: () => void;
 }
 
-const initialCommonGood: CommonGood = {
+const emptyData = {
   status: '',
   judge: '',
   processDueTime: 0,
@@ -32,15 +31,17 @@ const initialCommonGood: CommonGood = {
     title: '',
     description: '',
     objectives: ''
-  },
-  safe: undefined,
-  judges: [''],
-  majority: 0
+  }
 };
 
-const initialState: CommonGoodState = {
-  state: initialCommonGood,
-  useCommonGood: () => {
+const initialCommonGood: CommonGood = {
+  data: emptyData,
+  address: '',
+  safe: undefined,
+  judges: [''],
+  majority: 0,
+
+  updateState: () => {
     /* Do nothing */
   },
   refresh: () => {
@@ -48,27 +49,27 @@ const initialState: CommonGoodState = {
   }
 };
 
-export const CommonGoodContext = createContext(initialState);
+export const CommonGoodContext = createContext(initialCommonGood);
 
 export const CommonGoodContextProvider: React.FC = ({ children }) => {
-  const [state, setState] = useState<CommonGood>(initialCommonGood);
+  const [data, setData] = useState<CGGetResponse>(emptyData);
   const [address, setAddress] = useState('');
+  const [safe, setSafe] = useState<Safe>();
+  const [judges, setJudges] = useState(['']);
+  const [majority, setMajority] = useState(0);
+
   const { context: web3Context } = useContext(Web3Context);
 
-  const fetchCommonGood = useCallback(async (): Promise<void> => {
+  const fetchData = useCallback(async (): Promise<void> => {
     if (address) {
-      let newState: CommonGood = initialCommonGood;
       const apiResponse = await CommonGoodAPI.get(address);
-      if (apiResponse) {
-        newState = { ...apiResponse, safe: undefined, judges: [apiResponse.judge], majority: 0 };
-        setState(newState);
-      }
+      setData(apiResponse);
     }
   }, [address]);
 
   useEffect(() => {
-    fetchCommonGood();
-  }, [fetchCommonGood]);
+    fetchData();
+  }, [fetchData]);
 
   const updateSafeContext = useCallback(async (): Promise<void> => {
     // Update safe
@@ -77,23 +78,14 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
       try {
         const signer = ethersProvider.getSigner();
         const ethersAdapter = new EthersAdapter({ ethers, signer });
-        const newSafe = await connectExistingSafe(ethersAdapter, state.judge);
-        state.safe = newSafe;
-        setState((prev) => {
-          const newState = { ...prev };
-          newState.safe = newSafe;
-          return newState;
-        });
+        const newSafe = await connectExistingSafe(ethersAdapter, data.judge);
+        setSafe(newSafe);
       } catch (err) {
         // Single judge
-        setState((prev) => {
-          const newState = { ...prev };
-          newState.safe = undefined;
-          return newState;
-        });
+        setSafe(undefined);
       }
     }
-  }, [state.judge, web3Context.library]);
+  }, [data.judge, web3Context.library]);
 
   useEffect(() => {
     updateSafeContext();
@@ -101,40 +93,37 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
 
   useEffect(() => {
     const get = async () => {
-      if (state.safe) {
-        const owners = await state.safe.getOwners();
-        const threshold = await state.safe.getThreshold();
-        setState((prev) => {
-          const newState = { ...prev };
-          newState.judges = owners;
-          newState.majority = threshold;
-          return newState;
-        });
+      if (safe) {
+        const owners = await safe.getOwners();
+        const threshold = await safe.getThreshold();
+        setJudges(owners);
+        setMajority(threshold);
       } else {
-        setState((prev) => {
-          const newState = { ...prev };
-          newState.judges = [state.judge];
-          newState.majority = 1;
-          return newState;
-        });
+        setJudges([data.judge]);
+        setMajority(1);
       }
     };
     get();
-  }, [state.safe, state.judge]);
+  }, [safe, data.judge]);
 
-  const useCommonGood = (address: string) => {
+  const updateState = (address: string, state: CGGetResponse) => {
     setAddress(address);
+    setData(state);
   };
 
   const refresh = () => {
-    fetchCommonGood();
+    fetchData();
   };
 
-  const api: CommonGoodState = {
-    state,
-    useCommonGood,
+  const commonGood: CommonGood = {
+    data,
+    address,
+    safe,
+    judges,
+    majority,
+    updateState,
     refresh
   };
 
-  return <CommonGoodContext.Provider value={api}> {children} </CommonGoodContext.Provider>;
+  return <CommonGoodContext.Provider value={commonGood}> {children} </CommonGoodContext.Provider>;
 };

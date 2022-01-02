@@ -1,7 +1,6 @@
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import { useContext } from 'react';
-import { useParams } from 'react-router';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 
 import { CommonGoodContext } from 'context/CommonGoodContext';
@@ -23,7 +22,8 @@ import { ExpandableSection } from './ExpandableSection';
 
 export const JudgementBoardPanel = () => {
   const commonGood = useContext(CommonGoodContext);
-  const { judge, safe } = commonGood.state;
+  const safe = commonGood.safe;
+  const judge = commonGood.data.judge;
 
   return (
     <SC.JudgementBoardPanelWrapper>
@@ -76,9 +76,9 @@ const NewCaseSection = () => {
 };
 
 const CasesList: React.VFC<{ statusFilters: CGCaseStatus[]; title: string }> = ({ statusFilters, title }) => {
-  const { id } = useParams<{ id: string }>();
+  const commonGood = useContext(CommonGoodContext);
   const { useJudgements } = useContext(JudgementContext);
-  const judgements: JudgementState = useJudgements(id);
+  const judgements: JudgementState = useJudgements(commonGood.address);
   const judgementsArray: CGJudgement[] = Array.from(judgements, ([, v]) => v);
   const filteredCases: CGJudgement[] = judgements
     ? judgementsArray.filter((j) => j.status && statusFilters.indexOf(j.status) >= 0)
@@ -107,7 +107,8 @@ const CasesList: React.VFC<{ statusFilters: CGCaseStatus[]; title: string }> = (
 
 const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
   const commonGood = useContext(CommonGoodContext);
-  const { judge, safe, judges } = commonGood.state;
+  const { data, safe, judges } = commonGood;
+  const judge = data.judge;
   const { context } = useContext(Web3Context);
   const { handleOpen } = useContext(ModalContext);
   const [verdicts, setVerdicts] = useState<Map<string, Verdict | undefined>>(new Map());

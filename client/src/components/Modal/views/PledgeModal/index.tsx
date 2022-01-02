@@ -1,5 +1,4 @@
 import React, { useContext, useState } from 'react';
-import { useParams } from 'react-router';
 import { toast } from 'react-toastify';
 import { CommonGoodContext } from 'context/CommonGoodContext';
 import { QuestionIcon } from 'components/AppBar/images';
@@ -14,8 +13,7 @@ const PledgeModal = () => {
   const { open, handleClose } = useContext(ModalContext);
   const commonGood = useContext(CommonGoodContext);
   const { pledge } = useContext(Web3Context);
-  const { id } = useParams<{ id: string }>();
-  const { metadata } = commonGood.state;
+  const { metadata } = commonGood.data;
 
   const [amount, setAmount] = useState(0.0);
   const [comment, setComment] = useState('');
@@ -44,7 +42,7 @@ const PledgeModal = () => {
     setPledging(true);
     if (validate()) {
       try {
-        const response = await pledge(amount, comment, id);
+        const response = await pledge(amount, comment, commonGood.address);
         if (!response.success) {
           toast.error(response?.error?.message, { position: 'top-center' });
         } else {

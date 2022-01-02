@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { CommonGoodContext } from 'context/CommonGoodContext';
 import { Web3Context } from '../../web3';
 import { ModalContext } from '../Modal';
@@ -42,19 +42,19 @@ const Header = () => {
 
 const SubHeader = () => {
   const commonGood = useContext(CommonGoodContext);
-  const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = commonGood.state;
+  const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = commonGood.data;
   const { handleOpen } = useContext(ModalContext);
+  const [acceptingPledges, setAcceptingPledges] = useState(false);
+  const [stage, setStage] = useState('Raising stage');
+  const { context } = useContext(Web3Context);
 
-  const percentPledge = Number(totalPledge) / Number(minPledge);
-
-  const checkActive = (): boolean => {
-    if (!status) return true;
-
+  useEffect(() => {
     const currentStatus: Status = Number(status);
 
-    if (currentStatus !== Status.PROCESS_ACTIVE) {
-      console.warn('Process not active!');
-      return false;
+    console.log(`Process status: ${currentStatus}`);
+    if (currentStatus === Status.PROCESS_ACTIVE) {
+      setStage('Raising stage');
+      setAcceptingPledges(true);
     }
 
     const currentTime = moment();
@@ -63,25 +63,26 @@ const SubHeader = () => {
         .unix(processDueTime)
         .toLocaleString()}, minPledgeDueTime time: ${moment.unix(minPledgeDueTime).toLocaleString()}, `
     );
+
+    if (currentTime.isAfter(moment.unix(minPledgeDueTime))) {
+      setStage('Min pledge due time passed');
+      setAcceptingPledges(false);
+    }
+
     if (currentTime.isAfter(moment.unix(processDueTime))) {
-      console.warn('Process due time passed');
-      return false;
+      setStage('Process due time passed');
+      setAcceptingPledges(false);
     }
+  }, [minPledgeDueTime, processDueTime, status]);
 
-    if (currentTime.isAfter(moment.unix(minPledgeDueTime)) && percentPledge < 1) {
-      console.warn('Min pledge not met');
-      return false;
-    }
-
-    return true;
-  };
+  const percentPledge = Math.max(minPledge > 0 ? Number(totalPledge) / Number(minPledge) : 1, 1);
 
   return (
     <SC.SubHeaderToolbar>
       <SC.SubHeaderLeftSideWrapper>
         <SC.Title>{metadata?.title}</SC.Title>
         <SC.RaisingStageWrapper>
-          <SC.RaisingStageKey>Raising Stage</SC.RaisingStageKey>
+          <SC.RaisingStageKey>{stage}</SC.RaisingStageKey>
           <SC.RaisingStageValue medium={false}>{`${percentPledge * 100}% Pledged`}</SC.RaisingStageValue>
         </SC.RaisingStageWrapper>
       </SC.SubHeaderLeftSideWrapper>
@@ -95,8 +96,8 @@ const SubHeader = () => {
             Subscribe
           </SC.IconButton>
         </SC.IconButtonsWrapper>
-        {checkActive() ? (
-          <SC.PledgeButton variant="contained" onClick={handleOpen}>
+        {acceptingPledges ? (
+          <SC.PledgeButton variant="contained" onClick={handleOpen} disabled={!context.active}>
             Pledge To This Project
           </SC.PledgeButton>
         ) : (
