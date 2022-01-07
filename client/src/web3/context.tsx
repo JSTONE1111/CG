@@ -26,10 +26,13 @@ type PledgeFunction = (amount: number, comment: string, to: string, from?: strin
 
 type JudgeFunction = (cg: string, executor: string) => Promise<Response>;
 
+type SignMessageFunction = (message: string) => Promise<Response>;
+
 interface Web3State {
   connectToMetaMask: () => void;
   pledge: PledgeFunction;
   judgeSuccess: JudgeFunction;
+  signMessage: SignMessageFunction;
   context: Web3ReactContextInterface<Web3Provider>;
 }
 
@@ -39,6 +42,7 @@ const initialWeb3State: Web3State = {
   },
   pledge: async () => ({ success: false } as Response),
   judgeSuccess: async () => ({ success: false } as Response),
+  signMessage: async () => ({ success: false } as Response),
   context: {} as Web3ReactContextInterface<Web3Provider>
 };
 
@@ -91,6 +95,21 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
     }
   };
 
+  const signMessage = async (message: string) => {
+    try {
+      if (!provider) {
+        return { success: false, error: { message: 'Invalid input' } };
+      }
+      const ethersProvider = new ethers.providers.Web3Provider(provider);
+      const signer = ethersProvider.getSigner();
+      const signature = await signer.signMessage(message);
+      return { success: true, data: { message, signature } };
+    } catch (err) {
+      console.log('error', err);
+      return { success: false, error: { message: `${err}` } };
+    }
+  };
+
   const judgeSuccess = async (cg: string, executor: string): Promise<Response> => {
     if (!provider || !executor || !cg) return { success: false, error: { message: 'Invalid input' } };
     const ethersProvider = new ethers.providers.Web3Provider(provider);
@@ -134,6 +153,7 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
     connectToMetaMask,
     pledge,
     judgeSuccess,
+    signMessage,
     context
   };
 
