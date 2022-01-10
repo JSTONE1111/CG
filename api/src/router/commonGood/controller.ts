@@ -56,12 +56,18 @@ export const judgeVerify = async (
     email,
     personalLink,
   } = req.body;
+  const contractAddress = getContractAdress(req);
+  const messageComponents = message.split('\n');
+  const judgeInMessage = messageComponents.find(m => m.includes('Judge: '))?.split(' ')?.[1];
+  const contractInMessage = messageComponents.find(m => m.includes('Common good: '))?.split(' ')?.[1];
+  if (judgeInMessage !== judgeAddress || contractInMessage !== contractAddress) {
+    return res.sendStatus(403);
+  }
+
   const signerAddress = ethers.utils.verifyMessage(message, signature);
   if (signerAddress !== judgeAddress) {
     return res.sendStatus(403);
   }
-  const contractAddress = getContractAdress(req);
-  // Validate is a judge
   const metadata = await CommonGoodData.get(contractAddress);
   const judgeIndex = metadata.judgeInfo.findIndex(
     (judge) => judge.address === judgeAddress
