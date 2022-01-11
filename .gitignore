@@ -1,3 +1,4 @@
+.yarn/
 .vscode/
 .idea/
 node_modules
