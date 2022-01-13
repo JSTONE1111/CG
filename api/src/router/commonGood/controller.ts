@@ -3,6 +3,7 @@ import { ethers } from "ethers";
 import { CommonGoodContract } from "../../service/contracts";
 import { CommonGoodData, JudgementData } from "../../database/service";
 import { CGCreateRequest, CGGetResponse, CGJudgement } from "../../types";
+import { validateCommonGoodJudge } from "src/utils/validateCommonGoodJudge";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
@@ -68,6 +69,11 @@ export const judgeVerify = async (
   if (signerAddress !== judgeAddress) {
     return res.sendStatus(403);
   }
+
+  if (!validateCommonGoodJudge(contractAddress, judgeAddress)) {
+    return res.sendStatus(403);
+  }
+
   const metadata = await CommonGoodData.get(contractAddress);
   const judgeIndex = metadata.judgeInfo.findIndex(
     (judge) => judge.address === judgeAddress
