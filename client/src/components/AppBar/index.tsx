@@ -7,6 +7,7 @@ import { PledgeModal } from '../Modal/views';
 import { ModalContextProvider } from 'components/Modal';
 import { AlertIcon, Logo, ShareIcon } from './images';
 import * as SC from './style';
+import VerifyJudgeModal from 'components/Modal/views/VerifyJudgeModal';
 
 enum Status {
   PROCESS_ACTIVE,
@@ -77,6 +78,37 @@ const SubHeader = () => {
 
   const percentPledge = Math.max(minPledge > 0 ? Number(totalPledge) / Number(minPledge) : 1, 1);
 
+  function renderCTA() {
+    const judgesInfo = commonGood.data?.metadata?.judgeInfo || [];
+    const judgeInfo = judgesInfo.find((j) => j.address === context.account);
+    const isConnectedAccountJudge = context.account ? (commonGood.judges || []).includes(context.account) : false;
+    console.log({ judgeInfo, judgesInfo, isConnectedAccountJudge })
+    if (isConnectedAccountJudge && !judgeInfo?.signature) {
+      return (
+        <ModalContextProvider>
+          <>
+            <ModalContext.Consumer>
+              {({ handleOpen }) => (
+                <SC.PledgeButton variant="contained" onClick={handleOpen}>
+                  Verify
+                </SC.PledgeButton>
+              )}
+            </ModalContext.Consumer>
+            <VerifyJudgeModal />
+          </>
+        </ModalContextProvider>
+      );
+    } else if (acceptingPledges) {
+      return (
+        <SC.PledgeButton variant="contained" onClick={handleOpen} disabled={!context.active}>
+          Pledge To This Project
+        </SC.PledgeButton>
+      );
+    } else {
+      return <SC.PledgeButton variant="contained">Refund</SC.PledgeButton>;
+    }
+  }
+
   return (
     <SC.SubHeaderToolbar>
       <SC.SubHeaderLeftSideWrapper>
@@ -96,13 +128,7 @@ const SubHeader = () => {
             Subscribe
           </SC.IconButton>
         </SC.IconButtonsWrapper>
-        {acceptingPledges ? (
-          <SC.PledgeButton variant="contained" onClick={handleOpen} disabled={!context.active}>
-            Pledge To This Project
-          </SC.PledgeButton>
-        ) : (
-          <SC.PledgeButton variant="contained">Refund</SC.PledgeButton>
-        )}
+        {renderCTA()}
         <SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
       </SC.SubHeaderRightSideWrapper>
       <PledgeModal />

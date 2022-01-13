@@ -76,7 +76,7 @@ export const Label = styled.div`
   flex: none;
   order: 0;
   flex-grow: 0;
-  margin: 0.25rem 0px;
+  margin: 0.5rem 0px;
 `;
 
 export const TextField = styled(MuiTextField)`

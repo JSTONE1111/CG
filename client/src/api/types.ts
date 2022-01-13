@@ -2,6 +2,9 @@
 export interface UserInfo {
   address: string;
   info: string;
+  email?: string;
+  personalLink?: string;
+  signature?: string;
 }
 export interface CGMetadata {
   title: string;

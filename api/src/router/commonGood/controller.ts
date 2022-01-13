@@ -1,7 +1,9 @@
 import { Request, Response } from "express";
+import { ethers } from "ethers";
 import { CommonGoodContract } from "../../service/contracts";
 import { CommonGoodData, JudgementData } from "../../database/service";
 import { CGCreateRequest, CGGetResponse, CGJudgement } from "../../types";
+import { validateCommonGoodJudge } from "src/utils/validateCommonGoodJudge";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
@@ -41,6 +43,56 @@ export const judgeSuccess = async (
   );
 
   return res.send(response);
+};
+
+export const judgeVerify = async (
+  req: Request,
+  res: Response
+): Promise<Response> => {
+  const {
+    judge: judgeAddress,
+    message,
+    signature,
+    bio,
+    email,
+    personalLink,
+  } = req.body;
+  const contractAddress = getContractAdress(req);
+  const messageComponents = message.split('\n');
+  const judgeInMessage = messageComponents.find(m => m.includes('Judge: '))?.split(' ')?.[1];
+  const contractInMessage = messageComponents.find(m => m.includes('Common good: '))?.split(' ')?.[1];
+  if (judgeInMessage !== judgeAddress || contractInMessage !== contractAddress) {
+    return res.sendStatus(403);
+  }
+
+  const signerAddress = ethers.utils.verifyMessage(message, signature);
+  if (signerAddress !== judgeAddress) {
+    return res.sendStatus(403);
+  }
+
+  if (!validateCommonGoodJudge(contractAddress, judgeAddress)) {
+    return res.sendStatus(403);
+  }
+
+  const metadata = await CommonGoodData.get(contractAddress);
+  const judgeIndex = metadata.judgeInfo.findIndex(
+    (judge) => judge.address === judgeAddress
+  );
+  const judgeExists = judgeIndex > -1;
+  const judgeInfo = {
+    address: judgeAddress,
+    info: bio,
+    email,
+    personalLink,
+    signature,
+  };
+  if (judgeExists) {
+    metadata.judgeInfo.push(judgeInfo);
+  } else {
+    metadata.judgeInfo[judgeIndex] = judgeInfo;
+  }
+  await CommonGoodData.update(contractAddress, { ...metadata, judgeInfo: metadata.judgeInfo });
+  return res.send();
 };
 
 export const withdrawPledge = async (

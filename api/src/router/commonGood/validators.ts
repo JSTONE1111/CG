@@ -21,3 +21,13 @@ export const judgeSuccess = [
   body("winnerAddress").isEthereumAddress(),
   mwVaildator,
 ];
+
+export const judgeVerify = [
+  body("judge").isEthereumAddress(),
+  body("message").isString(),
+  body("signature").isString(),
+  body("bio").isString(),
+  body("email").isString().optional(),
+  body("personalLink").isString().optional(),
+  mwVaildator,
+];

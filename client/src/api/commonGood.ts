@@ -30,3 +30,14 @@ export const updateJudgement = async (judgement: CGJudgement) =>
   api
     .post<CGJudgement>(`/common-good/${judgement.contractAddress}/judgements/${judgement.id}`, judgement)
     .then(_getData);
+
+type VerifyJudgePayload = {
+  judge: string;
+  message: string;
+  signature: string;
+  bio: string;
+  email?: string;
+  personalLink?: string;
+};
+export const verifyJudge = async (contractAddress: string, payload: VerifyJudgePayload) =>
+  api.post<VerifyJudgePayload>(`/common-good/${contractAddress}/judge/verify`, payload).then(_getData);

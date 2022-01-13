@@ -11,6 +11,7 @@ commonGood.post(`${prefix}/create`, validators.create, wrap(controller.create));
 commonGood.post(`${prefix}/:address/pledge/withdraw`, controller.withdrawPledge);
 commonGood.post(`${prefix}/:address/pledge/timeout`, controller.isMinPledgeTimedOut);
 commonGood.post(`${prefix}/:address/judge/success`, validators.judgeSuccess, controller.judgeSuccess);
+commonGood.post(`${prefix}/:address/judge/verify`, validators.judgeVerify, wrap(controller.judgeVerify));
 commonGood.post(`${prefix}/:address/timeout`, controller.isProcessTimedOut);
 
 // Judgements

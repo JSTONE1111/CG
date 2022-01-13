@@ -1,5 +1,9 @@
-import React from 'react';
+import { ModalContext, ModalContextProvider } from 'components/Modal';
+import VerifyJudgeModal from 'components/Modal/views/VerifyJudgeModal';
+import { CommonGoodContext } from 'context/CommonGoodContext';
+import React, { useContext } from 'react';
 import { formatAddress } from 'utils';
+import { Web3Context } from '../../../web3/index';
 import { ExpandableSection } from './ExpandableSection';
 import * as SC from './style';
 
@@ -8,17 +12,40 @@ interface JudgeInfoProps {
 }
 
 export const JudgeInfo: React.VFC<JudgeInfoProps> = ({ address }) => {
+  const commonGood = useContext(CommonGoodContext);
+  const { context } = useContext(Web3Context);
+  const judgesInfo = commonGood.data?.metadata?.judgeInfo || [];
+  const judgeInfo = judgesInfo.find((j) => j.address === address);
+
+  function renderVerificationStatus() {
+    if (judgeInfo?.signature) {
+      return <SC.VerifiedStatus verified>Verified</SC.VerifiedStatus>;
+    } else if (address === context.account) {
+      return (
+        <ModalContextProvider>
+          <>
+            <ModalContext.Consumer>
+              {({ handleOpen }) => (
+                <SC.VerifyJudgeButton disableRipple variant="outlined" onClick={handleOpen}>
+                  Verify
+                </SC.VerifyJudgeButton>
+              )}
+            </ModalContext.Consumer>
+            <VerifyJudgeModal />
+          </>
+        </ModalContextProvider>
+      );
+    }
+    return <SC.VerifiedStatus verified={false}>Not Verified</SC.VerifiedStatus>;
+  }
+
   return address ? (
     <SC.JudgeInfoWrapper>
       <ExpandableSection tooltip={address} label={formatAddress(address)}>
         <SC.AboutLabel>About the judge:</SC.AboutLabel>
-        <SC.AboutText>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper
-          egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor
-          consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
-        </SC.AboutText>
+        <SC.AboutText>{judgeInfo?.info}</SC.AboutText>
       </ExpandableSection>
-      <SC.VerifiedStatus>Verified</SC.VerifiedStatus>
+      {renderVerificationStatus()}
     </SC.JudgeInfoWrapper>
   ) : null;
 };

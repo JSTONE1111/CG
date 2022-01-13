@@ -178,7 +178,7 @@ export const JudgeAddress = styled.div`
   color: #7786ff;
 `;
 
-export const VerifiedStatus = styled.div`
+export const VerifiedStatus = styled.div<{ verified: boolean }>`
   font-weight: normal;
   font-stretch: normal;
   font-style: normal;
@@ -186,6 +186,7 @@ export const VerifiedStatus = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: #058d9c;
+  color: ${(props) => (props.verified ? '#058d9c' : '#c4c4c4')};
 `;
 
 export const CaseDetailsWrapper = styled.div``;
@@ -228,4 +229,16 @@ export const VerdictIndicator = styled.div<VerdictStatusProps>`
   border-radius: 50%;
   background-color: ${(props) =>
     props.$status === Verdict.ACCEPT ? '#74e6bd' : props.$status === Verdict.REJECT ? '#fe6f91' : '#c4c4c4'};
+`;
+
+export const VerifyJudgeButton = styled(Button)`
+  && {
+    font-family: 'Avenir', sans-serif;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.75;
+    text-transform: none;
+    color: #333;
+    padding: 1px 10px 1px !important;
+  }
 `;
