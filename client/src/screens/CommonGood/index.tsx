@@ -10,21 +10,18 @@ import { CGGetResponse } from 'api/types';
 
 const CommonGood = () => {
   const { id } = useParams<{ id: string }>();
-  const [found, setFound] = useState(false);
-  const [state, setState] = useState<CGGetResponse>();
+  const [state, setState] = useState<CGGetResponse | 'Loading...' | 'Not Found'>('Loading...');
 
   useEffect(() => {
     CommonGoodAPI.get(id)
       .then((apiResponse) => {
         setState(apiResponse);
-        setFound(true);
       })
       .catch(() => {
-        setFound(false);
+        setState('Not Found');
       });
   }, [id]);
-
-  return found ? <CommonGoodComponent address={id} state={state} /> : <h1>Not Found!</h1>;
+  return typeof state === 'string' ? <h1>{state}</h1> : <CommonGoodComponent address={id} state={state} />;
 };
 
 const CommonGoodComponent: React.VFC<{ address: string; state: CGGetResponse | undefined }> = ({ address, state }) => {
