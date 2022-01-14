@@ -36,7 +36,7 @@ export default function ConnectButton() {
   const { connect, connecting, connected, account } = useAccount();
 
   useEffect(() => {
-    connect();
+    if (!connected) connect();
   });
 
   return (

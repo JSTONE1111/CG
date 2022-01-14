@@ -76,7 +76,7 @@ const SubHeader = () => {
     }
   }, [minPledgeDueTime, processDueTime, status]);
 
-  const percentPledge = Math.max(minPledge > 0 ? Number(totalPledge) / Number(minPledge) : 1, 1);
+  const percentPledge = 100 * (minPledge > 0 ? Number(totalPledge) / Number(minPledge) : 1);
 
   function renderCTA() {
     const judgesInfo = commonGood.data?.metadata?.judgeInfo || [];
@@ -115,7 +115,7 @@ const SubHeader = () => {
         <SC.Title>{metadata?.title}</SC.Title>
         <SC.RaisingStageWrapper>
           <SC.RaisingStageKey>{stage}</SC.RaisingStageKey>
-          <SC.RaisingStageValue medium={false}>{`${percentPledge * 100}% Pledged`}</SC.RaisingStageValue>
+          <SC.RaisingStageValue medium={false}>{`${percentPledge.toFixed(2)}% Pledged`}</SC.RaisingStageValue>
         </SC.RaisingStageWrapper>
       </SC.SubHeaderLeftSideWrapper>
 
