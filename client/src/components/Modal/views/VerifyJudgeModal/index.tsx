@@ -1,5 +1,4 @@
 import React, { useContext } from 'react';
-import { ethers } from 'ethers';
 import CloseIcon from '@mui/icons-material/Close';
 import { Link as RouterLink } from 'react-router-dom';
 

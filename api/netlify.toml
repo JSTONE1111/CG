@@ -1,0 +1,6 @@
+[functions]
+  directory = "src/functions"
+  external_node_modules = ["electron"]
+
+[build]
+  publish = "public"

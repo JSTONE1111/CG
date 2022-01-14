@@ -82,7 +82,7 @@ const SubHeader = () => {
     const judgesInfo = commonGood.data?.metadata?.judgeInfo || [];
     const judgeInfo = judgesInfo.find((j) => j.address === context.account);
     const isConnectedAccountJudge = context.account ? (commonGood.judges || []).includes(context.account) : false;
-    console.log({ judgeInfo, judgesInfo, isConnectedAccountJudge })
+    console.log({ judgeInfo, judgesInfo, isConnectedAccountJudge });
     if (isConnectedAccountJudge && !judgeInfo?.signature) {
       return (
         <ModalContextProvider>

@@ -3,7 +3,7 @@ import express, { Express } from "express";
 import morgan from "morgan";
 import router from "./router";
 
-export const getApp = (): Express => {
+export const getApp = (baseUrl = "/"): Express => {
   const app = express();
   app.use(
     morgan(":method :url :status :res[content-length] - :response-time ms")
@@ -11,10 +11,6 @@ export const getApp = (): Express => {
   app.use(express.json({ type: "application/json" }));
   app.use(cors());
   app.set("x-powered-by", false);
-  app.use(router);
-  app.get('/health', (request, response) => {
-    response.sendStatus(200);
-  });
-
+  app.use(baseUrl, router);
   return app;
 };
