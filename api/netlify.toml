@@ -4,3 +4,4 @@
 
 [build]
   publish = "public"
+  ignore = "/bin/false"

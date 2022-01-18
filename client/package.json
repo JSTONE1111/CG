@@ -47,7 +47,7 @@
     },
     "scripts": {
         "start": "npx react-inject-env set && react-scripts start",
-        "build": "react-scripts build",
+        "build": "REACT_APP_CONTEXT=$CONTEXT REACT_APP_REVIEW_ID=$REVIEW_ID react-scripts build",
         "test": "react-scripts test",
         "eject": "react-scripts eject",
         "postinstall": "react-scripts build",
