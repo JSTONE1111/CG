@@ -57,7 +57,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
               if (validate(values)) {
                 setSubmitting(true);
                 try {
-                  const message = [`Judge: ${web3Context.account}`, `Common good: ${commonGood.address}`].join('\n');
+                  const message = [`Judge: ${web3Context.account}`, `Commongood: ${commonGood.address}`].join('\n');
                   const result = await signMessage(message);
                   if (result.success) {
                     await verifyJudge(commonGood.address, {

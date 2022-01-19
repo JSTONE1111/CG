@@ -15,7 +15,7 @@ const CommonGoodSchema = new mongoose.Schema<CGMetadata>({
 	subscribers: [String], //email
 	comments: [{ type: Schema.Types.ObjectId, ref: 'Comment' }],
 	executersInfo: [{ address: String, info: String }], //need timestamps
-	judgesInfo: [{ address: String, info: String }] //need timestamps
+	judgesInfo: [{ address: String, info: String, email: String, personalLink: String, signature: String }] //need timestamps
 }, { timestamps: true });
 
 export default mongoose.model<CGMetadata>('CommonGood', CommonGoodSchema);

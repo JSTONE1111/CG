@@ -14,7 +14,7 @@ interface JudgeInfoProps {
 export const JudgeInfo: React.VFC<JudgeInfoProps> = ({ address }) => {
   const commonGood = useContext(CommonGoodContext);
   const { context } = useContext(Web3Context);
-  const judgesInfo = commonGood.data?.metadata?.judgeInfo || [];
+  const judgesInfo = commonGood.data?.metadata?.judgesInfo || [];
   const judgeInfo = judgesInfo.find((j) => j.address === address);
 
   function renderVerificationStatus() {

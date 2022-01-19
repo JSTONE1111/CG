@@ -15,6 +15,7 @@ export const mwVaildator = (
 };
 
 export const wrap = fn => (req, res, next) => fn(req, res, next).catch(error => {
+    console.error(error);
     res.status(500).json({ errors: [error.message] });
     next();
 })
