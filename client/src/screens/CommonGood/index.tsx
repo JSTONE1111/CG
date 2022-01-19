@@ -7,6 +7,7 @@ import DataPanel from 'components/DataPanel';
 import Tabs from 'components/Tabs';
 import { CommonGoodAPI } from 'api';
 import { CGGetResponse } from 'api/types';
+import { usePrevious } from 'hooks/usePrevious';
 
 const CommonGood = () => {
   const { id } = useParams<{ id: string }>();
@@ -26,10 +27,11 @@ const CommonGood = () => {
 
 const CommonGoodComponent: React.VFC<{ address: string; state: CGGetResponse | undefined }> = ({ address, state }) => {
   const commonGood = useContext(CommonGoodContext);
-
+  const prevState = usePrevious(state);
+  const prevAddress = usePrevious(address);
   useEffect(() => {
-    if (state) commonGood.updateState(address, state);
-  });
+    if ((state !== prevState || address !== prevAddress) && state) commonGood.updateState(address, state);
+  }, [prevState, state, address, prevAddress, commonGood]);
 
   return (
     <>
