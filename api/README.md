@@ -81,3 +81,17 @@ yarn build && yarn start
 
     The API will be listening on `http://localhost:8888/.netlify/functions/api/` and will use the same environment variables as the live site.
 
+
+## Deployment
+
+The API is deployed in Netlify as a [serverless function](https://docs.netlify.com/functions/overview/) in the [commongood-api site](https://app.netlify.com/sites/commongood-api).
+
+Continuous Deployment is setup with Netlify and Github.
+
+### Deploy to production
+
+Push to the `main` branch
+
+### Deploy previews
+
+Create a Pull Request and the Netlify bot will add a comment with the URL of the preview API.
