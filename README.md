@@ -18,76 +18,68 @@ The management service should be available on`localhost:3001` and the applicatio
 
 `docker-compose -f build/safe-transaction-service/docker-compose.yml -f build/safe-transaction-service/docker-compose.dev.yml up -d web`
 
-## Instructions for setting up a local development environment (deprecated)
+
+
+## Instructions for setting up a local development environment
+
+
+
+Note: The setup described below assumes single judge CG processes. If you want to use Gnosis safe locally for multi-judge processes, you'll have to deploy the safe contracts and run the safe transaction services locally as well (out of scope for this document)
+
+
 
 ### Prerequisites
 
 Ganache: `npm install -g ganache-cli`
 Mongodb: If you have docker installed, you can just run  `docker run -d -p 27017:27017 --restart=always mongo`
 
-### Running the application
 
-0. Assuming `$BASE` is the repo root directory (this directory)
 
-1. Start a local blockchain using ganache:
+### Local blockchain
 
-   `ganache-cli --mnemonic "eight hurdle ball make sustain spin south alcohol grass prefer taste camp"`
+Start a local blockchain using ganache:
 
-   **THIS FIXED MNEMONIC IS FOR DEVELOPMENT ONLY AND SHOULD NEVER BE USED IN ANY REAL WALLET**
+`ganache-cli --mnemonic "eight hurdle ball make sustain spin south alcohol grass prefer taste camp"`
 
-2. In a new shell, deploy the factory contract and a demo pledge token
+**THIS FIXED MNEMONIC IS FOR DEVELOPMENT ONLY AND SHOULD NEVER BE USED IN ANY REAL WALLET**
 
-   ```bash
-   cd ${BASE}/cg-contract
-   yarn deploy:local
-   ```
 
-   1. copy the addresses to the `.env` files in the backend and frontend projects
 
-3. Deploy a new common good using the following command
+### Deploying Common Good contracts
 
-   ```bash
-   cd ${BASE}/api
-   yarn createCG
-   ```
+Refer to instructions in [cg-contract/README.md](cg-contract/README.md)
 
-   * This will deploy a new common good and update its metadata in the database
-   * Note the new CG address (should be used in the client application)
+**Note the deployed contract addresses and update api/client/management environment variables accordingly**
 
-4. Run the backend server
 
-   ```bash
-   cd ${BASE}/api
-   yarn start
-   ```
 
-5. In a new shell, start the FE development server and serve the app
+### Running the API service
 
-   ```bash
-   cd ${BASE}/client
-   yarn start
-   ```
+Refer to instructions in  [api/README.md](api/README.md)
 
-6. Point your browser to <http://localhost:3000/common-good/CG_ADDRESS>, where `CG_ADDRESS` is the address from step 3
 
-7. Connect metamask to the ganache localhost network
 
-   1. Import the pledger account with the following key:
+### Serving the management application
+
+Refer to instructions in  [management/README.md](management/README.md)
+
+
+
+### Serving the client application
+
+Refer to instructions in  [client/README.md](client/README.md)
+
+
+
+### Metamask configuration
+
+0. Connect metamask to the ganache localhost network
+
+1. Import the pledger account with the following private key (assuming you used the mnemonic above):
 
    `0x95e8f0aeaa40b61777d0cdf65df95972759786d0b1481d56ce60b93b2c025f1a`
 
       * Note: The pledger is the third (or number 2, zero-based) account created by ganache-cli. The local deployment script from step 2 already transferred tokens to this account.
 
-8. Pledge away!
+   
 
-## Instructions for working with Ropsten testnet
-
-Instructions are basically the same except factory and pledge token addresses change. See `api/.env.ropsten` for the correct addresses.
-
-Also, the backend .env file should include the following environment variables (**do not commit private keys**):
-
-```bash
-### DON'T COMMIT PRIVATE KEYS!
-OWNER_PRIVATE_KEY=<REPLACE WITH AN ACTUAL ROPSTEN ACCOUNT>
-DEV_JUDGE_ADDRESS=<REPLACE WITH AN ACTUAL ROPSTEN ACCOUNT>
-```
