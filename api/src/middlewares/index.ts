@@ -5,7 +5,7 @@ export const mwVaildator = (
   req: express.Request,
   res: express.Response,
   next: express.NextFunction
-): unknown =>  {
+): unknown => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).json({ errors: errors.array() });
@@ -14,7 +14,9 @@ export const mwVaildator = (
   next();
 };
 
-export const wrap = fn => (req, res, next) => fn(req, res, next).catch(error => {
+export const wrap = (fn) => (req, res, next) =>
+  fn(req, res, next).catch((error) => {
+    console.error(error.message);
     res.status(500).json({ errors: [error.message] });
     next();
-})
+  });

@@ -58,10 +58,17 @@ export const judgeVerify = async (
     personalLink,
   } = req.body;
   const contractAddress = getContractAdress(req);
-  const messageComponents = message.split('\n');
-  const judgeInMessage = messageComponents.find(m => m.includes('Judge: '))?.split(' ')?.[1];
-  const contractInMessage = messageComponents.find(m => m.includes('Common good: '))?.split(' ')?.[1];
-  if (judgeInMessage !== judgeAddress || contractInMessage !== contractAddress) {
+  const messageComponents = message.split("\n");
+  const judgeInMessage = messageComponents
+    .find((m) => m.includes("Judge: "))
+    ?.split(" ")?.[1];
+  const contractInMessage = messageComponents
+    .find((m) => m.includes("Common good: "))
+    ?.split(" ")?.[1];
+  if (
+    judgeInMessage !== judgeAddress ||
+    contractInMessage !== contractAddress
+  ) {
     return res.sendStatus(403);
   }
 
@@ -91,7 +98,10 @@ export const judgeVerify = async (
   } else {
     metadata.judgeInfo[judgeIndex] = judgeInfo;
   }
-  await CommonGoodData.update(contractAddress, { ...metadata, judgeInfo: metadata.judgeInfo });
+  await CommonGoodData.update(contractAddress, {
+    ...metadata,
+    judgeInfo: metadata.judgeInfo,
+  });
   return res.send();
 };
 
