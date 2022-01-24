@@ -1,6 +1,6 @@
-import axios from 'axios';
-import { CGCreateData, CGMetadata } from './types';
-import { env } from 'env';
+import axios from "axios";
+import { CGCreateData, CGMetadata, CGGetResponse } from "./types";
+import { env } from "env";
 
 const CORE_API_URL = env.REACT_APP_API_URL;
 
@@ -9,6 +9,13 @@ const httpRequest = axios.create({
 });
 
 const getData = <T>({ data }: { data: T }) => data;
+
+export const getCommonGood = (address: string) =>
+  httpRequest
+    .get<CGGetResponse>(`/common-good/${address}`, {
+      validateStatus: (status) => status === 2000,
+    })
+    .then(getData);
 
 export const newCommonGood = async (
   address: string,

@@ -1,11 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import moment from "moment";
 import ethers from "ethers";
-import { useWeb3Context } from "../context/Web3Context";
-import { EthersAdapter } from "@gnosis.pm/safe-core-sdk";
 import { CGCreateData } from "api/types";
 import { newCommonGood } from "api/CommonGood";
 import { deployCommonGood } from "api/Web3";
@@ -15,8 +12,10 @@ import DateTimePicker from "@mui/lab/DateTimePicker";
 import DateAdapter from "@mui/lab/AdapterMoment";
 import Stack from "@mui/material/Stack";
 import Grid from "@mui/material/Grid";
-
+import { useWeb3Context } from "../context/Web3Context";
 import { env } from "env";
+import { Typography } from "@mui/material";
+import { useAccount } from "context/AccountContext";
 
 const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
 const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
@@ -24,18 +23,16 @@ const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
 const validAddress = (address: string): boolean =>
   /^0x[a-fA-F0-9]{40}$/i.test(address);
 
-interface CreateCGProps {
-  judge: string;
-}
-export const CreateCG: React.VFC<CreateCGProps> = (props) => {
-  const [result, setResult] = useState("");
+export const CreateCG: React.VFC = () => {
   const web3Context = useWeb3Context();
   const signer = web3Context.state.signer as ethers.providers.JsonRpcSigner;
-  const account = web3Context.state.account;
-  const ethersAdapter = web3Context.state.ethersAdapter as EthersAdapter;
-  const provider = ethersAdapter.getProvider();
+
+  const [result, setResult] = useState("");
+  const account = useAccount().account || '';
+  const provider = web3Context.state.ethersAdapter?.getProvider();
 
   const createCommonGood = async (data: CGCreateData) => {
+    if(!provider) return
     try {
       const address = await deployCommonGood(
         provider,
@@ -61,7 +58,7 @@ export const CreateCG: React.VFC<CreateCGProps> = (props) => {
     processDueTime: moment().add(5, "days").unix(),
     minPledgeDueTime: moment().add(2, "minutes").unix(),
     minPledge: 0,
-    judge: props.judge,
+    judge: '',
     pledgeToken: PLEDGE_TOKEN_ADDRESS,
     metadata: {
       title: "",
@@ -74,8 +71,8 @@ export const CreateCG: React.VFC<CreateCGProps> = (props) => {
 
   return (
     <LocalizationProvider dateAdapter={DateAdapter}>
-      <h1>Create Common Good</h1>
-      <Stack spacing={2}>
+      <Typography variant="h2">Create Common Good</Typography>
+      <Stack spacing={10}>
         <Formik
           initialValues={initialValues}
           validate={(values) => {
@@ -99,7 +96,7 @@ export const CreateCG: React.VFC<CreateCGProps> = (props) => {
                   <Stack spacing={2}>
                     <h3>Contract data</h3>
                     <div>
-                      <Field as={TextField} label="Judge" name="judge" />
+                      <Field name="judge" as={TextField} label="Judge" />
                       <ErrorMessage name="judge" component="div" />
                     </div>
                     <div>

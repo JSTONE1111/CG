@@ -8,7 +8,7 @@ import Tabs from 'components/Tabs';
 import { CommonGoodAPI } from 'api';
 import { CGGetResponse } from 'api/types';
 
-const CommonGood = () => {
+export const CommonGoodScreen = () => {
   const { id } = useParams<{ id: string }>();
   const [state, setState] = useState<CGGetResponse | 'Loading...' | 'Not Found'>('Loading...');
 
@@ -39,5 +39,3 @@ const CommonGoodComponent: React.VFC<{ address: string; state: CGGetResponse | u
     </>
   );
 };
-
-export default CommonGood;

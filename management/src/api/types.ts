@@ -30,5 +30,15 @@ export interface CGCreateData {
     metadata: CGMetadata
 };
 
-
-
+export interface CGContractData {
+    status: string;
+    judge: string;
+    processDueTime: number; // Unix time
+    minPledge: number;
+    minPledgeDueTime: number; // Unix time
+    totalPledge: number;
+    initialiser: string;
+  }
+  
+  export declare type CGGetResponse = CGContractData & { metadata: CGMetadata };
+  
