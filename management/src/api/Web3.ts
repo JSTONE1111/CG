@@ -1,7 +1,6 @@
 import { ethers, Signer } from "ethers";
 import { EthersAdapter } from "@gnosis.pm/safe-core-sdk";
 import { CGCreateData } from "./types";
-import moment from "moment";
 
 export async function getWeb3() {
   // @ts-ignore
