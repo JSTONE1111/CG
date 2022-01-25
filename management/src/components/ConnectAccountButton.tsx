@@ -2,7 +2,19 @@ import { useAccount } from "context/AccountContext";
 import { useEffect } from "react";
 import { Button } from "react-bootstrap";
 
-export default function ConnectButton() {
+const ConnectAccountButton: React.VFC<{
+  messages?: {
+    connecting: string;
+    connected: string;
+    connect: string;
+  };
+}> = ({
+  messages = {
+    connecting: "Connecting...",
+    connected: "Connected",
+    connect: "Connect",
+  },
+}) => {
   const { connect, connecting, connected, account } = useAccount();
 
   useEffect(() => {
@@ -16,9 +28,15 @@ export default function ConnectButton() {
         disabled={connecting || connected}
         onClick={connect}
       >
-        {connecting ? "Connecting..." : connected ? "Connected" : "Connect"}
+        {connecting
+          ? messages.connecting
+          : connected
+          ? messages.connected
+          : messages.connect}
       </Button>
       {account && <div>connected account: {account}</div>}
     </div>
   );
-}
+};
+
+export default ConnectAccountButton;

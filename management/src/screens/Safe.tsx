@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useWeb3Context } from "../context/Web3Context";
 import { useSafeContext } from "../context/SafeContext";
-import ConnectButton from "../components/ConnectButton";
+import ConnectAccountButton from "../components/ConnectAccountButton";
 import { InitSafe } from "../components/InitSafe";
 import { ContractDetails } from "../components/SafeDetails";
 import { Transactions } from "../components/Transactions";
@@ -19,7 +19,7 @@ export function Safe() {
       <Container title={"Safe"}>
         <Link to="/">Back</Link>
         <Row className="mt-2 mb-4">
-          <ConnectButton />
+          <ConnectAccountButton />
         </Row>
         <Row className="mb-4">{signer ? <InitSafe /> : null}</Row>
         <Row className="mb-4">

@@ -1,5 +1,5 @@
 import React from "react";
-import ConnectButton from "../components/ConnectButton";
+import ConnectAccountButton from "../components/ConnectAccountButton";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import { CreateCG } from "../components/CreateCG";
@@ -9,11 +9,9 @@ export const CommonGoodScreen = () => {
     <div>
       <Container>
         <Row className="mt-2 mb-4">
-          <ConnectButton />
+          <ConnectAccountButton />
         </Row>
-        <Row className="mb-4">
-          {<CreateCG />}
-        </Row>
+        <Row className="mb-4">{<CreateCG />}</Row>
       </Container>
     </div>
   );

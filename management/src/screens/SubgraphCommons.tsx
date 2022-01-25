@@ -1,5 +1,5 @@
 import React from "react";
-import ConnectButton from "../components/ConnectButton";
+import ConnectAccountButton from "../components/ConnectAccountButton";
 import Container from "react-bootstrap/Container";
 import { Row } from "react-bootstrap";
 import { QueryClient, QueryClientProvider } from "react-query";
@@ -41,7 +41,7 @@ export const SubgraphCommonListScreen: React.VFC = withCGSubgraphProvider(
     <QueryClientProvider client={queryClient}>
       <Container>
         <Row className="mt-2 mb-4">
-          <ConnectButton />
+          <ConnectAccountButton />
         </Row>
         <SubGraphList />
         <Link to="/">Back</Link>
