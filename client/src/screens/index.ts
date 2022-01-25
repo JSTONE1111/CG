@@ -1,3 +1,1 @@
-import CommonGoodScreen from './CommonGood';
-
-export { CommonGoodScreen };
+export * from './CommonGoodScreen';

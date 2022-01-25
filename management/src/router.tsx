@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { Home, CommonGood, Safe } from "screens";
+import { Home, CommonGoodScreen, Safe, SubgraphCommonListScreen } from "screens";
 
 const AppRouter = (props: any) => {
   return (
@@ -7,7 +7,8 @@ const AppRouter = (props: any) => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/safe/" element={<Safe />} />
-        <Route path="/cg/*" element={<CommonGood />} />
+        <Route path="/cg/*" element={<CommonGoodScreen />} />
+        <Route path="/subgraph-commons/*" element={<SubgraphCommonListScreen />} />
       </Routes>
     </Router>
   );
