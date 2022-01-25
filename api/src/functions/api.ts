@@ -15,7 +15,7 @@ export const handler = async (
   try {
     await startDatabaseAsync();
     startWeb3Service();
-    const result = await serverless(getApp(process.env.API_BASE_URL || "/api"))(event, context);
+    const result = await serverless(getApp(process.env.API_BASE_URL))(event, context);
     return result;
   } finally {
     stopDatabase();

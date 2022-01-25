@@ -12,7 +12,7 @@ export const create = async (address: string, cg: CGMetadata) : Promise<CGMetada
         subscribers: [], //email
         comments: [],
         executersInfo: [{ address: "", info: "" }], //need timestamps
-        judgesInfo: cg.judgeInfo
+        judgesInfo: cg.judgesInfo
     });
 
     return commonGood.save();
@@ -27,5 +27,5 @@ export const update = async (address: string, cg: CGMetadata): Promise<CGMetadat
  };
 
 export const get = async (address: string) : Promise<CGMetadata> => { 
-    return CommonGood.findOne({address: address}).exec();
+    return CommonGood.findOne({address: address}).lean().exec();
  };

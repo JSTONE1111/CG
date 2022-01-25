@@ -79,7 +79,7 @@ const SubHeader = () => {
   const percentPledge = 100 * (minPledge > 0 ? Number(totalPledge) / Number(minPledge) : 1);
 
   function renderCTA() {
-    const judgesInfo = commonGood.data?.metadata?.judgeInfo || [];
+    const judgesInfo = commonGood.data?.metadata?.judgesInfo || [];
     const judgeInfo = judgesInfo.find((j) => j.address === context.account);
     const isConnectedAccountJudge = context.account ? (commonGood.judges || []).includes(context.account) : false;
     console.log({ judgeInfo, judgesInfo, isConnectedAccountJudge });

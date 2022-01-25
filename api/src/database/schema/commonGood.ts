@@ -16,7 +16,7 @@ const CommonGoodSchema = new mongoose.Schema<CGMetadata>(
     subscribers: [String], //email
     comments: [{ type: Schema.Types.ObjectId, ref: "Comment" }],
     executersInfo: [{ address: String, info: String }], //need timestamps
-    judgesInfo: [{ address: String, info: String }], //need timestamps
+    judgesInfo: [{ address: String, info: String, email: String, personalLink: String, signature: String }], //need timestamps
   },
   {
     // Strength 1 means primpary index comparison (case insensitive) see https://docs.mongodb.com/manual/reference/collation/#std-label-collation-document-fields
