@@ -1,0 +1,18 @@
+{
+  "name": "management",
+  "version": "0.1.0",
+  "main": "./build/index.html",
+  "private": true,
+  "dependencies": {
+  },
+  "scripts": {
+    "start": "craco start",
+    "build": "BUILD_PATH=../../dist/apps/management craco build",
+    "test": "craco test",
+    "eject": "react-scripts eject",
+    "postinstall": "react-scripts build",
+    "serve": "npm start"
+  },
+  "devDependencies": {
+  }
+}

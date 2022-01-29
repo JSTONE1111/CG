@@ -1,0 +1,6 @@
+{
+  "root": "apps/management",
+  "sourceRoot": "apps/management/src",
+  "projectType": "application",
+  "tags": []
+}

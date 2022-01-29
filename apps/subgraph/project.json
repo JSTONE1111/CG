@@ -1,0 +1,6 @@
+{
+  "root": "apps/subgraph",
+  "sourceRoot": "apps/subgraph/src",
+  "projectType": "application",
+  "tags": []
+}

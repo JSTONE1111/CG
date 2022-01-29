@@ -1,0 +1,6 @@
+{
+  "root": "apps/cg-contract",
+  "sourceRoot": "apps/cg-contract/src",
+  "projectType": "application",
+  "tags": []
+}
