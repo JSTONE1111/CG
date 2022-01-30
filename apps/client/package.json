@@ -10,7 +10,6 @@
     "build": "BUILD_PATH=../../dist/apps/client craco build",
     "test": "craco test",
     "eject": "react-scripts eject",
-    "postinstall": "react-scripts build",
     "serve": "npm start"
   },
   "browserslist": {
