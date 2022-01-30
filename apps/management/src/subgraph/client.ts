@@ -9,16 +9,16 @@ import { WebSocketLink } from "@apollo/client/link/ws";
 
 export const createClient = (subgraph:string) => {
   const httpLink = new HttpLink({
-    uri: `http://${subgraph}`,
+    uri: `https://${subgraph}`,
   });
-  
+
   const wsLink = new WebSocketLink({
-    uri: `ws://${subgraph}`,
+    uri: `wss://${subgraph}`,
     options: {
       reconnect: true,
     },
   });
-  
+
   const splitLink = split(
     ({ query }) => {
       const definition = getMainDefinition(query);
@@ -30,10 +30,10 @@ export const createClient = (subgraph:string) => {
     wsLink,
     httpLink
   );
-  
+
   const client = new ApolloClient({
     link: splitLink,
     cache: new InMemoryCache(),
   });
-  return client;  
+  return client;
 }
