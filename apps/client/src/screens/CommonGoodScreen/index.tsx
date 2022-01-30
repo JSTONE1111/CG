@@ -22,7 +22,7 @@ export const CommonGoodScreen = () => {
         setState('Not Found');
       });
   }, [id]);
-  return (typeof state === 'string' || id == undefined) ? <h1>{state}</h1> : <CommonGoodComponent address={id} state={state} />;
+  return (typeof state === 'string' || id === undefined) ? <h1>{state}</h1> : <CommonGoodComponent address={id} state={state} />;
 };
 
 const CommonGoodComponent: React.VFC<{ address: string; state: CGGetResponse | undefined }> = ({ address, state }) => {
