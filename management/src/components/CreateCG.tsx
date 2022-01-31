@@ -12,6 +12,8 @@ import DateTimePicker from "@mui/lab/DateTimePicker";
 import DateAdapter from "@mui/lab/AdapterMoment";
 import Stack from "@mui/material/Stack";
 import Grid from "@mui/material/Grid";
+import LoadingButton from '@mui/lab/LoadingButton';
+
 import { useWeb3Context } from "../context/Web3Context";
 import { env } from "env";
 import { Typography } from "@mui/material";
@@ -46,8 +48,11 @@ export const CreateCG: React.VFC = () => {
       }
       setResult(`New CG deployed in address ${address}`);
     } catch (err) {
-      console.error(err);
-      setResult(`${err}`);
+      if (err instanceof Error) {
+        setResult(err.message);
+      } else {
+        setResult(`${err}`);
+      }
     }
   };
 
@@ -84,8 +89,8 @@ export const CreateCG: React.VFC = () => {
             }
             return errors;
           }}
-          onSubmit={(values, { setSubmitting }) => {
-            createCommonGood(values);
+          onSubmit={async (values, { setSubmitting }) => {
+            await createCommonGood(values);
             setSubmitting(false);
           }}
         >
@@ -209,12 +214,14 @@ export const CreateCG: React.VFC = () => {
                   </Stack>
                 </Grid>
                 <Grid item>
-                  <button
+                  <LoadingButton
                     type="submit"
                     disabled={isSubmitting || !(isValid && dirty)}
+                    variant="contained"
+                    loading={isSubmitting}
                   >
                     Submit
-                  </button>
+                  </LoadingButton>
                 </Grid>
               </Grid>
             </Form>
