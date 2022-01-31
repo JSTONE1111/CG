@@ -115,6 +115,7 @@ const SubHeader = () => {
         <SC.Title>{metadata?.title}</SC.Title>
         <SC.RaisingStageWrapper>
           <SC.RaisingStageKey>{stage}</SC.RaisingStageKey>
+          <SC.RaisingStageProgress variant="determinate" value={Math.min(percentPledge, 100)} />
           <SC.RaisingStageValue medium={false}>{`${percentPledge.toFixed(2)}% Pledged`}</SC.RaisingStageValue>
         </SC.RaisingStageWrapper>
       </SC.SubHeaderLeftSideWrapper>
