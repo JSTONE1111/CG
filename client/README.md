@@ -50,7 +50,18 @@ Build and serve locally
 yarn && yarn build && yarn start
 ```
 
+## Deployment
 
+The client is deployed in Netlify in the [commongood-front site](https://app.netlify.com/sites/commongood-front).
 
+Continuous Deployment is setup with Netlify and Github.
 
+### Deploy to production
 
+Push to the `main` branch
+
+### Deploy previews
+
+Create a Pull Request and the Netlify bot will add a comment with the URL of the preview website.
+
+The preview website will be connected to a preview deployment of the API.
