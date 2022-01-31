@@ -1,6 +1,6 @@
 import React, { createContext, useEffect, useState } from 'react';
-import { CommonGoodAPI } from 'api';
-import { CGJudgement } from 'api/types';
+import { CommonGoodAPI } from '../../../api';
+import { CGJudgement } from '../../../api/types';
 import assert from 'assert';
 
 export enum Verdict {

@@ -1,16 +1,16 @@
-import { ModalContext } from 'components/Modal';
+import { ModalContext } from '../../../Modal';
 import CloseIcon from '@mui/icons-material/Close';
 import GavelIcon from '@mui/icons-material/Gavel';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import { useContext } from 'react';
 import { toast } from 'react-toastify';
 
-import { JudgementContext } from 'components/Tabs/JudgementBoard/JudgementContext';
-import { CGCaseType, CGJudgement } from 'api/types';
+import { JudgementContext } from '../../../Tabs/JudgementBoard/JudgementContext';
+import { CGCaseType, CGJudgement } from '../../../../api/types';
 
 import * as SC from './style';
 import { Web3Context } from '../../../../web3';
-import { CommonGoodContext } from 'context/CommonGoodContext';
+import { CommonGoodContext } from '../../../../context/CommonGoodContext';
 
 export const NewCaseModal = () => {
   const { open, handleClose } = useContext(ModalContext);

@@ -10,13 +10,13 @@ import FormControl from '@mui/material/FormControl';
 
 import { useFormik } from 'formik';
 
-import { ModalContext } from 'components/Modal';
-import { encodeJudgementTransaction, resolveError, Web3Context } from 'web3/context';
+import { ModalContext } from '../../../Modal';
+import { encodeJudgementTransaction, resolveError, Web3Context } from '../../../../web3/context';
 
 import * as SC from './style';
-import { CGCaseStatus, CGCaseType, CGJudgement } from 'api/types';
+import { CGCaseStatus, CGCaseType, CGJudgement } from '../../../../api/types';
 
-import { CommonGoodContext } from 'context/CommonGoodContext';
+import { CommonGoodContext } from '../../../../context/CommonGoodContext';
 import {
   signTransaction,
   confirmTransaction,
@@ -28,8 +28,8 @@ import {
   getTransaction,
   getTransactionHash,
   proposeTransaction
-} from 'api/Safe';
-import { JudgementContext, Verdict } from 'components/Tabs/JudgementBoard/JudgementContext';
+} from '../../../../api/Safe';
+import { JudgementContext, Verdict } from '../../../Tabs/JudgementBoard/JudgementContext';
 import { SafeTransaction } from '@gnosis.pm/safe-core-sdk-types';
 import assert from 'assert';
 

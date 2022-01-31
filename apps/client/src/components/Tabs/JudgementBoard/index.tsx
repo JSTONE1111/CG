@@ -3,21 +3,21 @@ import React, { useEffect, useState } from 'react';
 import { useContext } from 'react';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 
-import { CommonGoodContext } from 'context/CommonGoodContext';
-import { ModalContext, ModalContextProvider } from 'components/Modal';
+import { CommonGoodContext } from '../../../context/CommonGoodContext';
+import { ModalContext, ModalContextProvider } from '../../Modal';
 import { JudgementContext, JudgementState, Verdict } from './JudgementContext';
-import { NewCaseModal } from 'components/Modal/views/NewCaseModal';
-import { VerdictModal } from 'components/Modal/views/VerdictModal';
+import { NewCaseModal } from '../../Modal/views/NewCaseModal';
+import { VerdictModal } from '../../Modal/views/VerdictModal';
 
 import { SafeDetails } from './SafeDetails';
 import { Web3Context } from '../../../web3';
-import { CGCaseStatus, CGJudgement } from 'api/types';
-import { getOwnersApproved } from 'api/Safe';
+import { CGCaseStatus, CGJudgement } from '../../../api/types';
+import { getOwnersApproved } from '../../../api/Safe';
 
 import { JudgeInfo } from './JudgeInfo';
 
 import * as SC from './style';
-import { formatAddress } from 'utils';
+import { formatAddress } from '../../../utils';
 import { ExpandableSection } from './ExpandableSection';
 
 export const JudgementBoardPanel = () => {

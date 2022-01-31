@@ -1,10 +1,10 @@
 import moment from 'moment';
 import { ethers } from 'ethers';
 import { useContext } from 'react';
-import { CommonGoodContext } from 'context/CommonGoodContext';
-import { DataBox } from 'components';
+import { CommonGoodContext } from '../../context/CommonGoodContext';
+import { DataBox } from '..';
 import * as SC from './style';
-import { DataBoxProps } from 'components/DataBox';
+import { DataBoxProps } from '../DataBox';
 
 const DataPanel = () => {
   const commonGood = useContext(CommonGoodContext);

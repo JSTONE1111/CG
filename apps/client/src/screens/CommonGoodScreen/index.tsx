@@ -1,13 +1,13 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
-import { CommonGoodContext } from 'context/CommonGoodContext';
-import AppBar from 'components/AppBar';
-import DataPanel from 'components/DataPanel';
-import Tabs from 'components/Tabs';
-import { CommonGoodAPI } from 'api';
-import { CGGetResponse } from 'api/types';
-import { usePrevious } from 'hooks/usePrevious';
+import { CommonGoodContext } from '../../context/CommonGoodContext';
+import AppBar from '../../components/AppBar';
+import DataPanel from '../../components/DataPanel';
+import Tabs from '../../components/Tabs';
+import { CommonGoodAPI } from '../../api';
+import { CGGetResponse } from '../../api/types';
+import { usePrevious } from '../../hooks/usePrevious';
 
 export const CommonGoodScreen = () => {
   const { id } = useParams<{ id: string }>();

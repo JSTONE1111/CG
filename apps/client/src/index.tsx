@@ -1,7 +1,7 @@
 import { Web3ReactProvider } from '@web3-react/core';
 import React from 'react';
 import ReactDOM from 'react-dom';
-import { CommonGoodContextProvider } from 'context/CommonGoodContext';
+import { CommonGoodContextProvider } from './context/CommonGoodContext';
 
 import App from './App';
 import './index.css';

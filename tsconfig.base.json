@@ -13,7 +13,10 @@
     "lib": ["es2017", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "baseUrl": "."
+    "baseUrl": ".",
+    "paths": {
+      "@commongood/shared/signer": ["libs/shared/signer/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

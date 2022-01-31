@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ethers } from "ethers";
+import { commongoodJudgeSigner } from '@commongood/shared/signer';
 import { CommonGoodContract } from "../../service/contracts";
 import { CommonGoodData, JudgementData } from "../../database/service";
 import { CGCreateRequest, CGGetResponse, CGJudgement } from "../../types";
@@ -58,10 +59,8 @@ export const judgeVerify = async (
     personalLink,
   } = req.body;
   const contractAddress = getContractAdress(req);
-  const messageComponents = message.split('\n');
-  const judgeInMessage = messageComponents.find(m => m.includes('Judge: '))?.split(' ')?.[1];
-  const contractInMessage = messageComponents.find(m => m.includes('Commongood: '))?.split(' ')?.[1];
-  if (judgeInMessage !== judgeAddress || contractInMessage !== contractAddress) {
+  const parsedMessage = commongoodJudgeSigner.parseMessage(message);
+  if (parsedMessage.judge !== judgeAddress || parsedMessage.commongood !== contractAddress) {
     return res.sendStatus(403);
   }
 

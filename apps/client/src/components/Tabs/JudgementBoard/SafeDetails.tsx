@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect, useContext } from 'react';
-import { getSafeDetails } from 'api/Safe';
+import { getSafeDetails } from '../../../api/Safe';
 import Safe from '@gnosis.pm/safe-core-sdk';
 import { JudgeInfo } from './JudgeInfo';
 import { Web3Context } from '../../../web3';

@@ -33,7 +33,7 @@ export function handleCommonGoodCreated(event: CommonGoodCreated):void {
   cg.minPledgeDueTime = cgContract.minPledgeDueTime();
   cg.processDueTime = cgContract.processDueTime();
   cg.pledgeToken = cgContract.pledgeToken();
-  
+
   let newCount = factory.count.plus(BigInt.fromI32(1));
   factory.count = newCount;
   factory.save();

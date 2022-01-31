@@ -1,0 +1,33 @@
+{
+  "root": "libs/shared/signer",
+  "sourceRoot": "libs/shared/signer/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nrwl/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/shared/signer",
+        "main": "libs/shared/signer/src/index.ts",
+        "tsConfig": "libs/shared/signer/tsconfig.lib.json",
+        "assets": ["libs/shared/signer/*.md"]
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/shared/signer/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/shared/signer"],
+      "options": {
+        "jestConfig": "libs/shared/signer/jest.config.js",
+        "passWithNoTests": true
+      }
+    }
+  },
+  "tags": []
+}

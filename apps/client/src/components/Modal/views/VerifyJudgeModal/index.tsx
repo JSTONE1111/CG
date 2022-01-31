@@ -6,14 +6,16 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { Formik, FormikValues } from 'formik';
 
-import { ModalContext } from 'components/Modal';
-import { Web3Context } from 'web3/context';
+import { ModalContext } from '../../../Modal';
+import { Web3Context } from '../../../../web3/context';
 
 import * as SC from './style';
 
-import { CommonGoodContext } from 'context/CommonGoodContext';
+import { CommonGoodContext } from '../../../../context/CommonGoodContext';
 import { toast } from 'react-toastify';
-import { verifyJudge } from 'api/commonGood';
+import { verifyJudge } from '../../../../api/commonGood';
+
+import { commongoodJudgeSigner } from '@commongood/shared/signer';
 
 interface VerdictModalProps {}
 
@@ -57,7 +59,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
               if (validate(values)) {
                 setSubmitting(true);
                 try {
-                  const message = [`Judge: ${web3Context.account}`, `Commongood: ${commonGood.address}`].join('\n');
+                  const message = commongoodJudgeSigner.getMessage(web3Context.account!, commonGood.address);
                   const result = await signMessage(message);
                   if (result.success) {
                     await verifyJudge(commonGood.address, {

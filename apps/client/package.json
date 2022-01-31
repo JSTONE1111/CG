@@ -1,5 +1,5 @@
 {
-  "name": "client",
+  "name": "@commongood/client",
   "version": "0.1.0",
   "main": "./build/index.html",
   "private": true,

@@ -1,8 +1,8 @@
-import { ModalContext, ModalContextProvider } from 'components/Modal';
-import VerifyJudgeModal from 'components/Modal/views/VerifyJudgeModal';
-import { CommonGoodContext } from 'context/CommonGoodContext';
+import { ModalContext, ModalContextProvider } from '../../Modal';
+import VerifyJudgeModal from '../../Modal/views/VerifyJudgeModal';
+import { CommonGoodContext } from '../../../context/CommonGoodContext';
 import React, { useContext } from 'react';
-import { formatAddress } from 'utils';
+import { formatAddress } from '../../../utils';
 import { Web3Context } from '../../../web3/index';
 import { ExpandableSection } from './ExpandableSection';
 import * as SC from './style';
