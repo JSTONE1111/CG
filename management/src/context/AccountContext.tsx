@@ -1,11 +1,7 @@
-import {
-  useState,
-  useCallback,
-  createContext,
-  useContext,
-} from "react";
-import { useWeb3Context } from "./Web3Context";
-import { getWeb3, onAccountChange } from "../api/Web3";
+import React from 'react';
+import { useState, useCallback, createContext, useContext } from 'react';
+import { useWeb3Context } from './Web3Context';
+import { getWeb3, onAccountChange } from '../api/Web3';
 
 interface AccountStore {
   connected: boolean;
@@ -17,7 +13,7 @@ interface AccountStore {
 const AccountContext = createContext<AccountStore>({
   connected: false,
   connect() {},
-  connecting: false,
+  connecting: false
 });
 
 export const AccountProvider: React.FC = ({ children }) => {
@@ -48,7 +44,7 @@ export const AccountProvider: React.FC = ({ children }) => {
         connected: !!account,
         connect,
         connecting,
-        account,
+        account
       }}
     >
       {children}

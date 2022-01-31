@@ -1,5 +1,5 @@
-import gql from "graphql-tag";
-import { CommonGood } from "./types";
+import gql from 'graphql-tag';
+import { CommonGood } from './types';
 
 export const CommonGoodFactoryQuery = gql`
   subscription {

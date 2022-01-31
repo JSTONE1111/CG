@@ -1,8 +1,8 @@
-import React from "react";
-import ConnectAccountButton from "../components/ConnectAccountButton";
-import Container from "react-bootstrap/Container";
-import Row from "react-bootstrap/Row";
-import { CreateCG } from "../components/CreateCG";
+import React from 'react';
+import ConnectAccountButton from '../components/ConnectAccountButton';
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import { CreateCG } from '../components/CreateCG';
 
 export const CommonGoodScreen = () => {
   return (

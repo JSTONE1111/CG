@@ -18,5 +18,5 @@ export type EnvType = {
 export const env: EnvType = {
   ...process.env,
   ...window.env,
-  SUBGRAPH: "api.thegraph.com/subgraphs/name/gershido/common-good-demo",
+  SUBGRAPH: 'api.thegraph.com/subgraphs/name/gershido/common-good-demo'
 };

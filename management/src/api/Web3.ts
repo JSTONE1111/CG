@@ -1,12 +1,12 @@
-import { ethers, Signer } from "ethers";
-import { EthersAdapter } from "@gnosis.pm/safe-core-sdk";
-import { CGCreateData } from "./types";
+import { ethers, Signer } from 'ethers';
+import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
+import { CGCreateData } from './types';
 
 export async function getWeb3() {
   // @ts-ignore
   if (window.ethereum) {
     // @ts-ignore
-    await window.ethereum.request({ method: "eth_requestAccounts" });
+    await window.ethereum.request({ method: 'eth_requestAccounts' });
     // @ts-ignore
     const provider = new ethers.providers.Web3Provider(window.ethereum);
     const signer = await provider.getSigner();
@@ -20,13 +20,10 @@ export async function getWeb3() {
 
 export async function onAccountChange(
   signer: ethers.providers.JsonRpcSigner | undefined,
-  callback: (data: {
-    account: string;
-    signer?: ethers.providers.JsonRpcSigner | undefined;
-  }) => any
+  callback: (data: { account: string; signer?: ethers.providers.JsonRpcSigner | undefined }) => any
 ) {
   // @ts-ignore
-  window.ethereum.on("accountsChanged", function (accounts) {
+  window.ethereum.on('accountsChanged', function (accounts) {
     const newData: {
       account: string;
       signer: ethers.providers.JsonRpcSigner | undefined;
@@ -48,8 +45,8 @@ export const deployCommonGood = async (
   data: CGCreateData
 ): Promise<string> => {
   const abi = [
-    "event CommonGoodCreated(address initialiser, address newCommonGood, bytes32 conditionDataId)",
-    "function createCommonGood(address _judge, bytes32 _conditionDataId, uint _processDueTime, uint _minPledge, uint _minPledgeDueTime, address _pledgeToken)",
+    'event CommonGoodCreated(address initialiser, address newCommonGood, bytes32 conditionDataId)',
+    'function createCommonGood(address _judge, bytes32 _conditionDataId, uint _processDueTime, uint _minPledge, uint _minPledgeDueTime, address _pledgeToken)'
   ];
 
   const contract = new ethers.Contract(proxyAddress, abi, provider);

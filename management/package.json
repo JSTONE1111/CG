@@ -47,13 +47,8 @@
     "start": "npx react-inject-env set && react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "eject": "react-scripts eject",
+    "lint": "eslint --fix -c .eslintrc.js --ext .tsx,.ts,.js,.jsx src"
   },
   "browserslist": {
     "production": [
@@ -68,6 +63,9 @@
     ]
   },
   "devDependencies": {
+    "eslint-config-prettier": "^8.3.0",
+    "eslint-plugin-prettier": "^4.0.0",
+    "prettier": "^2.5.1",
     "react-inject-env": "^2.1.0"
   }
 }
