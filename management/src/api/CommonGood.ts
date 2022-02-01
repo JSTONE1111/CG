@@ -17,7 +17,10 @@ export const getCommonGood = (address: string) =>
     })
     .then(getData);
 
-export const newCommonGood = async (address: string, { metadata }: CGCreateData) =>
+export const newCommonGood = async (
+  address: string,
+  { metadata }: CGCreateData
+) =>
   await httpRequest
     .post<CGMetadata>(
       `/common-good/create`,

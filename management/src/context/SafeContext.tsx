@@ -52,5 +52,9 @@ export const SafeProvider: React.FC<ProviderProps> = ({ children }) => {
     });
   }
 
-  return <SafeContext.Provider value={{ state, updateSafe }}>{children}</SafeContext.Provider>;
+  return (
+    <SafeContext.Provider value={{ state, updateSafe }}>
+      {children}
+    </SafeContext.Provider>
+  );
 };

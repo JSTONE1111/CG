@@ -5,8 +5,11 @@ interface WithCGSubgraph {}
 
 export const subgraphProviderHoc =
   (client: ApolloClient<any>) =>
-  <T extends WithCGSubgraph = WithCGSubgraph>(WrappedComponent: React.ComponentType<T>) => {
-    const displayName = WrappedComponent.displayName || WrappedComponent.name || 'Component';
+  <T extends WithCGSubgraph = WithCGSubgraph>(
+    WrappedComponent: React.ComponentType<T>
+  ) => {
+    const displayName =
+      WrappedComponent.displayName || WrappedComponent.name || 'Component';
 
     const ComponentWithProvider = (props: Omit<T, keyof WithCGSubgraph>) => {
       return (

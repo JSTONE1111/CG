@@ -23,8 +23,16 @@ const ConnectAccountButton: React.VFC<{
 
   return (
     <div>
-      <Button variant="primary" disabled={connecting || connected} onClick={connect}>
-        {connecting ? messages.connecting : connected ? messages.connected : messages.connect}
+      <Button
+        variant="primary"
+        disabled={connecting || connected}
+        onClick={connect}
+      >
+        {connecting
+          ? messages.connecting
+          : connected
+          ? messages.connected
+          : messages.connect}
       </Button>
       {account && <div>connected account: {account}</div>}
     </div>

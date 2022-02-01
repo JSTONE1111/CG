@@ -13,7 +13,11 @@ interface TransactionProps {
   threshold: number;
 }
 
-export const Transaction: React.FC<TransactionProps> = ({ transaction, owners, threshold }) => {
+export const Transaction: React.FC<TransactionProps> = ({
+  transaction,
+  owners,
+  threshold
+}) => {
   let safeContext = useSafeContext();
   let safe = safeContext.state.safe as Safe;
 
@@ -23,7 +27,9 @@ export const Transaction: React.FC<TransactionProps> = ({ transaction, owners, t
   const [transactionStatus, setTransactionStatus] = useState('pending');
   const [ownersApproved, setOwnersApproved] = useState<string[]>([]);
   const [canApprove, setCanApprove] = useState(() => {
-    let isOwner: boolean = owners.map((val) => val.toLowerCase()).includes(currentAccount.toLowerCase());
+    let isOwner: boolean = owners
+      .map((val) => val.toLowerCase())
+      .includes(currentAccount.toLowerCase());
     let alreadyApproved: boolean = ownersApproved
       .map((val) => val.toLowerCase())
       .includes(currentAccount.toLowerCase());
@@ -36,7 +42,9 @@ export const Transaction: React.FC<TransactionProps> = ({ transaction, owners, t
   const [canExecute, setCanExecute] = useState(false);
 
   useEffect(() => {
-    let isOwner: boolean = owners.map((val) => val.toLowerCase()).includes(currentAccount.toLowerCase());
+    let isOwner: boolean = owners
+      .map((val) => val.toLowerCase())
+      .includes(currentAccount.toLowerCase());
     let alreadyApproved: boolean = ownersApproved
       .map((val) => val.toLowerCase())
       .includes(currentAccount.toLowerCase());
@@ -67,7 +75,9 @@ export const Transaction: React.FC<TransactionProps> = ({ transaction, owners, t
   };
 
   const getValueFormatted = (val: string) => {
-    let formattedValTemp = BigNumber.from(val).mul('1000').div(BigNumber.from('1000000000000000000'));
+    let formattedValTemp = BigNumber.from(val)
+      .mul('1000')
+      .div(BigNumber.from('1000000000000000000'));
     let formattedVal = utils.formatUnits(formattedValTemp, 3);
     return formattedVal.toString();
   };

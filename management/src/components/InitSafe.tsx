@@ -11,7 +11,12 @@ export function InitSafe() {
 
   return (
     <div>
-      <ToggleButtonGroup type="radio" name="optins" value={value} onChange={handleChange}>
+      <ToggleButtonGroup
+        type="radio"
+        name="optins"
+        value={value}
+        onChange={handleChange}
+      >
         <ToggleButton id="tbg-btn-1" value={1}>
           New
         </ToggleButton>

@@ -40,7 +40,9 @@ function reducer(state: IStateWeb3, action: Action) {
   switch (action.type) {
     case 'UPDATE_ACCOUNT': {
       const signer = action.signer || state.signer;
-      const ethersAdapter = action.ethersAdapter ? action.ethersAdapter : state.ethersAdapter;
+      const ethersAdapter = action.ethersAdapter
+        ? action.ethersAdapter
+        : state.ethersAdapter;
       const account = action.account;
 
       return {
@@ -71,5 +73,9 @@ export const Web3Provider: React.FC<ProviderProps> = ({ children }) => {
     });
   }
 
-  return <Web3Context.Provider value={{ state, updateAccount }}>{children}</Web3Context.Provider>;
+  return (
+    <Web3Context.Provider value={{ state, updateAccount }}>
+      {children}
+    </Web3Context.Provider>
+  );
 };

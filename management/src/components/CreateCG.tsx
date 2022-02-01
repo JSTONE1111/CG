@@ -21,7 +21,8 @@ import LoadingButton from '@mui/lab/LoadingButton';
 const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
 const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
 
-const validAddress = (address: string): boolean => /^0x[a-fA-F0-9]{40}$/i.test(address);
+const validAddress = (address: string): boolean =>
+  /^0x[a-fA-F0-9]{40}$/i.test(address);
 
 export const CreateCG: React.VFC = () => {
   const web3Context = useWeb3Context();
@@ -34,7 +35,12 @@ export const CreateCG: React.VFC = () => {
   const createCommonGood = async (data: CGCreateData) => {
     if (!provider) return;
     try {
-      const address = await deployCommonGood(provider, signer, COMMON_GOOD_FACTORY_ADDRESS, data);
+      const address = await deployCommonGood(
+        provider,
+        signer,
+        COMMON_GOOD_FACTORY_ADDRESS,
+        data
+      );
       const meta = await newCommonGood(address, data);
       if (!meta) {
         throw new Error('Error saving metadata');
@@ -51,7 +57,8 @@ export const CreateCG: React.VFC = () => {
 
   const initialValues: CGCreateData = {
     owner: account,
-    conditionDataId: '0x0000000000000000000000000000000000000000000000000000000000000123',
+    conditionDataId:
+      '0x0000000000000000000000000000000000000000000000000000000000000123',
     processDueTime: moment().add(5, 'days').unix(),
     minPledgeDueTime: moment().add(2, 'minutes').unix(),
     minPledge: 0,
@@ -97,7 +104,12 @@ export const CreateCG: React.VFC = () => {
                       <ErrorMessage name="judge" component="div" />
                     </div>
                     <div>
-                      <Field as={TextField} label="Min pledge" name="minPledge" type="number" />
+                      <Field
+                        as={TextField}
+                        label="Min pledge"
+                        name="minPledge"
+                        type="number"
+                      />
                       <ErrorMessage name="minPledge" component="div" />
                     </div>
                     <div>
@@ -108,7 +120,11 @@ export const CreateCG: React.VFC = () => {
                         value={moment.unix(values.minPledgeDueTime)}
                         onChange={(date) => {
                           console.log(`setting date ${date}`);
-                          setFieldValue('minPledgeDueTime', moment(date).unix(), false);
+                          setFieldValue(
+                            'minPledgeDueTime',
+                            moment(date).unix(),
+                            false
+                          );
                         }}
                         renderInput={(params) => <TextField {...params} />}
                       />
@@ -122,18 +138,30 @@ export const CreateCG: React.VFC = () => {
                         value={moment.unix(values.processDueTime)}
                         onChange={(date) => {
                           console.log(`setting date ${date}`);
-                          setFieldValue('processDueTime', moment(date).unix(), false);
+                          setFieldValue(
+                            'processDueTime',
+                            moment(date).unix(),
+                            false
+                          );
                         }}
                         renderInput={(params) => <TextField {...params} />}
                       />
                       <ErrorMessage name="processDueTime" component="div" />
                     </div>
                     <div>
-                      <Field as={TextField} label="Condition Data" name="conditionDataId" />
+                      <Field
+                        as={TextField}
+                        label="Condition Data"
+                        name="conditionDataId"
+                      />
                       <ErrorMessage name="conditionDataId" component="div" />
                     </div>
                     <div>
-                      <Field as={TextField} label="Pledge Token" name="pledgeToken" />
+                      <Field
+                        as={TextField}
+                        label="Pledge Token"
+                        name="pledgeToken"
+                      />
                       <ErrorMessage name="pledgeToken" component="div" />
                     </div>
                   </Stack>
@@ -142,20 +170,45 @@ export const CreateCG: React.VFC = () => {
                   <Stack spacing={2}>
                     <h2> Metadata</h2>
                     <div>
-                      <Field as={TextField} label="Title" name="metadata.title" />
+                      <Field
+                        as={TextField}
+                        label="Title"
+                        name="metadata.title"
+                      />
                       <ErrorMessage name="metadata.title" component="div" />
                     </div>
                     <div>
-                      <Field as={TextField} label="Description" name="metadata.description" />
-                      <ErrorMessage name="metadata.description" component="div" />
+                      <Field
+                        as={TextField}
+                        label="Description"
+                        name="metadata.description"
+                      />
+                      <ErrorMessage
+                        name="metadata.description"
+                        component="div"
+                      />
                     </div>
                     <div>
-                      <Field as={TextField} label="Objectives" name="metadata.objectives" />
-                      <ErrorMessage name="metadata.objectives" component="div" />
+                      <Field
+                        as={TextField}
+                        label="Objectives"
+                        name="metadata.objectives"
+                      />
+                      <ErrorMessage
+                        name="metadata.objectives"
+                        component="div"
+                      />
                     </div>
                     <div>
-                      <Field as={TextField} label="Project Channel" name="metadata.projectChannel" />
-                      <ErrorMessage name="metadata.projectChannel" component="div" />
+                      <Field
+                        as={TextField}
+                        label="Project Channel"
+                        name="metadata.projectChannel"
+                      />
+                      <ErrorMessage
+                        name="metadata.projectChannel"
+                        component="div"
+                      />
                     </div>
                   </Stack>
                 </Grid>

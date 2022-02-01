@@ -36,14 +36,16 @@ const SubGraphList: React.VFC = () => {
   );
 };
 
-export const SubgraphCommonListScreen: React.VFC = withCGSubgraphProvider(() => (
-  <QueryClientProvider client={queryClient}>
-    <Container>
-      <Row className="mt-2 mb-4">
-        <ConnectAccountButton />
-      </Row>
-      <SubGraphList />
-      <Link to="/">Back</Link>
-    </Container>
-  </QueryClientProvider>
-));
+export const SubgraphCommonListScreen: React.VFC = withCGSubgraphProvider(
+  () => (
+    <QueryClientProvider client={queryClient}>
+      <Container>
+        <Row className="mt-2 mb-4">
+          <ConnectAccountButton />
+        </Row>
+        <SubGraphList />
+        <Link to="/">Back</Link>
+      </Container>
+    </QueryClientProvider>
+  )
+);

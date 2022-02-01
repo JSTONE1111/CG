@@ -12,7 +12,10 @@ interface CreateTransactionProps {
   addTransaction: (transaction: SafeTransaction) => void;
 }
 
-export const CreateTransaction: React.FC<CreateTransactionProps> = ({ owners, addTransaction }) => {
+export const CreateTransaction: React.FC<CreateTransactionProps> = ({
+  owners,
+  addTransaction
+}) => {
   let safeContext = useSafeContext();
   let safe = safeContext.state.safe as Safe;
 
@@ -38,7 +41,12 @@ export const CreateTransaction: React.FC<CreateTransactionProps> = ({ owners, ad
     let value: string = e.target.elements[2].value;
     let data: string = e.target.elements[3].value;
 
-    let transaction: SafeTransaction | null = await createTransaction(safe, to, value, data);
+    let transaction: SafeTransaction | null = await createTransaction(
+      safe,
+      to,
+      value,
+      data
+    );
     if (transaction) addTransaction(transaction);
 
     setFormValueTo('');
@@ -59,7 +67,9 @@ export const CreateTransaction: React.FC<CreateTransactionProps> = ({ owners, ad
   };
 
   useEffect(() => {
-    let isOwner: boolean = owners.map((val) => val.toLowerCase()).includes(currentAccount.toLowerCase());
+    let isOwner: boolean = owners
+      .map((val) => val.toLowerCase())
+      .includes(currentAccount.toLowerCase());
     if (isOwner) {
       setDisabled(false);
     }

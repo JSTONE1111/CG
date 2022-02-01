@@ -20,7 +20,10 @@ export function ExistingSafe() {
     e.preventDefault();
     setDisabled(true);
 
-    let newSafe = await connectExistingSafe(ethersAdapter, e.target.elements[1].value);
+    let newSafe = await connectExistingSafe(
+      ethersAdapter,
+      e.target.elements[1].value
+    );
     updateSafe(newSafe);
   };
 

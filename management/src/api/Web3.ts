@@ -20,7 +20,10 @@ export async function getWeb3() {
 
 export async function onAccountChange(
   signer: ethers.providers.JsonRpcSigner | undefined,
-  callback: (data: { account: string; signer?: ethers.providers.JsonRpcSigner | undefined }) => any
+  callback: (data: {
+    account: string;
+    signer?: ethers.providers.JsonRpcSigner | undefined;
+  }) => any
 ) {
   // @ts-ignore
   window.ethereum.on('accountsChanged', function (accounts) {

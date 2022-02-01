@@ -22,7 +22,9 @@ export function Safe() {
           <ConnectAccountButton />
         </Row>
         <Row className="mb-4">{signer ? <InitSafe /> : null}</Row>
-        <Row className="mb-4">{safeContext.state.safe ? <ContractDetails /> : null}</Row>
+        <Row className="mb-4">
+          {safeContext.state.safe ? <ContractDetails /> : null}
+        </Row>
         <Row>{safeContext.state.safe ? <Transactions /> : null}</Row>
       </Container>
     </div>

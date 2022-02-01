@@ -26,15 +26,25 @@ const useCommonFromApi = (commonId: string) => {
   };
 };
 
-export const SubgraphCommonGoodItem: React.VFC<{ cg: CommonGood }> = ({ cg }) => {
+export const SubgraphCommonGoodItem: React.VFC<{ cg: CommonGood }> = ({
+  cg
+}) => {
   const { exists, text } = useCommonFromApi(cg.id);
   return (
     <article key={cg.id}>
       {(exists && (
         <Link component={RouterLink} to={`/commons/${cg.id}`}>
-          <Typography variant="body1">{`${cg.id.substring(0, 4)}: ${text}`}</Typography>
+          <Typography variant="body1">{`${cg.id.substring(
+            0,
+            4
+          )}: ${text}`}</Typography>
         </Link>
-      )) || <Typography variant="body1">{`${cg.id.substring(0, 4)}: ${text}`}</Typography>}
+      )) || (
+        <Typography variant="body1">{`${cg.id.substring(
+          0,
+          4
+        )}: ${text}`}</Typography>
+      )}
     </article>
   );
 };
