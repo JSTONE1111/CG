@@ -4,11 +4,11 @@ import { WebSocketLink } from '@apollo/client/link/ws';
 
 export const createClient = (subgraph: string) => {
   const httpLink = new HttpLink({
-    uri: `http://${subgraph}`
+    uri: `https://${subgraph}`
   });
 
   const wsLink = new WebSocketLink({
-    uri: `ws://${subgraph}`,
+    uri: `wss://${subgraph}`,
     options: {
       reconnect: true
     }
