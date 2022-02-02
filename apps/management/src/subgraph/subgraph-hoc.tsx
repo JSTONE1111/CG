@@ -1,5 +1,5 @@
-import React from "react";
-import { ApolloProvider, ApolloClient } from "@apollo/client";
+import React from 'react';
+import { ApolloProvider, ApolloClient } from '@apollo/client';
 
 interface WithCGSubgraph {}
 
@@ -9,7 +9,7 @@ export const subgraphProviderHoc =
     WrappedComponent: React.ComponentType<T>
   ) => {
     const displayName =
-      WrappedComponent.displayName || WrappedComponent.name || "Component";
+      WrappedComponent.displayName || WrappedComponent.name || 'Component';
 
     const ComponentWithProvider = (props: Omit<T, keyof WithCGSubgraph>) => {
       return (

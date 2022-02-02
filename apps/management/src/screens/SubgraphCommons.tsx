@@ -1,11 +1,11 @@
-import React from "react";
-import ConnectAccountButton from "../components/ConnectAccountButton";
-import Container from "react-bootstrap/Container";
-import { Row } from "react-bootstrap";
-import { QueryClient, QueryClientProvider } from "react-query";
-import { withCGSubgraphProvider, useSubgraph } from "../subgraph";
-import { SubgraphCommonGoodItem } from "./SubgraphCommonItem";
-import { Link } from "react-router-dom";
+import React from 'react';
+import ConnectAccountButton from '../components/ConnectAccountButton';
+import Container from 'react-bootstrap/Container';
+import { Row } from 'react-bootstrap';
+import { QueryClient, QueryClientProvider } from 'react-query';
+import { withCGSubgraphProvider, useSubgraph } from '../subgraph';
+import { SubgraphCommonGoodItem } from './SubgraphCommonItem';
+import { Link } from 'react-router-dom';
 
 const queryClient = new QueryClient();
 
@@ -14,7 +14,7 @@ const SubGraphList: React.VFC = () => {
 
   if (data) {
     console.log(
-      "common goods",
+      'common goods',
       data.commonGoodProcesses.map((f) => f)
     );
   }

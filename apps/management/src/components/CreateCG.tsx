@@ -1,21 +1,22 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { Formik, Form, Field, ErrorMessage } from "formik";
-import moment from "moment";
-import ethers from "ethers";
-import { CGCreateData } from "api/types";
-import { newCommonGood } from "api/CommonGood";
-import { deployCommonGood } from "api/Web3";
-import TextField from "@mui/material/TextField";
-import LocalizationProvider from "@mui/lab/LocalizationProvider";
-import DateTimePicker from "@mui/lab/DateTimePicker";
-import DateAdapter from "@mui/lab/AdapterMoment";
-import Stack from "@mui/material/Stack";
-import Grid from "@mui/material/Grid";
-import { useWeb3Context } from "../context/Web3Context";
-import { env } from "env";
-import { Typography } from "@mui/material";
-import { useAccount } from "context/AccountContext";
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Formik, Form, Field, ErrorMessage } from 'formik';
+import moment from 'moment';
+import ethers from 'ethers';
+import { CGCreateData } from '../api/types';
+import { newCommonGood } from '../api/CommonGood';
+import { deployCommonGood } from '../api/Web3';
+import TextField from '@mui/material/TextField';
+import LocalizationProvider from '@mui/lab/LocalizationProvider';
+import DateTimePicker from '@mui/lab/DateTimePicker';
+import DateAdapter from '@mui/lab/AdapterMoment';
+import Stack from '@mui/material/Stack';
+import Grid from '@mui/material/Grid';
+import { useWeb3Context } from '../context/Web3Context';
+import { env } from '../env';
+import { Typography } from '@mui/material';
+import { useAccount } from '../context/AccountContext';
+import LoadingButton from '@mui/lab/LoadingButton';
 
 const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
 const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
@@ -27,12 +28,12 @@ export const CreateCG: React.VFC = () => {
   const web3Context = useWeb3Context();
   const signer = web3Context.state.signer as ethers.providers.JsonRpcSigner;
 
-  const [result, setResult] = useState("");
+  const [result, setResult] = useState('');
   const account = useAccount().account || '';
   const provider = web3Context.state.ethersAdapter?.getProvider();
 
   const createCommonGood = async (data: CGCreateData) => {
-    if(!provider) return
+    if (!provider) return;
     try {
       const address = await deployCommonGood(
         provider,
@@ -42,31 +43,34 @@ export const CreateCG: React.VFC = () => {
       );
       const meta = await newCommonGood(address, data);
       if (!meta) {
-        throw new Error("Error saving metadata");
+        throw new Error('Error saving metadata');
       }
       setResult(`New CG deployed in address ${address}`);
     } catch (err) {
-      console.error(err);
-      setResult(`${err}`);
+      if (err instanceof Error) {
+        setResult(err.message);
+      } else {
+        setResult(`${err}`);
+      }
     }
   };
 
   const initialValues: CGCreateData = {
     owner: account,
     conditionDataId:
-      "0x0000000000000000000000000000000000000000000000000000000000000123",
-    processDueTime: moment().add(5, "days").unix(),
-    minPledgeDueTime: moment().add(2, "minutes").unix(),
+      '0x0000000000000000000000000000000000000000000000000000000000000123',
+    processDueTime: moment().add(5, 'days').unix(),
+    minPledgeDueTime: moment().add(2, 'minutes').unix(),
     minPledge: 0,
     judge: '',
     pledgeToken: PLEDGE_TOKEN_ADDRESS,
     metadata: {
-      title: "",
-      description: "",
-      objectives: "",
+      title: '',
+      description: '',
+      objectives: '',
       judgeInfo: [],
-      projectChannel: "",
-    },
+      projectChannel: ''
+    }
   };
 
   return (
@@ -78,14 +82,14 @@ export const CreateCG: React.VFC = () => {
           validate={(values) => {
             const errors = {} as CGCreateData;
             if (!values.judge) {
-              errors.judge = "Required";
+              errors.judge = 'Required';
             } else if (!validAddress(values.judge)) {
-              errors.judge = "Invalid judge address";
+              errors.judge = 'Invalid judge address';
             }
             return errors;
           }}
-          onSubmit={(values, { setSubmitting }) => {
-            createCommonGood(values);
+          onSubmit={async (values, { setSubmitting }) => {
+            await createCommonGood(values);
             setSubmitting(false);
           }}
         >
@@ -117,7 +121,7 @@ export const CreateCG: React.VFC = () => {
                         onChange={(date) => {
                           console.log(`setting date ${date}`);
                           setFieldValue(
-                            "minPledgeDueTime",
+                            'minPledgeDueTime',
                             moment(date).unix(),
                             false
                           );
@@ -135,7 +139,7 @@ export const CreateCG: React.VFC = () => {
                         onChange={(date) => {
                           console.log(`setting date ${date}`);
                           setFieldValue(
-                            "processDueTime",
+                            'processDueTime',
                             moment(date).unix(),
                             false
                           );
@@ -209,12 +213,14 @@ export const CreateCG: React.VFC = () => {
                   </Stack>
                 </Grid>
                 <Grid item>
-                  <button
+                  <LoadingButton
                     type="submit"
                     disabled={isSubmitting || !(isValid && dirty)}
+                    variant="contained"
+                    loading={isSubmitting}
                   >
                     Submit
-                  </button>
+                  </LoadingButton>
                 </Grid>
               </Grid>
             </Form>
