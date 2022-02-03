@@ -1,17 +1,28 @@
-import { ApolloClient, InMemoryCache, split, HttpLink } from '@apollo/client';
+import {
+  ApolloClient,
+  InMemoryCache,
+  split,
+  HttpLink,
+  ApolloClientOptions,
+  NormalizedCacheObject,
+} from '@apollo/client';
 import { getMainDefinition } from '@apollo/client/utilities';
 import { WebSocketLink } from '@apollo/client/link/ws';
+import introspectionQueryResultData from './generated/fragmentTypes.json';
 
-export const createClient = (subgraph: string) => {
+export function createClient(
+  subgraph = 'api.thegraph.com/subgraphs/name/gershido/common-good-demo',
+  clientOptions?: ApolloClientOptions<NormalizedCacheObject>
+) {
   const httpLink = new HttpLink({
-    uri: `https://${subgraph}`
+    uri: `https://${subgraph}`,
   });
 
   const wsLink = new WebSocketLink({
     uri: `wss://${subgraph}`,
     options: {
-      reconnect: true
-    }
+      reconnect: true,
+    },
   });
 
   const splitLink = split(
@@ -27,8 +38,12 @@ export const createClient = (subgraph: string) => {
   );
 
   const client = new ApolloClient({
+    ...clientOptions,
     link: splitLink,
-    cache: new InMemoryCache()
+    cache: new InMemoryCache({
+      possibleTypes: introspectionQueryResultData.possibleTypes,
+    }),
   });
+
   return client;
-};
+}

@@ -3,14 +3,15 @@ import ConnectAccountButton from '../components/ConnectAccountButton';
 import Container from 'react-bootstrap/Container';
 import { Row } from 'react-bootstrap';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import { withCGSubgraphProvider, useSubgraph } from '../subgraph';
 import { SubgraphCommonGoodItem } from './SubgraphCommonItem';
 import { Link } from 'react-router-dom';
+import { createClient as createSubgraphClient, useCommonGoodProcessesQuery, SubgraphDataProvider } from '@commongood/shared/data-access-subgraph';
 
 const queryClient = new QueryClient();
+const subgraphClient = createSubgraphClient();
 
 const SubGraphList: React.VFC = () => {
-  const { data, loading, error } = useSubgraph();
+  const { data, loading, error } = useCommonGoodProcessesQuery();
 
   if (data) {
     console.log(
@@ -36,9 +37,9 @@ const SubGraphList: React.VFC = () => {
   );
 };
 
-export const SubgraphCommonListScreen: React.VFC = withCGSubgraphProvider(
-  () => (
-    <QueryClientProvider client={queryClient}>
+export const SubgraphCommonListScreen: React.VFC = () => (
+  <QueryClientProvider client={queryClient}>
+    <SubgraphDataProvider client={subgraphClient}>
       <Container>
         <Row className="mt-2 mb-4">
           <ConnectAccountButton />
@@ -46,6 +47,6 @@ export const SubgraphCommonListScreen: React.VFC = withCGSubgraphProvider(
         <SubGraphList />
         <Link to="/">Back</Link>
       </Container>
-    </QueryClientProvider>
-  )
+    </SubgraphDataProvider>
+  </QueryClientProvider>
 );

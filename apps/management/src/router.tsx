@@ -4,7 +4,7 @@ import {
   CommonGoodScreen,
   Safe,
   SubgraphCommonListScreen
-} from 'screens';
+} from './screens';
 
 const AppRouter = (props: any) => {
   return (

@@ -3,10 +3,12 @@ import { Typography, Link } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { getCommonGood } from '../api/CommonGood';
-import { CommonGood } from '../subgraph';
+import { CommonGoodProcess } from '@commongood/shared/data-access-subgraph';
+
+type AtLeast<T, K extends keyof T> = Partial<T> & Pick<T, K>;
 
 const useCommonFromApi = (commonId: string) => {
-  const query = useQuery(`cg-${commonId}`, () => getCommonGood(commonId));
+  const query = useQuery(`cg-${commonId}`, () => getCommonGood(commonId), { retry: false, refetchOnWindowFocus: false });
   const more = React.useMemo(() => {
     const text =
       query.status === 'loading'
@@ -17,18 +19,18 @@ const useCommonFromApi = (commonId: string) => {
     const exists = query.data && query.data.status;
     return {
       exists,
-      text
+      text,
     };
   }, [query.data, query.error, query.status]);
   return {
     ...query,
-    ...more
+    ...more,
   };
 };
 
-export const SubgraphCommonGoodItem: React.VFC<{ cg: CommonGood }> = ({
-  cg
-}) => {
+export const SubgraphCommonGoodItem: React.VFC<{
+  cg: AtLeast<CommonGoodProcess, 'id'>;
+}> = ({ cg }) => {
   const { exists, text } = useCommonFromApi(cg.id);
   return (
     <article key={cg.id}>

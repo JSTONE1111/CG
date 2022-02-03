@@ -15,6 +15,9 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@commongood/shared/data-access-subgraph": [
+        "libs/shared/data-access-subgraph/src/index.ts"
+      ],
       "@commongood/shared/signer": ["libs/shared/signer/src/index.ts"]
     }
   },

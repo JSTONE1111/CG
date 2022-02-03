@@ -5,6 +5,7 @@
   "scripts": {
     "start": "nx serve",
     "build": "nx build",
+    "nx:run": "nx run",
     "test": "nx test"
   },
   "private": true,
@@ -43,8 +44,8 @@
     "express-validator": "^6.11.1",
     "formik": "^2.2.9",
     "global": "^4.4.0",
-    "graphql": "^16.2.0",
     "graphql-request": "^3.7.0",
+    "graphql-tag": "^2.12.6",
     "graphql-ws": "^5.5.5",
     "isomorphic-unfetch": "^3.1.0",
     "mobx": "^6.3.12",
@@ -82,6 +83,12 @@
   },
   "devDependencies": {
     "@craco/craco": "^6.4.3",
+    "@graphql-codegen/cli": "^2.4.0",
+    "@graphql-codegen/fragment-matcher": "^3.2.1",
+    "@graphql-codegen/introspection": "^2.1.1",
+    "@graphql-codegen/typescript": "^2.4.2",
+    "@graphql-codegen/typescript-operations": "^2.2.3",
+    "@graphql-codegen/typescript-react-apollo": "^3.2.4",
     "@jest-mock/express": "^1.4.5",
     "@nrwl/cli": "13.6.1",
     "@nrwl/cypress": "13.6.1",

@@ -12,9 +12,7 @@ const getData = <T>({ data }: { data: T }) => data;
 
 export const getCommonGood = (address: string) =>
   httpRequest
-    .get<CGGetResponse>(`/common-good/${address}`, {
-      validateStatus: (status) => status === 2000
-    })
+    .get<CGGetResponse>(`/common-good/${address}`)
     .then(getData);
 
 export const newCommonGood = async (
