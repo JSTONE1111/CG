@@ -1,3 +1,4 @@
+import 'isomorphic-fetch';
 import cors from "cors";
 import express, { Express } from "express";
 import morgan from "morgan";

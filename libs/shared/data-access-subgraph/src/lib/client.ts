@@ -18,14 +18,14 @@ export function createClient(
     uri: `https://${subgraph}`,
   });
 
-  const wsLink = new WebSocketLink({
+  const wsLink = typeof window !== 'undefined' ? new WebSocketLink({
     uri: `wss://${subgraph}`,
     options: {
       reconnect: true,
     },
-  });
+  }) : null;
 
-  const splitLink = split(
+  const splitLink = typeof window !== 'undefined' ? split(
     ({ query }) => {
       const definition = getMainDefinition(query);
       return (
@@ -33,9 +33,9 @@ export function createClient(
         definition.operation === 'subscription'
       );
     },
-    wsLink,
+    wsLink!,
     httpLink
-  );
+  ) : httpLink;
 
   const client = new ApolloClient({
     ...clientOptions,

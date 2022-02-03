@@ -6,7 +6,8 @@
     "start": "nx serve",
     "build": "nx build",
     "nx:run": "nx run",
-    "test": "nx test"
+    "test": "nx test",
+    "postinstall": "patch-package"
   },
   "private": true,
   "dependencies": {
@@ -47,6 +48,7 @@
     "graphql-request": "^3.7.0",
     "graphql-tag": "^2.12.6",
     "graphql-ws": "^5.5.5",
+    "isomorphic-fetch": "^3.0.0",
     "isomorphic-unfetch": "^3.1.0",
     "mobx": "^6.3.12",
     "mobx-react-lite": "^3.2.3",
@@ -55,6 +57,8 @@
     "mongoose": "^5.12.14",
     "morgan": "^1.10.0",
     "node-fetch": "^3.2.0",
+    "patch-package": "^6.4.7",
+    "postinstall-postinstall": "^2.1.0",
     "react": "^17.0.2",
     "react-bootstrap": "^2.0.0",
     "react-dom": "^17.0.2",
