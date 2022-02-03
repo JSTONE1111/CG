@@ -7,12 +7,15 @@ import { validateCommonGoodJudge } from "src/utils/validateCommonGoodJudge";
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
+// Get common good details (both data and metadata)
 export const get = async (req: Request, res: Response): Promise<Response> => {
   const address = getContractAdress(req);
+  // On chain data
   const contractData = await CommonGoodContract.getCommonGood(address);
   if (!contractData) {
     return res.sendStatus(404);
   } else {
+    // Off chain metadata
     const metadata = await CommonGoodData.get(address);
     const response: CGGetResponse = {
       ...contractData,
@@ -22,6 +25,8 @@ export const get = async (req: Request, res: Response): Promise<Response> => {
   }
 };
 
+// Update database with new CG metadata
+// Note: this doesn't deploy the CG contract!
 export const create = async (
   req: Request,
   res: Response
@@ -32,6 +37,7 @@ export const create = async (
   return res.send(response);
 };
 
+// Deprecated
 export const judgeSuccess = async (
   req: Request,
   res: Response
@@ -45,6 +51,7 @@ export const judgeSuccess = async (
   return res.send(response);
 };
 
+// Verify judge
 export const judgeVerify = async (
   req: Request,
   res: Response
@@ -58,10 +65,17 @@ export const judgeVerify = async (
     personalLink,
   } = req.body;
   const contractAddress = getContractAdress(req);
-  const messageComponents = message.split('\n');
-  const judgeInMessage = messageComponents.find(m => m.includes('Judge: '))?.split(' ')?.[1];
-  const contractInMessage = messageComponents.find(m => m.includes('Commongood: '))?.split(' ')?.[1];
-  if (judgeInMessage !== judgeAddress || contractInMessage !== contractAddress) {
+  const messageComponents = message.split("\n");
+  const judgeInMessage = messageComponents
+    .find((m) => m.includes("Judge: "))
+    ?.split(" ")?.[1];
+  const contractInMessage = messageComponents
+    .find((m) => m.includes("Commongood: "))
+    ?.split(" ")?.[1];
+  if (
+    judgeInMessage !== judgeAddress ||
+    contractInMessage !== contractAddress
+  ) {
     return res.sendStatus(403);
   }
 
@@ -92,10 +106,14 @@ export const judgeVerify = async (
   } else {
     metadata.judgesInfo.push(judgeInfo);
   }
-  await CommonGoodData.update(contractAddress, { ...metadata, judgesInfo: metadata.judgesInfo });
+  await CommonGoodData.update(contractAddress, {
+    ...metadata,
+    judgesInfo: metadata.judgesInfo,
+  });
   return res.send();
 };
 
+// Deprecated
 export const withdrawPledge = async (
   req: Request,
   res: Response
@@ -107,6 +125,7 @@ export const withdrawPledge = async (
   return res.send(response);
 };
 
+// Deprecated
 export const isProcessTimedOut = async (
   req: Request,
   res: Response
@@ -118,6 +137,7 @@ export const isProcessTimedOut = async (
   return res.send(response);
 };
 
+// Deprecated
 export const isMinPledgeTimedOut = async (
   req: Request,
   res: Response
@@ -129,6 +149,7 @@ export const isMinPledgeTimedOut = async (
   return res.send(response);
 };
 
+// Create a new judgement
 export const createJudgement = async (
   req: Request,
   res: Response
@@ -140,6 +161,7 @@ export const createJudgement = async (
   return res.send(newJudgement);
 };
 
+// Get all judgements for a CG process
 export const getJudgements = async (
   req: Request,
   res: Response
@@ -150,6 +172,7 @@ export const getJudgements = async (
   return res.send(judgements);
 };
 
+// Get a specific judgement's details
 export const getJudgement = async (
   req: Request,
   res: Response
@@ -160,6 +183,7 @@ export const getJudgement = async (
   return res.send(judgement);
 };
 
+// Update judgement
 export const updateJudgement = async (
   req: Request,
   res: Response
