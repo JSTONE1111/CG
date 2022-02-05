@@ -23,7 +23,8 @@
           "test",
           "e2e"
         ],
-        "accessToken": "MzNiNTllNzEtMzY4OS00N2NiLTkxM2MtOTM4Nzg2NTJhOTlifHJlYWQtd3JpdGU="
+        "runtimeCacheInputs": ["node runtimeCacheInputs.js"],
+        "accessToken": "Yjc4ODdlNzUtNTBlNi00MWZiLTk3ODctMTRmNTE4NDg5M2EzfHJlYWQtd3JpdGU="
       }
     }
   },
