@@ -2,7 +2,6 @@ import express from 'express';
 import moment from 'moment';
 import request from 'supertest';
 import commonGood, { prefix } from '../../src/router/commonGood';
-import { CGCreateRequest } from '../../src/types';
 
 import * as web3Service from '../../src/service/contracts/web3';
 
@@ -58,7 +57,7 @@ describe('Common Good', () => {
   let contractAddress: string;
 
   test('Test 1', async () => {
-    const payload: CGCreateRequest = {
+    const payload = {
       owner: owner,
       judge: judge,
       processDueTime: moment().add(5, 'days').toDate(),

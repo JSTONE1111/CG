@@ -90,7 +90,7 @@ const saveMetadata = async (address, data) => {
   console.log(`Updating metadata in database ${MONGO_URL}`);
 
   mongoose.set('useCreateIndex', true);
-  await mongoose.connect(MONGO_URL, {
+  await mongoose.connect(MONGO_URL!, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   });

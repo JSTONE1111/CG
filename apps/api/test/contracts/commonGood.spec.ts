@@ -44,7 +44,7 @@ describe('Common Good Contract', () => {
       };
       const response = await CommonGoodContract.createCommonGood(data);
       const newContractAddress =
-        response.events.CommonGoodCreated.returnValues.newCommonGood;
+        response?.events.CommonGoodCreated.returnValues.newCommonGood;
 
       expect(newContractAddress).toBeTruthy();
       const contract = web3Service.getCommonGoodContract(newContractAddress);

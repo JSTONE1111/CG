@@ -33,7 +33,7 @@ export const getCommonGood = async (
 // Deprecated
 export const createCommonGood = async (
   i: CreateCommonGoodInput
-): Promise<Contract | undefined> => {
+): Promise<any> => {
   try {
     const formattedInput = formatCreateCommonGoodInput(i);
     const {
