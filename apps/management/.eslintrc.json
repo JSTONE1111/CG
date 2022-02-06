@@ -8,11 +8,7 @@
         "project": ["apps/management/tsconfig.*?.json"]
       },
       "settings": { "react": { "version": "detect" } },
-      "rules": {
-        "no-unused-vars": "off",
-        "react/prop-types": "off",
-        "react/react-in-jsx-scope": "off"
-      }
+      "rules": {}
     },
     {
       "files": ["*.ts", "*.tsx"],

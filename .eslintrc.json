@@ -5,6 +5,7 @@
   "overrides": [
     {
       "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
+      "settings": { "react": { "version": "detect" } },
       "rules": {
         "@nrwl/nx/enforce-module-boundaries": [
           "error",
@@ -29,6 +30,8 @@
       ],
       "plugins": ["@typescript-eslint"],
       "rules": {
+        "react/prop-types": "off",
+        "react/react-in-jsx-scope": "off",
         "@typescript-eslint/no-non-null-assertion": "off",
         "@typescript-eslint/ban-ts-comment": "off",
         "@typescript-eslint/explicit-module-boundary-types": ["off"],
@@ -44,7 +47,10 @@
         "plugin:react/recommended",
         "plugin:prettier/recommended"
       ],
-      "rules": {}
+      "rules": {
+        "react/prop-types": "off",
+        "react/react-in-jsx-scope": "off"
+      }
     }
   ]
 }
