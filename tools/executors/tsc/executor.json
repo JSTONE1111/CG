@@ -1,0 +1,9 @@
+{
+  "executors": {
+    "tsc": {
+      "implementation": "./tsCheck.js",
+      "schema": "./schema.json",
+      "description": "Runs `tsCheck`."
+    }
+  }
+}
