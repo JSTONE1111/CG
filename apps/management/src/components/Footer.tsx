@@ -1,7 +1,6 @@
 import React from 'react';
 import Box from '@mui/material/Box';
 import { env, EnvType } from '../env';
-
 export const Footer: React.VFC = () => {
   return (
     <footer>
@@ -13,7 +12,7 @@ export const Footer: React.VFC = () => {
         'REACT_APP_SAFE_MULTI_SEND',
         'REACT_APP_SAFE_PROXY',
         'REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS',
-        'SUBGRAPH',
+        'REACT_APP_SUBGRAPH_URL',
       ].map((key) => (
         <Box key={key}>{`${key}: ${env[key as keyof EnvType]}`}</Box>
       ))}

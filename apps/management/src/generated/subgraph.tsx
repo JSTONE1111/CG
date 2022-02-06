@@ -1,6 +1,6 @@
 import { gql } from '@apollo/client';
+import * as ApolloReactCommon from '@commongood/shared/data-access-subgraph/apollo';
 import * as Apollo from '@apollo/client';
-import * as ApolloReactHooks from '../hooks';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
@@ -169,21 +169,21 @@ export type CommonGoodProcess_Filter = {
 };
 
 export enum CommonGoodProcess_OrderBy {
-  contentId = 'contentId',
-  contractAddress = 'contractAddress',
-  factory = 'factory',
-  id = 'id',
-  initialiser = 'initialiser',
-  judge = 'judge',
-  lastUpdateTime = 'lastUpdateTime',
-  minPledge = 'minPledge',
-  minPledgeDueTime = 'minPledgeDueTime',
-  pledgeToken = 'pledgeToken',
-  pledges = 'pledges',
-  processDueTime = 'processDueTime',
-  status = 'status',
-  totalPledge = 'totalPledge',
-  winner = 'winner'
+  ContentId = 'contentId',
+  ContractAddress = 'contractAddress',
+  Factory = 'factory',
+  Id = 'id',
+  Initialiser = 'initialiser',
+  Judge = 'judge',
+  LastUpdateTime = 'lastUpdateTime',
+  MinPledge = 'minPledge',
+  MinPledgeDueTime = 'minPledgeDueTime',
+  PledgeToken = 'pledgeToken',
+  Pledges = 'pledges',
+  ProcessDueTime = 'processDueTime',
+  Status = 'status',
+  TotalPledge = 'totalPledge',
+  Winner = 'winner'
 }
 
 export type Factory = {
@@ -222,14 +222,14 @@ export type Factory_Filter = {
 };
 
 export enum Factory_OrderBy {
-  commonGoods = 'commonGoods',
-  count = 'count',
-  id = 'id'
+  CommonGoods = 'commonGoods',
+  Count = 'count',
+  Id = 'id'
 }
 
 export enum OrderDirection {
-  asc = 'asc',
-  desc = 'desc'
+  Asc = 'asc',
+  Desc = 'desc'
 }
 
 export type PledgeCg = {
@@ -280,10 +280,10 @@ export type PledgeCg_Filter = {
 };
 
 export enum PledgeCg_OrderBy {
-  amount = 'amount',
-  commonGood = 'commonGood',
-  id = 'id',
-  pledger = 'pledger'
+  Amount = 'amount',
+  CommonGood = 'commonGood',
+  Id = 'id',
+  Pledger = 'pledger'
 }
 
 export type Query = {
@@ -455,9 +455,9 @@ export type _Meta_ = {
 
 export enum _SubgraphErrorPolicy_ {
   /** Data will be returned even if the subgraph has indexing errors */
-  allow = 'allow',
+  Allow = 'allow',
   /** If the subgraph has indexing errors, data will be omitted. The default. */
-  deny = 'deny'
+  Deny = 'deny'
 }
 
 export type OnCommonGoodProcessesSubscriptionVariables = Exact<{ [key: string]: never; }>;
@@ -498,16 +498,16 @@ export const OnCommonGoodProcessesDocument = gql`
  *   },
  * });
  */
-export function useOnCommonGoodProcessesSubscription(baseOptions?: ApolloReactHooks.SubscriptionHookOptions<OnCommonGoodProcessesSubscription, OnCommonGoodProcessesSubscriptionVariables>) {
+export function useOnCommonGoodProcessesSubscription(baseOptions?: Apollo.SubscriptionHookOptions<OnCommonGoodProcessesSubscription, OnCommonGoodProcessesSubscriptionVariables>) {
   const options = {...defaultOptions, ...baseOptions}
-  return ApolloReactHooks.useSubscription<OnCommonGoodProcessesSubscription, OnCommonGoodProcessesSubscriptionVariables>(OnCommonGoodProcessesDocument, options);
+  return Apollo.useSubscription<OnCommonGoodProcessesSubscription, OnCommonGoodProcessesSubscriptionVariables>(OnCommonGoodProcessesDocument, options);
 }
 export type OnCommonGoodProcessesSubscriptionHookResult = ReturnType<typeof useOnCommonGoodProcessesSubscription>;
-export function subscribeOnCommonGoodProcesses(client: Apollo.ApolloClient<Apollo.NormalizedCacheObject>, baseOptions: Omit<Apollo.SubscriptionOptions<OnCommonGoodProcessesSubscriptionVariables, OnCommonGoodProcessesSubscription>, 'query'>) {
+export function subscribeOnCommonGoodProcesses(client: ApolloReactCommon.ApolloClient<ApolloReactCommon.NormalizedCacheObject>, baseOptions: Omit<ApolloReactCommon.SubscriptionOptions<OnCommonGoodProcessesSubscriptionVariables, OnCommonGoodProcessesSubscription>, 'query'>) {
   const options = {...defaultOptions, query: OnCommonGoodProcessesDocument, ...baseOptions}
   return client.subscribe<OnCommonGoodProcessesSubscription, OnCommonGoodProcessesSubscriptionVariables>(options);
 }
-export type OnCommonGoodProcessesSubscriptionResult = Apollo.SubscriptionResult<OnCommonGoodProcessesSubscription>;
+export type OnCommonGoodProcessesSubscriptionResult = ApolloReactCommon.SubscriptionResult<OnCommonGoodProcessesSubscription>;
 export const CommonGoodProcessesDocument = gql`
     query CommonGoodProcesses {
   commonGoodProcesses(orderBy: lastUpdateTime, orderDirection: desc) {
@@ -535,18 +535,18 @@ export const CommonGoodProcessesDocument = gql`
  *   },
  * });
  */
-export function useCommonGoodProcessesQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>) {
+export function useCommonGoodProcessesQuery(baseOptions?: Apollo.QueryHookOptions<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>) {
   const options = {...defaultOptions, ...baseOptions}
-  return ApolloReactHooks.useQuery<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>(CommonGoodProcessesDocument, options);
+  return Apollo.useQuery<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>(CommonGoodProcessesDocument, options);
 }
-export function useCommonGoodProcessesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>) {
+export function useCommonGoodProcessesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>) {
   const options = {...defaultOptions, ...baseOptions}
-  return ApolloReactHooks.useLazyQuery<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>(CommonGoodProcessesDocument, options);
+  return Apollo.useLazyQuery<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>(CommonGoodProcessesDocument, options);
 }
 export type CommonGoodProcessesQueryHookResult = ReturnType<typeof useCommonGoodProcessesQuery>;
 export type CommonGoodProcessesLazyQueryHookResult = ReturnType<typeof useCommonGoodProcessesLazyQuery>;
-export function queryCommonGoodProcesses(client: Apollo.ApolloClient<Apollo.NormalizedCacheObject>, baseOptions: Omit<Apollo.QueryOptions<CommonGoodProcessesQueryVariables, CommonGoodProcessesQuery>, 'query'>) {
+export function queryCommonGoodProcesses(client: ApolloReactCommon.ApolloClient<ApolloReactCommon.NormalizedCacheObject>, baseOptions: Omit<ApolloReactCommon.QueryOptions<CommonGoodProcessesQueryVariables, CommonGoodProcessesQuery>, 'query'>) {
   const options = {...defaultOptions, query: CommonGoodProcessesDocument, ...baseOptions}
   return client.query<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>(options);
 }
-export type CommonGoodProcessesQueryResult = Apollo.QueryResult<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>;
+export type CommonGoodProcessesQueryResult = ApolloReactCommon.QueryResult<CommonGoodProcessesQuery, CommonGoodProcessesQueryVariables>;

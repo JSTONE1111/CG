@@ -2,5 +2,17 @@
   "root": "apps/management",
   "sourceRoot": "apps/management/src",
   "projectType": "application",
+  "targets": {
+    "generate": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "npx graphql-codegen --config apps/management/subgraph.codegen.js"
+          }
+        ]
+      }
+    }
+  },
   "tags": []
 }

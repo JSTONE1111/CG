@@ -10,8 +10,8 @@ import { getMainDefinition } from '@apollo/client/utilities';
 import { WebSocketLink } from '@apollo/client/link/ws';
 import introspectionQueryResultData from './generated/fragmentTypes.json';
 
-export function createClient(
-  subgraph = 'api.thegraph.com/subgraphs/name/gershido/common-good-demo',
+export function createApolloClient(
+  subgraph = process.env['SUBGRAPH_URL'],
   clientOptions?: ApolloClientOptions<NormalizedCacheObject>
 ) {
   const httpLink = new HttpLink({

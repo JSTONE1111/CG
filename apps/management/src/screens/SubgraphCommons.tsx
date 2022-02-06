@@ -5,10 +5,13 @@ import { Row } from 'react-bootstrap';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { SubgraphCommonGoodItem } from './SubgraphCommonItem';
 import { Link } from 'react-router-dom';
-import { createClient as createSubgraphClient, useCommonGoodProcessesQuery, SubgraphDataProvider } from '@commongood/shared/data-access-subgraph';
+import { createApolloClient as createSubgraphApolloClient } from '@commongood/shared/data-access-subgraph';
+import { ApolloProvider as SubgraphApolloProvider } from '@commongood/shared/data-access-subgraph/apollo';
+import { useCommonGoodProcessesQuery } from '../generated/subgraph';
+import { env } from '../env';
 
 const queryClient = new QueryClient();
-const subgraphClient = createSubgraphClient();
+const subgraphClient = createSubgraphApolloClient(env.REACT_APP_SUBGRAPH_URL);
 
 const SubGraphList: React.VFC = () => {
   const { data, loading, error } = useCommonGoodProcessesQuery();
@@ -39,7 +42,7 @@ const SubGraphList: React.VFC = () => {
 
 export const SubgraphCommonListScreen: React.VFC = () => (
   <QueryClientProvider client={queryClient}>
-    <SubgraphDataProvider client={subgraphClient}>
+    <SubgraphApolloProvider client={subgraphClient}>
       <Container>
         <Row className="mt-2 mb-4">
           <ConnectAccountButton />
@@ -47,6 +50,6 @@ export const SubgraphCommonListScreen: React.VFC = () => (
         <SubGraphList />
         <Link to="/">Back</Link>
       </Container>
-    </SubgraphDataProvider>
+    </SubgraphApolloProvider>
   </QueryClientProvider>
 );

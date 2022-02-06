@@ -1,5 +1,5 @@
 diff --git a/node_modules/@graphql-codegen/typescript-react-apollo/index.js b/node_modules/@graphql-codegen/typescript-react-apollo/index.js
-index 5189935..15861cc 100644
+index 5189935..67dcbb8 100644
 --- a/node_modules/@graphql-codegen/typescript-react-apollo/index.js
 +++ b/node_modules/@graphql-codegen/typescript-react-apollo/index.js
 @@ -230,9 +230,9 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
@@ -15,7 +15,7 @@ index 5189935..15861cc 100644
          ];
          if (this.config.addDocBlocks) {
              hookFns.unshift(this._buildHooksJSDoc(node, operationName, operationType));
-@@ -244,13 +244,45 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
+@@ -244,13 +244,35 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
                  useTypesPrefix: false,
              });
              hookFns.push(`export function use${lazyOperationName}(baseOptions?: ${this.getApolloReactHooksIdentifier()}.LazyQueryHookOptions<${operationResultType}, ${operationVariablesTypes}>) {
@@ -42,29 +42,19 @@ index 5189935..15861cc 100644
 +        'Mutation': 'mutate',
 +        'Query': 'query',
 +      }[operationType];
++      this.imports.add(this.getDefaultOptions());
 +      const operationFns = [
 +        `export function ${operationInClient}${operationName}(client: ${this.getApolloReactCommonIdentifier()}.ApolloClient<${this.getApolloReactCommonIdentifier()}.NormalizedCacheObject>, baseOptions: Omit<${this.getApolloReactCommonIdentifier()}.${operationType}Options<${operationVariablesTypes}, ${operationResultType}>, 'query'>) {
 +  const options = {...defaultOptions, query: ${this.getDocumentNodeVariable(node, documentVariableName)}, ...baseOptions}
 +  return client.${operationInClient}<${operationResultType}, ${operationVariablesTypes}>(options);
 +}`
 +      ];
-+      // if (operationType === 'Query') {
-+      //     const lazyOperationName = this.convertName(nodeName, {
-+      //         suffix: changeCaseAll.pascalCase('LazyQuery'),
-+      //         useTypesPrefix: false,
-+      //     });
-+      //     hookFns.push(`export function use${lazyOperationName}(baseOptions?: ${this.getApolloReactHooksIdentifier()}.LazyQueryHookOptions<${operationResultType}, ${operationVariablesTypes}>) {
-+      //   const options = {...defaultOptions, ...baseOptions}
-+      //   return ${this.getApolloReactHooksIdentifier()}.useLazyQuery<${operationResultType}, ${operationVariablesTypes}>(${this.getDocumentNodeVariable(node, documentVariableName)}, options);
-+      // }`);
-+      //     hookResults.push(`export type ${lazyOperationName}HookResult = ReturnType<typeof use${lazyOperationName}>;`);
-+      // }
 +      return [...operationFns].join('\n');
 +    }
      _getHookSuffix(name, operationType) {
          if (this.config.omitOperationSuffix) {
              return '';
-@@ -325,6 +357,7 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
+@@ -325,6 +347,7 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
          const hooks = this.config.withHooks
              ? this._buildHooks(node, operationType, documentVariableName, operationResultType, operationVariablesTypes, hasRequiredVariables)
              : null;
@@ -72,7 +62,7 @@ index 5189935..15861cc 100644
          const resultType = this.config.withResultType
              ? this._buildResultType(node, operationType, operationResultType, operationVariablesTypes)
              : null;
-@@ -334,7 +367,7 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
+@@ -334,7 +357,7 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
          const refetchFn = this.config.withRefetchFn
              ? this._buildRefetchFn(node, documentVariableName, operationType, operationVariablesTypes)
              : null;
