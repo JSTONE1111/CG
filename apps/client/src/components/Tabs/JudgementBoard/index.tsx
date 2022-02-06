@@ -35,22 +35,31 @@ export const JudgementBoardPanel = () => {
         <NewCaseSection />
       </ModalContextProvider>
 
-      <CasesList title="Closed Cases" statusFilters={[CGCaseStatus.ACCEPTED, CGCaseStatus.REJECTED]} />
+      <CasesList
+        title="Closed Cases"
+        statusFilters={[CGCaseStatus.ACCEPTED, CGCaseStatus.REJECTED]}
+      />
 
       <SC.JBSection>
         <SC.JBSectionTitle>Project Judges</SC.JBSectionTitle>
-        <SC.JBSectionContent>{safe ? <SafeDetails safe={safe} /> : <JudgeInfo address={judge} />}</SC.JBSectionContent>
+        <SC.JBSectionContent>
+          {safe ? <SafeDetails safe={safe} /> : <JudgeInfo address={judge} />}
+        </SC.JBSectionContent>
       </SC.JBSection>
       <SC.JBSeparator />
       <SC.JBSection>
         <SC.JBSectionTitle>How Judgement Works</SC.JBSectionTitle>
         <SC.JBSectionContent>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper
-          egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor
-          consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum. Lorem ipsum
-          dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas
-          pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat
-          porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit
+          elementum vulputate quam nec urna. Semper egestas pellentesque enim
+          sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu
+          auctor consequat porttitor integer. Habitasse purus morbi cras sapien
+          ullamcorper dolor et, ornare ipsum. Lorem ipsum dolor sit amet,
+          consectetur adipiscing elit. Viverra sit elementum vulputate quam nec
+          urna. Semper egestas pellentesque enim sit eros, risus viverra lorem
+          integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor
+          integer. Habitasse purus morbi cras sapien ullamcorper dolor et,
+          ornare ipsum.
         </SC.JBSectionContent>
       </SC.JBSection>
     </SC.JudgementBoardPanelWrapper>
@@ -66,7 +75,12 @@ const NewCaseSection = () => {
     <SC.NewCaseSection>
       <SC.JBSectionTitle></SC.JBSectionTitle>
       <SC.JBSectionContent>
-        <SC.NewCaseButton disableRipple onClick={handleOpen} variant="text" startIcon={<AddCircleOutlineIcon />}>
+        <SC.NewCaseButton
+          disableRipple
+          onClick={handleOpen}
+          variant="text"
+          startIcon={<AddCircleOutlineIcon />}
+        >
           Add a new case
         </SC.NewCaseButton>
       </SC.JBSectionContent>
@@ -75,33 +89,34 @@ const NewCaseSection = () => {
   );
 };
 
-const CasesList: React.VFC<{ statusFilters: CGCaseStatus[]; title: string }> = ({ statusFilters, title }) => {
+const CasesList: React.VFC<{
+  statusFilters: CGCaseStatus[];
+  title: string;
+}> = ({ statusFilters, title }) => {
   const commonGood = useContext(CommonGoodContext);
   const { useJudgements } = useContext(JudgementContext);
   const judgements: JudgementState = useJudgements(commonGood.address);
   const judgementsArray: CGJudgement[] = Array.from(judgements, ([, v]) => v);
   const filteredCases: CGJudgement[] = judgements
-    ? judgementsArray.filter((j) => j.status && statusFilters.indexOf(j.status) >= 0)
+    ? judgementsArray.filter(
+        (j) => j.status && statusFilters.indexOf(j.status) >= 0
+      )
     : [];
 
-  return (
-    <React.Fragment>
-      {filteredCases.length > 0 ? (
-        filteredCases.map((j, i) => (
-          <SC.NewCaseSection key={j.id}>
-            <SC.JBSectionTitle>{i === 0 ? title : null}</SC.JBSectionTitle>
-            <SC.JBSectionContent>
-              <CaseDetails judgement={j} />
-            </SC.JBSectionContent>
-          </SC.NewCaseSection>
-        ))
-      ) : (
-        <SC.NewCaseSection>
-          <SC.JBSectionTitle>{title}</SC.JBSectionTitle>
-          <SC.JBEmptySection>No {title} cases at the moment</SC.JBEmptySection>
-        </SC.NewCaseSection>
-      )}
-    </React.Fragment>
+  return filteredCases.length > 0 ? (
+    filteredCases.map((j, i) => (
+      <SC.NewCaseSection key={j.id}>
+        <SC.JBSectionTitle>{i === 0 ? title : null}</SC.JBSectionTitle>
+        <SC.JBSectionContent>
+          <CaseDetails judgement={j} />
+        </SC.JBSectionContent>
+      </SC.NewCaseSection>
+    ))
+  ) : (
+    <SC.NewCaseSection>
+      <SC.JBSectionTitle>{title}</SC.JBSectionTitle>
+      <SC.JBEmptySection>No {title} cases at the moment</SC.JBEmptySection>
+    </SC.NewCaseSection>
   );
 };
 
@@ -111,7 +126,9 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
   const judge = data.judge;
   const { context } = useContext(Web3Context);
   const { handleOpen } = useContext(ModalContext);
-  const [verdicts, setVerdicts] = useState<Map<string, Verdict | undefined>>(new Map());
+  const [verdicts, setVerdicts] = useState<Map<string, Verdict | undefined>>(
+    new Map()
+  );
 
   useEffect(() => {
     const updateVerdicts = async () => {
@@ -119,10 +136,14 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
       let accepts: string[] = [],
         rejects: string[] = [];
       if (judgement.approveTx) {
-        accepts = safe ? await getOwnersApproved(safe, judgement.approveTx!) : [judge];
+        accepts = safe
+          ? await getOwnersApproved(safe, judgement.approveTx!)
+          : [judge];
       }
       if (judgement.rejectTx) {
-        rejects = safe ? await getOwnersApproved(safe, judgement.rejectTx!) : [judge];
+        rejects = safe
+          ? await getOwnersApproved(safe, judgement.rejectTx!)
+          : [judge];
       }
       judges.forEach((j) => {
         if (accepts.includes(j)) verdicts.set(j, Verdict.ACCEPT);
@@ -139,9 +160,13 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
   return (
     <SC.CaseDetailsWrapper>
       <SC.CaseWrapper>
-        <SC.CaseDate>{moment(judgement.createdAt).format('DD/MM/YYYY')}</SC.CaseDate>
+        <SC.CaseDate>
+          {moment(judgement.createdAt).format('DD/MM/YYYY')}
+        </SC.CaseDate>
         <SC.CaseType>{judgement.caseType}</SC.CaseType>
-        <SC.CaseInitiator>{formatAddress(judgement.judgeAddress)}</SC.CaseInitiator>
+        <SC.CaseInitiator>
+          {formatAddress(judgement.judgeAddress)}
+        </SC.CaseInitiator>
         <SC.CaseStatus>{judgement.status}</SC.CaseStatus>
         <SC.VerdictVisual>
           {Array.from(verdicts.values()).map((v, i) => (
@@ -152,17 +177,28 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
       <SC.JudgeVerdictList>
         {judges.map((j) => (
           <SC.JudgeInfoWrapper key={j}>
-            <ExpandableSection tooltip={j} label={j === context.account ? 'Me' : formatAddress(j)}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna.
-              Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu
-              auctor consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.
+            <ExpandableSection
+              tooltip={j}
+              label={j === context.account ? 'Me' : formatAddress(j)}
+            >
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra
+              sit elementum vulputate quam nec urna. Semper egestas pellentesque
+              enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean
+              massa arcu auctor consequat porttitor integer. Habitasse purus
+              morbi cras sapien ullamcorper dolor et, ornare ipsum.
             </ExpandableSection>
             {verdicts.get(j) === undefined && j === context.account ? (
-              <SC.VerdictButton disableRipple onClick={() => handleOpen()} variant="outlined">
+              <SC.VerdictButton
+                disableRipple
+                onClick={() => handleOpen()}
+                variant="outlined"
+              >
                 Verdict
               </SC.VerdictButton>
             ) : (
-              <SC.VerdictStatus $status={verdicts.get(j)}>{verdicts.get(j) || 'No verdict'}</SC.VerdictStatus>
+              <SC.VerdictStatus $status={verdicts.get(j)}>
+                {verdicts.get(j) || 'No verdict'}
+              </SC.VerdictStatus>
             )}
           </SC.JudgeInfoWrapper>
         ))}

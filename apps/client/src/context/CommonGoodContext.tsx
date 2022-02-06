@@ -1,5 +1,11 @@
 import Safe from '@gnosis.pm/safe-core-sdk';
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import { CommonGoodAPI } from '../api';
 
 import { ethers } from 'ethers';
@@ -30,8 +36,8 @@ const emptyData = {
   metadata: {
     title: '',
     description: '',
-    objectives: ''
-  }
+    objectives: '',
+  },
 };
 
 const initialCommonGood: CommonGood = {
@@ -46,7 +52,7 @@ const initialCommonGood: CommonGood = {
   },
   refresh: () => {
     /* Do nothing */
-  }
+  },
 };
 
 export const CommonGoodContext = createContext(initialCommonGood);
@@ -122,8 +128,13 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
     judges,
     majority,
     updateState,
-    refresh
+    refresh,
   };
 
-  return <CommonGoodContext.Provider value={commonGood}> {children} </CommonGoodContext.Provider>;
+  return (
+    <CommonGoodContext.Provider value={commonGood}>
+      {' '}
+      {children}{' '}
+    </CommonGoodContext.Provider>
+  );
 };

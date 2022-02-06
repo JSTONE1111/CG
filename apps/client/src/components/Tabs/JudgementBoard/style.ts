@@ -2,7 +2,12 @@ import styled from 'styled-components';
 import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import IconButton from '@mui/material/IconButton';
-import { TabPanelWrapper, TabSection, TabSectionTitle, TabSectionContent } from '../style';
+import {
+  TabPanelWrapper,
+  TabSection,
+  TabSectionTitle,
+  TabSectionContent,
+} from '../style';
 import { Verdict } from './JudgementContext';
 
 export const JudgementBoardPanelWrapper = styled(TabPanelWrapper)``;
@@ -204,7 +209,11 @@ type VerdictStatusProps = {
 
 export const VerdictColor = styled.div<VerdictStatusProps>`
   color: ${(props) =>
-    props.$status === Verdict.ACCEPT ? '#2ca87b' : props.$status === Verdict.REJECT ? '#e24369' : '#c4c4c4'};
+    props.$status === Verdict.ACCEPT
+      ? '#2ca87b'
+      : props.$status === Verdict.REJECT
+      ? '#e24369'
+      : '#c4c4c4'};
 `;
 
 export const VerdictStatus = styled(VerdictColor)`
@@ -228,7 +237,11 @@ export const VerdictIndicator = styled.div<VerdictStatusProps>`
   height: 10px;
   border-radius: 50%;
   background-color: ${(props) =>
-    props.$status === Verdict.ACCEPT ? '#74e6bd' : props.$status === Verdict.REJECT ? '#fe6f91' : '#c4c4c4'};
+    props.$status === Verdict.ACCEPT
+      ? '#74e6bd'
+      : props.$status === Verdict.REJECT
+      ? '#fe6f91'
+      : '#c4c4c4'};
 `;
 
 export const VerifyJudgeButton = styled(Button)`

@@ -13,12 +13,16 @@ const initialModalState: ModalState = {
   handleClose: () => {
     /* do nothing */
   },
-  open: false
+  open: false,
 };
 
 export const ModalContext = createContext(initialModalState);
 
-export const ModalContextProvider = ({ children }: { children: React.ReactElement }) => {
+export const ModalContextProvider = ({
+  children,
+}: {
+  children: React.ReactElement;
+}) => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -30,8 +34,10 @@ export const ModalContextProvider = ({ children }: { children: React.ReactElemen
   const modal: ModalState = {
     handleOpen,
     handleClose,
-    open
+    open,
   };
 
-  return <ModalContext.Provider value={modal}> {children} </ModalContext.Provider>;
+  return (
+    <ModalContext.Provider value={modal}> {children} </ModalContext.Provider>
+  );
 };

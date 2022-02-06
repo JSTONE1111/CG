@@ -11,7 +11,9 @@ import { usePrevious } from '../../hooks/usePrevious';
 
 export const CommonGoodScreen = () => {
   const { id } = useParams<{ id: string }>();
-  const [state, setState] = useState<CGGetResponse | 'Loading...' | 'Not Found'>('Loading...');
+  const [state, setState] = useState<
+    CGGetResponse | 'Loading...' | 'Not Found'
+  >('Loading...');
 
   useEffect(() => {
     CommonGoodAPI.get(id!)
@@ -22,15 +24,23 @@ export const CommonGoodScreen = () => {
         setState('Not Found');
       });
   }, [id]);
-  return (typeof state === 'string' || id === undefined) ? <h1>{state}</h1> : <CommonGoodComponent address={id} state={state} />;
+  return typeof state === 'string' || id === undefined ? (
+    <h1>{state}</h1>
+  ) : (
+    <CommonGoodComponent address={id} state={state} />
+  );
 };
 
-const CommonGoodComponent: React.VFC<{ address: string; state: CGGetResponse | undefined }> = ({ address, state }) => {
+const CommonGoodComponent: React.VFC<{
+  address: string;
+  state: CGGetResponse | undefined;
+}> = ({ address, state }) => {
   const commonGood = useContext(CommonGoodContext);
   const prevState = usePrevious(state);
   const prevAddress = usePrevious(address);
   useEffect(() => {
-    if ((state !== prevState || address !== prevAddress) && state) commonGood.updateState(address, state);
+    if ((state !== prevState || address !== prevAddress) && state)
+      commonGood.updateState(address, state);
   }, [prevState, state, address, prevAddress, commonGood]);
 
   return (

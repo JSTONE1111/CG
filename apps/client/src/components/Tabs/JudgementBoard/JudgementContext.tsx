@@ -5,7 +5,7 @@ import assert from 'assert';
 
 export enum Verdict {
   ACCEPT = 'Accepted',
-  REJECT = 'Rejected'
+  REJECT = 'Rejected',
 }
 
 export type JudgementState = Map<string, CGJudgement>;
@@ -20,13 +20,18 @@ const initialState: JudgementState = new Map<string, CGJudgement>();
 const initialAPIState: APIState = {
   useJudgements: () => initialState,
   newJudgement: () => Promise.reject(),
-  updateJudgement: () => Promise.reject()
+  updateJudgement: () => Promise.reject(),
 };
 
 export const JudgementContext = createContext(initialAPIState);
 
-export const JudgementProvider = ({ children }: { children: React.ReactElement }) => {
-  const [judgements, setJudgements] = useState<Map<string, CGJudgement>>(initialState);
+export const JudgementProvider = ({
+  children,
+}: {
+  children: React.ReactElement;
+}) => {
+  const [judgements, setJudgements] =
+    useState<Map<string, CGJudgement>>(initialState);
 
   const fetchJudgements = async (address: string): Promise<void> => {
     try {
@@ -49,7 +54,10 @@ export const JudgementProvider = ({ children }: { children: React.ReactElement }
     return judgements;
   };
 
-  const upsertJudgement = (judgements: JudgementState, judgement: CGJudgement) => {
+  const upsertJudgement = (
+    judgements: JudgementState,
+    judgement: CGJudgement
+  ) => {
     assert(judgement.id !== undefined);
     const id: string = judgement.id;
     judgements.set(id, judgement);
@@ -78,8 +86,13 @@ export const JudgementProvider = ({ children }: { children: React.ReactElement }
   const api: APIState = {
     useJudgements,
     newJudgement,
-    updateJudgement
+    updateJudgement,
   };
 
-  return <JudgementContext.Provider value={api}> {children} </JudgementContext.Provider>;
+  return (
+    <JudgementContext.Provider value={api}>
+      {' '}
+      {children}{' '}
+    </JudgementContext.Provider>
+  );
 };

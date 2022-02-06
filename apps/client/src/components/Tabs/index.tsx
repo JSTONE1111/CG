@@ -70,7 +70,10 @@ const TabPanel = (props: TabPanelProps) => {
       hidden={value !== index}
       id={`full-width-tabpanel-${index}`}
       aria-labelledby={`full-width-tab-${index}`}
-      style={{ textAlign: 'center', backgroundColor: 'rgba(249, 250, 250, 0.9)' }}
+      style={{
+        textAlign: 'center',
+        backgroundColor: 'rgba(249, 250, 250, 0.9)',
+      }}
       {...other}
     >
       {value === index && (
@@ -85,7 +88,7 @@ const TabPanel = (props: TabPanelProps) => {
 const a11yProps = (index: number) => {
   return {
     id: `full-width-tab-${index}`,
-    'aria-controls': `full-width-tabpanel-${index}`
+    'aria-controls': `full-width-tabpanel-${index}`,
   };
 };
 
@@ -103,7 +106,14 @@ const TabsComponent = () => {
 
   return (
     <Box sx={{ bgcolor: 'background.paper' }}>
-      <AppBar position="static" style={{ backgroundColor: 'white', color: '#001a2f', boxShadow: 'none' }}>
+      <AppBar
+        position="static"
+        style={{
+          backgroundColor: 'white',
+          color: '#001a2f',
+          boxShadow: 'none',
+        }}
+      >
         <Tabs
           value={value}
           onChange={handleChange}

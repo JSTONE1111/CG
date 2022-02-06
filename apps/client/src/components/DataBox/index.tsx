@@ -9,7 +9,10 @@ export interface DataBoxProps {
   toEpochValue?: number;
 }
 
-const secondsToDhm = (to: number, from: number = Math.floor(Date.now() / 1000)) => {
+const secondsToDhm = (
+  to: number,
+  from: number = Math.floor(Date.now() / 1000)
+) => {
   // TODO: move to utils
   const seconds = to - from;
   const d = Math.floor(seconds / (3600 * 24));

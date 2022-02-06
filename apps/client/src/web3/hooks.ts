@@ -32,8 +32,8 @@ export const useEagerConnect = () => {
 export const useInactiveListener = (suppress = false) => {
   const { active, error, activate } = useWeb3React();
 
-  useEffect((): any => {
-    const { ethereum } = window as any;
+  useEffect(() => {
+    const ethereum = window['ethereum'];
     if (ethereum && ethereum.on && !active && !error && !suppress) {
       const handleConnect = () => {
         console.log("Handling 'connect' event");
@@ -68,5 +68,6 @@ export const useInactiveListener = (suppress = false) => {
         }
       };
     }
+    return;
   }, [active, error, suppress, activate]);
 };

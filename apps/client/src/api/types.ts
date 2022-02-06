@@ -28,13 +28,13 @@ export declare type CGGetResponse = CGContractData & { metadata: CGMetadata };
 
 export enum CGCaseType {
   JUDGE_SUCCESS = 'verdict',
-  ABORT = 'abort'
+  ABORT = 'abort',
 }
 
 export enum CGCaseStatus {
   OPEN = 'open',
   ACCEPTED = 'accepted',
-  REJECTED = 'rejected'
+  REJECTED = 'rejected',
 }
 export interface CGJudgement {
   id?: string;

@@ -11,7 +11,11 @@ import FormControl from '@mui/material/FormControl';
 import { useFormik } from 'formik';
 
 import { ModalContext } from '../../../Modal';
-import { encodeJudgementTransaction, resolveError, Web3Context } from '../../../../web3/context';
+import {
+  encodeJudgementTransaction,
+  resolveError,
+  Web3Context,
+} from '../../../../web3/context';
 
 import * as SC from './style';
 import { CGCaseStatus, CGCaseType, CGJudgement } from '../../../../api/types';
@@ -27,9 +31,12 @@ import {
   getOwnersApproved,
   getTransaction,
   getTransactionHash,
-  proposeTransaction
+  proposeTransaction,
 } from '../../../../api/Safe';
-import { JudgementContext, Verdict } from '../../../Tabs/JudgementBoard/JudgementContext';
+import {
+  JudgementContext,
+  Verdict,
+} from '../../../Tabs/JudgementBoard/JudgementContext';
 import { SafeTransaction } from '@gnosis.pm/safe-core-sdk-types';
 import assert from 'assert';
 
@@ -68,19 +75,34 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
 
   // Creates a new safe transaction or returns the txHash for an existing one
   // Note: this modifies the judgement with the approve/reject tx hash
-  const passVerdict = async (judgement: CGJudgement, value: string, verdict: Verdict) => {
+  const passVerdict = async (
+    judgement: CGJudgement,
+    value: string,
+    verdict: Verdict
+  ) => {
     assert(safe);
-    const data = encodeJudgementTransaction(ethersProvider, commonGood.address, value);
+    const data = encodeJudgementTransaction(
+      ethersProvider,
+      commonGood.address,
+      value
+    );
     const accept = verdict === Verdict.ACCEPT;
     let txHash = accept ? judgement.approveTx : judgement.rejectTx;
     let transaction: SafeTransaction;
     if (!txHash) {
       // Create a new safe transaction to be signed by the judges.
       // TODO - potential race condition: two judges creating a transaction simultanaeously
-      const createTransactionFn = accept ? createApprovalTransaction : createRejectionTransaction;
+      const createTransactionFn = accept
+        ? createApprovalTransaction
+        : createRejectionTransaction;
       transaction = await createTransactionFn(safe, commonGood.address, data);
       txHash = await getTransactionHash(safe, transaction);
-      await proposeTransaction(safe.getAddress(), transaction, txHash, web3Context.account!);
+      await proposeTransaction(
+        safe.getAddress(),
+        transaction,
+        txHash,
+        web3Context.account!
+      );
     } else {
       // TODO - this is probably redundant. We hust need the tx hash.
       const txData = await getTransaction(txHash);
@@ -96,7 +118,9 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
     return txHash;
   };
 
-  const checkAndExecute = async (txHash: string | undefined): Promise<boolean> => {
+  const checkAndExecute = async (
+    txHash: string | undefined
+  ): Promise<boolean> => {
     if (!txHash) return false;
 
     const signatures = await getOwnersApproved(safe!, txHash!);
@@ -108,7 +132,7 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
     initialValues: {
       executor: judgement.caseType === CGCaseType.ABORT ? '0x0' : '',
       explanation: '',
-      verdict: Verdict.ACCEPT
+      verdict: Verdict.ACCEPT,
     },
     onSubmit: async (values, { setSubmitting, resetForm }) => {
       if (validate(values)) {
@@ -117,7 +141,10 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
           // TODO: The judgemen logic herein (and related methods) should probably be refactored to a separate, testable component
           if (!safe) {
             // Single judge case. Create a judgement transaction directly with the CG contract
-            const response = await judgeSuccess(commonGood.address, values.executor);
+            const response = await judgeSuccess(
+              commonGood.address,
+              values.executor
+            );
             if (!response.success) {
               throw new Error(response.error?.message);
             } else {
@@ -141,7 +168,11 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
             // 1. Create a judgement transaction using gnosis safe transaction service
             // a rejection transaction (for voting/signing "No")
             // Note: this mutates the judgement argument, specifically judgement.approveTx / judgement.rejectTx
-            const txHash = await passVerdict(judgement, values.executor, values.verdict);
+            const txHash = await passVerdict(
+              judgement,
+              values.executor,
+              values.verdict
+            );
             // 2. Sign the transaction
             const signature = await signTransaction(safe, txHash);
 
@@ -176,7 +207,7 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
         commonGood.refresh();
         handleClose();
       }
-    }
+    },
   });
 
   return (
@@ -189,8 +220,9 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
           <SC.ModalTitle>{judgement.caseType}</SC.ModalTitle>
           <SC.JudgementForm autoComplete="off" onSubmit={formik.handleSubmit}>
             <SC.ExplanationText>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore polore
-              eu fugiat nulla pariatur.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore polore eu fugiat nulla
+              pariatur.
             </SC.ExplanationText>
             {judgement.caseType === CGCaseType.JUDGE_SUCCESS && (
               <SC.ExecutorDetails>
@@ -215,8 +247,16 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
                   name="verdict"
                   onChange={formik.handleChange}
                 >
-                  <FormControlLabel value={Verdict.ACCEPT} control={<Radio />} label="Accept" />
-                  <FormControlLabel value={Verdict.REJECT} control={<Radio />} label="Reject" />
+                  <FormControlLabel
+                    value={Verdict.ACCEPT}
+                    control={<Radio />}
+                    label="Accept"
+                  />
+                  <FormControlLabel
+                    value={Verdict.REJECT}
+                    control={<Radio />}
+                    label="Reject"
+                  />
                 </RadioGroup>
               </FormControl>
             </SC.JudgementButtons>
@@ -235,9 +275,15 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
             </SC.Justification>
             <SC.SubmitRow>
               <SC.Warning>
-                <b>Please note:</b> Your decision is final, you will not be able to change it.
+                <b>Please note:</b> Your decision is final, you will not be able
+                to change it.
               </SC.Warning>
-              <SC.SubmitButton type="submit" disabled={formik.isSubmitting} disableRipple variant="contained">
+              <SC.SubmitButton
+                type="submit"
+                disabled={formik.isSubmitting}
+                disableRipple
+                variant="contained"
+              >
                 Submit Verdict
               </SC.SubmitButton>
             </SC.SubmitRow>

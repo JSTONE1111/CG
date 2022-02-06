@@ -23,7 +23,7 @@ export const NewCaseModal = () => {
     const newCase: CGJudgement = {
       caseType: caseType,
       judgeAddress: initiator,
-      contractAddress: commonGood.address
+      contractAddress: commonGood.address,
     };
 
     try {

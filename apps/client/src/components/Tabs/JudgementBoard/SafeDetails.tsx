@@ -31,7 +31,9 @@ export const SafeDetails: React.VFC<{ safe: Safe }> = ({ safe }) => {
     get();
   }, [safe]);
 
-  const OwnersList = owners.map((val) => <JudgeInfo key={val.toString()} address={val} />);
+  const OwnersList = owners.map((val) => (
+    <JudgeInfo key={val.toString()} address={val} />
+  ));
 
   return <SC.SafeDetailsWrapper>{OwnersList}</SC.SafeDetailsWrapper>;
 };

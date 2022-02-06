@@ -79,7 +79,10 @@ const PledgeModal = () => {
                   variant="outlined"
                   required
                   // eslint-disable-next-line no-useless-escape
-                  inputProps={{ inputMode: 'numeric', pattern: '^(([0-9]*)|(([0-9]*).([0-9]*)))$' }}
+                  inputProps={{
+                    inputMode: 'numeric',
+                    pattern: '^(([0-9]*)|(([0-9]*).([0-9]*)))$',
+                  }}
                   error={Boolean(errors.amount)}
                   helperText={errors.amount}
                   onChange={handleAmountChange}
@@ -94,7 +97,11 @@ const PledgeModal = () => {
                   onChange={handleCommentChange}
                 />
               </SC.PledgeAmountFrame>
-              <SC.ModalPledgeButton disabled={pledging} variant="contained" type="submit">
+              <SC.ModalPledgeButton
+                disabled={pledging}
+                variant="contained"
+                type="submit"
+              >
                 Pledge To This Project
               </SC.ModalPledgeButton>
             </form>

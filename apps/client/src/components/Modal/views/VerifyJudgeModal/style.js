@@ -1,5 +1,11 @@
 import styled from 'styled-components';
-import { FormControl as _FormControl, Button, Modal, Checkbox, TextField as MuiTextField } from '@mui/material';
+import {
+  FormControl as _FormControl,
+  Button,
+  Modal,
+  Checkbox,
+  TextField as MuiTextField,
+} from '@mui/material';
 import { useField } from 'formik';
 
 const FormikCheckbox = (props) => {

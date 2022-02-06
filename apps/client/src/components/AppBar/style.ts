@@ -3,7 +3,9 @@ import { Link as RouterLink } from 'react-router-dom';
 import styled from 'styled-components';
 import { styled as muiStyled } from '@mui/material/styles';
 import HeaderBackground from './images/header-background.png';
-import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
+import LinearProgress, {
+  linearProgressClasses,
+} from '@mui/material/LinearProgress';
 
 /**AppBar Styles */
 
@@ -99,12 +101,12 @@ export const RaisingStageProgress = muiStyled(LinearProgress)(() => ({
   width: '100%',
   maxWidth: 300,
   [`&.${linearProgressClasses.colorPrimary}`]: {
-    backgroundColor: '#314454'
+    backgroundColor: '#314454',
   },
   [`& .${linearProgressClasses.bar}`]: {
     borderRadius: 5,
-    backgroundColor: '#ffceca'
-  }
+    backgroundColor: '#ffceca',
+  },
 }));
 
 export const RaisingStageValue = styled.span<{ medium: boolean }>`

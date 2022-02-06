@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Web3Provider } from '@ethersproject/providers';
 import { useWeb3React } from '@web3-react/core';
+import { AbstractConnector } from '@web3-react/abstract-connector';
 import { Web3ReactContextInterface } from '@web3-react/core/dist/types';
 import { ethers } from 'ethers';
 import React, { createContext } from 'react';
@@ -22,7 +24,12 @@ interface Response {
   data?: any;
 }
 
-type PledgeFunction = (amount: number, comment: string, to: string, from?: string) => Promise<Response>;
+type PledgeFunction = (
+  amount: number,
+  comment: string,
+  to: string,
+  from?: string
+) => Promise<Response>;
 
 type JudgeFunction = (cg: string, executor: string) => Promise<Response>;
 
@@ -43,15 +50,21 @@ const initialWeb3State: Web3State = {
   pledge: async () => ({ success: false } as Response),
   judgeSuccess: async () => ({ success: false } as Response),
   signMessage: async () => ({ success: false } as Response),
-  context: {} as Web3ReactContextInterface<Web3Provider>
+  context: {} as Web3ReactContextInterface<Web3Provider>,
 };
 
 export const Web3Context = createContext(initialWeb3State);
 
-export const Web3ContextProvider = ({ children }: { children: React.ReactElement }) => {
+export const Web3ContextProvider = ({
+  children,
+}: {
+  children: React.ReactElement;
+}) => {
   const context = useWeb3React<Web3Provider>();
   const { library, account } = useWeb3React<Web3Provider>();
-  const [activatingConnector, setActivatingConnector] = React.useState<any>();
+  const [activatingConnector, setActivatingConnector] = React.useState<
+    AbstractConnector | undefined
+  >();
   const { connector } = context;
   const provider = library?.provider;
   // handle logic to eagerly connect to the injected ethereum provider, if it exists and has granted access already
@@ -64,14 +77,27 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
   // This is a 2 step operation (2 transactions):
   // 1. Approve withdrawl on the pledge token contract
   // 2. Call the common good contract pledge function (which transfers the token to the common good instance)
-  const pledge = async (amount: number, comment: string, to: string, from = account): Promise<Response> => {
+  const pledge = async (
+    amount: number,
+    comment: string,
+    to: string,
+    from = account
+  ): Promise<Response> => {
     try {
       if (!provider || !from || !to || !amount || !PLEDGE_TOKEN_ADDRESS)
         return { success: false, error: { message: 'Invalid input' } };
       const selectedCommonGood = to;
       const ethersProvider = new ethers.providers.Web3Provider(provider);
-      const commonGood = new ethers.Contract(selectedCommonGood, CommonGoodAbi, ethersProvider);
-      const pledgeToken = new ethers.Contract(PLEDGE_TOKEN_ADDRESS, PledgeTokenAbi, ethersProvider);
+      const commonGood = new ethers.Contract(
+        selectedCommonGood,
+        CommonGoodAbi,
+        ethersProvider
+      );
+      const pledgeToken = new ethers.Contract(
+        PLEDGE_TOKEN_ADDRESS,
+        PledgeTokenAbi,
+        ethersProvider
+      );
       const accountBalance = await pledgeToken.balanceOf(account);
       const decimals = await pledgeToken.decimals();
       const accountBalanceInHex = accountBalance._hex;
@@ -81,14 +107,23 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
         console.log(errorMessage);
         return { success: false, error: { message: errorMessage } };
       }
-      const amountToTransfer = ethers.utils.parseUnits(String(amount), decimals);
+      const amountToTransfer = ethers.utils.parseUnits(
+        String(amount),
+        decimals
+      );
       const signer = await ethersProvider.getSigner();
       const pledgeSigner = pledgeToken.connect(signer);
-      const approvalTx = await pledgeSigner.approve(selectedCommonGood, amountToTransfer, { from: account });
+      const approvalTx = await pledgeSigner.approve(
+        selectedCommonGood,
+        amountToTransfer,
+        { from: account }
+      );
       // wait for the approval to be mined
       await approvalTx.wait();
       const signedCommonGood = commonGood.connect(signer);
-      const pledgeResponse = await signedCommonGood.pledge(amountToTransfer, { from: account });
+      const pledgeResponse = await signedCommonGood.pledge(amountToTransfer, {
+        from: account,
+      });
       // wait for the pledge to be mined (TODO: check receipt)
       const receipt = await pledgeResponse.wait();
       console.log(receipt);
@@ -115,12 +150,20 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
   };
 
   // Single judge success/abort judgement (for multiple judge flow, see VerdictModal component)
-  const judgeSuccess = async (cg: string, executor: string): Promise<Response> => {
-    if (!provider || !executor || !cg) return { success: false, error: { message: 'Invalid input' } };
+  const judgeSuccess = async (
+    cg: string,
+    executor: string
+  ): Promise<Response> => {
+    if (!provider || !executor || !cg)
+      return { success: false, error: { message: 'Invalid input' } };
     const ethersProvider = new ethers.providers.Web3Provider(provider);
     try {
       const selectedCommonGood = cg;
-      const commonGood = new ethers.Contract(selectedCommonGood, CommonGoodAbi, ethersProvider);
+      const commonGood = new ethers.Contract(
+        selectedCommonGood,
+        CommonGoodAbi,
+        ethersProvider
+      );
       const signer = ethersProvider.getSigner();
       const signedCommonGood = commonGood.connect(signer);
       const judgeResponse = await signedCommonGood.judgeSuccess(executor);
@@ -159,15 +202,23 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
     pledge,
     judgeSuccess,
     signMessage,
-    context
+    context,
   };
 
   return <Web3Context.Provider value={web3}>{children}</Web3Context.Provider>;
 };
 
-export const encodeJudgementTransaction = (ethersProvider: Web3Provider, id: string, value: string) => {
+export const encodeJudgementTransaction = (
+  ethersProvider: Web3Provider,
+  id: string,
+  value: string
+) => {
   const selectedCommonGood = id;
-  const commonGood = new ethers.Contract(selectedCommonGood, CommonGoodAbi, ethersProvider);
+  const commonGood = new ethers.Contract(
+    selectedCommonGood,
+    CommonGoodAbi,
+    ethersProvider
+  );
   const signer = ethersProvider.getSigner();
   const signedCommonGood = commonGood.connect(signer);
   return signedCommonGood.interface.encodeFunctionData('judgeSuccess', [value]);
@@ -178,14 +229,15 @@ const errorMessages: Record<string, string> = {
   'Minimal pledge timeout': 'Project inactive (minimal pledge timeout)',
   'Process timeout': 'Project inactive (execution timeout)',
   'Only after minimal pledge time': 'Only after minimal pledge time',
-  'Process is not active anymore': 'Process is not active anymore'
+  'Process is not active anymore': 'Process is not active anymore',
 };
 
 export const resolveError = (error: unknown) => {
   const err = error as IError;
   if (!err) return 'Undefined error';
 
-  const f = (s: string) => Object.keys(errorMessages).find((x) => s.indexOf(x) >= 0);
+  const f = (s: string) =>
+    Object.keys(errorMessages).find((x) => s.indexOf(x) >= 0);
   const errorMessage = f(err.message) || f(err.data.message);
   return errorMessage ? errorMessages[errorMessage] : 'Undefined error';
 };

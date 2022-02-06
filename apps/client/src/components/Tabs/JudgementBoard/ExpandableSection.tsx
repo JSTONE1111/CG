@@ -9,7 +9,11 @@ interface ExpandableSectionProps {
   label: string;
 }
 
-export const ExpandableSection: React.FC<ExpandableSectionProps> = ({ tooltip, label, children }) => {
+export const ExpandableSection: React.FC<ExpandableSectionProps> = ({
+  tooltip,
+  label,
+  children,
+}) => {
   const [expanded, setExpanded] = useState(false);
 
   const handleExpandClick = () => {

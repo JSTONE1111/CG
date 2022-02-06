@@ -42,7 +42,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
     email: '',
     personalLink: '',
     bio: '',
-    agreedTerms: false
+    agreedTerms: false,
   };
 
   return (
@@ -59,7 +59,10 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
               if (validate(values)) {
                 setSubmitting(true);
                 try {
-                  const message = commongoodJudgeSigner.getMessage(web3Context.account!, commonGood.address);
+                  const message = commongoodJudgeSigner.getMessage(
+                    web3Context.account!,
+                    commonGood.address
+                  );
                   const result = await signMessage(message);
                   if (result.success) {
                     await verifyJudge(commonGood.address, {
@@ -68,7 +71,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
                       personalLink: values.personalLink,
                       bio: values.bio,
                       signature: result.data?.signature,
-                      message: result.data?.message
+                      message: result.data?.message,
                     });
                     resetForm();
                     commonGood.refresh();
@@ -86,14 +89,21 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
           >
             {(formik) => {
               return (
-                <SC.JudgementForm autoComplete="off" onSubmit={formik.handleSubmit}>
+                <SC.JudgementForm
+                  autoComplete="off"
+                  onSubmit={formik.handleSubmit}
+                >
                   <SC.ExplanationText>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Bibendum tincidunt enim eget scelerisque
-                    sed. Nisl, aenean eget consequat felis. Quam maecenas cursus congue non quis dictum. Felis blandit
-                    nisl massa pharetra neque ullamcorper non.
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Bibendum tincidunt enim eget scelerisque sed. Nisl, aenean
+                    eget consequat felis. Quam maecenas cursus congue non quis
+                    dictum. Felis blandit nisl massa pharetra neque ullamcorper
+                    non.
                   </SC.ExplanationText>
                   <SC.FormControl>
-                    <SC.Label htmlFor="verifyForm-email">Email Address</SC.Label>
+                    <SC.Label htmlFor="verifyForm-email">
+                      Email Address
+                    </SC.Label>
                     <SC.TextField
                       variant="outlined"
                       id="verifyForm-email"
@@ -103,7 +113,9 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
                     />
                   </SC.FormControl>
                   <SC.FormControl>
-                    <SC.Label htmlFor="verifyForm-personalLink">Personal Link</SC.Label>
+                    <SC.Label htmlFor="verifyForm-personalLink">
+                      Personal Link
+                    </SC.Label>
                     <SC.TextField
                       variant="outlined"
                       id="verifyForm-personalLink"
@@ -114,7 +126,9 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
                     />
                   </SC.FormControl>
                   <SC.FormControl>
-                    <SC.Label htmlFor="verifyForm-bio">Write something about yourself *</SC.Label>
+                    <SC.Label htmlFor="verifyForm-bio">
+                      Write something about yourself *
+                    </SC.Label>
                     <SC.TextField
                       variant="outlined"
                       required
@@ -137,14 +151,22 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
                       }
                       label={
                         <SC.CheckboxLabel>
-                          I agree to the <RouterLink to="/terms">terms & conditions</RouterLink> and take upon myself
-                          the role of judge in this project
+                          I agree to the{' '}
+                          <RouterLink to="/terms">
+                            terms & conditions
+                          </RouterLink>{' '}
+                          and take upon myself the role of judge in this project
                         </SC.CheckboxLabel>
                       }
                     />
                   </SC.FormControl>
                   <SC.SubmitRow>
-                    <SC.SubmitButton type="submit" disabled={formik.isSubmitting} disableRipple variant="contained">
+                    <SC.SubmitButton
+                      type="submit"
+                      disabled={formik.isSubmitting}
+                      disableRipple
+                      variant="contained"
+                    >
                       Verify as Judge
                     </SC.SubmitButton>
                   </SC.SubmitRow>

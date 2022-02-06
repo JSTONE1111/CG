@@ -26,7 +26,11 @@ export const JudgeInfo: React.VFC<JudgeInfoProps> = ({ address }) => {
           <>
             <ModalContext.Consumer>
               {({ handleOpen }) => (
-                <SC.VerifyJudgeButton disableRipple variant="outlined" onClick={handleOpen}>
+                <SC.VerifyJudgeButton
+                  disableRipple
+                  variant="outlined"
+                  onClick={handleOpen}
+                >
                   Verify
                 </SC.VerifyJudgeButton>
               )}

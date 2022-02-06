@@ -12,7 +12,7 @@ import VerifyJudgeModal from '../Modal/views/VerifyJudgeModal';
 enum Status {
   PROCESS_ACTIVE,
   PROCESS_SUCCESS,
-  PROCESS_FAILURE
+  PROCESS_FAILURE,
 }
 
 const Header = () => {
@@ -43,7 +43,14 @@ const Header = () => {
 
 const SubHeader = () => {
   const commonGood = useContext(CommonGoodContext);
-  const { metadata, minPledge, totalPledge, status, minPledgeDueTime, processDueTime } = commonGood.data;
+  const {
+    metadata,
+    minPledge,
+    totalPledge,
+    status,
+    minPledgeDueTime,
+    processDueTime,
+  } = commonGood.data;
   const { handleOpen } = useContext(ModalContext);
   const [acceptingPledges, setAcceptingPledges] = useState(false);
   const [stage, setStage] = useState('Raising stage');
@@ -62,7 +69,9 @@ const SubHeader = () => {
     console.log(
       `current time: ${currentTime.toLocaleString()}, processDueTime time: ${moment
         .unix(processDueTime)
-        .toLocaleString()}, minPledgeDueTime time: ${moment.unix(minPledgeDueTime).toLocaleString()}, `
+        .toLocaleString()}, minPledgeDueTime time: ${moment
+        .unix(minPledgeDueTime)
+        .toLocaleString()}, `
     );
 
     if (currentTime.isAfter(moment.unix(minPledgeDueTime))) {
@@ -76,12 +85,15 @@ const SubHeader = () => {
     }
   }, [minPledgeDueTime, processDueTime, status]);
 
-  const percentPledge = 100 * (minPledge > 0 ? Number(totalPledge) / Number(minPledge) : 1);
+  const percentPledge =
+    100 * (minPledge > 0 ? Number(totalPledge) / Number(minPledge) : 1);
 
   function renderCTA() {
     const judgesInfo = commonGood.data?.metadata?.judgesInfo || [];
     const judgeInfo = judgesInfo.find((j) => j.address === context.account);
-    const isConnectedAccountJudge = context.account ? (commonGood.judges || []).includes(context.account) : false;
+    const isConnectedAccountJudge = context.account
+      ? (commonGood.judges || []).includes(context.account)
+      : false;
     console.log({ judgeInfo, judgesInfo, isConnectedAccountJudge });
     if (isConnectedAccountJudge && !judgeInfo?.signature) {
       return (
@@ -100,7 +112,11 @@ const SubHeader = () => {
       );
     } else if (acceptingPledges) {
       return (
-        <SC.PledgeButton variant="contained" onClick={handleOpen} disabled={!context.active}>
+        <SC.PledgeButton
+          variant="contained"
+          onClick={handleOpen}
+          disabled={!context.active}
+        >
           Pledge To This Project
         </SC.PledgeButton>
       );
@@ -115,8 +131,13 @@ const SubHeader = () => {
         <SC.Title>{metadata?.title}</SC.Title>
         <SC.RaisingStageWrapper>
           <SC.RaisingStageKey>{stage}</SC.RaisingStageKey>
-          <SC.RaisingStageProgress variant="determinate" value={Math.min(percentPledge, 100)} />
-          <SC.RaisingStageValue medium={false}>{`${percentPledge.toFixed(2)}% Pledged`}</SC.RaisingStageValue>
+          <SC.RaisingStageProgress
+            variant="determinate"
+            value={Math.min(percentPledge, 100)}
+          />
+          <SC.RaisingStageValue medium={false}>{`${percentPledge.toFixed(
+            2
+          )}% Pledged`}</SC.RaisingStageValue>
         </SC.RaisingStageWrapper>
       </SC.SubHeaderLeftSideWrapper>
 
