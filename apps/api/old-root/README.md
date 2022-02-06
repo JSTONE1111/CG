@@ -20,6 +20,7 @@ The following environment variables are used:
 | `MONGO_URL`                        | Connection string to MongoDB (metadata store) |
 | `COMMON_GOOD_FACTORY_ADDRESS`      | Address of CG factory contract                |
 | `COMMON_GOOD_PLEDGE_TOKEN_ADDRESS` | Address of ERC20 token used as pledge token   |
+| `API_BASE_URL`                     | Base URL for API                              |
 
 
 
@@ -50,3 +51,47 @@ COMMON_GOOD_PLEDGE_TOKEN_ADDRESS=0x000F9e4e3C3498Ab2715eD732D9d38D81fCd8320
 yarn build && yarn start
 ```
 
+### Run the serverless service with Netlify CLI
+
+1. Install Netlify CLI
+
+    ```shell
+    npm install netlify-cli -g
+    ```
+
+2. Authenticate Netlify CLI
+
+    ```shell
+    netlify login
+    ```
+
+3. Link to the Netlify site
+
+    Search for commongood-api.
+
+    ```shell
+    netlify link
+    ```
+
+4. Start local development server
+
+    ```shell
+    netlify dev
+    ```
+
+    The API will be listening on `http://localhost:8888/.netlify/functions/api/` and will use the same environment variables as the live site.
+
+
+## Deployment
+
+The API is deployed in Netlify as a [serverless function](https://docs.netlify.com/functions/overview/) in the [commongood-api site](https://app.netlify.com/sites/commongood-api).
+
+Continuous Deployment is setup with Netlify and Github.
+
+### Deploy to production
+
+Push to the `main` branch
+
+### Deploy previews
+
+Create a Pull Request and the Netlify bot will add a comment with the URL of the preview API.
