@@ -1,10 +1,10 @@
-import Web3 from "web3";
-import { provider } from "web3-core";
-import { Contract } from "web3-eth-contract";
-import * as web3Utils from "web3-utils";
-import CommonGoodAbi from "./artifacts/CommonGood.abi.json";
-import CommonGoodFactoryAbi from "./artifacts/CommonGoodFactory.abi.json";
-import PledgeTokenAbi from "./artifacts/PledgeToken.abi.json";
+import Web3 from 'web3';
+import { provider } from 'web3-core';
+import { Contract } from 'web3-eth-contract';
+import * as web3Utils from 'web3-utils';
+import CommonGoodAbi from './artifacts/CommonGood.abi.json';
+import CommonGoodFactoryAbi from './artifacts/CommonGoodFactory.abi.json';
+import PledgeTokenAbi from './artifacts/PledgeToken.abi.json';
 
 const {
   WEB3_NODE_PROVIDER: NODE_PROVIDER,
@@ -18,7 +18,7 @@ export const startWeb3Service = (w3provider: provider = null): Web3 => {
     web3 = new Web3(w3provider);
   } else {
     web3 = new Web3(
-      NODE_PROVIDER && NODE_PROVIDER?.startsWith("https")
+      NODE_PROVIDER && NODE_PROVIDER?.startsWith('https')
         ? new Web3.providers.HttpProvider(NODE_PROVIDER, {
             keepAlive: false,
           })
@@ -38,7 +38,7 @@ export const getBlockCurrentTime = async (): Promise<string | number> => {
 
 export const getPledgeTokenAddress = (): string => PLEDGE_TOKEN_ADDRESS!;
 
-    export const getPledgeToken = (): Contract => {
+export const getPledgeToken = (): Contract => {
   const abi = PledgeTokenAbi as web3Utils.AbiItem[];
   const pledgeTokenContract: Contract = new web3.eth.Contract(
     abi,
@@ -68,7 +68,7 @@ export const getCommonGoodContract = (address: string): Contract => {
 
 // Deprecated
 export const getLatestBlockGasLimit = async (): Promise<number> => {
-  const gasLimit = (await web3.eth.getBlock("latest")).gasLimit;
+  const gasLimit = (await web3.eth.getBlock('latest')).gasLimit;
 
   return gasLimit;
 };

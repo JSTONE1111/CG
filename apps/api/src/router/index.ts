@@ -1,5 +1,5 @@
-import express from "express";
-import commonGood from "./commonGood";
+import express from 'express';
+import commonGood from './commonGood';
 
 const router = express();
 

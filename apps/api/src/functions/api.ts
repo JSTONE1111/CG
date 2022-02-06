@@ -1,8 +1,8 @@
-import serverless from "serverless-http";
+import serverless from 'serverless-http';
 import * as AWSLambda from 'aws-lambda';
-import { getApp } from "../server";
-import { startDatabaseAsync, stopDatabase } from "../database";
-import { startWeb3Service } from "../service/contracts/web3";
+import { getApp } from '../server';
+import { startDatabaseAsync, stopDatabase } from '../database';
+import { startWeb3Service } from '../service/contracts/web3';
 
 export const handler = async (
   event: AWSLambda.APIGatewayProxyEvent | AWSLambda.APIGatewayProxyEventV2,
@@ -13,7 +13,10 @@ export const handler = async (
   try {
     await startDatabaseAsync();
     startWeb3Service();
-    const result = await serverless(getApp(process.env.API_BASE_URL))(event, context);
+    const result = await serverless(getApp(process.env.API_BASE_URL))(
+      event,
+      context
+    );
     return result;
   } finally {
     stopDatabase();

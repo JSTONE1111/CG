@@ -1,8 +1,8 @@
-import { Contract, EventData } from "web3-eth-contract";
-import { formatCreateCommonGoodInput } from "./formatters";
-import { CreateCommonGoodInput } from "./types";
-import { CGContractData } from "../../types";
-import * as web3Service from "./web3";
+import { Contract, EventData } from 'web3-eth-contract';
+import { formatCreateCommonGoodInput } from './formatters';
+import { CreateCommonGoodInput } from './types';
+import { CGContractData } from '../../types';
+import * as web3Service from './web3';
 
 // Get on chain data for a common good process
 // TODO: Should be a query to the subgraph
@@ -62,7 +62,7 @@ export const createCommonGood = async (
 
     return response;
   } catch (err) {
-    console.error("Error in createCommonGood", err);
+    console.error('Error in createCommonGood', err);
     return;
   }
 };
@@ -79,7 +79,7 @@ export const judgeSuccess = async (
 
     return response;
   } catch (err) {
-    console.error("Error in pledge", err);
+    console.error('Error in pledge', err);
   }
 };
 
@@ -94,7 +94,7 @@ export const withdrawPledge = async (
 
     return response;
   } catch (err) {
-    console.error("Error in pledge", err);
+    console.error('Error in pledge', err);
   }
 };
 
@@ -107,7 +107,7 @@ export const amountPledged = async (contractAddress: string): Promise<void> => {
 
     return response;
   } catch (err) {
-    console.error("Error in pledge", err);
+    console.error('Error in pledge', err);
   }
 };
 
@@ -122,7 +122,7 @@ export const isProcessTimedOut = async (
 
     return response;
   } catch (err) {
-    console.error("Error in pledge", err);
+    console.error('Error in pledge', err);
   }
 };
 
@@ -137,7 +137,7 @@ export const isMinPledgeTimedOut = async (
 
     return response;
   } catch (err) {
-    console.error("Error in pledge", err);
+    console.error('Error in pledge', err);
   }
 };
 
@@ -152,9 +152,9 @@ const getCommonGoodCreationLogs = async (
   address: string
 ): Promise<CommonGoodCreationEvent | undefined> => {
   const factory = web3Service.getFactoryCommonGoodContract();
-  const events = await factory.getPastEvents("CommonGoodCreated", {
+  const events = await factory.getPastEvents('CommonGoodCreated', {
     fromBlock: 0,
-    toBlock: "latest",
+    toBlock: 'latest',
   });
   const data: CommonGoodCreationEvent | undefined = events
     .map((c: EventData) => ({

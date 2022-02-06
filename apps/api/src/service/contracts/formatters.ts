@@ -3,8 +3,7 @@ import { CreateCommonGoodInput } from './types';
 
 // Deprecated
 export const formatCreateCommonGoodInput = (i: CreateCommonGoodInput) => {
-  // @ts-ignore
-  const { conditionDataId, processDueTime, minPledgeDueTime, minPledge } = i;
+  // const { conditionDataId, processDueTime, minPledgeDueTime, minPledge } = i;
   return {
     // conditionDataId: w3.web3.utils.asciiToHex(conditionDataId),
     // processDueTime: w3.web3.utils.toBN(processDueTime),

@@ -1,10 +1,10 @@
-import express from "express";
-import { wrap } from "../../middlewares";
-import * as controller from "./controller";
-import * as validators from "./validators";
+import express from 'express';
+import { wrap } from '../../middlewares';
+import * as controller from './controller';
+import * as validators from './validators';
 
 const commonGood = express();
-export const prefix = "/common-good";
+export const prefix = '/common-good';
 
 // Get common good details (both data and metadata)
 commonGood.get(`${prefix}/:address`, validators.get, wrap(controller.get));

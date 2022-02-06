@@ -1,10 +1,10 @@
-import { Request, Response } from "express";
-import { ethers } from "ethers";
+import { Request, Response } from 'express';
+import { ethers } from 'ethers';
 import { commongoodJudgeSigner } from '@commongood/shared/signer';
-import { CommonGoodContract } from "../../service/contracts";
-import { CommonGoodData, JudgementData } from "../../database/service";
-import { CGCreateRequest, CGGetResponse, CGJudgement } from "../../types";
-import { validateCommonGoodJudge } from "../../utils/validateCommonGoodJudge";
+import { CommonGoodContract } from '../../service/contracts';
+import { CommonGoodData, JudgementData } from '../../database/service';
+import { CGCreateRequest, CGGetResponse, CGJudgement } from '../../types';
+import { validateCommonGoodJudge } from '../../utils/validateCommonGoodJudge';
 
 const getContractAdress = (req: Request) => req?.params?.address;
 
@@ -67,7 +67,10 @@ export const judgeVerify = async (
   } = req.body;
   const contractAddress = getContractAdress(req);
   const parsedMessage = commongoodJudgeSigner.parseMessage(message);
-  if (parsedMessage.judge !== judgeAddress || parsedMessage.commongood !== contractAddress) {
+  if (
+    parsedMessage.judge !== judgeAddress ||
+    parsedMessage.commongood !== contractAddress
+  ) {
     return res.sendStatus(403);
   }
 
@@ -101,7 +104,10 @@ export const judgeVerify = async (
   } else {
     metadata.judgesInfo.push(judgeInfo);
   }
-  await CommonGoodData.update(contractAddress, { ...metadata, judgesInfo: metadata.judgesInfo });
+  await CommonGoodData.update(contractAddress, {
+    ...metadata,
+    judgesInfo: metadata.judgesInfo,
+  });
   return res.send();
 };
 
