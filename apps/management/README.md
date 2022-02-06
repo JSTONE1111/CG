@@ -27,25 +27,10 @@ The following environment variables are used for custom/development environments
 
 ## Serving locally
 
-Example `.env` file for local development environment:
-
-```
-REACT_APP_API_URL=http://localhost:8001
-REACT_APP_COMMON_GOOD_FACTORY_ADDRESS=0x4a001F5E8863D56d1808DACC2bb526A0DC219276
-REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS=0x000F9e4e3C3498Ab2715eD732D9d38D81fCd8320
-
-REACT_APP_SAFE_SERVICE_URL=http://localhost:8000
-REACT_APP_SAFE_PROXY=0xE89ce3bcD35bA068A9F9d906896D3d03Ad5C30EC
-REACT_APP_SAFE_MASTER_COPY=0xb4A7C7da1631CF60A2Cf23ABc86986f99a1A7f70
-REACT_APP_SAFE_MULTI_SEND=0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761
-```
-
-
-
 Build and serve locally
 
 ```shell
-yarn && yarn build && yarn start
+yarn start management
 ```
 
 

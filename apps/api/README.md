@@ -27,14 +27,14 @@ The following environment variables are used:
 ## Local development setup
 
 ### Install requirements with yarn
-
+In the root of the monorepo.
 ```
-yarn && yarn build
+yarn
 ```
 
 ### Configure local environment
 
-Create an `.env` file with the following (replace addresses with deployed CG addresses)
+Create an `.env.local` file with the following (replace addresses with deployed CG addresses)
 
 
 ```
@@ -48,7 +48,7 @@ COMMON_GOOD_PLEDGE_TOKEN_ADDRESS=0x000F9e4e3C3498Ab2715eD732D9d38D81fCd8320
 ### Run the service
 
 ```shell
-yarn build && yarn start
+yarn start api
 ```
 
 ### Run the serverless service with Netlify CLI
