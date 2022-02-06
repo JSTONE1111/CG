@@ -2,5 +2,14 @@
   "root": "apps/cg-contract",
   "sourceRoot": "apps/cg-contract/src",
   "projectType": "application",
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/cg-contract/**/*.js"]
+      }
+    }
+  },
   "tags": []
 }

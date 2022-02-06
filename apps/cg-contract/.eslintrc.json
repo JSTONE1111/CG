@@ -1,8 +1,6 @@
 {
-  "extends": ["plugin:mocha/recommended", "../../.eslintrc.js"],
-  "parserOptions": {
-    "ecmaVersion": "latest"
-  },
+  "extends": ["plugin:mocha/recommended", "../../.eslintrc.json"],
+  "ignorePatterns": ["!**/*"],
   "env": {
     "node": true,
     "mocha": true,
