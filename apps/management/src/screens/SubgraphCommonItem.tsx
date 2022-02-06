@@ -3,7 +3,7 @@ import { Typography, Link } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { getCommonGood } from '../api/CommonGood';
-import { CommonGoodProcess } from '@commongood/shared/data-access-subgraph';
+import { CommonGoodProcess } from '../generated/subgraph';
 
 type AtLeast<T, K extends keyof T> = Partial<T> & Pick<T, K>;
 

@@ -77,7 +77,7 @@ export async function createTransaction(
       data: data,
     },
   ];
-  let safeTransaction = null;
+  let safeTransaction: SafeTransaction | null = null;
   try {
     safeTransaction = await safeSdk.createTransaction(safeTransactions[0]);
   } catch (err) {
