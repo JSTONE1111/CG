@@ -6,12 +6,15 @@ interface IStateSafe {
 }
 
 const INITIAL_STATE_SAFE: IStateSafe = {
-  safe: undefined
+  safe: undefined,
 };
 
 const SafeContext = React.createContext({
   state: INITIAL_STATE_SAFE,
-  updateSafe: (safe: Safe) => {}
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  updateSafe: (safe: Safe) => {
+    return;
+  },
 });
 
 export function useSafeContext() {
@@ -32,7 +35,7 @@ function reducer(state: IStateSafe, action: Action) {
 
       return {
         ...state,
-        safe
+        safe,
       };
     }
     default:
@@ -48,7 +51,7 @@ export const SafeProvider: React.FC<ProviderProps> = ({ children }) => {
   function updateSafe(safe: Safe) {
     dispatch({
       type: 'UPDATE_SAFE',
-      safe
+      safe,
     });
   }
 

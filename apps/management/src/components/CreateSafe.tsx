@@ -5,6 +5,7 @@ import { useWeb3Context } from '../context/Web3Context';
 import { deployNewSafe } from '../api/Safe';
 import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
 import { useSafeContext } from '../context/SafeContext';
+import { FormControlProps } from 'react-bootstrap';
 
 export function CreateSafe() {
   const [numOwners, setNumOwners] = useState(0);
@@ -17,37 +18,37 @@ export function CreateSafe() {
   const safeContext = useSafeContext();
   const updateSafe = safeContext.updateSafe;
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit: React.FormEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
     setDisabled(true);
 
-    let owners: string[] = [];
-    let startIndex: number = 2;
-    let endIndex: number = startIndex + +numOwners;
+    const owners: string[] = [];
+    const startIndex = 2;
+    const endIndex: number = startIndex + +numOwners;
 
     for (let i = 2; i < endIndex; i++) {
+      // @ts-ignore
       owners.push(e.target.elements[i].value);
     }
-    let threshold = e.target.elements[endIndex].value;
+    // @ts-ignore
+    const threshold = e.target.elements[endIndex].value;
 
-    let newSafe = await deployNewSafe(ethersAdapter, owners, threshold);
+    const newSafe = await deployNewSafe(ethersAdapter, owners, threshold);
     updateSafe(newSafe);
   };
 
-  const handleChangeOwners = (e: any) => {
+  const handleChangeOwners: FormControlProps['onChange'] = (e) => {
     setFormValue(e.target.value);
-    setNumOwners(e.target.value);
+    setNumOwners(parseInt(e.target.value, 10));
   };
 
-  let tempArr: number[];
-  let ownerInputs = null;
+  const tempArr: number[] = [];
 
-  tempArr = [];
   for (let i = 0; i < numOwners; i++) {
     tempArr.push(i);
   }
 
-  ownerInputs = tempArr.map((val) => (
+  const ownerInputs = tempArr.map((val) => (
     <div key={val}>
       <Form.Group className="mb-3">
         <Form.Label>Owner number {val}:</Form.Label>
@@ -57,33 +58,25 @@ export function CreateSafe() {
   ));
 
   return (
-    <>
-      <Form
-        onSubmit={(e) => {
-          handleSubmit(e);
-        }}
-      >
-        <fieldset disabled={disabled}>
-          <Form.Group className="mb-3">
-            <Form.Label>Number of owners:</Form.Label>
-            <Form.Control
-              type="number"
-              onChange={(e) => {
-                handleChangeOwners(e);
-              }}
-              value={formValue}
-            ></Form.Control>
-          </Form.Group>
-          {ownerInputs}
-          <Form.Group className="mb-3">
-            <Form.Label>Threshold:</Form.Label>
-            <Form.Control type="number"></Form.Control>
-          </Form.Group>
-          <Button variant="primary" type="submit">
-            Create
-          </Button>
-        </fieldset>
-      </Form>
-    </>
+    <Form onSubmit={handleSubmit}>
+      <fieldset disabled={disabled}>
+        <Form.Group className="mb-3">
+          <Form.Label>Number of owners:</Form.Label>
+          <Form.Control
+            type="number"
+            onChange={handleChangeOwners}
+            value={formValue}
+          ></Form.Control>
+        </Form.Group>
+        {ownerInputs}
+        <Form.Group className="mb-3">
+          <Form.Label>Threshold:</Form.Label>
+          <Form.Control type="number"></Form.Control>
+        </Form.Group>
+        <Button variant="primary" type="submit">
+          Create
+        </Button>
+      </fieldset>
+    </Form>
   );
 }

@@ -8,7 +8,10 @@ import { CommonGoodProcess } from '@commongood/shared/data-access-subgraph';
 type AtLeast<T, K extends keyof T> = Partial<T> & Pick<T, K>;
 
 const useCommonFromApi = (commonId: string) => {
-  const query = useQuery(`cg-${commonId}`, () => getCommonGood(commonId), { retry: false, refetchOnWindowFocus: false });
+  const query = useQuery(`cg-${commonId}`, () => getCommonGood(commonId), {
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
   const more = React.useMemo(() => {
     const text =
       query.status === 'loading'

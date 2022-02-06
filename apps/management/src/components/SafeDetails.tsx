@@ -12,11 +12,11 @@ export function ContractDetails() {
   const [balance, setBalance] = useState('');
   const [connectedAccount, setConnectedAccount] = useState('');
 
-  let safeContext = useSafeContext();
-  let safeSdk = safeContext.state.safe as Safe;
+  const safeContext = useSafeContext();
+  const safeSdk = safeContext.state.safe as Safe;
 
-  let web3Context = useWeb3Context();
-  let account = web3Context.state.account;
+  const web3Context = useWeb3Context();
+  const account = web3Context.state.account;
 
   useEffect(() => {
     setConnectedAccount(account);
@@ -24,7 +24,7 @@ export function ContractDetails() {
 
   useEffect(() => {
     const get = async () => {
-      let safeDetails = await getSafeDetails(safeSdk);
+      const safeDetails = await getSafeDetails(safeSdk);
       setSafeAddress(safeDetails.address);
       setOwners(safeDetails.owners);
       setThreshold(safeDetails.threshold);
@@ -34,10 +34,10 @@ export function ContractDetails() {
   }, [safeSdk]);
 
   const highlight = {
-    backgroundColor: '#FFFF00'
+    backgroundColor: '#FFFF00',
   };
 
-  let OwnersList = owners.map((val) => {
+  const OwnersList = owners.map((val) => {
     return connectedAccount.toLocaleLowerCase() === val.toLocaleLowerCase() ? (
       <li key={val.toString()} style={highlight}>
         {val}

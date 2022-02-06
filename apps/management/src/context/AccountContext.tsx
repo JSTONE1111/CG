@@ -12,8 +12,10 @@ interface AccountStore {
 
 const AccountContext = createContext<AccountStore>({
   connected: false,
-  connect() {},
-  connecting: false
+  connect() {
+    return;
+  },
+  connecting: false,
 });
 
 export const AccountProvider: React.FC = ({ children }) => {
@@ -25,7 +27,7 @@ export const AccountProvider: React.FC = ({ children }) => {
   const [connecting, setConnecting] = useState(false);
   const connect = useCallback(() => {
     const connect = async () => {
-      let data = await getWeb3();
+      const data = await getWeb3();
       if (data) {
         updateAccount(data);
         onAccountChange(signer, updateAccount);
@@ -44,7 +46,7 @@ export const AccountProvider: React.FC = ({ children }) => {
         connected: !!account,
         connect,
         connecting,
-        account
+        account,
       }}
     >
       {children}

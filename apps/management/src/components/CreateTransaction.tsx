@@ -14,18 +14,18 @@ interface CreateTransactionProps {
 
 export const CreateTransaction: React.FC<CreateTransactionProps> = ({
   owners,
-  addTransaction
+  addTransaction,
 }) => {
-  let safeContext = useSafeContext();
-  let safe = safeContext.state.safe as Safe;
+  const safeContext = useSafeContext();
+  const safe = safeContext.state.safe as Safe;
 
-  let web3Context = useWeb3Context();
-  let currentAccount = web3Context.state.account;
+  const web3Context = useWeb3Context();
+  const currentAccount = web3Context.state.account;
 
   const [disabled, setDisabled] = useState(() => {
-    let ownersLowerCase = owners.map((val) => val.toLowerCase());
-    let currentAccountLowerCase = currentAccount.toLowerCase();
-    let isOwner: boolean = ownersLowerCase.includes(currentAccountLowerCase);
+    const ownersLowerCase = owners.map((val) => val.toLowerCase());
+    const currentAccountLowerCase = currentAccount.toLowerCase();
+    const isOwner: boolean = ownersLowerCase.includes(currentAccountLowerCase);
     if (isOwner) {
       return false;
     }
@@ -37,11 +37,11 @@ export const CreateTransaction: React.FC<CreateTransactionProps> = ({
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    let to: string = e.target.elements[1].value;
-    let value: string = e.target.elements[2].value;
-    let data: string = e.target.elements[3].value;
+    const to: string = e.target.elements[1].value;
+    const value: string = e.target.elements[2].value;
+    const data: string = e.target.elements[3].value;
 
-    let transaction: SafeTransaction | null = await createTransaction(
+    const transaction: SafeTransaction | null = await createTransaction(
       safe,
       to,
       value,
@@ -67,7 +67,7 @@ export const CreateTransaction: React.FC<CreateTransactionProps> = ({
   };
 
   useEffect(() => {
-    let isOwner: boolean = owners
+    const isOwner: boolean = owners
       .map((val) => val.toLowerCase())
       .includes(currentAccount.toLowerCase());
     if (isOwner) {

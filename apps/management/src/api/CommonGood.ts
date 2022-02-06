@@ -5,15 +5,13 @@ import { env } from '../env';
 const CORE_API_URL = env.REACT_APP_API_URL;
 
 const httpRequest = axios.create({
-  baseURL: CORE_API_URL
+  baseURL: CORE_API_URL,
 });
 
 const getData = <T>({ data }: { data: T }) => data;
 
 export const getCommonGood = (address: string) =>
-  httpRequest
-    .get<CGGetResponse>(`/common-good/${address}`)
-    .then(getData);
+  httpRequest.get<CGGetResponse>(`/common-good/${address}`).then(getData);
 
 export const newCommonGood = async (
   address: string,
@@ -24,7 +22,7 @@ export const newCommonGood = async (
       `/common-good/create`,
       { address, metadata },
       {
-        validateStatus: (status) => status === 200
+        validateStatus: (status) => status === 200,
       }
     )
     .then(getData)

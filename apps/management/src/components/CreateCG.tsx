@@ -69,8 +69,8 @@ export const CreateCG: React.VFC = () => {
       description: '',
       objectives: '',
       judgeInfo: [],
-      projectChannel: ''
-    }
+      projectChannel: '',
+    },
   };
 
   return (

@@ -1,6 +1,6 @@
-import { useAccount } from "../context/AccountContext";
-import React, { useEffect } from "react";
-import { Button } from "react-bootstrap";
+import { useAccount } from '../context/AccountContext';
+import React, { useEffect } from 'react';
+import { Button } from 'react-bootstrap';
 
 const ConnectAccountButton: React.VFC<{
   messages?: {
@@ -10,9 +10,9 @@ const ConnectAccountButton: React.VFC<{
   };
 }> = ({
   messages = {
-    connecting: "Connecting...",
-    connected: "Connected",
-    connect: "Connect",
+    connecting: 'Connecting...',
+    connected: 'Connected',
+    connect: 'Connect',
   },
 }) => {
   const { connect, connecting, connected, account } = useAccount();

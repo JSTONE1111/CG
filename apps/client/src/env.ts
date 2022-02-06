@@ -1,3 +1,9 @@
+declare global {
+  interface Window {
+    env: any;
+  }
+}
+
 type EnvType = {
   REACT_APP_API_URL: string;
   REACT_APP_SAFE_SERVICE_URL: string;

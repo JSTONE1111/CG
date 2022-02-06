@@ -16,21 +16,21 @@ interface TransactionProps {
 export const Transaction: React.FC<TransactionProps> = ({
   transaction,
   owners,
-  threshold
+  threshold,
 }) => {
-  let safeContext = useSafeContext();
-  let safe = safeContext.state.safe as Safe;
+  const safeContext = useSafeContext();
+  const safe = safeContext.state.safe as Safe;
 
-  let web3Context = useWeb3Context();
-  let currentAccount = web3Context.state.account;
+  const web3Context = useWeb3Context();
+  const currentAccount = web3Context.state.account;
 
   const [transactionStatus, setTransactionStatus] = useState('pending');
   const [ownersApproved, setOwnersApproved] = useState<string[]>([]);
   const [canApprove, setCanApprove] = useState(() => {
-    let isOwner: boolean = owners
+    const isOwner: boolean = owners
       .map((val) => val.toLowerCase())
       .includes(currentAccount.toLowerCase());
-    let alreadyApproved: boolean = ownersApproved
+    const alreadyApproved: boolean = ownersApproved
       .map((val) => val.toLowerCase())
       .includes(currentAccount.toLowerCase());
     if (isOwner && !alreadyApproved && transactionStatus !== 'executed') {
@@ -42,10 +42,10 @@ export const Transaction: React.FC<TransactionProps> = ({
   const [canExecute, setCanExecute] = useState(false);
 
   useEffect(() => {
-    let isOwner: boolean = owners
+    const isOwner: boolean = owners
       .map((val) => val.toLowerCase())
       .includes(currentAccount.toLowerCase());
-    let alreadyApproved: boolean = ownersApproved
+    const alreadyApproved: boolean = ownersApproved
       .map((val) => val.toLowerCase())
       .includes(currentAccount.toLowerCase());
     if (isOwner && !alreadyApproved && transactionStatus !== 'executed') {
@@ -58,7 +58,7 @@ export const Transaction: React.FC<TransactionProps> = ({
   const handleApprove = async (e: any) => {
     e.preventDefault();
     await approveTransaction(safe, transaction);
-    let numOwnersApproved = ownersApproved.length + 1;
+    const numOwnersApproved = ownersApproved.length + 1;
     setOwnersApproved([...ownersApproved, currentAccount]);
     if (numOwnersApproved >= threshold) {
       setTransactionStatus('approved');
@@ -75,10 +75,10 @@ export const Transaction: React.FC<TransactionProps> = ({
   };
 
   const getValueFormatted = (val: string) => {
-    let formattedValTemp = BigNumber.from(val)
+    const formattedValTemp = BigNumber.from(val)
       .mul('1000')
       .div(BigNumber.from('1000000000000000000'));
-    let formattedVal = utils.formatUnits(formattedValTemp, 3);
+    const formattedVal = utils.formatUnits(formattedValTemp, 3);
     return formattedVal.toString();
   };
 

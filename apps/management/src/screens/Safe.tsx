@@ -12,7 +12,7 @@ export function Safe() {
   const web3Context = useWeb3Context();
   const signer = web3Context.state.signer;
 
-  let safeContext = useSafeContext();
+  const safeContext = useSafeContext();
 
   return (
     <div>

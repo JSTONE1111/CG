@@ -3,6 +3,13 @@
   "sourceRoot": "apps/management/src",
   "projectType": "application",
   "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/management/**/*.{ts,js,jsx,tsx}"]
+      }
+    },
     "generate": {
       "builder": "@nrwl/workspace:run-commands",
       "options": {

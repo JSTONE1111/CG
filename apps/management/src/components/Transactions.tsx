@@ -11,12 +11,12 @@ export function Transactions() {
   const [owners, setOwners] = useState<string[]>([]);
   const [threshold, setThreshold] = useState(0);
 
-  let safeContext = useSafeContext();
-  let safe = safeContext.state.safe as Safe;
+  const safeContext = useSafeContext();
+  const safe = safeContext.state.safe as Safe;
 
   useEffect(() => {
     const init = async () => {
-      let safeDetails = await getSafeDetails(safe);
+      const safeDetails = await getSafeDetails(safe);
       setOwners(safeDetails.owners);
       setThreshold(safeDetails.threshold);
     };
@@ -27,7 +27,7 @@ export function Transactions() {
     setTransactions((prev) => [...prev, transaction]);
   };
 
-  let transactionList = transactions.map((tx, index) => (
+  const transactionList = transactions.map((tx, index) => (
     <li key={index}>
       <Transaction transaction={tx} owners={owners} threshold={threshold} />
     </li>

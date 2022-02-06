@@ -23,7 +23,7 @@ export async function onAccountChange(
   callback: (data: {
     account: string;
     signer?: ethers.providers.JsonRpcSigner | undefined;
-  }) => any
+  }) => void
 ) {
   // @ts-ignore
   window.ethereum.on('accountsChanged', function (accounts) {
@@ -49,7 +49,7 @@ export const deployCommonGood = async (
 ): Promise<string> => {
   const abi = [
     'event CommonGoodCreated(address initialiser, address newCommonGood, bytes32 conditionDataId)',
-    'function createCommonGood(address _judge, bytes32 _conditionDataId, uint _processDueTime, uint _minPledge, uint _minPledgeDueTime, address _pledgeToken)'
+    'function createCommonGood(address _judge, bytes32 _conditionDataId, uint _processDueTime, uint _minPledge, uint _minPledgeDueTime, address _pledgeToken)',
   ];
 
   const contract = new ethers.Contract(proxyAddress, abi, provider);

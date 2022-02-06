@@ -20,7 +20,7 @@ export function ExistingSafe() {
     e.preventDefault();
     setDisabled(true);
 
-    let newSafe = await connectExistingSafe(
+    const newSafe = await connectExistingSafe(
       ethersAdapter,
       e.target.elements[1].value
     );
@@ -32,28 +32,26 @@ export function ExistingSafe() {
   };
 
   return (
-    <>
-      <Form
-        onSubmit={(e) => {
-          handleSubmit(e);
-        }}
-      >
-        <fieldset disabled={disabled}>
-          <Form.Group className="mb-3">
-            <Form.Label>Contract address:</Form.Label>
-            <Form.Control
-              type="text"
-              onChange={(e) => {
-                handleChangeOwners(e);
-              }}
-              value={formValue}
-            ></Form.Control>
-          </Form.Group>
-          <Button variant="primary" type="submit">
-            Create
-          </Button>
-        </fieldset>
-      </Form>
-    </>
+    <Form
+      onSubmit={(e) => {
+        handleSubmit(e);
+      }}
+    >
+      <fieldset disabled={disabled}>
+        <Form.Group className="mb-3">
+          <Form.Label>Contract address:</Form.Label>
+          <Form.Control
+            type="text"
+            onChange={(e) => {
+              handleChangeOwners(e);
+            }}
+            value={formValue}
+          ></Form.Control>
+        </Form.Group>
+        <Button variant="primary" type="submit">
+          Create
+        </Button>
+      </fieldset>
+    </Form>
   );
 }

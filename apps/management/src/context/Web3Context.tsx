@@ -11,16 +11,19 @@ interface IStateWeb3 {
 const INITIAL_STATE_WEB3: IStateWeb3 = {
   signer: undefined,
   ethersAdapter: undefined,
-  account: ''
+  account: '',
 };
 
 export const Web3Context = React.createContext({
   state: INITIAL_STATE_WEB3,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   updateAccount: (_data: {
     account: string;
     ethersAdapter?: EthersAdapter | undefined;
     signer?: ethers.providers.JsonRpcSigner | undefined;
-  }) => {}
+  }) => {
+    return;
+  },
 });
 
 export function useWeb3Context() {
@@ -49,7 +52,7 @@ function reducer(state: IStateWeb3, action: Action) {
         ...state,
         account,
         ethersAdapter,
-        signer
+        signer,
       };
     }
     default:
@@ -69,7 +72,7 @@ export const Web3Provider: React.FC<ProviderProps> = ({ children }) => {
   }) {
     dispatch({
       type: 'UPDATE_ACCOUNT',
-      ...data
+      ...data,
     });
   }
 

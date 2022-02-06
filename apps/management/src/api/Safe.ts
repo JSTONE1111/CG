@@ -69,7 +69,7 @@ export async function createTransaction(
   value: string,
   data: string
 ) {
-  let valueWei = utils.parseEther(value).toString();
+  const valueWei = utils.parseEther(value).toString();
   const safeTransactions = [
     {
       to: to,

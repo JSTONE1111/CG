@@ -3,10 +3,10 @@ import {
   Home,
   CommonGoodScreen,
   Safe,
-  SubgraphCommonListScreen
+  SubgraphCommonListScreen,
 } from './screens';
 
-const AppRouter = (props: any) => {
+const AppRouter = () => {
   return (
     <Router>
       <Routes>
