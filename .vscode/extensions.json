@@ -4,6 +4,6 @@
     "esbenp.prettier-vscode",
     "firsttris.vscode-jest-runner",
     "dbaeumer.vscode-eslint",
-    "GraphQL.vscode-graphql"
+    "graphql.vscode-graphql"
   ]
 }

@@ -1,12 +1,20 @@
 {
-  "extends": ["eslint:recommended", "airbnb-base", "plugin:mocha/recommended", "plugin:prettier/recommended"],
+  "extends": ["plugin:mocha/recommended", "../../.eslintrc.js"],
+  "parserOptions": {
+    "ecmaVersion": "latest"
+  },
   "env": {
+    "node": true,
     "mocha": true,
     "truffle/globals": true
   },
-  "plugins": ["mocha", "truffle", "prettier"],
-  "rules": {
-    "mocha/no-mocha-arrows": "off"
-  },
-  "ignorePatterns": ["coverage/"]
+  "plugins": ["mocha", "truffle"],
+  "overrides": [
+    {
+      "files": ["*.js"],
+      "rules": {
+        "mocha/no-mocha-arrows": "off"
+      }
+    }
+  ]
 }
