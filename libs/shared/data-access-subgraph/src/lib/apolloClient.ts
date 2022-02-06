@@ -11,15 +11,17 @@ import { WebSocketLink } from '@apollo/client/link/ws';
 import introspectionQueryResultData from './generated/fragmentTypes.json';
 
 export function createApolloClient(
-  subgraph = process.env['SUBGRAPH_URL'],
+  subgraph = (process.env['NX_SUBGRAPH_URL'] || ''),
   clientOptions?: ApolloClientOptions<NormalizedCacheObject>
 ) {
   const httpLink = new HttpLink({
-    uri: `https://${subgraph}`,
+    uri: subgraph,
   });
 
+  const wsSubgraphUrl = new URL(subgraph);
+  wsSubgraphUrl.protocol = wsSubgraphUrl.protocol === 'https:' ? 'wss:' : 'ws:';
   const wsLink = typeof window !== 'undefined' ? new WebSocketLink({
-    uri: `wss://${subgraph}`,
+    uri: `${wsSubgraphUrl}`,
     options: {
       reconnect: true,
     },
