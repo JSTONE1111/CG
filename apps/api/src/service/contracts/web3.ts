@@ -66,6 +66,7 @@ export const getCommonGoodContract = (address: string): Contract => {
   return commonGood;
 };
 
+// Deprecated
 export const getLatestBlockGasLimit = async (): Promise<number> => {
   const gasLimit = (await web3.eth.getBlock("latest")).gasLimit;
 

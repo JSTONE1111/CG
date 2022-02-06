@@ -1,6 +1,7 @@
 import { CreateCommonGoodInput } from './types';
 // import * as w3 from './web3';
 
+// Deprecated
 export const formatCreateCommonGoodInput = (i: CreateCommonGoodInput) => {
   // @ts-ignore
   const { conditionDataId, processDueTime, minPledgeDueTime, minPledge } = i;

@@ -3,7 +3,7 @@ import { startDatabase } from "./database";
 import { startWeb3Service } from "./service/contracts/web3";
 
 const PORT = process.env.PORT || 8000;
-const app = getApp();
+const app = getApp(process.env.API_BASE_URL);
 
 const runApp = () => {
   startDatabase((err) => {

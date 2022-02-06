@@ -60,6 +60,10 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
   // handle logic to connect in reaction to certain events on the injected ethereum provider, if it exists
   useInactiveListener(!triedEager || !!activatingConnector);
 
+  // Pledge to a common good process
+  // This is a 2 step operation (2 transactions):
+  // 1. Approve withdrawl on the pledge token contract
+  // 2. Call the common good contract pledge function (which transfers the token to the common good instance)
   const pledge = async (amount: number, comment: string, to: string, from = account): Promise<Response> => {
     try {
       if (!provider || !from || !to || !amount || !PLEDGE_TOKEN_ADDRESS)
@@ -110,6 +114,7 @@ export const Web3ContextProvider = ({ children }: { children: React.ReactElement
     }
   };
 
+  // Single judge success/abort judgement (for multiple judge flow, see VerdictModal component)
   const judgeSuccess = async (cg: string, executor: string): Promise<Response> => {
     if (!provider || !executor || !cg) return { success: false, error: { message: 'Invalid input' } };
     const ethersProvider = new ethers.providers.Web3Provider(provider);

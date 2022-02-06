@@ -1,3 +1,4 @@
+// Deprecated
 export interface CreateCommonGoodInput {
 	owner: string,
 	conditionDataId: string,

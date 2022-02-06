@@ -1,16 +1,15 @@
-import mongoose from 'mongoose';
-import moment from 'moment';
-import dotenv from 'dotenv';
-import Web3 from 'web3';
-import HDWalletProvider from '@truffle/hdwallet-provider';
-import { CommonGoodContract } from '../service/contracts';
-import * as cgDataService from '../database/service/commonGood';
-import { startWeb3Service } from '../service/contracts/web3';
-import { CreateCommonGoodInput } from '../service/contracts/types';
-import { CGMetadata } from '../types';
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import moment from "moment";
+import Web3 from "web3";
+import HDWalletProvider from "@truffle/hdwallet-provider";
+import { CommonGoodContract } from "../service/contracts";
+import * as cgDataService from "../database/service/commonGood";
+import { startWeb3Service } from "../service/contracts/web3";
+import { CreateCommonGoodInput } from "../service/contracts/types";
+import { CGMetadata } from "../types";
 
 dotenv.config();
-
 const {
   MONGO_URL,
   WEB3_NODE_PROVIDER,
@@ -19,11 +18,13 @@ const {
   DEV_JUDGE_ADDRESS,
 } = process.env;
 
+// DEPRECATED - Use Management service!
+
 const main = async () => {
   // This is for local dev (with ganache). For staging/production don't pass a provider
   let provider: HDWalletProvider | null = null;
 
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === "development") {
     if (GANACHE_MNEMONIC) {
       console.log(
         `Using ganache mnemonic on ${WEB3_NODE_PROVIDER} (should be localhost!)`
@@ -52,28 +53,28 @@ const main = async () => {
   const contractData: CreateCommonGoodInput = {
     owner: owner,
     judge: judge,
-    processDueTime: moment().add(5, 'days').unix(), // TODO
-    minPledgeDueTime: moment().add(2, 'minutes').unix(),
+    processDueTime: moment().add(5, "days").unix(), // TODO
+    minPledgeDueTime: moment().add(2, "minutes").unix(),
     minPledge: 50000000,
     conditionDataId:
-      '0x0000000000000000000000000000000000000000000000000000000000000123',
+      "0x0000000000000000000000000000000000000000000000000000000000000123",
   };
 
   const DEPLOY_CONTRACT = true;
   const address = DEPLOY_CONTRACT
     ? await deployContract(contractData)
-    : '0x565789954434D7a045515dafccD9Cb9DDB9C4f80';
+    : "0x565789954434D7a045515dafccD9Cb9DDB9C4f80";
   console.log(`New common good address = ${address}`);
 
   const metadata: CGMetadata = {
-    title: 'Multi-judge playground',
-    description: 'Play with safe sdk',
-    objectives: '1. one 2. two 3. three',
-    projectChannel: 'discord.gg/aglkj120234',
+    title: "Multi-judge playground",
+    description: "Play with safe sdk",
+    objectives: "1. one 2. two 3. three",
+    projectChannel: "discord.gg/aglkj120234",
   };
 
   await saveMetadata(address, metadata);
-  console.log('Done!');
+  console.log("Done!");
 };
 
 const deployContract = async (data) => {
@@ -81,15 +82,15 @@ const deployContract = async (data) => {
   const response = await CommonGoodContract.createCommonGood(data);
   console.log(response);
   const address =
-    response?.events?.CommonGoodCreated?.returnValues?.newCommonGood;
+    response.events?.CommonGoodCreated?.returnValues?.newCommonGood;
   return address;
 };
 
 const saveMetadata = async (address, data) => {
   console.log(`Updating metadata in database ${MONGO_URL}`);
 
-  mongoose.set('useCreateIndex', true);
-  await mongoose.connect(MONGO_URL!, {
+  mongoose.set("useCreateIndex", true);
+  await mongoose.connect(MONGO_URL, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   });

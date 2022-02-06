@@ -4,6 +4,8 @@ import { CreateCommonGoodInput } from "./types";
 import { CGContractData } from "../../types";
 import * as web3Service from "./web3";
 
+// Get on chain data for a common good process
+// TODO: Should be a query to the subgraph
 export const getCommonGood = async (
   address: string
 ): Promise<CGContractData | undefined> => {
@@ -28,6 +30,7 @@ export const getCommonGood = async (
   };
 };
 
+// Deprecated
 export const createCommonGood = async (
   i: CreateCommonGoodInput
 ): Promise<Contract | undefined> => {
@@ -64,6 +67,7 @@ export const createCommonGood = async (
   }
 };
 
+// Deprecated
 export const judgeSuccess = async (
   winnerAddress: string,
   contractAddress: string
@@ -79,6 +83,7 @@ export const judgeSuccess = async (
   }
 };
 
+// Deprecated
 export const withdrawPledge = async (
   contractAddress: string
 ): Promise<void> => {
@@ -93,6 +98,7 @@ export const withdrawPledge = async (
   }
 };
 
+// Deprecated
 export const amountPledged = async (contractAddress: string): Promise<void> => {
   try {
     const contract: Contract =
@@ -105,6 +111,7 @@ export const amountPledged = async (contractAddress: string): Promise<void> => {
   }
 };
 
+// Deprecated
 export const isProcessTimedOut = async (
   contractAddress: string
 ): Promise<void> => {
@@ -119,6 +126,7 @@ export const isProcessTimedOut = async (
   }
 };
 
+// Deprecated
 export const isMinPledgeTimedOut = async (
   contractAddress: string
 ): Promise<void> => {
@@ -138,6 +146,8 @@ interface CommonGoodCreationEvent {
   address: string;
 }
 
+// Scan blocks for common good creation events
+// TODO: Replace with a query to the subgraph
 const getCommonGoodCreationLogs = async (
   address: string
 ): Promise<CommonGoodCreationEvent | undefined> => {
@@ -156,6 +166,7 @@ const getCommonGoodCreationLogs = async (
   return data;
 };
 
+// Deprecated
 const getPledgeTokenAddress = (): string => {
   const pledgeToken: Contract = web3Service.getPledgeToken();
   const pledgeTokenAddress = pledgeToken?.options?.address;
