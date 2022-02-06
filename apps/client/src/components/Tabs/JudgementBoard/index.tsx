@@ -89,7 +89,7 @@ const NewCaseSection = () => {
   );
 };
 
-const CasesList: React.VFC<{
+const CasesList: React.FC<{
   statusFilters: CGCaseStatus[];
   title: string;
 }> = ({ statusFilters, title }) => {
@@ -104,14 +104,16 @@ const CasesList: React.VFC<{
     : [];
 
   return filteredCases.length > 0 ? (
-    filteredCases.map((j, i) => (
-      <SC.NewCaseSection key={j.id}>
-        <SC.JBSectionTitle>{i === 0 ? title : null}</SC.JBSectionTitle>
-        <SC.JBSectionContent>
-          <CaseDetails judgement={j} />
-        </SC.JBSectionContent>
-      </SC.NewCaseSection>
-    ))
+    <>
+      {filteredCases.map((j, i) => (
+        <SC.NewCaseSection key={j.id}>
+          <SC.JBSectionTitle>{i === 0 ? title : null}</SC.JBSectionTitle>
+          <SC.JBSectionContent>
+            <CaseDetails judgement={j} />
+          </SC.JBSectionContent>
+        </SC.NewCaseSection>
+      ))}
+    </>
   ) : (
     <SC.NewCaseSection>
       <SC.JBSectionTitle>{title}</SC.JBSectionTitle>
