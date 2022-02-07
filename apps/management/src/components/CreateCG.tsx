@@ -70,6 +70,7 @@ export const CreateCG: React.VFC = () => {
       objectives: '',
       judgeInfo: [],
       projectChannel: '',
+      initiatorInfo: '',
     },
   };
 
@@ -196,6 +197,19 @@ export const CreateCG: React.VFC = () => {
                       />
                       <ErrorMessage
                         name="metadata.objectives"
+                        component="div"
+                      />
+                    </div>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Initiator Info"
+                        name="metadata.initiatorInfo"
+                        multiline
+                        minRows={3}
+                      />
+                      <ErrorMessage
+                        name="metadata.initiatorInfo"
                         component="div"
                       />
                     </div>

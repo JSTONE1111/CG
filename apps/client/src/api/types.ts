@@ -10,6 +10,7 @@ export interface CGMetadata {
   title: string;
   description: string;
   objectives: string;
+  initiatorInfo?: string;
   judgesInfo?: UserInfo[];
   projectChannel?: string;
   createdAt?: number; // date

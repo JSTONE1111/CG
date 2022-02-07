@@ -13,6 +13,7 @@ const CommonGoodSchema = new mongoose.Schema<CGMetadata>(
     objectives: String,
     projectChannel: String,
     //mutable
+    initiatorInfo: String,
     subscribers: [String], //email
     comments: [{ type: Schema.Types.ObjectId, ref: 'Comment' }],
     executersInfo: [{ address: String, info: String }], //need timestamps
