@@ -16,6 +16,8 @@ module.exports = {
 				reactApolloVersion: 3,
 				apolloReactCommonImportFrom:
 					"@commongood/shared/data-access-subgraph/apollo",
+        apolloReactHooksImportFrom:
+          "@commongood/shared/data-access-subgraph/apollo",
 			},
 		},
 	},
