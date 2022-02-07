@@ -27,6 +27,7 @@ const ProjectDetailsPanel = () => {
   const desc = metadata?.description;
   const objectives = metadata?.objectives;
   const projectChannel = metadata?.projectChannel;
+  const initiatorInfo = metadata?.initiatorInfo;
   const address = commonGood.address;
 
   return (
@@ -37,7 +38,12 @@ const ProjectDetailsPanel = () => {
       </SC.TabSection>
       <SC.TabSection>
         <SC.TabSectionTitle>Initiator</SC.TabSectionTitle>
-        <SC.TabSectionContent>{initialiser}</SC.TabSectionContent>
+        <SC.TabSectionContent>
+          {initialiser}
+          {initiatorInfo ? (
+            <p style={{ marginTop: 16 }}>{initiatorInfo}</p>
+          ) : null}
+        </SC.TabSectionContent>
       </SC.TabSection>
       <SC.TabSection>
         <SC.TabSectionTitle>Project Contract</SC.TabSectionTitle>

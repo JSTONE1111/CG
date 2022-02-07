@@ -14,6 +14,7 @@ export const create = async (
     //mutable
     subscribers: [], //email
     comments: [],
+    initiatorInfo: cg.initiatorInfo,
     executersInfo: [{ address: '', info: '' }], //need timestamps
     judgesInfo: cg.judgesInfo,
   });
