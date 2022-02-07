@@ -1,0 +1,64 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { useSafeContext } from '../context/SafeContext';
+import { useWeb3Context } from '../context/Web3Context';
+import { getSafeDetails } from '../api/Safe';
+import Safe from '@gnosis.pm/safe-core-sdk';
+
+export function ContractDetails() {
+  const [safeAdress, setSafeAddress] = useState('');
+  const [owners, setOwners] = useState(['']);
+  const [threshold, setThreshold] = useState(0);
+  const [balance, setBalance] = useState('');
+  const [connectedAccount, setConnectedAccount] = useState('');
+
+  const safeContext = useSafeContext();
+  const safeSdk = safeContext.state.safe as Safe;
+
+  const web3Context = useWeb3Context();
+  const account = web3Context.state.account;
+
+  useEffect(() => {
+    setConnectedAccount(account);
+  }, [account]);
+
+  useEffect(() => {
+    const get = async () => {
+      const safeDetails = await getSafeDetails(safeSdk);
+      setSafeAddress(safeDetails.address);
+      setOwners(safeDetails.owners);
+      setThreshold(safeDetails.threshold);
+      setBalance(safeDetails.balanceEtherFormatted);
+    };
+    get();
+  }, [safeSdk]);
+
+  const highlight = {
+    backgroundColor: '#FFFF00',
+  };
+
+  const OwnersList = owners.map((val) => {
+    return connectedAccount.toLocaleLowerCase() === val.toLocaleLowerCase() ? (
+      <li key={val.toString()} style={highlight}>
+        {val}
+      </li>
+    ) : (
+      <li key={val.toString()}>{val}</li>
+    );
+  });
+
+  const cgAddress = `/cg?judge=${safeAdress}`;
+  return (
+    <div>
+      <h2>Safe Details:</h2>
+      <div>address: {safeAdress}</div>
+      <Link to={cgAddress}>Create CG with Safe</Link>
+      <div>
+        Owners:
+        <ul>{OwnersList}</ul>
+      </div>
+      <div>threshold: {threshold}</div>
+      <div>balance: {balance}</div>
+    </div>
+  );
+}

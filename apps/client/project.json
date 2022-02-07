@@ -1,0 +1,28 @@
+{
+  "root": "apps/client",
+  "sourceRoot": "apps/client/src",
+  "projectType": "application",
+  "targets": {
+    "tsc": {
+      "executor": "./tools/executors/tsc:tsc"
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/client/**/*.{ts,js,jsx,tsx}"]
+      }
+    },
+    "generate": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "npx graphql-codegen --config apps/client/subgraph.codegen.js"
+          }
+        ]
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,15 @@
+{
+  "root": "apps/subgraph",
+  "sourceRoot": "apps/subgraph/src",
+  "projectType": "application",
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/subgraph/**/*.{ts,js,jsx,tsx}"]
+      }
+    }
+  },
+  "tags": []
+}

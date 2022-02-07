@@ -1,0 +1,18 @@
+{
+  "extends": ["plugin:mocha/recommended", "../../.eslintrc.json"],
+  "ignorePatterns": ["!**/*"],
+  "env": {
+    "node": true,
+    "mocha": true,
+    "truffle/globals": true
+  },
+  "plugins": ["mocha", "truffle"],
+  "overrides": [
+    {
+      "files": ["*.js"],
+      "rules": {
+        "mocha/no-mocha-arrows": "off"
+      }
+    }
+  ]
+}

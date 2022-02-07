@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "projects": {
+    "api": "apps/api",
+    "cg-contract": "apps/cg-contract",
+    "client": "apps/client",
+    "data-access-subgraph": "libs/shared/data-access-subgraph",
+    "management": "apps/management",
+    "signer": "libs/shared/signer",
+    "subgraph": "apps/subgraph"
+  }
+}

@@ -1,0 +1,234 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Formik, Form, Field, ErrorMessage } from 'formik';
+import moment from 'moment';
+import ethers from 'ethers';
+import { CGCreateData } from '../api/types';
+import { newCommonGood } from '../api/CommonGood';
+import { deployCommonGood } from '../api/Web3';
+import TextField from '@mui/material/TextField';
+import LocalizationProvider from '@mui/lab/LocalizationProvider';
+import DateTimePicker from '@mui/lab/DateTimePicker';
+import DateAdapter from '@mui/lab/AdapterMoment';
+import Stack from '@mui/material/Stack';
+import Grid from '@mui/material/Grid';
+import { useWeb3Context } from '../context/Web3Context';
+import { env } from '../env';
+import { Typography } from '@mui/material';
+import { useAccount } from '../context/AccountContext';
+import LoadingButton from '@mui/lab/LoadingButton';
+
+const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
+const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
+
+const validAddress = (address: string): boolean =>
+  /^0x[a-fA-F0-9]{40}$/i.test(address);
+
+export const CreateCG: React.VFC = () => {
+  const web3Context = useWeb3Context();
+  const signer = web3Context.state.signer as ethers.providers.JsonRpcSigner;
+
+  const [result, setResult] = useState('');
+  const account = useAccount().account || '';
+  const provider = web3Context.state.ethersAdapter?.getProvider();
+
+  const createCommonGood = async (data: CGCreateData) => {
+    if (!provider) return;
+    try {
+      const address = await deployCommonGood(
+        provider,
+        signer,
+        COMMON_GOOD_FACTORY_ADDRESS,
+        data
+      );
+      const meta = await newCommonGood(address, data);
+      if (!meta) {
+        throw new Error('Error saving metadata');
+      }
+      setResult(`New CG deployed in address ${address}`);
+    } catch (err) {
+      if (err instanceof Error) {
+        setResult(err.message);
+      } else {
+        setResult(`${err}`);
+      }
+    }
+  };
+
+  const initialValues: CGCreateData = {
+    owner: account,
+    conditionDataId:
+      '0x0000000000000000000000000000000000000000000000000000000000000123',
+    processDueTime: moment().add(5, 'days').unix(),
+    minPledgeDueTime: moment().add(2, 'minutes').unix(),
+    minPledge: 0,
+    judge: '',
+    pledgeToken: PLEDGE_TOKEN_ADDRESS,
+    metadata: {
+      title: '',
+      description: '',
+      objectives: '',
+      judgeInfo: [],
+      projectChannel: '',
+    },
+  };
+
+  return (
+    <LocalizationProvider dateAdapter={DateAdapter}>
+      <Typography variant="h2">Create Common Good</Typography>
+      <Stack spacing={10}>
+        <Formik
+          initialValues={initialValues}
+          validate={(values) => {
+            const errors = {} as CGCreateData;
+            if (!values.judge) {
+              errors.judge = 'Required';
+            } else if (!validAddress(values.judge)) {
+              errors.judge = 'Invalid judge address';
+            }
+            return errors;
+          }}
+          onSubmit={async (values, { setSubmitting }) => {
+            await createCommonGood(values);
+            setSubmitting(false);
+          }}
+        >
+          {({ values, setFieldValue, isSubmitting, isValid, dirty }) => (
+            <Form>
+              <Grid container spacing={2}>
+                <Grid item xs={6}>
+                  <Stack spacing={2}>
+                    <h3>Contract data</h3>
+                    <div>
+                      <Field name="judge" as={TextField} label="Judge" />
+                      <ErrorMessage name="judge" component="div" />
+                    </div>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Min pledge"
+                        name="minPledge"
+                        type="number"
+                      />
+                      <ErrorMessage name="minPledge" component="div" />
+                    </div>
+                    <div>
+                      <DateTimePicker
+                        label="Min pledge due time"
+                        clearable
+                        disablePast
+                        value={moment.unix(values.minPledgeDueTime)}
+                        onChange={(date) => {
+                          console.log(`setting date ${date}`);
+                          setFieldValue(
+                            'minPledgeDueTime',
+                            moment(date).unix(),
+                            false
+                          );
+                        }}
+                        renderInput={(params) => <TextField {...params} />}
+                      />
+                      <ErrorMessage name="minPledgeDueTime" component="div" />
+                    </div>
+                    <div>
+                      <DateTimePicker
+                        label="Process due time"
+                        clearable
+                        disablePast
+                        value={moment.unix(values.processDueTime)}
+                        onChange={(date) => {
+                          console.log(`setting date ${date}`);
+                          setFieldValue(
+                            'processDueTime',
+                            moment(date).unix(),
+                            false
+                          );
+                        }}
+                        renderInput={(params) => <TextField {...params} />}
+                      />
+                      <ErrorMessage name="processDueTime" component="div" />
+                    </div>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Condition Data"
+                        name="conditionDataId"
+                      />
+                      <ErrorMessage name="conditionDataId" component="div" />
+                    </div>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Pledge Token"
+                        name="pledgeToken"
+                      />
+                      <ErrorMessage name="pledgeToken" component="div" />
+                    </div>
+                  </Stack>
+                </Grid>
+                <Grid item xs={6}>
+                  <Stack spacing={2}>
+                    <h2> Metadata</h2>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Title"
+                        name="metadata.title"
+                      />
+                      <ErrorMessage name="metadata.title" component="div" />
+                    </div>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Description"
+                        name="metadata.description"
+                      />
+                      <ErrorMessage
+                        name="metadata.description"
+                        component="div"
+                      />
+                    </div>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Objectives"
+                        name="metadata.objectives"
+                      />
+                      <ErrorMessage
+                        name="metadata.objectives"
+                        component="div"
+                      />
+                    </div>
+                    <div>
+                      <Field
+                        as={TextField}
+                        label="Project Channel"
+                        name="metadata.projectChannel"
+                      />
+                      <ErrorMessage
+                        name="metadata.projectChannel"
+                        component="div"
+                      />
+                    </div>
+                  </Stack>
+                </Grid>
+                <Grid item>
+                  <LoadingButton
+                    type="submit"
+                    disabled={isSubmitting || !(isValid && dirty)}
+                    variant="contained"
+                    loading={isSubmitting}
+                  >
+                    Submit
+                  </LoadingButton>
+                </Grid>
+              </Grid>
+            </Form>
+          )}
+        </Formik>
+        <div>{result}</div>
+        <Link to="/">Back</Link>
+      </Stack>
+    </LocalizationProvider>
+  );
+};

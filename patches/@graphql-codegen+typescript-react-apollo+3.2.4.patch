@@ -1,0 +1,73 @@
+diff --git a/node_modules/@graphql-codegen/typescript-react-apollo/index.js b/node_modules/@graphql-codegen/typescript-react-apollo/index.js
+index 5189935..67dcbb8 100644
+--- a/node_modules/@graphql-codegen/typescript-react-apollo/index.js
++++ b/node_modules/@graphql-codegen/typescript-react-apollo/index.js
+@@ -230,9 +230,9 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
+         this.imports.add(this.getDefaultOptions());
+         const hookFns = [
+             `export function use${operationName}(baseOptions${hasRequiredVariables && operationType !== 'Mutation' ? '' : '?'}: ${this.getApolloReactHooksIdentifier()}.${operationType}HookOptions<${operationResultType}, ${operationVariablesTypes}>) {
+-        const options = {...defaultOptions, ...baseOptions}
+-        return ${this.getApolloReactHooksIdentifier()}.use${operationType}<${operationResultType}, ${operationVariablesTypes}>(${this.getDocumentNodeVariable(node, documentVariableName)}, options);
+-      }`,
++  const options = {...defaultOptions, ...baseOptions}
++  return ${this.getApolloReactHooksIdentifier()}.use${operationType}<${operationResultType}, ${operationVariablesTypes}>(${this.getDocumentNodeVariable(node, documentVariableName)}, options);
++}`,
+         ];
+         if (this.config.addDocBlocks) {
+             hookFns.unshift(this._buildHooksJSDoc(node, operationName, operationType));
+@@ -244,13 +244,35 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
+                 useTypesPrefix: false,
+             });
+             hookFns.push(`export function use${lazyOperationName}(baseOptions?: ${this.getApolloReactHooksIdentifier()}.LazyQueryHookOptions<${operationResultType}, ${operationVariablesTypes}>) {
+-          const options = {...defaultOptions, ...baseOptions}
+-          return ${this.getApolloReactHooksIdentifier()}.useLazyQuery<${operationResultType}, ${operationVariablesTypes}>(${this.getDocumentNodeVariable(node, documentVariableName)}, options);
+-        }`);
++  const options = {...defaultOptions, ...baseOptions}
++  return ${this.getApolloReactHooksIdentifier()}.useLazyQuery<${operationResultType}, ${operationVariablesTypes}>(${this.getDocumentNodeVariable(node, documentVariableName)}, options);
++}`);
+             hookResults.push(`export type ${lazyOperationName}HookResult = ReturnType<typeof use${lazyOperationName}>;`);
+         }
+         return [...hookFns, ...hookResults].join('\n');
+     }
++    _buildClientOperations(node, operationType, documentVariableName, operationResultType, operationVariablesTypes, hasRequiredVariables) {
++      var _a, _b;
++      const nodeName = (_b = (_a = node.name) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : '';
++      const operationName = this.convertName(nodeName, {
++          suffix: '',
++          useTypesPrefix: false,
++          useTypesSuffix: false,
++      });
++      const operationInClient = {
++        'Subscription': 'subscribe',
++        'Mutation': 'mutate',
++        'Query': 'query',
++      }[operationType];
++      this.imports.add(this.getDefaultOptions());
++      const operationFns = [
++        `export function ${operationInClient}${operationName}(client: ${this.getApolloReactCommonIdentifier()}.ApolloClient<${this.getApolloReactCommonIdentifier()}.NormalizedCacheObject>, baseOptions: Omit<${this.getApolloReactCommonIdentifier()}.${operationType}Options<${operationVariablesTypes}, ${operationResultType}>, 'query'>) {
++  const options = {...defaultOptions, query: ${this.getDocumentNodeVariable(node, documentVariableName)}, ...baseOptions}
++  return client.${operationInClient}<${operationResultType}, ${operationVariablesTypes}>(options);
++}`
++      ];
++      return [...operationFns].join('\n');
++    }
+     _getHookSuffix(name, operationType) {
+         if (this.config.omitOperationSuffix) {
+             return '';
+@@ -325,6 +347,7 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
+         const hooks = this.config.withHooks
+             ? this._buildHooks(node, operationType, documentVariableName, operationResultType, operationVariablesTypes, hasRequiredVariables)
+             : null;
++        const clientOperations = this._buildClientOperations(node, operationType, documentVariableName, operationResultType, operationVariablesTypes, hasRequiredVariables)
+         const resultType = this.config.withResultType
+             ? this._buildResultType(node, operationType, operationResultType, operationVariablesTypes)
+             : null;
+@@ -334,7 +357,7 @@ class ReactApolloVisitor extends visitorPluginCommon.ClientSideBaseVisitor {
+         const refetchFn = this.config.withRefetchFn
+             ? this._buildRefetchFn(node, documentVariableName, operationType, operationVariablesTypes)
+             : null;
+-        return [mutationFn, component, hoc, hooks, resultType, mutationOptionsType, refetchFn].filter(a => a).join('\n');
++        return [mutationFn, component, hoc, hooks, clientOperations, resultType, mutationOptionsType, refetchFn].filter(a => a).join('\n');
+     }
+ }
+ 

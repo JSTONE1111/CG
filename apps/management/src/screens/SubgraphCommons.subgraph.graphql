@@ -1,0 +1,19 @@
+subscription OnCommonGoodProcesses {
+  commonGoodProcesses(orderBy: lastUpdateTime, orderDirection: desc) {
+    id
+    contractAddress
+    initialiser
+    judge
+    lastUpdateTime
+  }
+}
+
+query CommonGoodProcesses {
+  commonGoodProcesses(orderBy: lastUpdateTime, orderDirection: desc) {
+    id
+    contractAddress
+    initialiser
+    judge
+    lastUpdateTime
+  }
+}

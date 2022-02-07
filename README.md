@@ -2,6 +2,35 @@
 
 This is the repository for the Common Good project
 
+This project was generated using [Nx](https://nx.dev).
+
+<p style="text-align: center;"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="450"></p>
+
+
+### Deploying Common Good contracts
+
+Refer to instructions in [cg-contract/README.md](apps/cg-contract/README.md)
+
+**Note the deployed contract addresses and update api/client/management environment variables accordingly**
+
+
+
+### Running the API service
+
+Refer to instructions in  [api/README.md](apps/api/README.md)
+
+
+
+### Serving the management application
+
+Refer to instructions in  [management/README.md](apps/management/README.md)
+
+
+### Serving the client application
+
+Refer to instructions in  [client/README.md](apps/client/README.md)
+
+
 ## Instructions for running the application locally (requires docker)
 
 Inside the `docker` directory run `setup.sh` to set-up required dependencies and configuration (you only need to do this once).
@@ -45,32 +74,6 @@ Start a local blockchain using ganache:
 
 
 
-### Deploying Common Good contracts
-
-Refer to instructions in [cg-contract/README.md](cg-contract/README.md)
-
-**Note the deployed contract addresses and update api/client/management environment variables accordingly**
-
-
-
-### Running the API service
-
-Refer to instructions in  [api/README.md](api/README.md)
-
-
-
-### Serving the management application
-
-Refer to instructions in  [management/README.md](management/README.md)
-
-
-
-### Serving the client application
-
-Refer to instructions in  [client/README.md](client/README.md)
-
-
-
 ### Metamask configuration
 
 0. Connect metamask to the ganache localhost network
@@ -80,6 +83,3 @@ Refer to instructions in  [client/README.md](client/README.md)
    `0x95e8f0aeaa40b61777d0cdf65df95972759786d0b1481d56ce60b93b2c025f1a`
 
       * Note: The pledger is the third (or number 2, zero-based) account created by ganache-cli. The local deployment script from step 2 already transferred tokens to this account.
-
-   
-
