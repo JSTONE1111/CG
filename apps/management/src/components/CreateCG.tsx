@@ -95,12 +95,17 @@ export const CreateCG: React.VFC = () => {
         >
           {({ values, setFieldValue, isSubmitting, isValid, dirty }) => (
             <Form>
-              <Grid container spacing={2}>
+              <Grid container spacing={8}>
                 <Grid item xs={6}>
                   <Stack spacing={2}>
                     <h3>Contract data</h3>
                     <div>
-                      <Field name="judge" as={TextField} label="Judge" />
+                      <Field
+                        name="judge"
+                        as={TextField}
+                        label="Judge"
+                        fullWidth
+                      />
                       <ErrorMessage name="judge" component="div" />
                     </div>
                     <div>
@@ -153,6 +158,7 @@ export const CreateCG: React.VFC = () => {
                         as={TextField}
                         label="Condition Data"
                         name="conditionDataId"
+                        fullWidth
                       />
                       <ErrorMessage name="conditionDataId" component="div" />
                     </div>
@@ -161,6 +167,7 @@ export const CreateCG: React.VFC = () => {
                         as={TextField}
                         label="Pledge Token"
                         name="pledgeToken"
+                        fullWidth
                       />
                       <ErrorMessage name="pledgeToken" component="div" />
                     </div>
@@ -174,6 +181,7 @@ export const CreateCG: React.VFC = () => {
                         as={TextField}
                         label="Title"
                         name="metadata.title"
+                        fullWidth
                       />
                       <ErrorMessage name="metadata.title" component="div" />
                     </div>
@@ -182,6 +190,9 @@ export const CreateCG: React.VFC = () => {
                         as={TextField}
                         label="Description"
                         name="metadata.description"
+                        fullWidth
+                        multiline
+                        minRows={3}
                       />
                       <ErrorMessage
                         name="metadata.description"
@@ -193,6 +204,9 @@ export const CreateCG: React.VFC = () => {
                         as={TextField}
                         label="Objectives"
                         name="metadata.objectives"
+                        fullWidth
+                        multiline
+                        minRows={3}
                       />
                       <ErrorMessage
                         name="metadata.objectives"
@@ -204,6 +218,7 @@ export const CreateCG: React.VFC = () => {
                         as={TextField}
                         label="Project Channel"
                         name="metadata.projectChannel"
+                        fullWidth
                       />
                       <ErrorMessage
                         name="metadata.projectChannel"
