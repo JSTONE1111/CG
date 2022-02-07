@@ -8,6 +8,7 @@ import { ModalContextProvider } from '../Modal';
 import { AlertIcon, Logo, ShareIcon } from './images';
 import * as SC from './style';
 import VerifyJudgeModal from '../Modal/views/VerifyJudgeModal';
+import { useCommonGoodProcessQuery } from '../../generated/subgraph';
 
 enum Status {
   PROCESS_ACTIVE,
@@ -43,6 +44,10 @@ const Header = () => {
 
 const SubHeader = () => {
   const commonGood = useContext(CommonGoodContext);
+  const { data: commonGoodSgData } = useCommonGoodProcessQuery({
+    skip: !commonGood.address,
+    variables: { id: commonGood.address.toLowerCase() },
+  });
   const {
     metadata,
     minPledge,
@@ -51,6 +56,8 @@ const SubHeader = () => {
     minPledgeDueTime,
     processDueTime,
   } = commonGood.data;
+  const { pledges } = commonGoodSgData?.commonGoodProcess || {};
+  const totalPledgers = pledges?.length || 0;
   const { handleOpen } = useContext(ModalContext);
   const [acceptingPledges, setAcceptingPledges] = useState(false);
   const [stage, setStage] = useState('Raising stage');
@@ -137,7 +144,7 @@ const SubHeader = () => {
           />
           <SC.RaisingStageValue medium={false}>{`${percentPledge.toFixed(
             2
-          )}% Pledged`}</SC.RaisingStageValue>
+          )}% Pledged / ${totalPledgers} pledgers`}</SC.RaisingStageValue>
         </SC.RaisingStageWrapper>
       </SC.SubHeaderLeftSideWrapper>
 

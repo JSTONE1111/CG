@@ -11,6 +11,7 @@ type EnvType = {
   REACT_APP_SAFE_MULTI_SEND: string;
   REACT_APP_SAFE_PROXY: string;
   REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS: string;
+  REACT_APP_SUBGRAPH_URL: string;
 };
 
 const env: EnvType = { ...process.env, ...window.env };
