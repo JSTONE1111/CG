@@ -13,9 +13,13 @@
       }
     },
     "serve": {
-      "executor": "@nrwl/js:node",
+      "builder": "@nrwl/workspace:run-commands",
       "options": {
-        "buildTarget": "api:build"
+        "commands": [
+          {
+            "command": "cd apps/api && netlify dev"
+          }
+        ]
       }
     },
     "lint": {
