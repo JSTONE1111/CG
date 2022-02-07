@@ -1,0 +1,8 @@
+query CommonGoodProcess($id: ID!) {
+  commonGoodProcess(id: $id) {
+    id
+    pledges  {
+      id
+    }
+  }
+}

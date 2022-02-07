@@ -8,9 +8,14 @@ import Tabs from '../../components/Tabs';
 import { CommonGoodAPI } from '../../api';
 import { CGGetResponse } from '../../api/types';
 import { usePrevious } from '../../hooks/usePrevious';
+import { useCommonGoodProcessQuery } from '../../generated/subgraph';
 
 export const CommonGoodScreen = () => {
   const { id } = useParams<{ id: string }>();
+  const { loading: commongoodSgLoading } = useCommonGoodProcessQuery({
+    skip: !id,
+    variables: { id: (id || '').toLowerCase() },
+  });
   const [state, setState] = useState<
     CGGetResponse | 'Loading...' | 'Not Found'
   >('Loading...');
@@ -24,8 +29,11 @@ export const CommonGoodScreen = () => {
         setState('Not Found');
       });
   }, [id]);
-  return typeof state === 'string' || id === undefined ? (
-    <h1>{state}</h1>
+
+  const isLoading = commongoodSgLoading || state === 'Loading...';
+
+  return typeof state === 'string' || id === undefined || isLoading ? (
+    <h1>{isLoading ? 'Loading...' : state}</h1>
   ) : (
     <CommonGoodComponent address={id} state={state} />
   );
