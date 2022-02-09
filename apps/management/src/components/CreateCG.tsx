@@ -219,6 +219,7 @@ export const CreateCG: React.VFC = () => {
                         as={TextField}
                         label="Initiator Info"
                         name="metadata.initiatorInfo"
+                        fullWidth
                         multiline
                         minRows={3}
                       />
