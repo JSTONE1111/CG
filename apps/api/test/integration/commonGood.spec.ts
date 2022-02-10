@@ -36,7 +36,9 @@ const cgState = async (address) => {
 };
 
 const tokenState = async () => {
-  const pledgeTokenContract = web3Service.getPledgeToken();
+  const pledgeTokenContract = web3Service.getPledgeToken(
+    process.env.COMMON_GOOD_PLEDGE_TOKEN_ADDRESS!
+  );
   const totalSupply = await pledgeTokenContract.methods.totalSupply().call();
   const ownerBalance = await pledgeTokenContract.methods
     .balanceOf(owner)
