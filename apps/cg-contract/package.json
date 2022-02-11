@@ -1,27 +1,11 @@
 {
-  "name": "cg",
+  "name": "common-good-contracts",
   "version": "1.0.0",
   "license": "MIT",
-  "author": "Esraa",
+  "author": "Doastack",
   "contributors": [
-    "Esraa - Sofi"
-  ],
-  "scripts": {
-    "build": "truffle compile",
-    "postbuild": "yarn export",
-    "test": "truffle test",
-    "coverage": "truffle run coverage",
-    "clean": "rm -rf artifacts build",
-    "deploy:local": "truffle migrate --network=test",
-    "deploy:ropsten": "truffle migrate --network=ropsten",
-    "lint:js": "eslint .",
-    "lint:js:fix": "eslint . --fix",
-    "lint:sol": "solhint --max-warnings 0 \"contracts/**/*.sol\"",
-    "export": "node ./scripts/export.js",
-    "lint:sol:fix": "prettier --write \"contracts/**/*.sol\""
-  },
-  "dependencies": {
-  },
-  "devDependencies": {
-  }
+    "amos@daostack.io",
+    "ido@daostack.io",
+    "danielreinoso@daostack.io"
+  ]
 }

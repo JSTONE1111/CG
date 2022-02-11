@@ -9,6 +9,88 @@
       "options": {
         "lintFilePatterns": ["apps/cg-contract/**/*.js"]
       }
+    },
+    "build": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "truffle compile"
+      }
+    },
+    "postbuild": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "export"
+      }
+    },
+    "test": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "truffle test"
+      }
+    },
+    "coverage": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "truffle run coverage"
+      }
+    },
+    "clean": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "rm -rf artifacts build"
+      }
+    },
+    "deploy:local": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "truffle migrate --network=test"
+      }
+    },
+    "deploy:ropsten": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "truffle migrate --network=ropsten"
+      }
+    },
+    "lint:js": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "eslint ."
+      }
+    },
+    "lint:js:fix": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "eslint . --fix"
+      }
+    },
+    "lint:sol": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "solhint --max-warnings 0 \"contracts/**/*.sol\""
+      }
+    },
+    "lint:sol:fix": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "node ./scripts/export.js"
+      }
+    },
+    "export": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "command": "prettier --write \"contracts/**/*.sol\""
+      }
+    },
+    "typechain": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "typechain --target=ethers-v5 --out-dir ./apps/cg-contract/generated './apps/cg-contract/abis/*.json' "
+          }
+        ]
+      }
     }
   },
   "tags": []
