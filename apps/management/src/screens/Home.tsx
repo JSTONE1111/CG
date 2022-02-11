@@ -5,13 +5,13 @@ export const Home = () => {
   return (
     <ul>
       <li>
-        <Link to="/safe/">Safe Creation</Link>
+        <Link to="/safe/">Create Safe</Link>
       </li>
       <li>
-        <Link to="/cg/">Common Good Creation</Link>
+        <Link to="/create/">Create Common Good</Link>
       </li>
       <li>
-        <Link to="/subgraph-commons/">Common on Subgraph</Link>
+        <Link to="/commons/">Commons</Link>
       </li>
     </ul>
   );

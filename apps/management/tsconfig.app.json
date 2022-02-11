@@ -8,7 +8,10 @@
   },
   "files": [
     "../../node_modules/@nrwl/react/typings/cssmodule.d.ts",
-    "../../node_modules/@nrwl/react/typings/image.d.ts"
+    "../../node_modules/@nrwl/react/typings/image.d.ts",
+    "./src/screens/CommonGoodItem.tsx",
+    "./src/screens/SubGraphCommonGoodsList.tsx",
+    "./src/screens/CommonGoodDetailsView.tsx"
   ],
   "exclude": [
     "**/*.spec.ts",
