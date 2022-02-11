@@ -2,21 +2,23 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import moment from 'moment';
-import ethers from 'ethers';
-import { CGCreateData } from '../api/types';
-import { newCommonGood } from '../api/CommonGood';
-import { deployCommonGood } from '../api/Web3';
+import { ethers } from 'ethers';
+import { CGCreateData } from '../../api/types';
+import { newCommonGood } from '../../api/CommonGood';
+import { deployCommonGood } from '../../api/Web3';
+import PledgeTokenAbi from '../../artifacts/PledgeToken.abi.json';
 import TextField from '@mui/material/TextField';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import DateTimePicker from '@mui/lab/DateTimePicker';
 import DateAdapter from '@mui/lab/AdapterMoment';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Grid';
-import { useWeb3Context } from '../context/Web3Context';
-import { env } from '../env';
+import { useWeb3Context } from '../../context/Web3Context';
+import { env } from '../../env';
 import { Typography } from '@mui/material';
-import { useAccount } from '../context/AccountContext';
+import { useAccount } from '../../context/AccountContext';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { MinPledgeField } from './MinPledgeField';
 
 const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
 const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
@@ -35,11 +37,20 @@ export const CreateCG: React.VFC = () => {
   const createCommonGood = async (data: CGCreateData) => {
     if (!provider) return;
     try {
+      const pledgeToken = new ethers.Contract(
+        data.pledgeToken,
+        PledgeTokenAbi,
+        provider
+      );
+      const pledgeTokenDecimals = await pledgeToken.decimals();
       const address = await deployCommonGood(
         provider,
         signer,
         COMMON_GOOD_FACTORY_ADDRESS,
-        data
+        {
+          ...data,
+          minPledge: data.minPledge * 10 ** pledgeTokenDecimals,
+        }
       );
       const meta = await newCommonGood(address, data);
       if (!meta) {
@@ -110,15 +121,6 @@ export const CreateCG: React.VFC = () => {
                       <ErrorMessage name="judge" component="div" />
                     </div>
                     <div>
-                      <Field
-                        as={TextField}
-                        label="Min pledge"
-                        name="minPledge"
-                        type="number"
-                      />
-                      <ErrorMessage name="minPledge" component="div" />
-                    </div>
-                    <div>
                       <DateTimePicker
                         label="Min pledge due time"
                         clearable
@@ -172,6 +174,7 @@ export const CreateCG: React.VFC = () => {
                       />
                       <ErrorMessage name="pledgeToken" component="div" />
                     </div>
+                    <MinPledgeField />
                   </Stack>
                 </Grid>
                 <Grid item xs={6}>
