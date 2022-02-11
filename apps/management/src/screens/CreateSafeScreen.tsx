@@ -8,7 +8,7 @@ import { Transactions } from '../components/Transactions';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 
-export function Safe() {
+export function CreateSafeScreen() {
   const web3Context = useWeb3Context();
   const signer = web3Context.state.signer;
 
@@ -17,10 +17,10 @@ export function Safe() {
   return (
     <div>
       <Container title={'Safe'}>
-        <Link to="/">Back</Link>
         <Row className="mt-2 mb-4">
           <ConnectAccountButton />
         </Row>
+        <Link to="/">Back</Link>
         <Row className="mb-4">{signer ? <InitSafe /> : null}</Row>
         <Row className="mb-4">
           {safeContext.state.safe ? <ContractDetails /> : null}
