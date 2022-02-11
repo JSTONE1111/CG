@@ -6,6 +6,7 @@ import { ModalContext } from '../../../Modal';
 import { Web3Context } from '../../../../web3';
 import { CloseIcon, DonateIcon } from './images';
 import * as SC from './style';
+import { usePledgeToken } from '../../../../hooks/usePledgeToken';
 
 // const MAX_COMMENT_LENGTH = 50;
 
@@ -13,6 +14,7 @@ const PledgeModal = () => {
   const { open, handleClose } = useContext(ModalContext);
   const commonGood = useContext(CommonGoodContext);
   const { pledge } = useContext(Web3Context);
+  const pledgeToken = usePledgeToken();
   const { metadata } = commonGood.data;
 
   const [amount, setAmount] = useState(0.0);
@@ -71,7 +73,9 @@ const PledgeModal = () => {
             <form autoComplete="off" onSubmit={handleSubmit}>
               <SC.PledgeAmountFrame>
                 <SC.AmountLabelWrapper>
-                  <SC.AmountLabel>Pledge amount (USDC tokens)</SC.AmountLabel>
+                  <SC.AmountLabel>
+                    Pledge amount ({pledgeToken?.symbol} tokens)
+                  </SC.AmountLabel>
                   <QuestionIcon />
                 </SC.AmountLabelWrapper>
                 <SC.PledgeAmount

@@ -4,15 +4,11 @@ import { useWeb3React } from '@web3-react/core';
 import { AbstractConnector } from '@web3-react/abstract-connector';
 import { Web3ReactContextInterface } from '@web3-react/core/dist/types';
 import { ethers } from 'ethers';
-import React, { createContext } from 'react';
+import React, { createContext, useCallback } from 'react';
 import CommonGoodAbi from '../artifacts/CommonGood.abi.json';
 import PledgeTokenAbi from '../artifacts/PledgeToken.abi.json';
 import { MetaMask } from './connectors';
 import { useEagerConnect, useInactiveListener } from './hooks';
-import { env } from '../env';
-
-const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
-
 interface IError {
   code?: number;
   message: string;
@@ -37,6 +33,14 @@ type SignMessageFunction = (message: string) => Promise<Response>;
 
 interface Web3State {
   connectToMetaMask: () => void;
+  getPledgeToken: (cg: string) => Promise<
+    | {
+        address: string;
+        symbol: string;
+        decimals: number;
+      }
+    | undefined
+  >;
   pledge: PledgeFunction;
   judgeSuccess: JudgeFunction;
   signMessage: SignMessageFunction;
@@ -47,6 +51,7 @@ const initialWeb3State: Web3State = {
   connectToMetaMask: () => {
     /* Do nothing */
   },
+  getPledgeToken: async () => undefined,
   pledge: async () => ({ success: false } as Response),
   judgeSuccess: async () => ({ success: false } as Response),
   signMessage: async () => ({ success: false } as Response),
@@ -84,7 +89,7 @@ export const Web3ContextProvider = ({
     from = account
   ): Promise<Response> => {
     try {
-      if (!provider || !from || !to || !amount || !PLEDGE_TOKEN_ADDRESS)
+      if (!provider || !from || !to || !amount)
         return { success: false, error: { message: 'Invalid input' } };
       const selectedCommonGood = to;
       const ethersProvider = new ethers.providers.Web3Provider(provider);
@@ -94,7 +99,7 @@ export const Web3ContextProvider = ({
         ethersProvider
       );
       const pledgeToken = new ethers.Contract(
-        PLEDGE_TOKEN_ADDRESS,
+        await commonGood.pledgeToken(),
         PledgeTokenAbi,
         ethersProvider
       );
@@ -197,11 +202,34 @@ export const Web3ContextProvider = ({
     }
   };
 
+  const getPledgeToken = useCallback(
+    async (cg) => {
+      if (!provider) {
+        return undefined;
+      }
+      const ethersProvider = new ethers.providers.Web3Provider(provider);
+      const commonGood = new ethers.Contract(cg, CommonGoodAbi, ethersProvider);
+      const plegeTokenAddress = commonGood.pledgeToken();
+      const pledgeToken = new ethers.Contract(
+        plegeTokenAddress,
+        PledgeTokenAbi,
+        ethersProvider
+      );
+      return {
+        address: plegeTokenAddress,
+        symbol: await pledgeToken.symbol(),
+        decimals: await pledgeToken.decimals(),
+      };
+    },
+    [provider]
+  );
+
   const web3: Web3State = {
     connectToMetaMask,
     pledge,
     judgeSuccess,
     signMessage,
+    getPledgeToken,
     context,
   };
 

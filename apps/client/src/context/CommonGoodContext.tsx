@@ -38,6 +38,11 @@ const emptyData = {
     description: '',
     objectives: '',
   },
+  pledgeToken: {
+    address: '',
+    symbol: '',
+    decimals: 0,
+  },
 };
 
 const initialCommonGood: CommonGood = {

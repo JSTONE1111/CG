@@ -5,9 +5,11 @@ import { CommonGoodContext } from '../../context/CommonGoodContext';
 import { DataBox } from '..';
 import * as SC from './style';
 import { DataBoxProps } from '../DataBox';
+import { usePledgeToken } from '../../hooks/usePledgeToken';
 
 const DataPanel = () => {
   const commonGood = useContext(CommonGoodContext);
+  const pledgeToken = usePledgeToken();
   const { metadata, minPledge, totalPledge, minPledgeDueTime, processDueTime } =
     commonGood.data;
   console.log(
@@ -21,16 +23,23 @@ const DataPanel = () => {
   const createdAt = metadata?.createdAt;
   const updates: string[] = [];
 
-  const formatUSDC = (amount: number) => {
+  const formatAmount = (amount: number) => {
     const val = amount || 0;
-    return ethers.utils.formatUnits(String(val), 6).toLocaleString();
+    return ethers.utils
+      .formatUnits(String(val), pledgeToken?.decimals || 0)
+      .toLocaleString();
   };
+
   const items: DataBoxProps[] = [
-    { label: 'Amount pledged', value: formatUSDC(totalPledge), unit: 'USDC' },
+    {
+      label: 'Amount pledged',
+      value: formatAmount(totalPledge),
+      unit: pledgeToken?.symbol,
+    },
     {
       label: 'Minimal raising target',
-      value: formatUSDC(minPledge),
-      unit: 'USDC',
+      value: formatAmount(minPledge),
+      unit: pledgeToken?.symbol,
     },
     {
       label: 'Raising target deadline',
