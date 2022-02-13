@@ -154,6 +154,11 @@ describe('Common Good', () => {
       minPledgeDueTime: moment().add(1, 'days').unix(),
       totalPledge: 10000,
       initialiser: 'static',
+      pledgeToken: {
+        address: '',
+        symbol: '',
+        decimals: 0,
+      },
       metadata: {
         title: 'string',
         description: 'desc',

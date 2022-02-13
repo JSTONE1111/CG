@@ -26,6 +26,11 @@ export interface CGContractData {
   minPledgeDueTime: number; // Unix time
   totalPledge: number;
   initialiser: string;
+  pledgeToken: {
+    address: string;
+    symbol: string;
+    decimals: number;
+  };
 }
 
 export declare type CGGetResponse = CGContractData & {

@@ -9,7 +9,6 @@ import PledgeTokenAbi from './artifacts/PledgeToken.abi.json';
 const {
   WEB3_NODE_PROVIDER: NODE_PROVIDER,
   COMMON_GOOD_FACTORY_ADDRESS: FACTORY_ADDRESS,
-  COMMON_GOOD_PLEDGE_TOKEN_ADDRESS: PLEDGE_TOKEN_ADDRESS,
 } = process.env;
 
 export let web3;
@@ -36,14 +35,9 @@ export const getBlockCurrentTime = async (): Promise<string | number> => {
   return currentTime;
 };
 
-export const getPledgeTokenAddress = (): string => PLEDGE_TOKEN_ADDRESS!;
-
-export const getPledgeToken = (): Contract => {
+export const getPledgeToken = (address: string): Contract => {
   const abi = PledgeTokenAbi as web3Utils.AbiItem[];
-  const pledgeTokenContract: Contract = new web3.eth.Contract(
-    abi,
-    PLEDGE_TOKEN_ADDRESS
-  );
+  const pledgeTokenContract: Contract = new web3.eth.Contract(abi, address);
 
   return pledgeTokenContract;
 };
