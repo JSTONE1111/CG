@@ -117,10 +117,10 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
     get();
   }, [safe, data.judge]);
 
-  const updateState = (address: string, state: CGGetResponse) => {
+  const updateState = useCallback((address: string, state: CGGetResponse) => {
     setAddress(address);
     setData(state);
-  };
+  }, []);
 
   const refresh = () => {
     fetchData();

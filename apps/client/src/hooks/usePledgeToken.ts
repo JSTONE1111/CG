@@ -16,7 +16,9 @@ export function usePledgeToken() {
 
   React.useEffect(() => {
     (async () => {
-      setPledgeToken(await getPledgeToken(commonGood.address));
+      if (commonGood.address) {
+        setPledgeToken(await getPledgeToken(commonGood.address));
+      }
     })();
   }, [commonGood.address, getPledgeToken]);
 

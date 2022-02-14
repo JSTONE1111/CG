@@ -9,13 +9,16 @@ import { CommonGoodAPI } from '../../api';
 import { CGGetResponse } from '../../api/types';
 import { usePrevious } from '../../hooks/usePrevious';
 import { useCommonGoodProcessQuery } from '../../generated/subgraph';
+import { usePledgeToken } from '../../hooks/usePledgeToken';
 
 export const CommonGoodScreen = () => {
   const { id } = useParams<{ id: string }>();
+  const { updateState } = useContext(CommonGoodContext);
   const { loading: commongoodSgLoading } = useCommonGoodProcessQuery({
     skip: !id,
     variables: { id: (id || '').toLowerCase() },
   });
+  const pledgeToken = usePledgeToken();
   const [state, setState] = useState<
     CGGetResponse | 'Loading...' | 'Not Found'
   >('Loading...');
@@ -24,13 +27,15 @@ export const CommonGoodScreen = () => {
     CommonGoodAPI.get(id!)
       .then((apiResponse) => {
         setState(apiResponse);
+        updateState(id!, apiResponse);
       })
       .catch(() => {
         setState('Not Found');
       });
-  }, [id]);
+  }, [id, updateState]);
 
-  const isLoading = commongoodSgLoading || state === 'Loading...';
+  const isLoading =
+    commongoodSgLoading || state === 'Loading...' || !pledgeToken?.symbol;
 
   return typeof state === 'string' || id === undefined || isLoading ? (
     <h1>{isLoading ? 'Loading...' : state}</h1>
