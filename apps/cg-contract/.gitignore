@@ -120,3 +120,6 @@ docs/ABDKMath64x64.md
 artifacts/
 
 *.swp
+
+# typechain
+typechain
