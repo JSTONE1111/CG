@@ -51,7 +51,13 @@ const ProjectDetailsPanel = () => {
       </SC.TabSection>
       <SC.TabSection>
         <SC.TabSectionTitle>Project Channel</SC.TabSectionTitle>
-        <SC.TabSectionContent>{projectChannel}</SC.TabSectionContent>
+        <SC.TabSectionContent>
+          {projectChannel ? (
+            <SC.Link href={projectChannel} rel="nofollow noopener">
+              {projectChannel}
+            </SC.Link>
+          ) : null}
+        </SC.TabSectionContent>
       </SC.TabSection>
       <SC.TabSection>
         <SC.TabSectionTitle>Objectives</SC.TabSectionTitle>
