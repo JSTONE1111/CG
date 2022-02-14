@@ -2,11 +2,10 @@ import { gql } from '@apollo/client';
 import * as ApolloReactCommon from '@commongood/shared/data-access-subgraph/apollo';
 import * as ApolloReactHooks from '@commongood/shared/data-access-subgraph/apollo';
 export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-const defaultOptions = {} as const;
+const defaultOptions =  {}
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: string;
@@ -19,212 +18,218 @@ export type Scalars = {
   Bytes: any;
 };
 
+
+
+
+
+
 export type Block_Height = {
-  hash?: InputMaybe<Scalars['Bytes']>;
-  number?: InputMaybe<Scalars['Int']>;
-  number_gte?: InputMaybe<Scalars['Int']>;
+  hash?: Maybe<Scalars['Bytes']>;
+  number?: Maybe<Scalars['Int']>;
+  number_gte?: Maybe<Scalars['Int']>;
 };
+
 
 export type CommonGoodProcess = {
   __typename?: 'CommonGoodProcess';
-  contentId: Scalars['Bytes'];
-  contractAddress: Scalars['Bytes'];
-  factory: Factory;
   id: Scalars['ID'];
+  contractAddress: Scalars['Bytes'];
   initialiser: Scalars['Bytes'];
   judge: Scalars['Bytes'];
-  lastUpdateTime: Scalars['BigInt'];
+  contentId: Scalars['Bytes'];
   minPledge: Scalars['BigInt'];
   minPledgeDueTime: Scalars['BigInt'];
-  pledgeToken: Scalars['Bytes'];
-  pledges?: Maybe<Array<PledgeCg>>;
   processDueTime: Scalars['BigInt'];
+  pledgeToken: Scalars['Bytes'];
   status: Scalars['String'];
+  factory: Factory;
   totalPledge: Scalars['BigInt'];
+  pledges?: Maybe<Array<PledgeCg>>;
   winner?: Maybe<Scalars['Bytes']>;
+  lastUpdateTime: Scalars['BigInt'];
 };
 
 
 export type CommonGoodProcessPledgesArgs = {
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<PledgeCg_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
-  where?: InputMaybe<PledgeCg_Filter>;
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<PledgeCg_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<PledgeCg_Filter>;
 };
 
 export type CommonGoodProcess_Filter = {
-  contentId?: InputMaybe<Scalars['Bytes']>;
-  contentId_contains?: InputMaybe<Scalars['Bytes']>;
-  contentId_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  contentId_not?: InputMaybe<Scalars['Bytes']>;
-  contentId_not_contains?: InputMaybe<Scalars['Bytes']>;
-  contentId_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  contractAddress?: InputMaybe<Scalars['Bytes']>;
-  contractAddress_contains?: InputMaybe<Scalars['Bytes']>;
-  contractAddress_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  contractAddress_not?: InputMaybe<Scalars['Bytes']>;
-  contractAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
-  contractAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  factory?: InputMaybe<Scalars['String']>;
-  factory_contains?: InputMaybe<Scalars['String']>;
-  factory_ends_with?: InputMaybe<Scalars['String']>;
-  factory_gt?: InputMaybe<Scalars['String']>;
-  factory_gte?: InputMaybe<Scalars['String']>;
-  factory_in?: InputMaybe<Array<Scalars['String']>>;
-  factory_lt?: InputMaybe<Scalars['String']>;
-  factory_lte?: InputMaybe<Scalars['String']>;
-  factory_not?: InputMaybe<Scalars['String']>;
-  factory_not_contains?: InputMaybe<Scalars['String']>;
-  factory_not_ends_with?: InputMaybe<Scalars['String']>;
-  factory_not_in?: InputMaybe<Array<Scalars['String']>>;
-  factory_not_starts_with?: InputMaybe<Scalars['String']>;
-  factory_starts_with?: InputMaybe<Scalars['String']>;
-  id?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  initialiser?: InputMaybe<Scalars['Bytes']>;
-  initialiser_contains?: InputMaybe<Scalars['Bytes']>;
-  initialiser_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  initialiser_not?: InputMaybe<Scalars['Bytes']>;
-  initialiser_not_contains?: InputMaybe<Scalars['Bytes']>;
-  initialiser_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  judge?: InputMaybe<Scalars['Bytes']>;
-  judge_contains?: InputMaybe<Scalars['Bytes']>;
-  judge_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  judge_not?: InputMaybe<Scalars['Bytes']>;
-  judge_not_contains?: InputMaybe<Scalars['Bytes']>;
-  judge_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  lastUpdateTime?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_gt?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_gte?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  lastUpdateTime_lt?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_lte?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_not?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  minPledge?: InputMaybe<Scalars['BigInt']>;
-  minPledgeDueTime?: InputMaybe<Scalars['BigInt']>;
-  minPledgeDueTime_gt?: InputMaybe<Scalars['BigInt']>;
-  minPledgeDueTime_gte?: InputMaybe<Scalars['BigInt']>;
-  minPledgeDueTime_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  minPledgeDueTime_lt?: InputMaybe<Scalars['BigInt']>;
-  minPledgeDueTime_lte?: InputMaybe<Scalars['BigInt']>;
-  minPledgeDueTime_not?: InputMaybe<Scalars['BigInt']>;
-  minPledgeDueTime_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  minPledge_gt?: InputMaybe<Scalars['BigInt']>;
-  minPledge_gte?: InputMaybe<Scalars['BigInt']>;
-  minPledge_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  minPledge_lt?: InputMaybe<Scalars['BigInt']>;
-  minPledge_lte?: InputMaybe<Scalars['BigInt']>;
-  minPledge_not?: InputMaybe<Scalars['BigInt']>;
-  minPledge_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  pledgeToken?: InputMaybe<Scalars['Bytes']>;
-  pledgeToken_contains?: InputMaybe<Scalars['Bytes']>;
-  pledgeToken_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  pledgeToken_not?: InputMaybe<Scalars['Bytes']>;
-  pledgeToken_not_contains?: InputMaybe<Scalars['Bytes']>;
-  pledgeToken_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  processDueTime?: InputMaybe<Scalars['BigInt']>;
-  processDueTime_gt?: InputMaybe<Scalars['BigInt']>;
-  processDueTime_gte?: InputMaybe<Scalars['BigInt']>;
-  processDueTime_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  processDueTime_lt?: InputMaybe<Scalars['BigInt']>;
-  processDueTime_lte?: InputMaybe<Scalars['BigInt']>;
-  processDueTime_not?: InputMaybe<Scalars['BigInt']>;
-  processDueTime_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  status?: InputMaybe<Scalars['String']>;
-  status_contains?: InputMaybe<Scalars['String']>;
-  status_ends_with?: InputMaybe<Scalars['String']>;
-  status_gt?: InputMaybe<Scalars['String']>;
-  status_gte?: InputMaybe<Scalars['String']>;
-  status_in?: InputMaybe<Array<Scalars['String']>>;
-  status_lt?: InputMaybe<Scalars['String']>;
-  status_lte?: InputMaybe<Scalars['String']>;
-  status_not?: InputMaybe<Scalars['String']>;
-  status_not_contains?: InputMaybe<Scalars['String']>;
-  status_not_ends_with?: InputMaybe<Scalars['String']>;
-  status_not_in?: InputMaybe<Array<Scalars['String']>>;
-  status_not_starts_with?: InputMaybe<Scalars['String']>;
-  status_starts_with?: InputMaybe<Scalars['String']>;
-  totalPledge?: InputMaybe<Scalars['BigInt']>;
-  totalPledge_gt?: InputMaybe<Scalars['BigInt']>;
-  totalPledge_gte?: InputMaybe<Scalars['BigInt']>;
-  totalPledge_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  totalPledge_lt?: InputMaybe<Scalars['BigInt']>;
-  totalPledge_lte?: InputMaybe<Scalars['BigInt']>;
-  totalPledge_not?: InputMaybe<Scalars['BigInt']>;
-  totalPledge_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  winner?: InputMaybe<Scalars['Bytes']>;
-  winner_contains?: InputMaybe<Scalars['Bytes']>;
-  winner_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  winner_not?: InputMaybe<Scalars['Bytes']>;
-  winner_not_contains?: InputMaybe<Scalars['Bytes']>;
-  winner_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  id?: Maybe<Scalars['ID']>;
+  id_not?: Maybe<Scalars['ID']>;
+  id_gt?: Maybe<Scalars['ID']>;
+  id_lt?: Maybe<Scalars['ID']>;
+  id_gte?: Maybe<Scalars['ID']>;
+  id_lte?: Maybe<Scalars['ID']>;
+  id_in?: Maybe<Array<Scalars['ID']>>;
+  id_not_in?: Maybe<Array<Scalars['ID']>>;
+  contractAddress?: Maybe<Scalars['Bytes']>;
+  contractAddress_not?: Maybe<Scalars['Bytes']>;
+  contractAddress_in?: Maybe<Array<Scalars['Bytes']>>;
+  contractAddress_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  contractAddress_contains?: Maybe<Scalars['Bytes']>;
+  contractAddress_not_contains?: Maybe<Scalars['Bytes']>;
+  initialiser?: Maybe<Scalars['Bytes']>;
+  initialiser_not?: Maybe<Scalars['Bytes']>;
+  initialiser_in?: Maybe<Array<Scalars['Bytes']>>;
+  initialiser_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  initialiser_contains?: Maybe<Scalars['Bytes']>;
+  initialiser_not_contains?: Maybe<Scalars['Bytes']>;
+  judge?: Maybe<Scalars['Bytes']>;
+  judge_not?: Maybe<Scalars['Bytes']>;
+  judge_in?: Maybe<Array<Scalars['Bytes']>>;
+  judge_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  judge_contains?: Maybe<Scalars['Bytes']>;
+  judge_not_contains?: Maybe<Scalars['Bytes']>;
+  contentId?: Maybe<Scalars['Bytes']>;
+  contentId_not?: Maybe<Scalars['Bytes']>;
+  contentId_in?: Maybe<Array<Scalars['Bytes']>>;
+  contentId_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  contentId_contains?: Maybe<Scalars['Bytes']>;
+  contentId_not_contains?: Maybe<Scalars['Bytes']>;
+  minPledge?: Maybe<Scalars['BigInt']>;
+  minPledge_not?: Maybe<Scalars['BigInt']>;
+  minPledge_gt?: Maybe<Scalars['BigInt']>;
+  minPledge_lt?: Maybe<Scalars['BigInt']>;
+  minPledge_gte?: Maybe<Scalars['BigInt']>;
+  minPledge_lte?: Maybe<Scalars['BigInt']>;
+  minPledge_in?: Maybe<Array<Scalars['BigInt']>>;
+  minPledge_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  minPledgeDueTime?: Maybe<Scalars['BigInt']>;
+  minPledgeDueTime_not?: Maybe<Scalars['BigInt']>;
+  minPledgeDueTime_gt?: Maybe<Scalars['BigInt']>;
+  minPledgeDueTime_lt?: Maybe<Scalars['BigInt']>;
+  minPledgeDueTime_gte?: Maybe<Scalars['BigInt']>;
+  minPledgeDueTime_lte?: Maybe<Scalars['BigInt']>;
+  minPledgeDueTime_in?: Maybe<Array<Scalars['BigInt']>>;
+  minPledgeDueTime_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  processDueTime?: Maybe<Scalars['BigInt']>;
+  processDueTime_not?: Maybe<Scalars['BigInt']>;
+  processDueTime_gt?: Maybe<Scalars['BigInt']>;
+  processDueTime_lt?: Maybe<Scalars['BigInt']>;
+  processDueTime_gte?: Maybe<Scalars['BigInt']>;
+  processDueTime_lte?: Maybe<Scalars['BigInt']>;
+  processDueTime_in?: Maybe<Array<Scalars['BigInt']>>;
+  processDueTime_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  pledgeToken?: Maybe<Scalars['Bytes']>;
+  pledgeToken_not?: Maybe<Scalars['Bytes']>;
+  pledgeToken_in?: Maybe<Array<Scalars['Bytes']>>;
+  pledgeToken_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  pledgeToken_contains?: Maybe<Scalars['Bytes']>;
+  pledgeToken_not_contains?: Maybe<Scalars['Bytes']>;
+  status?: Maybe<Scalars['String']>;
+  status_not?: Maybe<Scalars['String']>;
+  status_gt?: Maybe<Scalars['String']>;
+  status_lt?: Maybe<Scalars['String']>;
+  status_gte?: Maybe<Scalars['String']>;
+  status_lte?: Maybe<Scalars['String']>;
+  status_in?: Maybe<Array<Scalars['String']>>;
+  status_not_in?: Maybe<Array<Scalars['String']>>;
+  status_contains?: Maybe<Scalars['String']>;
+  status_not_contains?: Maybe<Scalars['String']>;
+  status_starts_with?: Maybe<Scalars['String']>;
+  status_not_starts_with?: Maybe<Scalars['String']>;
+  status_ends_with?: Maybe<Scalars['String']>;
+  status_not_ends_with?: Maybe<Scalars['String']>;
+  factory?: Maybe<Scalars['String']>;
+  factory_not?: Maybe<Scalars['String']>;
+  factory_gt?: Maybe<Scalars['String']>;
+  factory_lt?: Maybe<Scalars['String']>;
+  factory_gte?: Maybe<Scalars['String']>;
+  factory_lte?: Maybe<Scalars['String']>;
+  factory_in?: Maybe<Array<Scalars['String']>>;
+  factory_not_in?: Maybe<Array<Scalars['String']>>;
+  factory_contains?: Maybe<Scalars['String']>;
+  factory_not_contains?: Maybe<Scalars['String']>;
+  factory_starts_with?: Maybe<Scalars['String']>;
+  factory_not_starts_with?: Maybe<Scalars['String']>;
+  factory_ends_with?: Maybe<Scalars['String']>;
+  factory_not_ends_with?: Maybe<Scalars['String']>;
+  totalPledge?: Maybe<Scalars['BigInt']>;
+  totalPledge_not?: Maybe<Scalars['BigInt']>;
+  totalPledge_gt?: Maybe<Scalars['BigInt']>;
+  totalPledge_lt?: Maybe<Scalars['BigInt']>;
+  totalPledge_gte?: Maybe<Scalars['BigInt']>;
+  totalPledge_lte?: Maybe<Scalars['BigInt']>;
+  totalPledge_in?: Maybe<Array<Scalars['BigInt']>>;
+  totalPledge_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  winner?: Maybe<Scalars['Bytes']>;
+  winner_not?: Maybe<Scalars['Bytes']>;
+  winner_in?: Maybe<Array<Scalars['Bytes']>>;
+  winner_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  winner_contains?: Maybe<Scalars['Bytes']>;
+  winner_not_contains?: Maybe<Scalars['Bytes']>;
+  lastUpdateTime?: Maybe<Scalars['BigInt']>;
+  lastUpdateTime_not?: Maybe<Scalars['BigInt']>;
+  lastUpdateTime_gt?: Maybe<Scalars['BigInt']>;
+  lastUpdateTime_lt?: Maybe<Scalars['BigInt']>;
+  lastUpdateTime_gte?: Maybe<Scalars['BigInt']>;
+  lastUpdateTime_lte?: Maybe<Scalars['BigInt']>;
+  lastUpdateTime_in?: Maybe<Array<Scalars['BigInt']>>;
+  lastUpdateTime_not_in?: Maybe<Array<Scalars['BigInt']>>;
 };
 
 export enum CommonGoodProcess_OrderBy {
-  ContentId = 'contentId',
-  ContractAddress = 'contractAddress',
-  Factory = 'factory',
   Id = 'id',
+  ContractAddress = 'contractAddress',
   Initialiser = 'initialiser',
   Judge = 'judge',
-  LastUpdateTime = 'lastUpdateTime',
+  ContentId = 'contentId',
   MinPledge = 'minPledge',
   MinPledgeDueTime = 'minPledgeDueTime',
-  PledgeToken = 'pledgeToken',
-  Pledges = 'pledges',
   ProcessDueTime = 'processDueTime',
+  PledgeToken = 'pledgeToken',
   Status = 'status',
+  Factory = 'factory',
   TotalPledge = 'totalPledge',
-  Winner = 'winner'
+  Pledges = 'pledges',
+  Winner = 'winner',
+  LastUpdateTime = 'lastUpdateTime'
 }
 
 export type Factory = {
   __typename?: 'Factory';
-  commonGoods: Array<CommonGoodProcess>;
-  count: Scalars['BigInt'];
   id: Scalars['ID'];
+  count: Scalars['BigInt'];
+  commonGoods: Array<CommonGoodProcess>;
 };
 
 
 export type FactoryCommonGoodsArgs = {
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<CommonGoodProcess_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
-  where?: InputMaybe<CommonGoodProcess_Filter>;
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<CommonGoodProcess_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<CommonGoodProcess_Filter>;
 };
 
 export type Factory_Filter = {
-  count?: InputMaybe<Scalars['BigInt']>;
-  count_gt?: InputMaybe<Scalars['BigInt']>;
-  count_gte?: InputMaybe<Scalars['BigInt']>;
-  count_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  count_lt?: InputMaybe<Scalars['BigInt']>;
-  count_lte?: InputMaybe<Scalars['BigInt']>;
-  count_not?: InputMaybe<Scalars['BigInt']>;
-  count_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  id?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  id?: Maybe<Scalars['ID']>;
+  id_not?: Maybe<Scalars['ID']>;
+  id_gt?: Maybe<Scalars['ID']>;
+  id_lt?: Maybe<Scalars['ID']>;
+  id_gte?: Maybe<Scalars['ID']>;
+  id_lte?: Maybe<Scalars['ID']>;
+  id_in?: Maybe<Array<Scalars['ID']>>;
+  id_not_in?: Maybe<Array<Scalars['ID']>>;
+  count?: Maybe<Scalars['BigInt']>;
+  count_not?: Maybe<Scalars['BigInt']>;
+  count_gt?: Maybe<Scalars['BigInt']>;
+  count_lt?: Maybe<Scalars['BigInt']>;
+  count_gte?: Maybe<Scalars['BigInt']>;
+  count_lte?: Maybe<Scalars['BigInt']>;
+  count_in?: Maybe<Array<Scalars['BigInt']>>;
+  count_not_in?: Maybe<Array<Scalars['BigInt']>>;
 };
 
 export enum Factory_OrderBy {
-  CommonGoods = 'commonGoods',
+  Id = 'id',
   Count = 'count',
-  Id = 'id'
+  CommonGoods = 'commonGoods'
 }
 
 export enum OrderDirection {
@@ -234,198 +239,198 @@ export enum OrderDirection {
 
 export type PledgeCg = {
   __typename?: 'PledgeCG';
-  amount: Scalars['BigInt'];
-  commonGood: CommonGoodProcess;
   id: Scalars['ID'];
   pledger: Scalars['Bytes'];
+  amount: Scalars['BigInt'];
+  commonGood: CommonGoodProcess;
 };
 
 export type PledgeCg_Filter = {
-  amount?: InputMaybe<Scalars['BigInt']>;
-  amount_gt?: InputMaybe<Scalars['BigInt']>;
-  amount_gte?: InputMaybe<Scalars['BigInt']>;
-  amount_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  amount_lt?: InputMaybe<Scalars['BigInt']>;
-  amount_lte?: InputMaybe<Scalars['BigInt']>;
-  amount_not?: InputMaybe<Scalars['BigInt']>;
-  amount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  commonGood?: InputMaybe<Scalars['String']>;
-  commonGood_contains?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_gt?: InputMaybe<Scalars['String']>;
-  commonGood_gte?: InputMaybe<Scalars['String']>;
-  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_lt?: InputMaybe<Scalars['String']>;
-  commonGood_lte?: InputMaybe<Scalars['String']>;
-  commonGood_not?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with?: InputMaybe<Scalars['String']>;
-  id?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  pledger?: InputMaybe<Scalars['Bytes']>;
-  pledger_contains?: InputMaybe<Scalars['Bytes']>;
-  pledger_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  pledger_not?: InputMaybe<Scalars['Bytes']>;
-  pledger_not_contains?: InputMaybe<Scalars['Bytes']>;
-  pledger_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  id?: Maybe<Scalars['ID']>;
+  id_not?: Maybe<Scalars['ID']>;
+  id_gt?: Maybe<Scalars['ID']>;
+  id_lt?: Maybe<Scalars['ID']>;
+  id_gte?: Maybe<Scalars['ID']>;
+  id_lte?: Maybe<Scalars['ID']>;
+  id_in?: Maybe<Array<Scalars['ID']>>;
+  id_not_in?: Maybe<Array<Scalars['ID']>>;
+  pledger?: Maybe<Scalars['Bytes']>;
+  pledger_not?: Maybe<Scalars['Bytes']>;
+  pledger_in?: Maybe<Array<Scalars['Bytes']>>;
+  pledger_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  pledger_contains?: Maybe<Scalars['Bytes']>;
+  pledger_not_contains?: Maybe<Scalars['Bytes']>;
+  amount?: Maybe<Scalars['BigInt']>;
+  amount_not?: Maybe<Scalars['BigInt']>;
+  amount_gt?: Maybe<Scalars['BigInt']>;
+  amount_lt?: Maybe<Scalars['BigInt']>;
+  amount_gte?: Maybe<Scalars['BigInt']>;
+  amount_lte?: Maybe<Scalars['BigInt']>;
+  amount_in?: Maybe<Array<Scalars['BigInt']>>;
+  amount_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  commonGood?: Maybe<Scalars['String']>;
+  commonGood_not?: Maybe<Scalars['String']>;
+  commonGood_gt?: Maybe<Scalars['String']>;
+  commonGood_lt?: Maybe<Scalars['String']>;
+  commonGood_gte?: Maybe<Scalars['String']>;
+  commonGood_lte?: Maybe<Scalars['String']>;
+  commonGood_in?: Maybe<Array<Scalars['String']>>;
+  commonGood_not_in?: Maybe<Array<Scalars['String']>>;
+  commonGood_contains?: Maybe<Scalars['String']>;
+  commonGood_not_contains?: Maybe<Scalars['String']>;
+  commonGood_starts_with?: Maybe<Scalars['String']>;
+  commonGood_not_starts_with?: Maybe<Scalars['String']>;
+  commonGood_ends_with?: Maybe<Scalars['String']>;
+  commonGood_not_ends_with?: Maybe<Scalars['String']>;
 };
 
 export enum PledgeCg_OrderBy {
-  Amount = 'amount',
-  CommonGood = 'commonGood',
   Id = 'id',
-  Pledger = 'pledger'
+  Pledger = 'pledger',
+  Amount = 'amount',
+  CommonGood = 'commonGood'
 }
 
 export type Query = {
   __typename?: 'Query';
-  /** Access to subgraph metadata */
-  _meta?: Maybe<_Meta_>;
+  factory?: Maybe<Factory>;
+  factories: Array<Factory>;
   commonGoodProcess?: Maybe<CommonGoodProcess>;
   commonGoodProcesses: Array<CommonGoodProcess>;
-  factories: Array<Factory>;
-  factory?: Maybe<Factory>;
   pledgeCG?: Maybe<PledgeCg>;
   pledgeCGs: Array<PledgeCg>;
+  /** Access to subgraph metadata */
+  _meta?: Maybe<_Meta_>;
 };
 
 
-export type Query_MetaArgs = {
-  block?: InputMaybe<Block_Height>;
+export type QueryFactoryArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QueryFactoriesArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<Factory_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<Factory_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type QueryCommonGoodProcessArgs = {
-  block?: InputMaybe<Block_Height>;
   id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type QueryCommonGoodProcessesArgs = {
-  block?: InputMaybe<Block_Height>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<CommonGoodProcess_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
-  subgraphError?: _SubgraphErrorPolicy_;
-  where?: InputMaybe<CommonGoodProcess_Filter>;
-};
-
-
-export type QueryFactoriesArgs = {
-  block?: InputMaybe<Block_Height>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<Factory_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
-  subgraphError?: _SubgraphErrorPolicy_;
-  where?: InputMaybe<Factory_Filter>;
-};
-
-
-export type QueryFactoryArgs = {
-  block?: InputMaybe<Block_Height>;
-  id: Scalars['ID'];
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<CommonGoodProcess_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<CommonGoodProcess_Filter>;
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type QueryPledgeCgArgs = {
-  block?: InputMaybe<Block_Height>;
   id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type QueryPledgeCGsArgs = {
-  block?: InputMaybe<Block_Height>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<PledgeCg_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<PledgeCg_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<PledgeCg_Filter>;
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
-  where?: InputMaybe<PledgeCg_Filter>;
+};
+
+
+export type Query_MetaArgs = {
+  block?: Maybe<Block_Height>;
 };
 
 export type Subscription = {
   __typename?: 'Subscription';
-  /** Access to subgraph metadata */
-  _meta?: Maybe<_Meta_>;
+  factory?: Maybe<Factory>;
+  factories: Array<Factory>;
   commonGoodProcess?: Maybe<CommonGoodProcess>;
   commonGoodProcesses: Array<CommonGoodProcess>;
-  factories: Array<Factory>;
-  factory?: Maybe<Factory>;
   pledgeCG?: Maybe<PledgeCg>;
   pledgeCGs: Array<PledgeCg>;
+  /** Access to subgraph metadata */
+  _meta?: Maybe<_Meta_>;
 };
 
 
-export type Subscription_MetaArgs = {
-  block?: InputMaybe<Block_Height>;
+export type SubscriptionFactoryArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionFactoriesArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<Factory_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<Factory_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type SubscriptionCommonGoodProcessArgs = {
-  block?: InputMaybe<Block_Height>;
   id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type SubscriptionCommonGoodProcessesArgs = {
-  block?: InputMaybe<Block_Height>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<CommonGoodProcess_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
-  subgraphError?: _SubgraphErrorPolicy_;
-  where?: InputMaybe<CommonGoodProcess_Filter>;
-};
-
-
-export type SubscriptionFactoriesArgs = {
-  block?: InputMaybe<Block_Height>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<Factory_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
-  subgraphError?: _SubgraphErrorPolicy_;
-  where?: InputMaybe<Factory_Filter>;
-};
-
-
-export type SubscriptionFactoryArgs = {
-  block?: InputMaybe<Block_Height>;
-  id: Scalars['ID'];
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<CommonGoodProcess_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<CommonGoodProcess_Filter>;
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type SubscriptionPledgeCgArgs = {
-  block?: InputMaybe<Block_Height>;
   id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
 export type SubscriptionPledgeCGsArgs = {
-  block?: InputMaybe<Block_Height>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<PledgeCg_OrderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  skip?: InputMaybe<Scalars['Int']>;
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<PledgeCg_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<PledgeCg_Filter>;
+  block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
-  where?: InputMaybe<PledgeCg_Filter>;
+};
+
+
+export type Subscription_MetaArgs = {
+  block?: Maybe<Block_Height>;
 };
 
 export type _Block_ = {
@@ -444,7 +449,6 @@ export type _Meta_ = {
    * will be null if the _meta field has a block constraint that asks for
    * a block number. It will be filled if the _meta field has no block constraint
    * and therefore asks for the latest  block
-   *
    */
   block: _Block_;
   /** The deployment ID */
@@ -465,7 +469,17 @@ export type CommonGoodProcessQueryVariables = Exact<{
 }>;
 
 
-export type CommonGoodProcessQuery = { __typename?: 'Query', commonGoodProcess?: { __typename?: 'CommonGoodProcess', id: string, pledges?: Array<{ __typename?: 'PledgeCG', id: string }> | null } | null };
+export type CommonGoodProcessQuery = (
+  { __typename?: 'Query' }
+  & { commonGoodProcess?: Maybe<(
+    { __typename?: 'CommonGoodProcess' }
+    & Pick<CommonGoodProcess, 'id'>
+    & { pledges?: Maybe<Array<(
+      { __typename?: 'PledgeCG' }
+      & Pick<PledgeCg, 'id'>
+    )>> }
+  )> }
+);
 
 
 export const CommonGoodProcessDocument = gql`
@@ -496,17 +510,17 @@ export const CommonGoodProcessDocument = gql`
  * });
  */
 export function useCommonGoodProcessQuery(baseOptions: ApolloReactHooks.QueryHookOptions<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>) {
-  const options = {...defaultOptions, ...baseOptions}
-  return ApolloReactHooks.useQuery<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>(CommonGoodProcessDocument, options);
-}
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>(CommonGoodProcessDocument, options);
+      }
 export function useCommonGoodProcessLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>) {
-  const options = {...defaultOptions, ...baseOptions}
-  return ApolloReactHooks.useLazyQuery<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>(CommonGoodProcessDocument, options);
-}
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>(CommonGoodProcessDocument, options);
+        }
 export type CommonGoodProcessQueryHookResult = ReturnType<typeof useCommonGoodProcessQuery>;
 export type CommonGoodProcessLazyQueryHookResult = ReturnType<typeof useCommonGoodProcessLazyQuery>;
 export function queryCommonGoodProcess(client: ApolloReactCommon.ApolloClient<ApolloReactCommon.NormalizedCacheObject>, baseOptions: Omit<ApolloReactCommon.QueryOptions<CommonGoodProcessQueryVariables, CommonGoodProcessQuery>, 'query'>) {
-  const options = {...defaultOptions, query: CommonGoodProcessDocument, ...baseOptions}
-  return client.query<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>(options);
+const options = {...defaultOptions, query: CommonGoodProcessDocument, ...baseOptions}
+return client.query<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>(options);
 }
 export type CommonGoodProcessQueryResult = ApolloReactCommon.QueryResult<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>;
