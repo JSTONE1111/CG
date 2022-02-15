@@ -15,6 +15,9 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@commongood/subgraph/types": [
+        "apps/subgraph/generated/typechain"
+      ],
       "@commongood/shared/data-access-subgraph": [
         "libs/shared/data-access-subgraph/src/index.ts"
       ],
