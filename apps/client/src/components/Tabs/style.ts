@@ -51,6 +51,8 @@ export const TabSectionContent = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: rgba(0, 26, 47, 0.77);
+  white-space: break-spaces;
+  word-break: break-word;
 `;
 
 export const TabSeparator = styled.div`
