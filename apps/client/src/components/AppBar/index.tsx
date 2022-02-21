@@ -62,6 +62,10 @@ const SubHeader = () => {
   const [acceptingPledges, setAcceptingPledges] = useState(false);
   const [stage, setStage] = useState('Raising stage');
   const { context } = useContext(Web3Context);
+  const isPledger =
+    pledges?.some(
+      (pledge) => pledge.pledger === context.account?.toLowerCase()
+    ) || false;
 
   useEffect(() => {
     const currentStatus: Status = Number(status);
@@ -132,6 +136,7 @@ const SubHeader = () => {
     }
   }
 
+  console.log(commonGoodSgData);
   return (
     <SC.SubHeaderToolbar>
       <SC.SubHeaderLeftSideWrapper>
@@ -158,7 +163,9 @@ const SubHeader = () => {
           </SC.IconButton>
         </SC.IconButtonsWrapper>
         {renderCTA()}
-        <SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
+        {isPledger ? (
+          <SC.JoinButton variant="outlined">Join The Community</SC.JoinButton>
+        ) : null}
       </SC.SubHeaderRightSideWrapper>
       <PledgeModal />
     </SC.SubHeaderToolbar>
