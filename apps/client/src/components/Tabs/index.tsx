@@ -9,11 +9,11 @@ import { CommonGoodContext } from '../../context';
 import { useContext } from 'react';
 import SwipeableViews from 'react-swipeable-views';
 import styled from 'styled-components';
-import { JudgementBoardPanel } from './JudgementBoard';
-import { JudgementProvider } from './JudgementBoard/JudgementContext';
+import { JudgementBoardPanel } from './JudgmentBoard';
+import { JudgementProvider } from './JudgmentBoard/JudgmentContext';
 import * as SC from './style';
 
-export const ProjeDetailsPanelWrapper = styled.div`
+export const ProjectDetailsPanelWrapper = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-gap: 3em;

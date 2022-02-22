@@ -9,7 +9,7 @@ import {
   Web3Context,
   CommonGoodContext,
 } from '../../../context';
-import { JudgementContext, JudgementState, Verdict } from './JudgementContext';
+import { JudgementContext, JudgmentState, Verdict } from './JudgmentContext';
 import { NewCaseModal } from '../../Modal/views/NewCaseModal';
 import { VerdictModal } from '../../Modal/views/VerdictModal';
 
@@ -22,6 +22,11 @@ import { JudgeInfo } from './JudgeInfo';
 import * as SC from './style';
 import { formatAddress } from '../../../utils';
 import { ExpandableSection } from './ExpandableSection';
+
+/* cSpell:disable */
+const dummyText =
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor. integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.';
+/* cSpell:enable */
 
 export const JudgementBoardPanel = () => {
   const commonGood = useContext(CommonGoodContext);
@@ -52,18 +57,7 @@ export const JudgementBoardPanel = () => {
       <SC.JBSeparator />
       <SC.JBSection>
         <SC.JBSectionTitle>How Judgement Works</SC.JBSectionTitle>
-        <SC.JBSectionContent>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit
-          elementum vulputate quam nec urna. Semper egestas pellentesque enim
-          sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu
-          auctor consequat porttitor integer. Habitasse purus morbi cras sapien
-          ullamcorper dolor et, ornare ipsum. Lorem ipsum dolor sit amet,
-          consectetur adipiscing elit. Viverra sit elementum vulputate quam nec
-          urna. Semper egestas pellentesque enim sit eros, risus viverra lorem
-          integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor
-          integer. Habitasse purus morbi cras sapien ullamcorper dolor et,
-          ornare ipsum.
-        </SC.JBSectionContent>
+        <SC.JBSectionContent>{dummyText}</SC.JBSectionContent>
       </SC.JBSection>
     </SC.JudgementBoardPanelWrapper>
   );
@@ -97,11 +91,11 @@ const CasesList: React.FC<{
   title: string;
 }> = ({ statusFilters, title }) => {
   const commonGood = useContext(CommonGoodContext);
-  const { useJudgements } = useContext(JudgementContext);
-  const judgements: JudgementState = useJudgements(commonGood.address);
-  const judgementsArray: CGJudgement[] = Array.from(judgements, ([, v]) => v);
-  const filteredCases: CGJudgement[] = judgements
-    ? judgementsArray.filter(
+  const { useJudgments } = useContext(JudgementContext);
+  const judgments: JudgmentState = useJudgments(commonGood.address);
+  const judgmentsArray: CGJudgement[] = Array.from(judgments, ([, v]) => v);
+  const filteredCases: CGJudgement[] = judgments
+    ? judgmentsArray.filter(
         (j) => j.status && statusFilters.indexOf(j.status) >= 0
       )
     : [];
@@ -160,7 +154,7 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
     updateVerdicts();
   }, [judgement, judge, judges, safe]);
 
-  // TODO - extract a common component for JudgeInfo and JudgeVerdict (replact verify button with verdict status/button)
+  // TODO - extract a common component for JudgeInfo and JudgeVerdict (replace verify button with verdict status/button)
 
   return (
     <SC.CaseDetailsWrapper>
@@ -186,11 +180,7 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
               tooltip={j}
               label={j === context.account ? 'Me' : formatAddress(j)}
             >
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra
-              sit elementum vulputate quam nec urna. Semper egestas pellentesque
-              enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean
-              massa arcu auctor consequat porttitor integer. Habitasse purus
-              morbi cras sapien ullamcorper dolor et, ornare ipsum.
+              {dummyText}
             </ExpandableSection>
             {verdicts.get(j) === undefined && j === context.account ? (
               <SC.VerdictButton

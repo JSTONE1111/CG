@@ -35,7 +35,7 @@ import {
 import {
   JudgementContext,
   Verdict,
-} from '../../../Tabs/JudgementBoard/JudgementContext';
+} from '../../../Tabs/JudgmentBoard/JudgmentContext';
 import { SafeTransaction } from '@gnosis.pm/safe-core-sdk-types';
 import assert from 'assert';
 
@@ -90,7 +90,7 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
     let transaction: SafeTransaction;
     if (!txHash) {
       // Create a new safe transaction to be signed by the judges.
-      // TODO - potential race condition: two judges creating a transaction simultanaeously
+      // TODO - potential race condition: two judges creating a transaction simultaneously
       const createTransactionFn = accept
         ? createApprovalTransaction
         : createRejectionTransaction;
@@ -103,7 +103,7 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
         web3Context.account!
       );
     } else {
-      // TODO - this is probably redundant. We hust need the tx hash.
+      // TODO - this is probably redundant. We must need the tx hash.
       const txData = await getTransaction(txHash);
       transaction = await createTransaction(safe, txData);
     }
@@ -137,7 +137,7 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
       if (validate(values)) {
         setSubmitting(true);
         try {
-          // TODO: The judgemen logic herein (and related methods) should probably be refactored to a separate, testable component
+          // TODO: The judgement logic herein (and related methods) should probably be refactored to a separate, testable component
           if (!safe) {
             // Single judge case. Create a judgement transaction directly with the CG contract
             const response = await judgeSuccess(
@@ -209,6 +209,11 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
     },
   });
 
+  /* cSpell:disable */
+  const dummyText =
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore polore eu fugiat nulla pariatur.';
+  /* cSpell:enable */
+
   return (
     <SC.VerdictModal open={open} onClose={handleClose}>
       <SC.ModalContent>
@@ -218,11 +223,7 @@ export const VerdictModal: React.VFC<VerdictModalProps> = ({ judgement }) => {
         <SC.ModalGutter>
           <SC.ModalTitle>{judgement.caseType}</SC.ModalTitle>
           <SC.JudgementForm autoComplete="off" onSubmit={formik.handleSubmit}>
-            <SC.ExplanationText>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore polore eu fugiat nulla
-              pariatur.
-            </SC.ExplanationText>
+            <SC.ExplanationText>{dummyText}</SC.ExplanationText>
             {judgement.caseType === CGCaseType.JUDGE_SUCCESS && (
               <SC.ExecutorDetails>
                 <SC.Label>Executor address</SC.Label>

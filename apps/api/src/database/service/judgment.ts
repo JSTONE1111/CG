@@ -27,7 +27,7 @@ export const get = async (id: string): Promise<CGJudgement | null> => {
   return Judgement.findById(id).exec();
 };
 
-export const getJudgements = async (
+export const getJudgments = async (
   cgAddress: string
 ): Promise<CGJudgement[]> => {
   return Judgement.find({ contractAddress: cgAddress }).exec();

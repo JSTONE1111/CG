@@ -24,7 +24,7 @@ export const CommonGoodScreen = () => {
   >('Loading...');
 
   useEffect(() => {
-    CommonGoodAPI.get(id!)
+    CommonGoodAPI.getCommonGood(id!)
       .then((apiResponse) => {
         setState(apiResponse);
         updateState(id!, apiResponse);

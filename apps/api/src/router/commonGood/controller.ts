@@ -6,11 +6,11 @@ import { CommonGoodData, JudgementData } from '../../database/service';
 import { CGCreateRequest, CGGetResponse, CGJudgement } from '../../types';
 import { validateCommonGoodJudge } from '../../utils/validateCommonGoodJudge';
 
-const getContractAdress = (req: Request) => req?.params?.address;
+const getContractAddress = (req: Request) => req?.params?.address;
 
 // Get common good details (both data and metadata)
 export const get = async (req: Request, res: Response): Promise<Response> => {
-  const address = getContractAdress(req);
+  const address = getContractAddress(req);
   // On chain data
   const contractData = await CommonGoodContract.getCommonGood(address);
   if (!contractData) {
@@ -43,10 +43,10 @@ export const judgeSuccess = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const winnerAddres = req.body.winnerAddress;
+  const winnerAddress = req.body.winnerAddress;
   const response = await CommonGoodContract.judgeSuccess(
-    winnerAddres,
-    getContractAdress(req)
+    winnerAddress,
+    getContractAddress(req)
   );
 
   return res.send(response);
@@ -65,7 +65,7 @@ export const judgeVerify = async (
     email,
     personalLink,
   } = req.body;
-  const contractAddress = getContractAdress(req);
+  const contractAddress = getContractAddress(req);
   const parsedMessage = commongoodJudgeSigner.parseMessage(message);
   if (
     parsedMessage.judge !== judgeAddress ||
@@ -117,7 +117,7 @@ export const withdrawPledge = async (
   res: Response
 ): Promise<Response> => {
   const response = await CommonGoodContract.withdrawPledge(
-    getContractAdress(req)
+    getContractAddress(req)
   );
 
   return res.send(response);
@@ -129,7 +129,7 @@ export const isProcessTimedOut = async (
   res: Response
 ): Promise<Response> => {
   const response = await CommonGoodContract.isProcessTimedOut(
-    getContractAdress(req)
+    getContractAddress(req)
   );
 
   return res.send(response);
@@ -141,7 +141,7 @@ export const isMinPledgeTimedOut = async (
   res: Response
 ): Promise<Response> => {
   const response = await CommonGoodContract.isMinPledgeTimedOut(
-    getContractAdress(req)
+    getContractAddress(req)
   );
 
   return res.send(response);
@@ -159,15 +159,15 @@ export const createJudgement = async (
   return res.send(newJudgement);
 };
 
-// Get all judgements for a CG process
-export const getJudgements = async (
+// Get all judgments for a CG process
+export const getJudgments = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const address = getContractAdress(req);
-  const judgements = await JudgementData.getJudgements(address);
+  const address = getContractAddress(req);
+  const judgments = await JudgementData.getJudgments(address);
 
-  return res.send(judgements);
+  return res.send(judgments);
 };
 
 // Get a specific judgement's details

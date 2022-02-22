@@ -73,7 +73,7 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
 
   const fetchData = useCallback(async (): Promise<void> => {
     if (address) {
-      const apiResponse = await CommonGoodAPI.get(address);
+      const apiResponse = await CommonGoodAPI.getCommonGood(address);
       setData(apiResponse);
     }
   }, [address]);

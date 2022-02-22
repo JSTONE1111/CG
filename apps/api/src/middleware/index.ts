@@ -1,7 +1,7 @@
 import express from 'express';
 import { validationResult } from 'express-validator';
 
-export const mwVaildator = (
+export const mwValidator = (
   req: express.Request,
   res: express.Response,
   next: express.NextFunction

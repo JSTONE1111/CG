@@ -9,7 +9,7 @@ import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import { useContext } from 'react';
 import { toast } from 'react-toastify';
 
-import { JudgementContext } from '../../../Tabs/JudgementBoard/JudgementContext';
+import { JudgementContext } from '../../../Tabs/JudgmentBoard/JudgmentContext';
 import { CGCaseType, CGJudgement } from '../../../../api/types';
 
 import * as SC from './style';

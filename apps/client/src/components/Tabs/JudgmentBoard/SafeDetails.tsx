@@ -7,7 +7,7 @@ import { Web3Context } from '../../../context';
 import * as SC from './style';
 
 export const SafeDetails: React.VFC<{ safe: Safe }> = ({ safe }) => {
-  const [safeAdress, setSafeAddress] = useState('');
+  const [safeAddress, setSafeAddress] = useState('');
   const [owners, setOwners] = useState(['']);
   const [threshold, setThreshold] = useState(0);
   const [balance, setBalance] = useState('');

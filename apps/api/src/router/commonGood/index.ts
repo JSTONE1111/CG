@@ -1,5 +1,5 @@
 import express from 'express';
-import { wrap } from '../../middlewares';
+import { wrap } from '../../middleware';
 import * as controller from './controller';
 import * as validators from './validators';
 
@@ -40,31 +40,31 @@ commonGood.post(
 // Deprecated
 commonGood.post(`${prefix}/:address/timeout`, controller.isProcessTimedOut);
 
-// Judgements
+// Judgments
 // TODO: Should implement authorization to prevent database spamming / verify only judge is adding a judgement (esp. for POST requests)
-// Get all judgements for a CG process
+// Get all Judgments for a CG process
 commonGood.get(
-  `${prefix}/:address/judgements`,
+  `${prefix}/:address/judgments`,
   validators.get,
-  wrap(controller.getJudgements)
+  wrap(controller.getJudgments)
 );
 
 // Create a new judgement
 commonGood.post(
-  `${prefix}/:address/judgements`,
+  `${prefix}/:address/judgments`,
   wrap(controller.createJudgement)
 );
 
 // Get a specific judgement's details
 commonGood.get(
-  `${prefix}/:address/judgements/:id`,
+  `${prefix}/:address/judgments/:id`,
   validators.get,
   wrap(controller.getJudgement)
 );
 
 // Update judgement
 commonGood.post(
-  `${prefix}/:address/judgements/:id`,
+  `${prefix}/:address/judgments/:id`,
   wrap(controller.updateJudgement)
 );
 

@@ -8,7 +8,7 @@ import {
   TabSectionTitle,
   TabSectionContent,
 } from '../style';
-import { Verdict } from './JudgementContext';
+import { Verdict } from './JudgmentContext';
 
 export const JudgementBoardPanelWrapper = styled(TabPanelWrapper)``;
 export const JBSection = styled(TabSection)``;

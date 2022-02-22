@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 import { CGCaseStatus, CGCaseType, CGJudgement } from '../../types';
 
-const JudgementSchema = new mongoose.Schema(
+const judgmentSchema = new mongoose.Schema(
   {
     contractAddress: { type: String, unique: false, sparse: true },
     judgeAddress: String,
@@ -23,14 +23,14 @@ const JudgementSchema = new mongoose.Schema(
 );
 
 // Duplicate the ID field.
-JudgementSchema.virtual('id').get(function () {
+judgmentSchema.virtual('id').get(function () {
   //@ts-ignore
   return this._id.toHexString();
 });
 
-// Ensure virtual fields are serialised.
-JudgementSchema.set('toJSON', {
+// Ensure virtual fields are serialized.
+judgmentSchema.set('toJSON', {
   virtuals: true,
 });
 
-export default mongoose.model<CGJudgement>('Judgement', JudgementSchema);
+export default mongoose.model<CGJudgement>('Judgement', judgmentSchema);
