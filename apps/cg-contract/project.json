@@ -73,13 +73,13 @@
     "lint:sol:fix": {
       "builder": "@nrwl/workspace:run-commands",
       "options": {
-        "command": "node ./scripts/export.js"
+        "command": "prettier --write \"contracts/**/*.sol\""
       }
     },
     "export": {
       "builder": "@nrwl/workspace:run-commands",
       "options": {
-        "command": "prettier --write \"contracts/**/*.sol\""
+        "command": "node ./scripts/export.js"
       }
     },
     "typechain": {

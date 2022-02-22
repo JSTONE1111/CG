@@ -1,0 +1,23 @@
+{
+  "root": "libs/shared/react-utils",
+  "sourceRoot": "libs/shared/react-utils/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/shared/react-utils/**/*.{ts,tsx,js,jsx}"]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/shared/react-utils"],
+      "options": {
+        "jestConfig": "libs/shared/react-utils/jest.config.js",
+        "passWithNoTests": true
+      }
+    }
+  }
+}

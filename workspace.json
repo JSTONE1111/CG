@@ -6,6 +6,7 @@
     "client": "apps/client",
     "data-access-subgraph": "libs/shared/data-access-subgraph",
     "management": "apps/management",
+    "shared-react-utils": "libs/shared/react-utils",
     "signer": "libs/shared/signer",
     "subgraph": "apps/subgraph"
   }

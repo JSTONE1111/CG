@@ -161,4 +161,6 @@ export const ModalMetaText = styled.p`
   font-size: 1rem;
   line-height: 1.5rem;
   color: #001a2f;
+  white-space: pre-wrap;
+  word-break: break-word;
 `;

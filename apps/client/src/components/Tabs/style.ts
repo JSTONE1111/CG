@@ -36,7 +36,7 @@ export const TabSectionContent = styled.div`
 
   align-items: center;
   gap: 1.5rem;
-  padding: 1rem 1.5rem 1.5rem;
+  padding: 1rem;
   border-radius: 0.5rem;
   border: solid 1px #e5e5e5;
   background-color: #fff;
@@ -51,6 +51,8 @@ export const TabSectionContent = styled.div`
   letter-spacing: normal;
   text-align: left;
   color: rgba(0, 26, 47, 0.77);
+  white-space: break-spaces;
+  word-break: break-word;
 `;
 
 export const TabSeparator = styled.div`
@@ -59,4 +61,12 @@ export const TabSeparator = styled.div`
   flex-grow: 0;
   margin: 39px 8px 0 0;
   background-color: rgba(0, 0, 0, 0.16);
+`;
+
+export const Link = styled.a`
+  font-family: 'Avenir', sans-serif;
+  font-size: 16px;
+  text-align: left;
+  color: #4453cb;
+  text-decoration: none;
 `;
