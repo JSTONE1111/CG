@@ -138,8 +138,7 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
 
   return (
     <CommonGoodContext.Provider value={commonGood}>
-      {' '}
-      {children}{' '}
+      {children}
     </CommonGoodContext.Provider>
   );
 };
