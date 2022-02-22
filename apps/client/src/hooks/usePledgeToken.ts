@@ -1,6 +1,5 @@
 import * as React from 'react';
-import { CommonGoodContext } from '../context/CommonGoodContext';
-import { Web3Context } from '../web3';
+import { Web3Context, CommonGoodContext } from '../context';
 
 export function usePledgeToken() {
   const commonGood = React.useContext(CommonGoodContext);

@@ -5,7 +5,7 @@ import { useTheme } from '@mui/material/styles';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
-import { CommonGoodContext } from '../../context/CommonGoodContext';
+import { CommonGoodContext } from '../../context';
 import { useContext } from 'react';
 import SwipeableViews from 'react-swipeable-views';
 import styled from 'styled-components';

@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
-import { CommonGoodContext } from '../../context/CommonGoodContext';
+import { CommonGoodContext } from '../../context';
 import AppBar from '../../components/AppBar';
 import DataPanel from '../../components/DataPanel';
 import Tabs from '../../components/Tabs';

@@ -10,17 +10,16 @@ import FormControl from '@mui/material/FormControl';
 
 import { useFormik } from 'formik';
 
-import { ModalContext } from '../../../Modal';
 import {
+  ModalContext,
   encodeJudgementTransaction,
   resolveError,
   Web3Context,
-} from '../../../../web3/context';
-
+  CommonGoodContext,
+} from '../../../../context';
 import * as SC from './style';
 import { CGCaseStatus, CGCaseType, CGJudgement } from '../../../../api/types';
 
-import { CommonGoodContext } from '../../../../context/CommonGoodContext';
 import {
   signTransaction,
   confirmTransaction,

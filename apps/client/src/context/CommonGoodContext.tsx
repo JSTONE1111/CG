@@ -10,7 +10,7 @@ import { CommonGoodAPI } from '../api';
 
 import { ethers } from 'ethers';
 import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
-import { Web3Context } from '../web3';
+import { Web3Context } from './web3';
 import { connectExistingSafe } from '../api/Safe';
 import { CGGetResponse } from '../api/types';
 

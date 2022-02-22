@@ -3,14 +3,17 @@ import React, { useEffect, useState } from 'react';
 import { useContext } from 'react';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 
-import { CommonGoodContext } from '../../../context/CommonGoodContext';
-import { ModalContext, ModalContextProvider } from '../../Modal';
+import {
+  ModalContext,
+  ModalContextProvider,
+  Web3Context,
+  CommonGoodContext,
+} from '../../../context';
 import { JudgementContext, JudgementState, Verdict } from './JudgementContext';
 import { NewCaseModal } from '../../Modal/views/NewCaseModal';
 import { VerdictModal } from '../../Modal/views/VerdictModal';
 
 import { SafeDetails } from './SafeDetails';
-import { Web3Context } from '../../../web3';
 import { CGCaseStatus, CGJudgement } from '../../../api/types';
 import { getOwnersApproved } from '../../../api/Safe';
 

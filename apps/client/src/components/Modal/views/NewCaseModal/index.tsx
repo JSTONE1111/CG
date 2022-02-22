@@ -1,4 +1,8 @@
-import { ModalContext } from '../../../Modal';
+import {
+  Web3Context,
+  CommonGoodContext,
+  ModalContext,
+} from '../../../../context';
 import CloseIcon from '@mui/icons-material/Close';
 import GavelIcon from '@mui/icons-material/Gavel';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
@@ -9,8 +13,6 @@ import { JudgementContext } from '../../../Tabs/JudgementBoard/JudgementContext'
 import { CGCaseType, CGJudgement } from '../../../../api/types';
 
 import * as SC from './style';
-import { Web3Context } from '../../../../web3';
-import { CommonGoodContext } from '../../../../context/CommonGoodContext';
 
 export const NewCaseModal = () => {
   const { open, handleClose } = useContext(ModalContext);

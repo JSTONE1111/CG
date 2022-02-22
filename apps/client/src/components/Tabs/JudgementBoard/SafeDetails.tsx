@@ -3,7 +3,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { getSafeDetails } from '../../../api/Safe';
 import Safe from '@gnosis.pm/safe-core-sdk';
 import { JudgeInfo } from './JudgeInfo';
-import { Web3Context } from '../../../web3';
+import { Web3Context } from '../../../context';
 import * as SC from './style';
 
 export const SafeDetails: React.VFC<{ safe: Safe }> = ({ safe }) => {

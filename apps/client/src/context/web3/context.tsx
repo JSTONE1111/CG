@@ -5,8 +5,8 @@ import { AbstractConnector } from '@web3-react/abstract-connector';
 import { Web3ReactContextInterface } from '@web3-react/core/dist/types';
 import { ethers } from 'ethers';
 import React, { createContext, useCallback } from 'react';
-import CommonGoodAbi from '../artifacts/CommonGood.abi.json';
-import PledgeTokenAbi from '../artifacts/PledgeToken.abi.json';
+import CommonGoodAbi from '../../artifacts/CommonGood.abi.json';
+import PledgeTokenAbi from '../../artifacts/PledgeToken.abi.json';
 import { MetaMask } from './connectors';
 import { useEagerConnect, useInactiveListener } from './hooks';
 interface IError {

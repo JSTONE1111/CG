@@ -1,7 +1,7 @@
 import moment from 'moment';
 import { ethers } from 'ethers';
 import { useContext } from 'react';
-import { CommonGoodContext } from '../../context/CommonGoodContext';
+import { CommonGoodContext } from '../../context';
 import { DataBox } from '..';
 import * as SC from './style';
 import { DataBoxProps } from '../DataBox';
