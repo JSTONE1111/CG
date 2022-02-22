@@ -476,7 +476,7 @@ export type CommonGoodProcessQuery = (
     & Pick<CommonGoodProcess, 'id'>
     & { pledges?: Maybe<Array<(
       { __typename?: 'PledgeCG' }
-      & Pick<PledgeCg, 'id'>
+      & Pick<PledgeCg, 'id' | 'pledger'>
     )>> }
   )> }
 );
@@ -488,6 +488,7 @@ export const CommonGoodProcessDocument = gql`
     id
     pledges {
       id
+      pledger
     }
   }
 }
