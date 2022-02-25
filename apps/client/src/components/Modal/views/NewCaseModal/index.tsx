@@ -9,27 +9,27 @@ import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import { useContext } from 'react';
 import { toast } from 'react-toastify';
 
-import { JudgementContext } from '../../../Tabs/JudgmentBoard/JudgmentContext';
-import { CGCaseType, CGJudgement } from '../../../../api/types';
+import { JudgmentContext } from '../../../Tabs/JudgmentBoard/JudgmentContext';
+import { CGCaseType, CGJudgment } from '../../../../api/types';
 
 import * as SC from './style';
 
 export const NewCaseModal = () => {
   const { open, handleClose } = useContext(ModalContext);
   const commonGood = useContext(CommonGoodContext);
-  const { newJudgement } = useContext(JudgementContext);
+  const { newJudgment } = useContext(JudgmentContext);
   const { context } = useContext(Web3Context);
   const initiator = context.account;
 
   const newCase = async (initiator: string, caseType: CGCaseType) => {
-    const newCase: CGJudgement = {
+    const newCase: CGJudgment = {
       caseType: caseType,
       judgeAddress: initiator,
       contractAddress: commonGood.address,
     };
 
     try {
-      await newJudgement(newCase);
+      await newJudgment(newCase);
       commonGood.refresh();
       handleClose();
     } catch (err) {

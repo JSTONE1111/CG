@@ -1,34 +1,34 @@
-import { CGCaseStatus, CGJudgement } from '../../types';
-import { Judgement } from '../schema';
+import { CGCaseStatus, CGJudgment } from '../../types';
+import { Judgment } from '../schema';
 
-export const create = async (newCase: CGJudgement): Promise<CGJudgement> => {
-  const judgement = new Judgement({
+export const create = async (newCase: CGJudgment): Promise<CGJudgment> => {
+  const judgment = new Judgment({
     judgeAddress: newCase.judgeAddress,
     contractAddress: newCase.contractAddress,
     caseType: newCase.caseType,
     status: CGCaseStatus.OPEN,
   });
 
-  return judgement.save();
+  return judgment.save();
 };
 
 export const update = async (
   id: string,
-  updatedCase: CGJudgement
-): Promise<CGJudgement> => {
-  return Judgement.findByIdAndUpdate(id, updatedCase, {
+  updatedCase: CGJudgment
+): Promise<CGJudgment> => {
+  return Judgment.findByIdAndUpdate(id, updatedCase, {
     new: true,
     upsert: true,
     useFindAndModify: false,
   }).exec();
 };
 
-export const get = async (id: string): Promise<CGJudgement | null> => {
-  return Judgement.findById(id).exec();
+export const get = async (id: string): Promise<CGJudgment | null> => {
+  return Judgment.findById(id).exec();
 };
 
 export const getJudgments = async (
   cgAddress: string
-): Promise<CGJudgement[]> => {
-  return Judgement.find({ contractAddress: cgAddress }).exec();
+): Promise<CGJudgment[]> => {
+  return Judgment.find({ contractAddress: cgAddress }).exec();
 };

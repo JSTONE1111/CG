@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from 'axios';
 import { env } from '../env';
-import { CGGetResponse, CGJudgement } from './types';
+import { CGGetResponse, CGJudgment } from './types';
 
 const CORE_API_URL = env.REACT_APP_API_URL;
 console.log('🚀 CORE_API_URL', CORE_API_URL);
@@ -22,23 +22,23 @@ export const getCommonGood = (address: string) =>
   api.get<CGGetResponse>(`/common-good/${address}`).then(_getData);
 
 export const getCommonGoodJudgments = async (address: string) =>
-  api.get<CGJudgement[]>(`/common-good/${address}/judgments`).then(_getData);
+  api.get<CGJudgment[]>(`/common-good/${address}/judgments`).then(_getData);
 
-export const newJudgement = async (
-  judgement: CGJudgement
-): Promise<CGJudgement> =>
+export const newJudgment = async (
+  judgment: CGJudgment
+): Promise<CGJudgment> =>
   api
-    .post<CGJudgement>(
-      `/common-good/${judgement.contractAddress}/judgments`,
-      judgement
+    .post<CGJudgment>(
+      `/common-good/${judgment.contractAddress}/judgments`,
+      judgment
     )
     .then(_getData);
 
-export const updateJudgement = async (judgement: CGJudgement) =>
+export const updateJudgment = async (judgment: CGJudgment) =>
   api
-    .post<CGJudgement>(
-      `/common-good/${judgement.contractAddress}/judgments/${judgement.id}`,
-      judgement
+    .post<CGJudgment>(
+      `/common-good/${judgment.contractAddress}/judgments/${judgment.id}`,
+      judgment
     )
     .then(_getData);
 

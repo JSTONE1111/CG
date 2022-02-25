@@ -1,6 +1,6 @@
 import React, { createContext, useEffect, useState } from 'react';
 import { CommonGoodAPI } from '../../../api';
-import { CGJudgement } from '../../../api/types';
+import { CGJudgment } from '../../../api/types';
 import assert from 'assert';
 
 export enum Verdict {
@@ -8,35 +8,35 @@ export enum Verdict {
   REJECT = 'Rejected',
 }
 
-export type JudgmentState = Map<string, CGJudgement>;
+export type JudgmentState = Map<string, CGJudgment>;
 interface APIState {
   useJudgments: (address: string) => JudgmentState;
-  newJudgement: (newcase: CGJudgement) => Promise<CGJudgement>;
-  updateJudgement: (judgement: CGJudgement) => Promise<CGJudgement>;
+  newJudgment: (newcase: CGJudgment) => Promise<CGJudgment>;
+  updateJudgment: (judgment: CGJudgment) => Promise<CGJudgment>;
 }
 
-const initialState: JudgmentState = new Map<string, CGJudgement>();
+const initialState: JudgmentState = new Map<string, CGJudgment>();
 
 const initialAPIState: APIState = {
   useJudgments: () => initialState,
-  newJudgement: () => Promise.reject(),
-  updateJudgement: () => Promise.reject(),
+  newJudgment: () => Promise.reject(),
+  updateJudgment: () => Promise.reject(),
 };
 
-export const JudgementContext = createContext(initialAPIState);
+export const JudgmentContext = createContext(initialAPIState);
 
-export const JudgementProvider = ({
+export const JudgmentProvider = ({
   children,
 }: {
   children: React.ReactElement;
 }) => {
   const [Judgments, setJudgments] =
-    useState<Map<string, CGJudgement>>(initialState);
+    useState<Map<string, CGJudgment>>(initialState);
 
   const fetchJudgments = async (address: string): Promise<void> => {
     try {
       const Judgments = await CommonGoodAPI.getCommonGoodJudgments(address);
-      const newMap = new Map<string, CGJudgement>();
+      const newMap = new Map<string, CGJudgment>();
       for (const j of Judgments) {
         newMap.set(j.id!, j);
       }
@@ -54,30 +54,30 @@ export const JudgementProvider = ({
     return Judgments;
   };
 
-  const upsertJudgement = (
+  const upsertJudgment = (
     Judgments: JudgmentState,
-    judgement: CGJudgement
+    judgment: CGJudgment
   ) => {
-    assert(judgement.id !== undefined);
-    const id: string = judgement.id;
-    Judgments.set(id, judgement);
+    assert(judgment.id !== undefined);
+    const id: string = judgment.id;
+    Judgments.set(id, judgment);
     return Judgments;
   };
 
-  const newJudgement = async (judgement: CGJudgement) => {
-    const newCase: CGJudgement = await CommonGoodAPI.newJudgement(judgement);
+  const newJudgment = async (judgment: CGJudgment) => {
+    const newCase: CGJudgment = await CommonGoodAPI.newJudgment(judgment);
     setJudgments((old) => {
       // TODO - deep copy required?
-      const newState = upsertJudgement(old, newCase);
+      const newState = upsertJudgment(old, newCase);
       return newState;
     });
     return newCase;
   };
 
-  const updateJudgement = async (judgement: CGJudgement) => {
-    const updatedCase = await CommonGoodAPI.updateJudgement(judgement);
+  const updateJudgment = async (judgment: CGJudgment) => {
+    const updatedCase = await CommonGoodAPI.updateJudgment(judgment);
     setJudgments((old) => {
-      const newState = upsertJudgement(old, updatedCase);
+      const newState = upsertJudgment(old, updatedCase);
       return newState;
     });
     return updatedCase;
@@ -85,14 +85,14 @@ export const JudgementProvider = ({
 
   const api: APIState = {
     useJudgments,
-    newJudgement,
-    updateJudgement,
+    newJudgment,
+    updateJudgment,
   };
 
   return (
-    <JudgementContext.Provider value={api}>
+    <JudgmentContext.Provider value={api}>
       {' '}
       {children}{' '}
-    </JudgementContext.Provider>
+    </JudgmentContext.Provider>
   );
 };

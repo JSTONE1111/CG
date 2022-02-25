@@ -10,7 +10,7 @@ import {
 } from '../style';
 import { Verdict } from './JudgmentContext';
 
-export const JudgementBoardPanelWrapper = styled(TabPanelWrapper)``;
+export const JudgmentBoardPanelWrapper = styled(TabPanelWrapper)``;
 export const JBSection = styled(TabSection)``;
 export const JBSectionTitle = styled(TabSectionTitle)``;
 export const JBSectionContent = styled(TabSectionContent)``;

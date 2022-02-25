@@ -154,7 +154,7 @@ export const Web3ContextProvider = ({
     }
   };
 
-  // Single judge success/abort judgement (for multiple judge flow, see VerdictModal component)
+  // Single judge success/abort judgment (for multiple judge flow, see VerdictModal component)
   const judgeSuccess = async (
     cg: string,
     executor: string
@@ -236,7 +236,7 @@ export const Web3ContextProvider = ({
   return <Web3Context.Provider value={web3}>{children}</Web3Context.Provider>;
 };
 
-export const encodeJudgementTransaction = (
+export const encodeJudgmentTransaction = (
   ethersProvider: Web3Provider,
   id: string,
   value: string

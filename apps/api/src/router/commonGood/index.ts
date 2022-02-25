@@ -41,7 +41,7 @@ commonGood.post(
 commonGood.post(`${prefix}/:address/timeout`, controller.isProcessTimedOut);
 
 // Judgments
-// TODO: Should implement authorization to prevent database spamming / verify only judge is adding a judgement (esp. for POST requests)
+// TODO: Should implement authorization to prevent database spamming / verify only judge is adding a judgment (esp. for POST requests)
 // Get all Judgments for a CG process
 commonGood.get(
   `${prefix}/:address/judgments`,
@@ -49,23 +49,23 @@ commonGood.get(
   wrap(controller.getJudgments)
 );
 
-// Create a new judgement
+// Create a new judgment
 commonGood.post(
   `${prefix}/:address/judgments`,
-  wrap(controller.createJudgement)
+  wrap(controller.createJudgment)
 );
 
-// Get a specific judgement's details
+// Get a specific judgment's details
 commonGood.get(
   `${prefix}/:address/judgments/:id`,
   validators.get,
-  wrap(controller.getJudgement)
+  wrap(controller.getJudgment)
 );
 
-// Update judgement
+// Update judgment
 commonGood.post(
   `${prefix}/:address/judgments/:id`,
-  wrap(controller.updateJudgement)
+  wrap(controller.updateJudgment)
 );
 
 export default commonGood;

@@ -9,12 +9,12 @@ import {
   Web3Context,
   CommonGoodContext,
 } from '../../../context';
-import { JudgementContext, JudgmentState, Verdict } from './JudgmentContext';
+import { JudgmentContext, JudgmentState, Verdict } from './JudgmentContext';
 import { NewCaseModal } from '../../Modal/views/NewCaseModal';
 import { VerdictModal } from '../../Modal/views/VerdictModal';
 
 import { SafeDetails } from './SafeDetails';
-import { CGCaseStatus, CGJudgement } from '../../../api/types';
+import { CGCaseStatus, CGJudgment } from '../../../api/types';
 import { getOwnersApproved } from '../../../api/Safe';
 
 import { JudgeInfo } from './JudgeInfo';
@@ -28,13 +28,13 @@ const dummyText =
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Viverra sit elementum vulputate quam nec urna. Semper egestas pellentesque enim sit eros, risus viverra lorem integer. Sit ipsum, at aenean massa arcu auctor consequat porttitor. integer. Habitasse purus morbi cras sapien ullamcorper dolor et, ornare ipsum.';
 /* cSpell:enable */
 
-export const JudgementBoardPanel = () => {
+export const JudgmentBoardPanel = () => {
   const commonGood = useContext(CommonGoodContext);
   const safe = commonGood.safe;
   const judge = commonGood.data.judge;
 
   return (
-    <SC.JudgementBoardPanelWrapper>
+    <SC.JudgmentBoardPanelWrapper>
       <ModalContextProvider>
         <CasesList title="Open Cases" statusFilters={[CGCaseStatus.OPEN]} />
       </ModalContextProvider>
@@ -56,10 +56,10 @@ export const JudgementBoardPanel = () => {
       </SC.JBSection>
       <SC.JBSeparator />
       <SC.JBSection>
-        <SC.JBSectionTitle>How Judgement Works</SC.JBSectionTitle>
+        <SC.JBSectionTitle>How Judgment Works</SC.JBSectionTitle>
         <SC.JBSectionContent>{dummyText}</SC.JBSectionContent>
       </SC.JBSection>
-    </SC.JudgementBoardPanelWrapper>
+    </SC.JudgmentBoardPanelWrapper>
   );
 };
 
@@ -91,10 +91,10 @@ const CasesList: React.FC<{
   title: string;
 }> = ({ statusFilters, title }) => {
   const commonGood = useContext(CommonGoodContext);
-  const { useJudgments } = useContext(JudgementContext);
+  const { useJudgments } = useContext(JudgmentContext);
   const judgments: JudgmentState = useJudgments(commonGood.address);
-  const judgmentsArray: CGJudgement[] = Array.from(judgments, ([, v]) => v);
-  const filteredCases: CGJudgement[] = judgments
+  const judgmentsArray: CGJudgment[] = Array.from(judgments, ([, v]) => v);
+  const filteredCases: CGJudgment[] = judgments
     ? judgmentsArray.filter(
         (j) => j.status && statusFilters.indexOf(j.status) >= 0
       )
@@ -106,7 +106,7 @@ const CasesList: React.FC<{
         <SC.NewCaseSection key={j.id}>
           <SC.JBSectionTitle>{i === 0 ? title : null}</SC.JBSectionTitle>
           <SC.JBSectionContent>
-            <CaseDetails judgement={j} />
+            <CaseDetails judgment={j} />
           </SC.JBSectionContent>
         </SC.NewCaseSection>
       ))}
@@ -119,7 +119,7 @@ const CasesList: React.FC<{
   );
 };
 
-const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
+const CaseDetails: React.VFC<{ judgment: CGJudgment }> = ({ judgment }) => {
   const commonGood = useContext(CommonGoodContext);
   const { data, safe, judges } = commonGood;
   const judge = data.judge;
@@ -134,14 +134,14 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
       const verdicts = new Map<string, Verdict | undefined>();
       let accepts: string[] = [],
         rejects: string[] = [];
-      if (judgement.approveTx) {
+      if (judgment.approveTx) {
         accepts = safe
-          ? await getOwnersApproved(safe, judgement.approveTx!)
+          ? await getOwnersApproved(safe, judgment.approveTx!)
           : [judge];
       }
-      if (judgement.rejectTx) {
+      if (judgment.rejectTx) {
         rejects = safe
-          ? await getOwnersApproved(safe, judgement.rejectTx!)
+          ? await getOwnersApproved(safe, judgment.rejectTx!)
           : [judge];
       }
       judges.forEach((j) => {
@@ -152,7 +152,7 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
       setVerdicts(verdicts);
     };
     updateVerdicts();
-  }, [judgement, judge, judges, safe]);
+  }, [judgment, judge, judges, safe]);
 
   // TODO - extract a common component for JudgeInfo and JudgeVerdict (replace verify button with verdict status/button)
 
@@ -160,13 +160,13 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
     <SC.CaseDetailsWrapper>
       <SC.CaseWrapper>
         <SC.CaseDate>
-          {moment(judgement.createdAt).format('DD/MM/YYYY')}
+          {moment(judgment.createdAt).format('DD/MM/YYYY')}
         </SC.CaseDate>
-        <SC.CaseType>{judgement.caseType}</SC.CaseType>
+        <SC.CaseType>{judgment.caseType}</SC.CaseType>
         <SC.CaseInitiator>
-          {formatAddress(judgement.judgeAddress)}
+          {formatAddress(judgment.judgeAddress)}
         </SC.CaseInitiator>
-        <SC.CaseStatus>{judgement.status}</SC.CaseStatus>
+        <SC.CaseStatus>{judgment.status}</SC.CaseStatus>
         <SC.VerdictVisual>
           {Array.from(verdicts.values()).map((v, i) => (
             <SC.VerdictIndicator key={i} $status={v} />
@@ -198,7 +198,7 @@ const CaseDetails: React.VFC<{ judgement: CGJudgement }> = ({ judgement }) => {
           </SC.JudgeInfoWrapper>
         ))}
       </SC.JudgeVerdictList>
-      <VerdictModal judgement={judgement} />
+      <VerdictModal judgment={judgment} />
     </SC.CaseDetailsWrapper>
   );
 };

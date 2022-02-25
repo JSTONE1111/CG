@@ -42,7 +42,7 @@ export const ModalTitle = styled.h2`
   text-transform: capitalize;
 `;
 
-export const JudgementForm = styled.form`
+export const JudgmentForm = styled.form`
   display: grid;
   grid-template-rows: repeat(5, min-content);
   gap: 1.5rem;
@@ -92,7 +92,7 @@ export const TextField = styled(MuiTextField)`
   }
 `;
 
-export const JudgementButtons = styled.div``;
+export const JudgmentButtons = styled.div``;
 
 export const RejectButton = styled(Button)`
   && {

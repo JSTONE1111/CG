@@ -91,7 +91,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
           >
             {(formik) => {
               return (
-                <SC.JudgementForm
+                <SC.JudgmentForm
                   autoComplete="off"
                   onSubmit={formik.handleSubmit}
                 >
@@ -172,7 +172,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
                       Verify as Judge
                     </SC.SubmitButton>
                   </SC.SubmitRow>
-                </SC.JudgementForm>
+                </SC.JudgmentForm>
               );
             }}
           </Formik>

@@ -60,7 +60,7 @@ export enum CGCaseStatus {
   REJECTED = 'rejected',
 }
 
-export interface CGJudgement {
+export interface CGJudgment {
   id?: string;
   judgeAddress: string;
   caseType: CGCaseType;

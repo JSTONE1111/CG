@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-import { CGCaseStatus, CGCaseType, CGJudgement } from '../../types';
+import { CGCaseStatus, CGCaseType, CGJudgment } from '../../types';
 
 const judgmentSchema = new mongoose.Schema(
   {
@@ -33,4 +33,4 @@ judgmentSchema.set('toJSON', {
   virtuals: true,
 });
 
-export default mongoose.model<CGJudgement>('Judgement', judgmentSchema);
+export default mongoose.model<CGJudgment>('Judgment', judgmentSchema);
