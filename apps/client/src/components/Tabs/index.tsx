@@ -5,15 +5,15 @@ import { useTheme } from '@mui/material/styles';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
-import { CommonGoodContext } from '../../context/CommonGoodContext';
+import { CommonGoodContext } from '../../context';
 import { useContext } from 'react';
 import SwipeableViews from 'react-swipeable-views';
 import styled from 'styled-components';
-import { JudgementBoardPanel } from './JudgementBoard';
-import { JudgementProvider } from './JudgementBoard/JudgementContext';
+import { JudgmentBoardPanel } from './JudgmentBoard';
+import { JudgmentProvider } from './JudgmentBoard/JudgmentContext';
 import * as SC from './style';
 
-export const ProjeDetailsPanelWrapper = styled.div`
+export const ProjectDetailsPanelWrapper = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-gap: 3em;
@@ -136,7 +136,7 @@ const TabsComponent = () => {
           centered={true}
         >
           <Tab label="Project Details" {...a11yProps(0)} />
-          <Tab label="Judgement Board" {...a11yProps(1)} />
+          <Tab label="Judgment Board" {...a11yProps(1)} />
           <Tab label="Updates" {...a11yProps(2)} />
         </Tabs>
       </AppBar>
@@ -149,9 +149,9 @@ const TabsComponent = () => {
           <ProjectDetailsPanel />
         </TabPanel>
         <TabPanel value={value} index={1} dir={theme.direction}>
-          <JudgementProvider>
-            <JudgementBoardPanel />
-          </JudgementProvider>
+          <JudgmentProvider>
+            <JudgmentBoardPanel />
+          </JudgmentProvider>
         </TabPanel>
         <TabPanel value={value} index={2} dir={theme.direction}>
           Item Three

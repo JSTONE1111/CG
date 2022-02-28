@@ -1,4 +1,4 @@
 import * as CommonGoodData from './commonGood';
-import * as JudgementData from './judgement';
+import * as JudgmentData from './judgment';
 
-export { CommonGoodData, JudgementData };
+export { CommonGoodData, JudgmentData };

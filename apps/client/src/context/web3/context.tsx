@@ -5,8 +5,8 @@ import { AbstractConnector } from '@web3-react/abstract-connector';
 import { Web3ReactContextInterface } from '@web3-react/core/dist/types';
 import { ethers } from 'ethers';
 import React, { createContext, useCallback } from 'react';
-import CommonGoodAbi from '../artifacts/CommonGood.abi.json';
-import PledgeTokenAbi from '../artifacts/PledgeToken.abi.json';
+import CommonGoodAbi from '../../artifacts/CommonGood.abi.json';
+import PledgeTokenAbi from '../../artifacts/PledgeToken.abi.json';
 import { MetaMask } from './connectors';
 import { useEagerConnect, useInactiveListener } from './hooks';
 import { z } from 'zod';
@@ -167,7 +167,7 @@ export const Web3ContextProvider = ({
     }
   };
 
-  // Single judge success/abort judgement (for multiple judge flow, see VerdictModal component)
+  // Single judge success/abort judgment (for multiple judge flow, see VerdictModal component)
   const judgeSuccess = async (
     cg: string,
     executor: string
@@ -249,7 +249,7 @@ export const Web3ContextProvider = ({
   return <Web3Context.Provider value={web3}>{children}</Web3Context.Provider>;
 };
 
-export const encodeJudgementTransaction = (
+export const encodeJudgmentTransaction = (
   ethersProvider: Web3Provider,
   id: string,
   value: string

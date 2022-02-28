@@ -2,15 +2,15 @@ import { Request, Response } from 'express';
 import { ethers } from 'ethers';
 import { commongoodJudgeSigner } from '@commongood/shared/signer';
 import { CommonGoodContract } from '../../service/contracts';
-import { CommonGoodData, JudgementData } from '../../database/service';
-import { CGCreateRequest, CGGetResponse, CGJudgement } from '../../types';
+import { CommonGoodData, JudgmentData } from '../../database/service';
+import { CGCreateRequest, CGGetResponse, CGJudgment } from '../../types';
 import { validateCommonGoodJudge } from '../../utils/validateCommonGoodJudge';
 
-const getContractAdress = (req: Request) => req?.params?.address;
+const getContractAddress = (req: Request) => req?.params?.address;
 
 // Get common good details (both data and metadata)
 export const get = async (req: Request, res: Response): Promise<Response> => {
-  const address = getContractAdress(req);
+  const address = getContractAddress(req);
   // On chain data
   const contractData = await CommonGoodContract.getCommonGood(address);
   if (!contractData) {
@@ -43,10 +43,10 @@ export const judgeSuccess = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const winnerAddres = req.body.winnerAddress;
+  const winnerAddress = req.body.winnerAddress;
   const response = await CommonGoodContract.judgeSuccess(
-    winnerAddres,
-    getContractAdress(req)
+    winnerAddress,
+    getContractAddress(req)
   );
 
   return res.send(response);
@@ -65,7 +65,7 @@ export const judgeVerify = async (
     email,
     personalLink,
   } = req.body;
-  const contractAddress = getContractAdress(req);
+  const contractAddress = getContractAddress(req);
   const parsedMessage = commongoodJudgeSigner.parseMessage(message);
   if (
     parsedMessage.judge !== judgeAddress ||
@@ -117,7 +117,7 @@ export const withdrawPledge = async (
   res: Response
 ): Promise<Response> => {
   const response = await CommonGoodContract.withdrawPledge(
-    getContractAdress(req)
+    getContractAddress(req)
   );
 
   return res.send(response);
@@ -129,7 +129,7 @@ export const isProcessTimedOut = async (
   res: Response
 ): Promise<Response> => {
   const response = await CommonGoodContract.isProcessTimedOut(
-    getContractAdress(req)
+    getContractAddress(req)
   );
 
   return res.send(response);
@@ -141,54 +141,54 @@ export const isMinPledgeTimedOut = async (
   res: Response
 ): Promise<Response> => {
   const response = await CommonGoodContract.isMinPledgeTimedOut(
-    getContractAdress(req)
+    getContractAddress(req)
   );
 
   return res.send(response);
 };
 
-// Create a new judgement
-export const createJudgement = async (
+// Create a new judgment
+export const createJudgment = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const judgement: CGJudgement = <CGJudgement>req.body;
+  const judgment: CGJudgment = <CGJudgment>req.body;
   // TODO: Verify, handle duplicates, etc.
-  const newJudgement = await JudgementData.create(judgement);
+  const newJudgment = await JudgmentData.create(judgment);
 
-  return res.send(newJudgement);
+  return res.send(newJudgment);
 };
 
-// Get all judgements for a CG process
-export const getJudgements = async (
+// Get all judgments for a CG process
+export const getJudgments = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const address = getContractAdress(req);
-  const judgements = await JudgementData.getJudgements(address);
+  const address = getContractAddress(req);
+  const judgments = await JudgmentData.getJudgments(address);
 
-  return res.send(judgements);
+  return res.send(judgments);
 };
 
-// Get a specific judgement's details
-export const getJudgement = async (
-  req: Request,
-  res: Response
-): Promise<Response> => {
-  const id = req?.params?.id;
-  const judgement = await JudgementData.get(id);
-
-  return res.send(judgement);
-};
-
-// Update judgement
-export const updateJudgement = async (
+// Get a specific judgment's details
+export const getJudgment = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
   const id = req?.params?.id;
-  const judgement: CGJudgement = <CGJudgement>req.body;
-  const updated = await JudgementData.update(id, judgement);
+  const judgment = await JudgmentData.get(id);
+
+  return res.send(judgment);
+};
+
+// Update judgment
+export const updateJudgment = async (
+  req: Request,
+  res: Response
+): Promise<Response> => {
+  const id = req?.params?.id;
+  const judgment: CGJudgment = <CGJudgment>req.body;
+  const updated = await JudgmentData.update(id, judgment);
 
   return res.send(updated);
 };

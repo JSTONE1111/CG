@@ -1,10 +1,13 @@
 import moment from 'moment';
 import { useContext, useEffect, useState } from 'react';
-import { CommonGoodContext } from '../../context/CommonGoodContext';
-import { Web3Context } from '../../web3';
-import { ModalContext } from '../Modal';
+import {
+  ModalContextProvider,
+  ModalContext,
+  Web3Context,
+  CommonGoodContext,
+} from '../../context';
 import { PledgeModal } from '../Modal/views';
-import { ModalContextProvider } from '../Modal';
+
 import { AlertIcon, Logo, ShareIcon } from './images';
 import * as SC from './style';
 import VerifyJudgeModal from '../Modal/views/VerifyJudgeModal';

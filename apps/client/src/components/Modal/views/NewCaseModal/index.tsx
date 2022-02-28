@@ -1,33 +1,35 @@
-import { ModalContext } from '../../../Modal';
+import {
+  Web3Context,
+  CommonGoodContext,
+  ModalContext,
+} from '../../../../context';
 import CloseIcon from '@mui/icons-material/Close';
 import GavelIcon from '@mui/icons-material/Gavel';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import { useContext } from 'react';
 import { toast } from 'react-toastify';
 
-import { JudgementContext } from '../../../Tabs/JudgementBoard/JudgementContext';
-import { CGCaseType, CGJudgement } from '../../../../api/types';
+import { JudgmentContext } from '../../../Tabs/JudgmentBoard/JudgmentContext';
+import { CGCaseType, CGJudgment } from '../../../../api/types';
 
 import * as SC from './style';
-import { Web3Context } from '../../../../web3';
-import { CommonGoodContext } from '../../../../context/CommonGoodContext';
 
 export const NewCaseModal = () => {
   const { open, handleClose } = useContext(ModalContext);
   const commonGood = useContext(CommonGoodContext);
-  const { newJudgement } = useContext(JudgementContext);
+  const { newJudgment } = useContext(JudgmentContext);
   const { context } = useContext(Web3Context);
   const initiator = context.account;
 
   const newCase = async (initiator: string, caseType: CGCaseType) => {
-    const newCase: CGJudgement = {
+    const newCase: CGJudgment = {
       caseType: caseType,
       judgeAddress: initiator,
       contractAddress: commonGood.address,
     };
 
     try {
-      await newJudgement(newCase);
+      await newJudgment(newCase);
       commonGood.refresh();
       handleClose();
     } catch (err) {

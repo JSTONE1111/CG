@@ -10,7 +10,7 @@ import { CommonGoodAPI } from '../api';
 
 import { ethers } from 'ethers';
 import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
-import { Web3Context } from '../web3';
+import { Web3Context } from './web3';
 import { connectExistingSafe } from '../api/Safe';
 import { CGGetResponse } from '../api/types';
 
@@ -73,7 +73,7 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
 
   const fetchData = useCallback(async (): Promise<void> => {
     if (address) {
-      const apiResponse = await CommonGoodAPI.get(address);
+      const apiResponse = await CommonGoodAPI.getCommonGood(address);
       setData(apiResponse);
     }
   }, [address]);
@@ -138,8 +138,7 @@ export const CommonGoodContextProvider: React.FC = ({ children }) => {
 
   return (
     <CommonGoodContext.Provider value={commonGood}>
-      {' '}
-      {children}{' '}
+      {children}
     </CommonGoodContext.Provider>
   );
 };

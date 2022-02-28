@@ -1,13 +1,16 @@
 import { Web3ReactProvider } from '@web3-react/core';
 import React from 'react';
 import ReactDOM from 'react-dom';
-import { CommonGoodContextProvider } from './context/CommonGoodContext';
+import {
+  getLibrary,
+  Web3ContextProvider,
+  CommonGoodContextProvider,
+} from './context';
 
 import App from './App';
 import './index.css';
 import './fonts.css';
 import reportWebVitals from './reportWebVitals';
-import { getLibrary, Web3ContextProvider } from './web3';
 
 ReactDOM.render(
   <React.StrictMode>

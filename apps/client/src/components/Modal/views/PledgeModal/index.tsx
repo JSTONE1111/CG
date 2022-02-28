@@ -9,10 +9,12 @@ import {
 } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CommonGoodContext } from '../../../../context/CommonGoodContext';
+import {
+  ModalContext,
+  Web3Context,
+  CommonGoodContext,
+} from '../../../../context';
 import { QuestionIcon } from '../../../AppBar/images';
-import { ModalContext } from '../../../Modal';
-import { Web3Context } from '../../../../web3';
 import { CloseIcon, DonateIcon } from './images';
 import { usePledgeToken, PledgeToken } from '../../../../hooks/usePledgeToken';
 import * as SC from './style';

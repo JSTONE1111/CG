@@ -6,12 +6,14 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { Formik, FormikValues } from 'formik';
 
-import { ModalContext } from '../../../Modal';
-import { Web3Context } from '../../../../web3/context';
+import {
+  ModalContext,
+  Web3Context,
+  CommonGoodContext,
+} from '../../../../context';
 
 import * as SC from './style';
 
-import { CommonGoodContext } from '../../../../context/CommonGoodContext';
 import { toast } from 'react-toastify';
 import { verifyJudge } from '../../../../api/commonGood';
 
@@ -89,7 +91,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
           >
             {(formik) => {
               return (
-                <SC.JudgementForm
+                <SC.JudgmentForm
                   autoComplete="off"
                   onSubmit={formik.handleSubmit}
                 >
@@ -170,7 +172,7 @@ const VerifyJudgeModal: React.VFC<VerdictModalProps> = () => {
                       Verify as Judge
                     </SC.SubmitButton>
                   </SC.SubmitRow>
-                </SC.JudgementForm>
+                </SC.JudgmentForm>
               );
             }}
           </Formik>
