@@ -12,6 +12,7 @@ export const create = async (
     objectives: cg.objectives,
     projectChannel: cg.projectChannel,
     //mutable
+    suggestedPledgeAmounts: cg.suggestedPledgeAmounts,
     subscribers: [], //email
     comments: [],
     initiatorInfo: cg.initiatorInfo,

@@ -12,6 +12,7 @@ const CommonGoodSchema = new mongoose.Schema<CGMetadata>(
     description: String,
     objectives: String,
     projectChannel: String,
+    suggestedPledgeAmounts: [String],
     //mutable
     initiatorInfo: String,
     subscribers: [String], //email

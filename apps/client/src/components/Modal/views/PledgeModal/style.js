@@ -1,11 +1,18 @@
 import styled from 'styled-components';
-import { Button as MuiButton, Modal, TextField } from '@mui/material';
+import {
+  styled as muiStyled,
+  Button as MuiButton,
+  Modal,
+  TextField,
+  ToggleButtonGroup,
+  ToggleButton,
+} from '@mui/material';
 
 export const PledgeModal = styled(Modal)`
   && {
     position: absolute;
     width: 83%;
-    height: 56%;
+    height: 60%;
     left: 10%;
     top: 14%;
   }
@@ -106,12 +113,12 @@ export const AmountLabel = styled.p`
 `;
 export const PledgeAmount = styled(TextField)`
   && {
-    height: 2rem;
+    margin-bottom: 1rem;
   }
 `;
+
 export const PledgeComment = styled(TextField)`
   && {
-    margin-top: 2rem;
     width: 80%;
   }
 `;
@@ -163,4 +170,27 @@ export const ModalMetaText = styled.p`
   color: #001a2f;
   white-space: pre-wrap;
   word-break: break-word;
+`;
+
+export const PledgeOptionsButtonGroup = muiStyled(ToggleButtonGroup)`
+  margin: 0.75rem -0.5rem 1rem;
+  flex-wrap: wrap;
+
+  > .MuiToggleButton-root {
+    margin-bottom: 0.5rem;
+    margin-left: 0.5rem !important;
+  }
+`;
+
+export const PledeOptionToggleButton = muiStyled(ToggleButton)`
+  background: white;
+  padding: 4px 12px 4px;
+  border-radius: 8px !important;
+  border: 1px solid #e2e2e2 !important;
+  border-left: 1px solid #e2e2e2 !important;
+  background-color: #fff;
+
+  &.Mui-selected {
+    border-color: #9db6ca !important;
+  }
 `;

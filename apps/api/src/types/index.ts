@@ -15,6 +15,7 @@ export interface CGMetadata {
   objectives: string;
   initiatorInfo?: string;
   judgesInfo?: UserInfo[];
+  suggestedPledgeAmounts?: string[];
   projectChannel?: string;
   createdAt?: number; // date
 }

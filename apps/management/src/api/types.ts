@@ -12,6 +12,7 @@ export interface CGMetadata {
   judgeInfo?: UserInfo[];
   initiatorInfo?: string;
   projectChannel?: string;
+  suggestedPledgeAmounts?: string[];
   createdAt?: number; // date
 }
 
@@ -25,7 +26,7 @@ export interface CGCreateData {
   judge: string; // Judge address
   processDueTime: number; // Final time for the process
   minPledgeDueTime: number; // Time to reach minimal pledge
-  minPledge: number; // Minimal pledge required for execution
+  minPledge: string; // Minimal pledge required for execution
   pledgeToken: string; // Pledge token address // TODO - MOVE to Metadata
   conditionDataId: string; // Completion conditions (as IPFS content identifier)
   metadata: CGMetadata;

@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { Formik, Form, Field, ErrorMessage } from 'formik';
+import {
+  Formik,
+  Form,
+  Field,
+  FieldArray,
+  ErrorMessage,
+  FormikHelpers,
+} from 'formik';
 import moment from 'moment';
 import { ethers } from 'ethers';
 import { CGCreateData } from '../../api/types';
@@ -17,7 +24,7 @@ import { env } from '../../env';
 import { Typography } from '@mui/material';
 import { useAccount } from '../../context/AccountContext';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { MinPledgeField } from './MinPledgeField';
+import { TokenAmountField } from '../TokenAmountField';
 
 const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
 const PLEDGE_TOKEN_ADDRESS = env.REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS;
@@ -33,8 +40,12 @@ export const CreateCG: React.VFC = () => {
   const account = useAccount().account || '';
   const provider = web3Context.state.ethersAdapter?.getProvider();
 
-  const createCommonGood = async (data: CGCreateData) => {
+  const createCommonGood = async (
+    data: CGCreateData,
+    helpers: FormikHelpers<CGCreateData>
+  ) => {
     if (!provider) return;
+    const { setSubmitting, setFieldError } = helpers;
     try {
       const pledgeToken = new ethers.Contract(
         data.pledgeToken,
@@ -42,16 +53,56 @@ export const CreateCG: React.VFC = () => {
         provider
       );
       const pledgeTokenDecimals = await pledgeToken.decimals();
+
+      let minPledge: string;
+      try {
+        minPledge = ethers.utils
+          .parseUnits(data.minPledge, pledgeTokenDecimals)
+          .toString();
+      } catch (err) {
+        console.error(err);
+        setFieldError('minPledge', 'Failed to parse input amount');
+        return;
+      }
+
+      let suggestedPledgeAmounts: string[];
+      try {
+        suggestedPledgeAmounts = (data.metadata?.suggestedPledgeAmounts || [])
+          .filter((amount) => !!amount)
+          .map((amount, index) => {
+            try {
+              return ethers.utils
+                .parseUnits(amount, pledgeTokenDecimals)
+                .toString();
+            } catch (err) {
+              setFieldError(
+                `metadata.suggestedPledgeAmounts.${index}`,
+                'Failed to parse input amount'
+              );
+              throw err;
+            }
+          });
+      } catch (err) {
+        console.error(err);
+        return;
+      }
+
+      const cgData = {
+        ...data,
+        minPledge,
+        metadata: {
+          ...data.metadata,
+          suggestedPledgeAmounts,
+        },
+      };
+
       const address = await deployCommonGood(
         provider,
         signer,
         COMMON_GOOD_FACTORY_ADDRESS,
-        {
-          ...data,
-          minPledge: data.minPledge * 10 ** pledgeTokenDecimals,
-        }
+        cgData
       );
-      const meta = await newCommonGood(address, data);
+      const meta = await newCommonGood(address, cgData);
       if (!meta) {
         throw new Error('Error saving metadata');
       }
@@ -62,6 +113,8 @@ export const CreateCG: React.VFC = () => {
       } else {
         setResult(`${err}`);
       }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -71,7 +124,7 @@ export const CreateCG: React.VFC = () => {
       '0x0000000000000000000000000000000000000000000000000000000000000123',
     processDueTime: moment().add(5, 'days').unix(),
     minPledgeDueTime: moment().add(2, 'minutes').unix(),
-    minPledge: 0,
+    minPledge: '',
     judge: '',
     pledgeToken: PLEDGE_TOKEN_ADDRESS,
     metadata: {
@@ -81,6 +134,7 @@ export const CreateCG: React.VFC = () => {
       judgeInfo: [],
       projectChannel: '',
       initiatorInfo: '',
+      suggestedPledgeAmounts: ['', '', '', '', '', ''],
     },
   };
 
@@ -99,10 +153,7 @@ export const CreateCG: React.VFC = () => {
             }
             return errors;
           }}
-          onSubmit={async (values, { setSubmitting }) => {
-            await createCommonGood(values);
-            setSubmitting(false);
-          }}
+          onSubmit={createCommonGood}
         >
           {({ values, setFieldValue, isSubmitting, isValid, dirty }) => (
             <Form>
@@ -173,7 +224,15 @@ export const CreateCG: React.VFC = () => {
                       />
                       <ErrorMessage name="pledgeToken" component="div" />
                     </div>
-                    <MinPledgeField />
+                    <div>
+                      <Field
+                        as={TokenAmountField}
+                        label="Min pledge"
+                        name="minPledge"
+                        token={values.pledgeToken}
+                      />
+                      <ErrorMessage name="minPledge" component="div" />
+                    </div>
                   </Stack>
                 </Grid>
                 <Grid item xs={6}>
@@ -242,6 +301,38 @@ export const CreateCG: React.VFC = () => {
                         component="div"
                       />
                     </div>
+                    <Typography variant="h6">
+                      Suggested Pledge Amounts
+                    </Typography>
+                    <FieldArray
+                      name="metadata.suggestedPledgeAmounts"
+                      render={() => {
+                        return (
+                          <Grid container columns={16} rowSpacing={2}>
+                            {(
+                              values.metadata?.suggestedPledgeAmounts || []
+                            ).map((_, index) => {
+                              return (
+                                <Grid item xs={8} key={index}>
+                                  <div>
+                                    <Field
+                                      as={TokenAmountField}
+                                      label={`Amount ${index + 1}`}
+                                      name={`metadata.suggestedPledgeAmounts.${index}`}
+                                      token={values.pledgeToken}
+                                    />
+                                    <ErrorMessage
+                                      name={`metadata.suggestedPledgeAmounts.${index}`}
+                                      component="div"
+                                    />
+                                  </div>
+                                </Grid>
+                              );
+                            })}
+                          </Grid>
+                        );
+                      }}
+                    />
                   </Stack>
                 </Grid>
                 <Grid item>

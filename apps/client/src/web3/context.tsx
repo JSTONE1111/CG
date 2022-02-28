@@ -9,6 +9,7 @@ import CommonGoodAbi from '../artifacts/CommonGood.abi.json';
 import PledgeTokenAbi from '../artifacts/PledgeToken.abi.json';
 import { MetaMask } from './connectors';
 import { useEagerConnect, useInactiveListener } from './hooks';
+import { z } from 'zod';
 interface IError {
   code?: number;
   message: string;
@@ -21,7 +22,7 @@ interface Response {
 }
 
 type PledgeFunction = (
-  amount: number,
+  amount: string,
   comment: string,
   to: string,
   from?: string
@@ -58,6 +59,12 @@ const initialWeb3State: Web3State = {
   context: {} as Web3ReactContextInterface<Web3Provider>,
 };
 
+const metamaskErrorSchema = z.object({
+  code: z.number(),
+  message: z.string(),
+  stack: z.string().optional(),
+});
+
 export const Web3Context = createContext(initialWeb3State);
 
 export const Web3ContextProvider = ({
@@ -83,7 +90,7 @@ export const Web3ContextProvider = ({
   // 1. Approve withdrawl on the pledge token contract
   // 2. Call the common good contract pledge function (which transfers the token to the common good instance)
   const pledge = async (
-    amount: number,
+    amount: string,
     comment: string,
     to: string,
     from = account
@@ -105,17 +112,15 @@ export const Web3ContextProvider = ({
       );
       const accountBalance = await pledgeToken.balanceOf(account);
       const decimals = await pledgeToken.decimals();
-      const accountBalanceInHex = accountBalance._hex;
-      const accountBalanceInInt = parseInt(accountBalanceInHex, 16);
-      if (amount > accountBalanceInInt) {
-        const errorMessage = `User does not have enough balance. account balance: ${accountBalanceInInt}; amount entered: ${amount}`;
+      const amountToTransfer = ethers.utils.parseUnits(amount, decimals);
+      if (amountToTransfer.gt(accountBalance)) {
+        const errorMessage = `User does not have enough balance. account balance: ${ethers.utils.formatUnits(
+          accountBalance,
+          decimals
+        )}; amount entered: ${amount}`;
         console.log(errorMessage);
         return { success: false, error: { message: errorMessage } };
       }
-      const amountToTransfer = ethers.utils.parseUnits(
-        String(amount),
-        decimals
-      );
       const signer = await ethersProvider.getSigner();
       const pledgeSigner = pledgeToken.connect(signer);
       const approvalTx = await pledgeSigner.approve(
@@ -134,7 +139,15 @@ export const Web3ContextProvider = ({
       console.log(receipt);
       return { success: true, data: pledgeResponse };
     } catch (err) {
-      console.log('error', err);
+      const metamaskError = metamaskErrorSchema.safeParse(err);
+      if (metamaskError.success) {
+        return {
+          success: false,
+          error: { message: metamaskError.data.message },
+        };
+      } else if (err instanceof Error) {
+        return { success: false, error: { message: err.message } };
+      }
       return { success: false, error: { message: `${err}` } };
     }
   };
