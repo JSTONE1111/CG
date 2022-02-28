@@ -135,7 +135,7 @@ const SubHeader = () => {
         </SC.PledgeButton>
       );
     } else {
-      return <SC.PledgeButton variant="contained">Redeem</SC.PledgeButton>;
+      return <SC.PledgeButton variant="contained">Refund</SC.PledgeButton>;
     }
   }
 
