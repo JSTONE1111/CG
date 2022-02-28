@@ -24,9 +24,7 @@ export const getCommonGood = (address: string) =>
 export const getCommonGoodJudgments = async (address: string) =>
   api.get<CGJudgment[]>(`/common-good/${address}/judgments`).then(_getData);
 
-export const newJudgment = async (
-  judgment: CGJudgment
-): Promise<CGJudgment> =>
+export const newJudgment = async (judgment: CGJudgment): Promise<CGJudgment> =>
   api
     .post<CGJudgment>(
       `/common-good/${judgment.contractAddress}/judgments`,

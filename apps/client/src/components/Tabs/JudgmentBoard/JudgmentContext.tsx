@@ -54,10 +54,7 @@ export const JudgmentProvider = ({
     return Judgments;
   };
 
-  const upsertJudgment = (
-    Judgments: JudgmentState,
-    judgment: CGJudgment
-  ) => {
+  const upsertJudgment = (Judgments: JudgmentState, judgment: CGJudgment) => {
     assert(judgment.id !== undefined);
     const id: string = judgment.id;
     Judgments.set(id, judgment);
