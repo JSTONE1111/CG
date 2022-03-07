@@ -31,8 +31,9 @@ const dummyText =
 export const JudgmentBoardPanel = () => {
   const commonGood = useContext(CommonGoodContext);
   const safe = commonGood.safe;
-  const judge = commonGood.data.judge;
+  const judges = commonGood.judges;
 
+  console.log({ safe });
   return (
     <SC.JudgmentBoardPanelWrapper>
       <ModalContextProvider>
@@ -51,7 +52,14 @@ export const JudgmentBoardPanel = () => {
       <SC.JBSection>
         <SC.JBSectionTitle>Project Judges</SC.JBSectionTitle>
         <SC.JBSectionContent>
-          {safe ? <SafeDetails safe={safe} /> : <JudgeInfo address={judge} />}
+          {safe ? (
+            <SafeDetails safe={safe} />
+          ) : (
+            <JudgeInfo
+              address={judges?.[0]?.address}
+              name={judges?.[0]?.name}
+            />
+          )}
         </SC.JBSectionContent>
       </SC.JBSection>
       <SC.JBSeparator />
@@ -145,9 +153,11 @@ const CaseDetails: React.VFC<{ judgment: CGJudgment }> = ({ judgment }) => {
           : [judge];
       }
       judges.forEach((j) => {
-        if (accepts.includes(j)) verdicts.set(j, Verdict.ACCEPT);
-        else if (rejects.includes(j)) verdicts.set(j, Verdict.REJECT);
-        else verdicts.set(j, undefined);
+        if (accepts.includes(j.address))
+          verdicts.set(j.address, Verdict.ACCEPT);
+        else if (rejects.includes(j.address))
+          verdicts.set(j.address, Verdict.REJECT);
+        else verdicts.set(j.address, undefined);
       });
       setVerdicts(verdicts);
     };
@@ -175,14 +185,19 @@ const CaseDetails: React.VFC<{ judgment: CGJudgment }> = ({ judgment }) => {
       </SC.CaseWrapper>
       <SC.JudgeVerdictList>
         {judges.map((j) => (
-          <SC.JudgeInfoWrapper key={j}>
+          <SC.JudgeInfoWrapper key={j.address}>
             <ExpandableSection
-              tooltip={j}
-              label={j === context.account ? 'Me' : formatAddress(j)}
+              tooltip={j.name || j.address}
+              label={
+                j.address === context.account
+                  ? 'Me'
+                  : j.name || formatAddress(j.address)
+              }
             >
               {dummyText}
             </ExpandableSection>
-            {verdicts.get(j) === undefined && j === context.account ? (
+            {verdicts.get(j.address) === undefined &&
+            j.address === context.account ? (
               <SC.VerdictButton
                 disableRipple
                 onClick={() => handleOpen()}
@@ -192,7 +207,7 @@ const CaseDetails: React.VFC<{ judgment: CGJudgment }> = ({ judgment }) => {
               </SC.VerdictButton>
             ) : (
               <SC.VerdictStatus $status={verdicts.get(j)}>
-                {verdicts.get(j) || 'No verdict'}
+                {verdicts.get(j.address) || 'No verdict'}
               </SC.VerdictStatus>
             )}
           </SC.JudgeInfoWrapper>

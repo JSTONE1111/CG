@@ -11,10 +11,11 @@ import { ExpandableSection } from './ExpandableSection';
 import * as SC from './style';
 
 interface JudgeInfoProps {
-  address: string;
+  address?: string;
+  name?: string;
 }
 
-export const JudgeInfo: React.VFC<JudgeInfoProps> = ({ address }) => {
+export const JudgeInfo: React.VFC<JudgeInfoProps> = ({ address, name }) => {
   const commonGood = useContext(CommonGoodContext);
   const { context } = useContext(Web3Context);
   const judgesInfo = commonGood.data?.metadata?.judgesInfo || [];
@@ -48,7 +49,10 @@ export const JudgeInfo: React.VFC<JudgeInfoProps> = ({ address }) => {
 
   return address ? (
     <SC.JudgeInfoWrapper>
-      <ExpandableSection tooltip={address} label={formatAddress(address)}>
+      <ExpandableSection
+        tooltip={name || address}
+        label={name || formatAddress(address)}
+      >
         <SC.AboutLabel>About the judge:</SC.AboutLabel>
         <SC.AboutText>{judgeInfo?.info}</SC.AboutText>
       </ExpandableSection>

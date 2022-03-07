@@ -148,8 +148,6 @@ export const CreateCG: React.VFC = () => {
             const errors = {} as CGCreateData;
             if (!values.judge) {
               errors.judge = 'Required';
-            } else if (!validAddress(values.judge)) {
-              errors.judge = 'Invalid judge address';
             }
             return errors;
           }}
