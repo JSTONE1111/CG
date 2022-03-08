@@ -9,6 +9,7 @@ import { SafeTransaction } from '@gnosis.pm/safe-core-sdk-types';
 import { BigNumber, utils } from 'ethers';
 import { ContractNetworksConfig } from '@gnosis.pm/safe-core-sdk';
 import { env } from '../env';
+import { log } from '../utils';
 
 const SAFE_MASTER_COPY = env.REACT_APP_SAFE_MASTER_COPY || '';
 const SAFE_MULTI_SEND = env.REACT_APP_SAFE_MULTI_SEND || '';
@@ -81,7 +82,7 @@ export async function createTransaction(
   try {
     safeTransaction = await safeSdk.createTransaction(safeTransactions[0]);
   } catch (err) {
-    console.log('catched error:', err);
+    log('createTransaction failed:', err);
   }
 
   return safeTransaction;

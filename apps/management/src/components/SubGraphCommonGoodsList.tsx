@@ -1,10 +1,10 @@
 import React from 'react';
 import { observer } from 'mobx-react-lite';
-import { useCommonGoodStore } from '../context/CommonGoodsStore';
+import { useCommonGoodsStore } from '../context';
 import { CommonGoodItem } from './CommonGoodItem';
 
 export const SubGraphCommonGoodsList: React.VFC = observer(() => {
-  const { commonGoods, loading, error } = useCommonGoodStore();
+  const { commonGoods, loading, error } = useCommonGoodsStore();
   return loading ? (
     <p>{'Loading...'}</p>
   ) : commonGoods.length === 0 ? (

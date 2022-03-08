@@ -6,6 +6,7 @@ export const Footer: React.VFC = () => {
     <footer>
       {[
         'REACT_APP_API_URL',
+        'REACT_APP_API_URL_CHAIN_ID',
         'REACT_APP_COMMON_GOOD_FACTORY_ADDRESS',
         'REACT_APP_SAFE_SERVICE_URL',
         'REACT_APP_SAFE_MASTER_COPY',

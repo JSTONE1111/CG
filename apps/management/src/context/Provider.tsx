@@ -1,23 +1,58 @@
-import { AccountProvider } from './AccountContext';
-import { CommonGoodsStoreProvider } from './CommonGoodsStore';
-import { SafeProvider } from './SafeContext';
-import { Web3Provider } from './Web3Context';
+import React from 'react';
+import { withCGSubgraphProvider } from './subgraph-hoc';
+import {
+  CommonGoodProcess,
+  useCommonGoodProcessesQuery,
+} from '../generated/subgraph';
+import { RootStore } from './RootStore';
 
-const compose = (providers: React.ElementType[]) =>
-  providers.reduce((Prev, Curr) => ({ children }) => {
-    const comp = Prev ? (
-      <Prev>
-        <Curr>{children}</Curr>
-      </Prev>
-    ) : (
-      <Curr>{children}</Curr>
+const store = new RootStore();
+
+const RootStoreContext = React.createContext<RootStore>(store);
+
+declare global {
+  interface Window {
+    rootStore?: RootStore;
+  }
+}
+
+// inject to window
+if (process.env.NODE_ENV === 'development') {
+  window['rootStore'] = store;
+}
+
+export const RootStoreProvider: React.FC = withCGSubgraphProvider(
+  ({ children }) => {
+    const { data, loading, error } = useCommonGoodProcessesQuery();
+    React.useEffect(() => {
+      store.commonGoodsStore.setLoading(true);
+    }, []);
+    React.useEffect(() => {
+      store.commonGoodsStore.updateFromSubgraph({
+        subgraphCommonGoods:
+          (data?.commonGoodProcesses as CommonGoodProcess[]) || [],
+        error,
+        loading,
+      });
+    }, [data, loading, error]);
+
+    return (
+      <RootStoreContext.Provider value={store}>
+        {children}
+      </RootStoreContext.Provider>
     );
-    return comp;
-  });
+  }
+);
 
-export const Provider = compose([
-  CommonGoodsStoreProvider,
-  Web3Provider,
-  SafeProvider,
-  AccountProvider,
-]);
+export const useCommonGoodsStore = () =>
+  React.useContext(RootStoreContext).commonGoodsStore;
+
+export const useCommonGood = (id?: string) =>
+  useCommonGoodsStore().getCommonGood(id);
+
+export const useAccountStore = () =>
+  React.useContext(RootStoreContext).accountStore;
+
+export const useSafeStore = () => React.useContext(RootStoreContext).safeStore;
+
+export const Provider = RootStoreProvider;
