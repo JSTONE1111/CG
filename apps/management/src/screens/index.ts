@@ -1,5 +1,5 @@
 export * from './CreateCommonGoodScreen';
 export * from './Home';
-export * from './CreateSafeScreen';
+export * from './SafeScreen';
 export * from './CommonGoodsListScreen';
 export * from './CommonGoodScreen';

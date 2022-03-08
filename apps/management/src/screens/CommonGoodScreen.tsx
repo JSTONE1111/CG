@@ -3,7 +3,7 @@ import { Container } from '@mui/material';
 import { Row } from 'react-bootstrap';
 import { useParams } from 'react-router-dom';
 import { Link as RouterLink } from 'react-router-dom';
-import { useCommonGood } from '../context/CommonGoodsStore';
+import { useCommonGood } from '../context';
 import { observer } from 'mobx-react-lite';
 import ConnectAccountButton from '../components/ConnectAccountButton';
 import { CommonGoodDetailsView } from '../components/CommonGoodDetailsView';

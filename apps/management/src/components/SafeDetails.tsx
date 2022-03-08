@@ -1,64 +1,63 @@
-import React, { useState, useEffect } from 'react';
+import { observer } from 'mobx-react-lite';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { useSafeContext } from '../context/SafeContext';
-import { useWeb3Context } from '../context/Web3Context';
-import { getSafeDetails } from '../api/Safe';
-import Safe from '@gnosis.pm/safe-core-sdk';
+import { SafeDetailsUpdateTask, useSafeStore } from '../context';
 
-export function ContractDetails() {
-  const [safeAdress, setSafeAddress] = useState('');
-  const [owners, setOwners] = useState(['']);
-  const [threshold, setThreshold] = useState(0);
-  const [balance, setBalance] = useState('');
-  const [connectedAccount, setConnectedAccount] = useState('');
+const highlight = {
+  backgroundColor: '#FFFF00',
+};
 
-  const safeContext = useSafeContext();
-  const safeSdk = safeContext.state.safe as Safe;
+const OwnersList: React.VFC<{
+  owners: string[];
+  account?: string;
+}> = ({ owners, account }) => (
+  <ul>
+    {owners.map((val) => {
+      return account &&
+        account.toLocaleLowerCase() === val.toLocaleLowerCase() ? (
+        <li key={val.toString()} style={highlight}>
+          {val}
+        </li>
+      ) : (
+        <li key={val.toString()}>{val}</li>
+      );
+    })}
+  </ul>
+);
 
-  const web3Context = useWeb3Context();
-  const account = web3Context.state.account;
+export const SafeDetails: React.VFC = observer(() => {
+  const safeStore = useSafeStore();
+  return (
+    (safeStore.updateTask && (
+      <SafeDetailsInner task={safeStore.updateTask} />
+    )) ||
+    null
+  );
+});
 
-  useEffect(() => {
-    setConnectedAccount(account);
-  }, [account]);
-
-  useEffect(() => {
-    const get = async () => {
-      const safeDetails = await getSafeDetails(safeSdk);
-      setSafeAddress(safeDetails.address);
-      setOwners(safeDetails.owners);
-      setThreshold(safeDetails.threshold);
-      setBalance(safeDetails.balanceEtherFormatted);
-    };
-    get();
-  }, [safeSdk]);
-
-  const highlight = {
-    backgroundColor: '#FFFF00',
-  };
-
-  const OwnersList = owners.map((val) => {
-    return connectedAccount.toLocaleLowerCase() === val.toLocaleLowerCase() ? (
-      <li key={val.toString()} style={highlight}>
-        {val}
-      </li>
-    ) : (
-      <li key={val.toString()}>{val}</li>
-    );
-  });
-
-  const cgAddress = `/cg?judge=${safeAdress}`;
+const SafeDetailsInner: React.VFC<{
+  task: SafeDetailsUpdateTask;
+}> = observer(({ task }) => {
+  const safeAddress = task.data?.address;
   return (
     <div>
       <h2>Safe Details:</h2>
-      <div>address: {safeAdress}</div>
-      <Link to={cgAddress}>Create CG with Safe</Link>
+      <div>address: {safeAddress || ''}</div>
+      {safeAddress && (
+        <Link to={`/create?judge=${safeAddress}`}>Create CG with Safe</Link>
+      )}
       <div>
         Owners:
-        <ul>{OwnersList}</ul>
+        {task.data && (
+          <OwnersList
+            account={task.accountConnection.account}
+            owners={task.data.owners}
+          />
+        )}
+        <ul>{}</ul>
       </div>
-      <div>threshold: {threshold}</div>
-      <div>balance: {balance}</div>
+      <div>threshold: {task.data?.threshold || 0}</div>
+      <div>balance: {task.data?.balanceEtherFormatted || 0}</div>
     </div>
   );
-}
+});

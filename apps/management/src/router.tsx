@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import {
   Home,
   CreateCommonGoodScreen,
-  CreateSafeScreen,
+  SafeScreen,
   CommonGoodsListScreen,
   CommonGoodScreen,
 } from './screens';
@@ -12,7 +12,7 @@ const AppRouter = () => {
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/safe/" element={<CreateSafeScreen />} />
+        <Route path="/safe/" element={<SafeScreen />} />
         <Route path="/create/*" element={<CreateCommonGoodScreen />} />
         <Route path="/commons" element={<CommonGoodsListScreen />} />
         <Route path="/commons/:id" element={<CommonGoodScreen />} />

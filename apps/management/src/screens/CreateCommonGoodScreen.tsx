@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import ConnectAccountButton from '../components/ConnectAccountButton';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
-import { CreateCG } from '../components/CreateCG';
+import { CreateCommonGood } from '../components/CreateCG';
 
-export const CreateCommonGoodScreen = () => {
+export const CreateCommonGoodScreen: React.VFC = () => {
   return (
     <div>
       <Container>
@@ -13,7 +13,9 @@ export const CreateCommonGoodScreen = () => {
           <ConnectAccountButton />
         </Row>
         <Link to="/">Back</Link>
-        <Row className="mb-4">{<CreateCG />}</Row>
+        <Row className="mb-4">
+          <CreateCommonGood />
+        </Row>
       </Container>
     </div>
   );

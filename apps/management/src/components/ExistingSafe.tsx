@@ -1,57 +1,26 @@
-import { useState } from 'react';
-import Form from 'react-bootstrap/Form';
-import Button from 'react-bootstrap/Button';
-import { useWeb3Context } from '../context/Web3Context';
-import { connectExistingSafe } from '../api/Safe';
-import { EthersAdapter } from '@gnosis.pm/safe-core-sdk';
-import { useSafeContext } from '../context/SafeContext';
+import { observer } from 'mobx-react-lite';
+import { Col, Row, Button, FormLabel } from 'react-bootstrap';
+import { useSafeStore } from '../context';
 
-export function ExistingSafe() {
-  const [formValue, setFormValue] = useState('');
-  const [disabled, setDisabled] = useState(false);
-
-  const web3Context = useWeb3Context();
-  const ethersAdapter = web3Context.state.ethersAdapter as EthersAdapter;
-
-  const safeContext = useSafeContext();
-  const updateSafe = safeContext.updateSafe;
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-    setDisabled(true);
-
-    const newSafe = await connectExistingSafe(
-      ethersAdapter,
-      e.target.elements[1].value
-    );
-    updateSafe(newSafe);
-  };
-
-  const handleChangeOwners = (e: any) => {
-    setFormValue(e.target.value);
-  };
-
-  return (
-    <Form
-      onSubmit={(e) => {
-        handleSubmit(e);
-      }}
-    >
-      <fieldset disabled={disabled}>
-        <Form.Group className="mb-3">
-          <Form.Label>Contract address:</Form.Label>
-          <Form.Control
-            type="text"
-            onChange={(e) => {
-              handleChangeOwners(e);
-            }}
-            value={formValue}
-          ></Form.Control>
-        </Form.Group>
-        <Button variant="primary" type="submit">
-          Create
+export const ExistingSafe: React.VFC = observer(() => {
+  const safeStore = useSafeStore();
+  return safeStore.connected ? (
+    <Row>
+      <Col>
+        <FormLabel>{`${
+          safeStore.reconnected ? 'Reconnected' : 'Connected'
+        } to safe: ${safeStore.safe?.getAddress()}`}</FormLabel>
+      </Col>
+      <Col>
+        <Button
+          variant="primary"
+          type="submit"
+          onClick={safeStore.disconnect}
+          disabled={!safeStore.safe}
+        >
+          Disconnect
         </Button>
-      </fieldset>
-    </Form>
-  );
-}
+      </Col>
+    </Row>
+  ) : null;
+});

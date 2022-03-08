@@ -1,36 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { SafeTransaction } from '@gnosis.pm/safe-core-sdk-types';
-import Safe from '@gnosis.pm/safe-core-sdk';
-import { useSafeContext } from '../context/SafeContext';
-import { useWeb3Context } from '../context/Web3Context';
+import React, { useState, useMemo } from 'react';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
-import { createTransaction } from '../api/Safe';
+import { AccountConnection, SafeTransactionStore } from '../context';
 
-interface CreateTransactionProps {
+export const CreateTransaction: React.FC<{
   owners: string[];
-  addTransaction: (transaction: SafeTransaction) => void;
-}
-
-export const CreateTransaction: React.FC<CreateTransactionProps> = ({
-  owners,
-  addTransaction,
-}) => {
-  const safeContext = useSafeContext();
-  const safe = safeContext.state.safe as Safe;
-
-  const web3Context = useWeb3Context();
-  const currentAccount = web3Context.state.account;
-
-  const [disabled, setDisabled] = useState(() => {
-    const ownersLowerCase = owners.map((val) => val.toLowerCase());
-    const currentAccountLowerCase = currentAccount.toLowerCase();
-    const isOwner: boolean = ownersLowerCase.includes(currentAccountLowerCase);
-    if (isOwner) {
-      return false;
-    }
-    return true;
-  });
+  accountConnection: AccountConnection;
+  createTransaction(
+    to: string,
+    value: string,
+    data: string
+  ): SafeTransactionStore | undefined;
+}> = ({ owners, accountConnection, createTransaction }) => {
+  const [transaction, setTransaction] = useState<SafeTransactionStore>();
   const [formValueTo, setFormValueTo] = useState('');
   const [formValueValue, setFormValueValue] = useState('');
   const [formValueData, setFormValueData] = useState('');
@@ -40,15 +22,7 @@ export const CreateTransaction: React.FC<CreateTransactionProps> = ({
     const to: string = e.target.elements[1].value;
     const value: string = e.target.elements[2].value;
     const data: string = e.target.elements[3].value;
-
-    const transaction: SafeTransaction | null = await createTransaction(
-      safe,
-      to,
-      value,
-      data
-    );
-    if (transaction) addTransaction(transaction);
-
+    setTransaction(createTransaction(to, value, data));
     setFormValueTo('');
     setFormValueValue('');
     setFormValueData('');
@@ -66,15 +40,12 @@ export const CreateTransaction: React.FC<CreateTransactionProps> = ({
     setFormValueData(e.target.value);
   };
 
-  useEffect(() => {
-    const isOwner: boolean = owners
-      .map((val) => val.toLowerCase())
-      .includes(currentAccount.toLowerCase());
-    if (isOwner) {
-      setDisabled(false);
-    }
-  }, [owners, currentAccount]);
+  const disabled = useMemo(() => {
+    const ownersLowerCase = owners.map((val) => val.toLowerCase());
+    return !ownersLowerCase.includes(accountConnection.account.toLowerCase());
+  }, [accountConnection.account, owners]);
 
+  console.log(`${(transaction?.creating && 'loading') || ''}`);
   return (
     <div>
       <Form
