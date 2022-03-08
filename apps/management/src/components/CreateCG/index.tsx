@@ -84,8 +84,6 @@ const CreateCG: React.VFC<{ creator: CreateCommonGoodStore }> = observer(
               const errors = {} as CreateCommonGoodForm;
               if (!values.judge) {
                 errors.judge = 'Required';
-              } else if (!validAddress(values.judge)) {
-                errors.judge = 'Invalid judge address';
               }
               return errors;
             }}
