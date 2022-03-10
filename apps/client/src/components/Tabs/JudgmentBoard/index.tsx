@@ -206,7 +206,7 @@ const CaseDetails: React.VFC<{ judgment: CGJudgment }> = ({ judgment }) => {
                 Verdict
               </SC.VerdictButton>
             ) : (
-              <SC.VerdictStatus $status={verdicts.get(j)}>
+              <SC.VerdictStatus $status={verdicts.get(j.address)}>
                 {verdicts.get(j.address) || 'No verdict'}
               </SC.VerdictStatus>
             )}

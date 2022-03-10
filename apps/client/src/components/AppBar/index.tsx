@@ -106,7 +106,9 @@ const SubHeader = () => {
     const judgesInfo = commonGood.data?.metadata?.judgesInfo || [];
     const judgeInfo = judgesInfo.find((j) => j.address === context.account);
     const isConnectedAccountJudge = context.account
-      ? (commonGood.judges || []).includes(context.account)
+      ? (commonGood.judges || [])
+          .map((j) => j.address)
+          .includes(context.account)
       : false;
     console.log({ judgeInfo, judgesInfo, isConnectedAccountJudge });
     if (isConnectedAccountJudge && !judgeInfo?.signature) {
