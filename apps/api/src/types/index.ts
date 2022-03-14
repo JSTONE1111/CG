@@ -71,3 +71,16 @@ export interface CGJudgment {
   rejectTx?: string;
   createdAt?: number;
 }
+
+export interface PledgeData {
+  commonGood: string;
+  pledger: string;
+  amount: string;
+  comment: string;
+}
+
+export interface PledgeCreateRequest {
+  comment: string;
+  amount: string;
+  pledger: string;
+}

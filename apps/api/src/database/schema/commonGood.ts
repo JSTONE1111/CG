@@ -1,8 +1,6 @@
 import mongoose from 'mongoose';
 import { CGMetadata } from '../../types';
 
-const Schema = mongoose.Schema;
-
 const CommonGoodSchema = new mongoose.Schema<CGMetadata>(
   {
     // Index
@@ -16,7 +14,6 @@ const CommonGoodSchema = new mongoose.Schema<CGMetadata>(
     //mutable
     initiatorInfo: String,
     subscribers: [String], //email
-    comments: [{ type: Schema.Types.ObjectId, ref: 'Comment' }],
     executersInfo: [{ address: String, info: String }], //need timestamps
     judgesInfo: [
       {

@@ -2,8 +2,17 @@ import { Request, Response } from 'express';
 import { ethers } from 'ethers';
 import { commongoodJudgeSigner } from '@commongood/shared/signer';
 import { CommonGoodContract } from '../../service/contracts';
-import { CommonGoodData, JudgmentData } from '../../database/service';
-import { CGCreateRequest, CGGetResponse, CGJudgment } from '../../types';
+import {
+  CommonGoodData,
+  JudgmentData,
+  PledgeData,
+} from '../../database/service';
+import {
+  CGCreateRequest,
+  CGGetResponse,
+  CGJudgment,
+  PledgeCreateRequest,
+} from '../../types';
 import { validateCommonGoodJudge } from '../../utils/validateCommonGoodJudge';
 
 const getContractAddress = (req: Request) => req?.params?.address;
@@ -34,6 +43,23 @@ export const create = async (
 ): Promise<Response> => {
   const cgReq: CGCreateRequest = req.body as CGCreateRequest;
   const response = await CommonGoodData.create(cgReq.address, cgReq.metadata);
+
+  return res.send(response);
+};
+
+export const pledge = async (
+  req: Request,
+  res: Response
+): Promise<Response> => {
+  const address = getContractAdress(req);
+  const pledgeReq = req.body as PledgeCreateRequest;
+
+  const response = await PledgeData.create({
+    commonGood: address,
+    amount: pledgeReq.amount,
+    comment: pledgeReq.comment,
+    pledger: pledgeReq.pledger,
+  });
 
   return res.send(response);
 };

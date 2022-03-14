@@ -13,6 +13,9 @@ commonGood.get(`${prefix}/:address`, validators.get, wrap(controller.get));
 // TODO: Should implement authorization to prevent database spamming
 commonGood.post(`${prefix}/create`, validators.create, wrap(controller.create));
 
+// Add pledge metadata
+commonGood.post(`${prefix}/:address/pledge`, controller.pledge);
+
 // Deprecated
 commonGood.post(
   `${prefix}/:address/pledge/withdraw`,

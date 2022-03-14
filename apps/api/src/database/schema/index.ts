@@ -1,5 +1,5 @@
 import CommonGood from './commonGood';
 import Judgment from './judgment';
-import Comment from './comment';
+import Pledge from './pledge';
 
-export { CommonGood, Judgment, Comment };
+export { CommonGood, Judgment, Pledge };
