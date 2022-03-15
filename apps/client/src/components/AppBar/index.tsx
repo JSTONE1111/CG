@@ -12,6 +12,7 @@ import { AlertIcon, Logo, ShareIcon } from './images';
 import * as SC from './style';
 import VerifyJudgeModal from '../Modal/views/VerifyJudgeModal';
 import { useCommonGoodProcessQuery } from '../../generated/subgraph';
+import { RefundPledgeModal } from '../Modal/views/RefundPledgeModal';
 
 enum Status {
   PROCESS_ACTIVE,
@@ -136,21 +137,29 @@ const SubHeader = () => {
           Pledge To This Project
         </SC.PledgeButton>
       );
-    } else {
+    } else if (isPledger) {
       return (
-        <SC.PledgeButton
-          variant="contained"
-          onClick={() => {
-            judgeSuccess('a', 'a');
-          }}
-        >
-          Refund
-        </SC.PledgeButton>
-      );
+        <ModalContextProvider>
+          <>
+            <ModalContext.Consumer>
+              {({ handleOpen }) => (
+                <SC.PledgeButton
+                  variant="contained"
+                  onClick={() => {
+                    handleOpen();
+                  }}
+                >
+                  Refund
+                </SC.PledgeButton>
+              )}
+            </ModalContext.Consumer>
+            <RefundPledgeModal />
+          </>
+        </ModalContextProvider>
     }
+    return null;
   }
 
-  console.log(commonGoodSgData);
   return (
     <SC.SubHeaderToolbar>
       <SC.SubHeaderLeftSideWrapper>

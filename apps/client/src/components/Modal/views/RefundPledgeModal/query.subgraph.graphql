@@ -1,0 +1,6 @@
+query RefundPledge($id: ID!) {
+  pledgeCG(id:$id) {
+    pledger
+    amount
+  }
+}

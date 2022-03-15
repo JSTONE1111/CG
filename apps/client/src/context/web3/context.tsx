@@ -31,6 +31,8 @@ type PledgeFunction = (
 
 type JudgeFunction = (cg: string, executor: string) => Promise<Response>;
 
+type WithdrawPledgeFunction = (cg: string) => Promise<Response>;
+
 type SignMessageFunction = (message: string) => Promise<Response>;
 
 interface Web3State {
@@ -44,6 +46,7 @@ interface Web3State {
     | undefined
   >;
   pledge: PledgeFunction;
+  withdrawPledge: WithdrawPledgeFunction;
   judgeSuccess: JudgeFunction;
   signMessage: SignMessageFunction;
   context: Web3ReactContextInterface<Web3Provider>;
@@ -57,6 +60,7 @@ const initialWeb3State: Web3State = {
   pledge: async () => ({ success: false } as Response),
   judgeSuccess: async () => ({ success: false } as Response),
   signMessage: async () => ({ success: false } as Response),
+  withdrawPledge: async () => ({ success: false } as Response),
   context: {} as Web3ReactContextInterface<Web3Provider>,
 };
 
@@ -204,6 +208,30 @@ export const Web3ContextProvider = ({
     }
   };
 
+  const withdrawPledge = async (cg: string): Promise<Response> => {
+    if (!provider || !cg)
+      return { success: false, error: { message: 'Invalid input' } };
+    const ethersProvider = new ethers.providers.Web3Provider(provider);
+    try {
+      const selectedCommonGood = cg;
+      const commonGood = new ethers.Contract(
+        selectedCommonGood,
+        CommonGoodAbi,
+        ethersProvider
+      );
+      const signer = await ethersProvider.getSigner();
+      const signedCommonGood = commonGood.connect(signer);
+      const withdrawResponse = await signedCommonGood.withrawPledge();
+      // wait for the pledge to be mined (TODO: check receipt)
+      const receipt = await withdrawResponse.wait();
+      console.log(receipt);
+      return { success: true, data: withdrawResponse };
+    } catch (err) {
+      console.log('error', err);
+      return { success: false, error: { message: `${err}` } };
+    }
+  };
+
   // handle logic to recognize the connector currently being activated
   React.useEffect(() => {
     if (activatingConnector && activatingConnector === connector) {
@@ -247,6 +275,7 @@ export const Web3ContextProvider = ({
     judgeSuccess,
     signMessage,
     getPledgeToken,
+    withdrawPledge,
     context,
   };
 

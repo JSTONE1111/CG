@@ -23,9 +23,18 @@ export type Scalars = {
 
 
 
+/** The block at which the query should be executed. */
 export type Block_Height = {
+  /** Value containing a block hash */
   hash?: Maybe<Scalars['Bytes']>;
+  /** Value containing a block number */
   number?: Maybe<Scalars['Int']>;
+  /**
+   * Value containing the minimum block number.
+   * In the case of `number_gte`, the query will be executed on the latest block only if
+   * the subgraph has progressed to or past the minimum block number.
+   * Defaults to the latest block when omitted.
+   */
   number_gte?: Maybe<Scalars['Int']>;
 };
 
@@ -232,6 +241,7 @@ export enum Factory_OrderBy {
   CommonGoods = 'commonGoods'
 }
 
+/** Defines the order direction, either ascending or descending */
 export enum OrderDirection {
   Asc = 'asc',
   Desc = 'desc'
@@ -464,6 +474,32 @@ export enum _SubgraphErrorPolicy_ {
   Deny = 'deny'
 }
 
+export type PledgerQueryVariables = Exact<{
+  pledger?: Maybe<Scalars['Bytes']>;
+}>;
+
+
+export type PledgerQuery = (
+  { __typename?: 'Query' }
+  & { pledgeCGs: Array<(
+    { __typename?: 'PledgeCG' }
+    & Pick<PledgeCg, 'id' | 'amount'>
+  )> }
+);
+
+export type RefundPledgeQueryVariables = Exact<{
+  id: Scalars['ID'];
+}>;
+
+
+export type RefundPledgeQuery = (
+  { __typename?: 'Query' }
+  & { pledgeCG?: Maybe<(
+    { __typename?: 'PledgeCG' }
+    & Pick<PledgeCg, 'pledger' | 'amount'>
+  )> }
+);
+
 export type CommonGoodProcessQueryVariables = Exact<{
   id: Scalars['ID'];
 }>;
@@ -482,6 +518,86 @@ export type CommonGoodProcessQuery = (
 );
 
 
+export const PledgerDocument = gql`
+    query Pledger($pledger: Bytes) {
+  pledgeCGs(where: {pledger: $pledger}) {
+    id
+    amount
+  }
+}
+    `;
+
+/**
+ * __usePledgerQuery__
+ *
+ * To run a query within a React component, call `usePledgerQuery` and pass it any options that fit your needs.
+ * When your component renders, `usePledgerQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = usePledgerQuery({
+ *   variables: {
+ *      pledger: // value for 'pledger'
+ *   },
+ * });
+ */
+export function usePledgerQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<PledgerQuery, PledgerQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<PledgerQuery, PledgerQueryVariables>(PledgerDocument, options);
+      }
+export function usePledgerLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<PledgerQuery, PledgerQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<PledgerQuery, PledgerQueryVariables>(PledgerDocument, options);
+        }
+export type PledgerQueryHookResult = ReturnType<typeof usePledgerQuery>;
+export type PledgerLazyQueryHookResult = ReturnType<typeof usePledgerLazyQuery>;
+export function queryPledger(client: ApolloReactCommon.ApolloClient<ApolloReactCommon.NormalizedCacheObject>, baseOptions: Omit<ApolloReactCommon.QueryOptions<PledgerQueryVariables, PledgerQuery>, 'query'>) {
+const options = {...defaultOptions, query: PledgerDocument, ...baseOptions}
+return client.query<PledgerQuery, PledgerQueryVariables>(options);
+}
+export type PledgerQueryResult = ApolloReactCommon.QueryResult<PledgerQuery, PledgerQueryVariables>;
+export const RefundPledgeDocument = gql`
+    query RefundPledge($id: ID!) {
+  pledgeCG(id: $id) {
+    pledger
+    amount
+  }
+}
+    `;
+
+/**
+ * __useRefundPledgeQuery__
+ *
+ * To run a query within a React component, call `useRefundPledgeQuery` and pass it any options that fit your needs.
+ * When your component renders, `useRefundPledgeQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useRefundPledgeQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useRefundPledgeQuery(baseOptions: ApolloReactHooks.QueryHookOptions<RefundPledgeQuery, RefundPledgeQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<RefundPledgeQuery, RefundPledgeQueryVariables>(RefundPledgeDocument, options);
+      }
+export function useRefundPledgeLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<RefundPledgeQuery, RefundPledgeQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<RefundPledgeQuery, RefundPledgeQueryVariables>(RefundPledgeDocument, options);
+        }
+export type RefundPledgeQueryHookResult = ReturnType<typeof useRefundPledgeQuery>;
+export type RefundPledgeLazyQueryHookResult = ReturnType<typeof useRefundPledgeLazyQuery>;
+export function queryRefundPledge(client: ApolloReactCommon.ApolloClient<ApolloReactCommon.NormalizedCacheObject>, baseOptions: Omit<ApolloReactCommon.QueryOptions<RefundPledgeQueryVariables, RefundPledgeQuery>, 'query'>) {
+const options = {...defaultOptions, query: RefundPledgeDocument, ...baseOptions}
+return client.query<RefundPledgeQuery, RefundPledgeQueryVariables>(options);
+}
+export type RefundPledgeQueryResult = ApolloReactCommon.QueryResult<RefundPledgeQuery, RefundPledgeQueryVariables>;
 export const CommonGoodProcessDocument = gql`
     query CommonGoodProcess($id: ID!) {
   commonGoodProcess(id: $id) {

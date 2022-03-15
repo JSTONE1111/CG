@@ -1,6 +1,7 @@
 import { Web3ReactProvider } from '@web3-react/core';
 import React from 'react';
 import ReactDOM from 'react-dom';
+import { QueryClient, QueryClientProvider } from 'react-query';
 import {
   getLibrary,
   Web3ContextProvider,
@@ -12,12 +13,16 @@ import './index.css';
 import './fonts.css';
 import reportWebVitals from './reportWebVitals';
 
+const queryClient = new QueryClient();
+
 ReactDOM.render(
   <React.StrictMode>
     <Web3ReactProvider getLibrary={getLibrary}>
       <Web3ContextProvider>
         <CommonGoodContextProvider>
-          <App />
+          <QueryClientProvider client={queryClient}>
+            <App />
+          </QueryClientProvider>
         </CommonGoodContextProvider>
       </Web3ContextProvider>
     </Web3ReactProvider>
