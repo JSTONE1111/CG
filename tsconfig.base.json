@@ -15,9 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@commongood/contracts/types": [
-        "apps/cg-contract/typechain"
-      ],
+      "@commongood/contracts/types": ["apps/cg-contract/typechain"],
       "@commongood/shared/data-access-subgraph": [
         "libs/shared/data-access-subgraph/src/index.ts"
       ],
@@ -27,7 +25,10 @@
       "@commongood/shared/react-utils": [
         "libs/shared/react-utils/src/index.ts"
       ],
-      "@commongood/shared/signer": ["libs/shared/signer/src/index.ts"]
+      "@commongood/shared/signer": ["libs/shared/signer/src/index.ts"],
+      "@commongood/shared/subgraph-utils": [
+        "libs/shared/subgraph-utils/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]

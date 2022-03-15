@@ -7,6 +7,7 @@
     "data-access-subgraph": "libs/shared/data-access-subgraph",
     "management": "apps/management",
     "shared-react-utils": "libs/shared/react-utils",
+    "shared-subgraph-utils": "libs/shared/subgraph-utils",
     "signer": "libs/shared/signer",
     "subgraph": "apps/subgraph"
   }

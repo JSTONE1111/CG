@@ -1,0 +1,23 @@
+{
+  "root": "libs/shared/subgraph-utils",
+  "sourceRoot": "libs/shared/subgraph-utils/src",
+  "projectType": "library",
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/shared/subgraph-utils/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/shared/subgraph-utils"],
+      "options": {
+        "jestConfig": "libs/shared/subgraph-utils/jest.config.js",
+        "passWithNoTests": true
+      }
+    }
+  },
+  "tags": []
+}
