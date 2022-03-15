@@ -12,6 +12,7 @@ type EnvType = {
   REACT_APP_SAFE_PROXY: string;
   REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS: string;
   REACT_APP_SUBGRAPH_URL: string;
+  REACT_APP_API_URL_CHAIN_ID: string;
 };
 
 const env: EnvType = { ...process.env, ...window.env };

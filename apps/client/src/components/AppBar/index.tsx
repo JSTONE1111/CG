@@ -64,7 +64,7 @@ const SubHeader = () => {
   const { handleOpen } = useContext(ModalContext);
   const [acceptingPledges, setAcceptingPledges] = useState(false);
   const [stage, setStage] = useState('Raising stage');
-  const { context } = useContext(Web3Context);
+  const { context, judgeSuccess } = useContext(Web3Context);
   const isPledger =
     pledges?.some(
       (pledge) => pledge.pledger === context.account?.toLowerCase()
@@ -137,7 +137,16 @@ const SubHeader = () => {
         </SC.PledgeButton>
       );
     } else {
-      return <SC.PledgeButton variant="contained">Refund</SC.PledgeButton>;
+      return (
+        <SC.PledgeButton
+          variant="contained"
+          onClick={() => {
+            judgeSuccess('a', 'a');
+          }}
+        >
+          Refund
+        </SC.PledgeButton>
+      );
     }
   }
 

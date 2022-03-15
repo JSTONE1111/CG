@@ -10,6 +10,7 @@ import PledgeTokenAbi from '../../artifacts/PledgeToken.abi.json';
 import { MetaMask } from './connectors';
 import { useEagerConnect, useInactiveListener } from './hooks';
 import { z } from 'zod';
+import { validateNetwork } from './validateNetwork';
 interface IError {
   code?: number;
   message: string;
@@ -98,6 +99,7 @@ export const Web3ContextProvider = ({
     try {
       if (!provider || !from || !to || !amount)
         return { success: false, error: { message: 'Invalid input' } };
+      await validateNetwork({ provider });
       const selectedCommonGood = to;
       const ethersProvider = new ethers.providers.Web3Provider(provider);
       const commonGood = new ethers.Contract(
@@ -157,6 +159,7 @@ export const Web3ContextProvider = ({
       if (!provider) {
         return { success: false, error: { message: 'Invalid input' } };
       }
+      await validateNetwork({ provider });
       const ethersProvider = new ethers.providers.Web3Provider(provider);
       const signer = ethersProvider.getSigner();
       const signature = await signer.signMessage(message);
@@ -174,6 +177,7 @@ export const Web3ContextProvider = ({
   ): Promise<Response> => {
     if (!provider || !executor || !cg)
       return { success: false, error: { message: 'Invalid input' } };
+    await validateNetwork({ provider });
     const ethersProvider = new ethers.providers.Web3Provider(provider);
     try {
       const selectedCommonGood = cg;

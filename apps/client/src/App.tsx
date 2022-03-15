@@ -6,6 +6,8 @@ import { createApolloClient as createSubgraphApolloClient } from '@commongood/sh
 import { ApolloProvider as SubgraphApolloProvider } from '@commongood/shared/data-access-subgraph/apollo';
 import { env } from './env';
 import { useReactScriptsIframeFix } from '@commongood/shared/react-utils';
+import { RootStoreProvider } from './context/RootStoreContext';
+import { Dialogs } from './components/Dialog/Dialogs';
 
 const subgraphClient = createSubgraphApolloClient(env.REACT_APP_SUBGRAPH_URL);
 
@@ -14,7 +16,10 @@ const App = () => {
 
   return (
     <SubgraphApolloProvider client={subgraphClient}>
-      <AppRouter />
+      <RootStoreProvider>
+        <AppRouter />
+        <Dialogs />
+      </RootStoreProvider>
       <ToastContainer />
     </SubgraphApolloProvider>
   );
