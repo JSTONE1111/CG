@@ -156,6 +156,7 @@ const SubHeader = () => {
             <RefundPledgeModal />
           </>
         </ModalContextProvider>
+      );
     }
     return null;
   }
