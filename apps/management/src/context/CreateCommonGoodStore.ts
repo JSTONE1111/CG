@@ -1,4 +1,3 @@
-import { PledgeTokenInfo } from './../api/types';
 import { flow, makeAutoObservable } from 'mobx';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
 import { CommonGoodFactory__factory } from '@commongood/contracts/types';
@@ -8,7 +7,7 @@ import * as API from '../api/CommonGood';
 import moment from 'moment';
 import { ethers } from 'ethers';
 import { AccountConnection } from './AccountConnection';
-import { log } from '../utils';
+import { FormValidationError } from '../errors';
 
 const COMMON_GOOD_FACTORY_ADDRESS = env.REACT_APP_COMMON_GOOD_FACTORY_ADDRESS;
 
@@ -20,12 +19,32 @@ interface CommonGoodCreatedEvent {
 
 /**
  *
+ * @param signer
+ * @param commonGoodFactoryAddress
+ * @param data
+ * @returns
+ */
+const convertAmounts = (amounts: string[], decimals: ethers.BigNumberish) =>
+  amounts.map((amount, index) => {
+    try {
+      return ethers.utils.parseUnits(amount, decimals).toString();
+    } catch (err) {
+      //input amount metadata.suggestedPledgeAmounts.${}
+      throw new FormValidationError(
+        `metadata.suggestedPledgeAmounts.${index}`,
+        'Failed to parse'
+      );
+    }
+  });
+
+/**
+ *
  * @param signerOfProvider
  * @param commonGoodFactoryAddress
  * @param data
  * @returns the address of the new common good.
  */
-const deployCommonGood = async (
+const deployCommonGoodContract = async (
   signer: ethers.Signer,
   commonGoodFactoryAddress: string,
   data: CGCreateData
@@ -51,15 +70,6 @@ const deployCommonGood = async (
     minPledgeDueTime,
     data.pledgeToken.address
   );
-
-  // TODO: remove this -- this is just an example of how ethers can subscribe to events on a contract...
-  commonGoodFactory.on(
-    'CommonGoodCreated(address,address,bytes32)',
-    (...args) => {
-      log('commonGoodFactory.on callback results:', args);
-    }
-  );
-
   const receipt = await tx.wait();
 
   return (receipt.events![0].args as unknown as CommonGoodCreatedEvent)
@@ -75,14 +85,8 @@ export class CreateCommonGoodStore {
   address?: string;
   done = false;
   creating = false;
-  error?: unknown;
-  pledgeTokens: PledgeTokenInfo[] = [
-    {
-      address: '0x4DBCdF9B62e891a7cec5A2568C3F4FAF9E8Abe2b',
-      symbol: 'USDC',
-      decimals: 6,
-    },
-  ];
+  error?: FormValidationError | unknown;
+  supportedPledgeToken = env.pledgeTokens;
 
   constructor(account: AccountConnection) {
     makeAutoObservable(this);
@@ -91,24 +95,42 @@ export class CreateCommonGoodStore {
 
   private deploy = async (data: CGCreateData) => {
     const { accountConnection: account } = this;
-    return deployCommonGood(account.signer, COMMON_GOOD_FACTORY_ADDRESS, data);
+    return deployCommonGoodContract(
+      account.signer,
+      COMMON_GOOD_FACTORY_ADDRESS,
+      data
+    );
   };
-  private updateMetadata = async (data: CGCreateData) => {
-    const { address } = this;
-    if (address) {
-      const meta = await API.createCommonGood(address, data);
-      if (!meta) {
-        throw new Error('Error saving metadata');
-      }
+  private createMetadata = async (data: CGCreateData) => {
+    if (this.address) {
+      return await API.createCommonGood(this.address, data);
+    } else {
+      throw new Error('Metadata Validation Failed');
     }
   };
-  private toCGCreateData = ({
+
+  // throws!
+  private validateAndPrepareFormData = ({
     pledgeTokenAddress,
     ...data
-  }: CreateCommonGoodForm): CGCreateData => ({
-    ...data,
-    pledgeToken: this.getPledgeTokenInfo(pledgeTokenAddress)!,
-  });
+  }: CreateCommonGoodForm): CGCreateData => {
+    const pledgeToken = this.getPledgeTokenInfo(pledgeTokenAddress);
+    if (!pledgeToken) {
+      throw new FormValidationError('pledgeToken', 'invalid token address');
+    }
+    const suggestedPledgeAmounts = convertAmounts(
+      data.metadata.suggestedPledgeAmounts!,
+      pledgeToken.decimals
+    );
+    return {
+      ...data,
+      pledgeToken,
+      metadata: {
+        ...data.metadata,
+        suggestedPledgeAmounts,
+      },
+    };
+  };
 
   submit = flow(function* (
     this: CreateCommonGoodStore,
@@ -117,9 +139,9 @@ export class CreateCommonGoodStore {
     if (this.creating) return;
     this.creating = true;
     try {
-      const data = this.toCGCreateData(formData);
+      const data = this.validateAndPrepareFormData(formData);
       this.address = yield this.deploy(data);
-      this.updateMetadata(data);
+      yield this.createMetadata(data);
       this.done = true;
     } catch (error) {
       this.error = error;
@@ -160,13 +182,12 @@ export class CreateCommonGoodStore {
     return null;
   }
   get defaultPledgeToken() {
-    return this.pledgeTokens[0];
+    return this.supportedPledgeToken[0];
   }
-  getPledgeTokenInfo = (address: string) => {
-    return this.pledgeTokens.find(
+  getPledgeTokenInfo = (address: string) =>
+    this.supportedPledgeToken.find(
       (pledgeToken) => pledgeToken.address === address
     );
-  };
 
   getSymbol = (address: string) => this.getPledgeTokenInfo(address)?.symbol;
 }

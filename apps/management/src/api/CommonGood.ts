@@ -25,5 +25,4 @@ export const createCommonGood = async (
         validateStatus: (status) => status === 200,
       }
     )
-    .then(getData)
-    .catch(() => null);
+    .then(getData);

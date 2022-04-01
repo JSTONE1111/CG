@@ -19,8 +19,9 @@ import {
 } from '../../context';
 import { observer } from 'mobx-react-lite';
 import { TokenAmountField } from './TokenAmountField';
+import { FormValidationError } from '../../errors';
 
-const validAddress = (address: string): boolean =>
+const isValidAddress = (address: string): boolean =>
   /^0x[a-fA-F0-9]{40}$/i.test(address);
 
 function useRouterQuery() {
@@ -54,10 +55,9 @@ const CreateCG: React.VFC<{ creator: CreateCommonGoodStore }> = observer(
         field: unknown;
         form: unknown;
       }> = ({ field, form, ...props }) => {
-        console.log({ field, form, props });
         return (
           <Select {...field} {...props}>
-            {creator.pledgeTokens
+            {creator.supportedPledgeToken
               .map(({ address }) => address)
               .map((address) => (
                 <MenuItem key={address} value={address}>
@@ -69,7 +69,7 @@ const CreateCG: React.VFC<{ creator: CreateCommonGoodStore }> = observer(
       };
       SelectComponent.displayName = 'SelectComponent';
       return SelectComponent;
-    }, [creator.pledgeTokens]);
+    }, [creator.supportedPledgeToken]);
 
     return (
       <LocalizationProvider dateAdapter={DateAdapter}>
@@ -84,11 +84,20 @@ const CreateCG: React.VFC<{ creator: CreateCommonGoodStore }> = observer(
               const errors = {} as CreateCommonGoodForm;
               if (!values.judge) {
                 errors.judge = 'Required';
+              } else if (!isValidAddress(values.judge)) {
+                errors.judge = 'Invalid Address';
               }
               return errors;
             }}
-            onSubmit={async (values, { setSubmitting }) => {
+            onSubmit={async (values, { setSubmitting, setFieldError }) => {
               await creator.submit(values);
+              if (creator.error) {
+                if (creator.error instanceof FormValidationError) {
+                  setFieldError(creator.error.path, creator.error.innerMessage);
+                } else {
+                  console.error(creator.error);
+                }
+              }
               setSubmitting(false);
             }}
           >

@@ -1,3 +1,4 @@
+import { PledgeTokenInfo } from './api/types';
 declare global {
   interface Window {
     env: any;
@@ -86,10 +87,18 @@ export type EnvType = {
   REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS: string;
   REACT_APP_SUBGRAPH_URL: string;
   chain: Chain;
+  pledgeTokens: PledgeTokenInfo[];
 };
 
 export const env: EnvType = {
   ...process.env,
   ...window.env,
   chain: new Chain(process.env.REACT_APP_API_URL_CHAIN_ID),
+  pledgeTokens: [
+    {
+      address: '0x4DBCdF9B62e891a7cec5A2568C3F4FAF9E8Abe2b',
+      symbol: 'USDC',
+      decimals: 6,
+    },
+  ],
 };
