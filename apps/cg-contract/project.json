@@ -10,12 +10,6 @@
         "lintFilePatterns": ["apps/cg-contract/**/*.js"]
       }
     },
-    "build": {
-      "builder": "@nrwl/workspace:run-commands",
-      "options": {
-        "command": "truffle compile"
-      }
-    },
     "postbuild": {
       "builder": "@nrwl/workspace:run-commands",
       "options": {
