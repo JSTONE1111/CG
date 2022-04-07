@@ -65,7 +65,7 @@ const SubHeader = () => {
   const { handleOpen } = useContext(ModalContext);
   const [acceptingPledges, setAcceptingPledges] = useState(false);
   const [stage, setStage] = useState('Raising stage');
-  const { context, judgeSuccess } = useContext(Web3Context);
+  const { context } = useContext(Web3Context);
   const isPledger =
     pledges?.some(
       (pledge) => pledge.pledger === context.account?.toLowerCase()
