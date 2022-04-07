@@ -2,11 +2,7 @@ import { Request, Response } from 'express';
 import { ethers } from 'ethers';
 import { commongoodJudgeSigner } from '@commongood/shared/signer';
 import { CommonGoodContract } from '../../service/contracts';
-import {
-  CommonGoodData,
-  JudgmentData,
-  PledgeData,
-} from '../../database/service';
+import { CommonGoodData, JudgmentData, PledgeData } from '../../database/service';
 import {
   CGCreateRequest,
   CGGetResponse,
@@ -51,7 +47,7 @@ export const pledge = async (
   req: Request,
   res: Response
 ): Promise<Response> => {
-  const address = getContractAdress(req);
+  const address = getContractAddress(req);
   const pledgeReq = req.body as PledgeCreateRequest;
 
   const response = await PledgeData.create({
