@@ -23,7 +23,7 @@ dataSources:
       eventHandlers:
         - event: CommonGoodCreated(address,address,bytes32)
           handler: handleCommonGoodCreated
-      file: ./src/factory.ts
+      file: ./src/index.ts
 templates:
   - kind: ethereum/contract
     name: CommonGood
@@ -36,7 +36,8 @@ templates:
       language: wasm/assemblyscript
       entities:
         - CommonGoodProcess
-        - Pledge
+        - PledgeCG
+        - Event
       abis:
         - name: CommonGood
           file: ./abis/CommonGood.json
@@ -50,5 +51,5 @@ templates:
         - event: TimeOutMinPledge(uint256,uint256)
           handler: handleTimeOutMinPledge
         - event: WithrawPledge(indexed address,uint256)
-          handler: handleWithrawPledge
-      file: ./src/commonGood.ts
+          handler: handleWithdrawPledge
+      file: ./src/index.ts

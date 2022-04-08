@@ -1,0 +1,63 @@
+import { CommonGoodCreated } from '../generated/CommonGoodFactory/CommonGoodFactory';
+import {
+  Pledge,
+  Verdict,
+  TimeOutProcess,
+  TimeOutMinPledge,
+  WithrawPledge as WithdrawPledge,
+} from '../generated/templates/CommonGood/CommonGood';
+import * as CommonGoodHandlers from './commonGood';
+import { addCommonGoodToFactory } from './factory';
+
+/**
+ * Mapping handlers can't be defined as arrow functions.
+ * The subgraph indexer failed as of the time of writing (4/6/22).
+ */
+
+/**
+ * Handle the creation of a common good.
+ */
+export function handleCommonGoodCreated(event: CommonGoodCreated): void {
+  const factory = addCommonGoodToFactory(event);
+  factory.save();
+}
+
+export function handlePledge(event: Pledge): void {
+  const commonGood = CommonGoodHandlers.getCommonGood(event);
+  if (commonGood !== null) {
+    CommonGoodHandlers.handlePledge(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleWithdrawPledge(event: WithdrawPledge): void {
+  const commonGood = CommonGoodHandlers.getCommonGood(event);
+  if (commonGood !== null) {
+    CommonGoodHandlers.handleWithdrawPledge(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleVerdict(event: Verdict): void {
+  const commonGood = CommonGoodHandlers.getCommonGood(event);
+  if (commonGood !== null) {
+    CommonGoodHandlers.handleVerdict(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleTimeOutProcess(event: TimeOutProcess): void {
+  const commonGood = CommonGoodHandlers.getCommonGood(event);
+  if (commonGood !== null) {
+    CommonGoodHandlers.handleTimeOutProcess(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleTimeOutMinPledge(event: TimeOutMinPledge): void {
+  const commonGood = CommonGoodHandlers.getCommonGood(event);
+  if (commonGood !== null) {
+    CommonGoodHandlers.handleTimeOutMinPledge(event, commonGood);
+    commonGood.save();
+  }
+}

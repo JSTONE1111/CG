@@ -7,7 +7,9 @@
       "parserOptions": {
         "project": ["apps/subgraph/tsconfig.*?.json"]
       },
-      "rules": {}
+      "rules": {
+        "@typescript-eslint/no-namespace": "off"
+      }
     },
     {
       "files": ["*.ts"],

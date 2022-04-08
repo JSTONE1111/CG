@@ -1,72 +1,134 @@
-import { Address, BigInt } from '@graphprotocol/graph-ts';
+import { PledgeCG } from './../generated/schema';
+import { CommonGood as CommonGoodTemplate } from '../generated/templates';
+import { Address, BigInt, ethereum } from '@graphprotocol/graph-ts';
+import { CommonGood as CommonGoodContract } from '../generated/templates/CommonGood/CommonGood';
+import { CommonGoodCreated } from '../generated/CommonGoodFactory/CommonGoodFactory';
 import {
   Pledge,
   Verdict,
   TimeOutProcess,
   TimeOutMinPledge,
-  WithrawPledge,
+  WithrawPledge as WithdrawPledge,
 } from '../generated/templates/CommonGood/CommonGood';
-import { CommonGoodProcess, PledgeCG } from '../generated/schema';
-import { store } from '@graphprotocol/graph-ts';
-import { makePledgeId } from '../../../libs/shared/subgraph-utils/src';
+import { CommonGoodProcess, Factory } from '../generated/schema';
+import * as PledgeHandlers from './pledge';
+import {
+  addPledgeEvent,
+  addWithdrawPledgeEvent,
+  addVerdictEvent,
+  addTimeOutProcessEvent,
+  addTimeOutMinPledgeEvent,
+} from './events';
 
-export function handlePledge(event: Pledge): void {
-  const cgId = event.address.toHexString();
-  const cg = CommonGoodProcess.load(cgId);
-  if (cg != null) {
-    const newPledgeAmount = cg.totalPledge.plus(event.params.amount);
-    cg.totalPledge = newPledgeAmount;
-    cg.lastUpdateTime = event.block.timestamp;
-    const pledger = event.params.from;
-    const pledgeId = makePledgeId(cgId, pledger.toHexString());
-    let pledge = PledgeCG.load(pledgeId);
-    if (pledge == null) {
-      pledge = new PledgeCG(pledgeId);
-      pledge.amount = BigInt.zero();
-      pledge.pledger = pledger;
-      pledge.commonGood = event.address.toHexString();
-    }
-    pledge.amount = pledge.amount.plus(event.params.amount);
-    cg.save();
-    pledge.save();
-  }
+namespace CommonGoodState {
+  export const ACTIVE = 'ACTIVE';
+  export const SUCCESS = 'SUCCESS';
+  export const FAILED_JUDGE = 'FAILED_JUDGE';
+  export const FAILED_TIMEOUT_PROCESS = 'FAILED_TIMEOUT_PROCESS';
+  export const FAILED_TIMEOUT_MIN_PLEDGE = 'FAILED_TIMEOUT_MIN_PLEDGE';
+}
+type CommonGoodState = string;
+
+/**
+ * This is simply to enforce the type which isn't enforced by the codegen
+ * @param commonGood
+ * @param state
+ */
+function setState(commonGood: CommonGoodProcess, state: CommonGoodState): void {
+  commonGood.state = state;
 }
 
-export function handleVerdict(event: Verdict): void {
-  const cg = CommonGoodProcess.load(event.address.toHexString());
-  if (cg != null) {
-    cg.winner = event.params.winner;
-    cg.lastUpdateTime = event.block.timestamp;
-    if (event.params.winner.toString() == Address.zero().toString()) {
-      cg.status = 'FAILED_JUDGE';
-    } else {
-      cg.status = 'SUCCESS';
-    }
-    cg.save();
-  }
+/**
+ * @param commonGoodId The address of the common good
+ * @param pledger The address of the pledger
+ */
+export function makePledgeId(commonGoodId: string, pledger: string): string {
+  return commonGoodId.concat('-').concat(pledger);
 }
 
-export function handleTimeOutProcess(event: TimeOutProcess): void {
-  const cg = CommonGoodProcess.load(event.address.toHexString());
-  if (cg != null) {
-    cg.lastUpdateTime = event.block.timestamp;
-    cg.status = 'FAILED_TIMEOUT_PROCESS';
-    cg.save();
-  }
+export function getCommonGood(event: ethereum.Event): CommonGoodProcess | null {
+  return CommonGoodProcess.load(event.address.toHexString())!;
 }
 
-export function handleTimeOutMinPledge(event: TimeOutMinPledge): void {
-  const cg = CommonGoodProcess.load(event.address.toHexString());
-  if (cg != null) {
-    cg.lastUpdateTime = event.block.timestamp;
-    cg.status = 'FAILED_TIMEOUT_MIN_PLEDGE';
-    cg.save();
-  }
+export function createCommonGood(
+  event: CommonGoodCreated,
+  factory: Factory
+): CommonGoodProcess {
+  CommonGoodTemplate.create(event.params.newCommonGood);
+
+  const cgId = event.params.newCommonGood.toHexString();
+  const cg = new CommonGoodProcess(cgId);
+  cg.initialiser = event.params.initialiser;
+  cg.contentId = event.params.conditionDataId;
+  cg.contractAddress = event.params.newCommonGood;
+  cg.factory = factory.id;
+  cg.totalPledge = BigInt.fromI32(0);
+  setState(cg, CommonGoodState.ACTIVE);
+  cg.winner = null;
+  cg.lastUpdateTime = event.block.timestamp;
+  cg.pledgerCount = 0;
+  cg.withdrawnPledgerCount = 0;
+
+  const cgContract = CommonGoodContract.bind(event.params.newCommonGood);
+  cg.judge = cgContract.judge();
+  cg.minPledge = cgContract.minPledge();
+  cg.minPledgeDueTime = cgContract.minPledgeDueTime();
+  cg.processDueTime = cgContract.processDueTime();
+  cg.pledgeToken = cgContract.pledgeToken();
+
+  return cg;
 }
 
-export function handleWithrawPledge(event: WithrawPledge): void {
-  const cgId = event.address.toHexString();
-  const pledger = event.params.supporter;
-  const pledgeId = makePledgeId(cgId, pledger.toHexString());
-  store.remove('PledgeCG', pledgeId);
+export function handlePledge(event: Pledge, cg: CommonGoodProcess): PledgeCG {
+  cg.totalPledge = cg.totalPledge.plus(event.params.amount);
+  cg.lastUpdateTime = event.block.timestamp;
+  const pledge = PledgeHandlers.handlePledge(event, cg);
+  if (pledge.pledges === 1) {
+    cg.pledgerCount = cg.pledgerCount + 1;
+  }
+  addPledgeEvent(event, cg, pledge);
+  pledge.save();
+  return pledge;
+}
+
+export function handleWithdrawPledge(
+  event: WithdrawPledge,
+  cg: CommonGoodProcess
+): void {
+  cg.totalPledge = cg.totalPledge.minus(event.params.amount);
+  cg.lastUpdateTime = event.block.timestamp;
+  const pledge = PledgeHandlers.handleWithdraw(event, cg);
+  cg.withdrawnPledgerCount = cg.withdrawnPledgerCount + 1;
+  addWithdrawPledgeEvent(event, cg, pledge);
+  pledge.save();
+}
+
+export function handleVerdict(event: Verdict, cg: CommonGoodProcess): void {
+  cg.winner = event.params.winner;
+  cg.lastUpdateTime = event.block.timestamp;
+  setState(
+    cg,
+    event.params.winner.toString() === Address.zero().toString()
+      ? CommonGoodState.FAILED_JUDGE
+      : CommonGoodState.SUCCESS
+  );
+  addVerdictEvent(event, cg);
+}
+
+export function handleTimeOutProcess(
+  event: TimeOutProcess,
+  cg: CommonGoodProcess
+): void {
+  cg.lastUpdateTime = event.block.timestamp;
+  setState(cg, CommonGoodState.FAILED_TIMEOUT_PROCESS);
+  addTimeOutProcessEvent(event, cg);
+}
+
+export function handleTimeOutMinPledge(
+  event: TimeOutMinPledge,
+  cg: CommonGoodProcess
+): void {
+  cg.lastUpdateTime = event.block.timestamp;
+  setState(cg, CommonGoodState.FAILED_TIMEOUT_MIN_PLEDGE);
+  addTimeOutMinPledgeEvent(event, cg);
 }

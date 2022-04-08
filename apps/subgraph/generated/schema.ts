@@ -76,9 +76,11 @@ export class CommonGoodProcess extends Entity {
     this.set("minPledgeDueTime", Value.fromBigInt(BigInt.zero()));
     this.set("processDueTime", Value.fromBigInt(BigInt.zero()));
     this.set("pledgeToken", Value.fromBytes(Bytes.empty()));
-    this.set("status", Value.fromString(""));
     this.set("factory", Value.fromString(""));
+    this.set("state", Value.fromString(""));
     this.set("totalPledge", Value.fromBigInt(BigInt.zero()));
+    this.set("pledgerCount", Value.fromI32(0));
+    this.set("withdrawnPledgerCount", Value.fromI32(0));
     this.set("lastUpdateTime", Value.fromBigInt(BigInt.zero()));
   }
 
@@ -181,15 +183,6 @@ export class CommonGoodProcess extends Entity {
     this.set("pledgeToken", Value.fromBytes(value));
   }
 
-  get status(): string {
-    let value = this.get("status");
-    return value!.toString();
-  }
-
-  set status(value: string) {
-    this.set("status", Value.fromString(value));
-  }
-
   get factory(): string {
     let value = this.get("factory");
     return value!.toString();
@@ -197,6 +190,15 @@ export class CommonGoodProcess extends Entity {
 
   set factory(value: string) {
     this.set("factory", Value.fromString(value));
+  }
+
+  get state(): string {
+    let value = this.get("state");
+    return value!.toString();
+  }
+
+  set state(value: string) {
+    this.set("state", Value.fromString(value));
   }
 
   get totalPledge(): BigInt {
@@ -223,6 +225,33 @@ export class CommonGoodProcess extends Entity {
     } else {
       this.set("pledges", Value.fromStringArray(<Array<string>>value));
     }
+  }
+
+  get pledgerCount(): i32 {
+    let value = this.get("pledgerCount");
+    return value!.toI32();
+  }
+
+  set pledgerCount(value: i32) {
+    this.set("pledgerCount", Value.fromI32(value));
+  }
+
+  get withdrawnPledgerCount(): i32 {
+    let value = this.get("withdrawnPledgerCount");
+    return value!.toI32();
+  }
+
+  set withdrawnPledgerCount(value: i32) {
+    this.set("withdrawnPledgerCount", Value.fromI32(value));
+  }
+
+  get events(): Array<string> {
+    let value = this.get("events");
+    return value!.toStringArray();
+  }
+
+  set events(value: Array<string>) {
+    this.set("events", Value.fromStringArray(value));
   }
 
   get winner(): Bytes | null {
@@ -258,8 +287,10 @@ export class PledgeCG extends Entity {
     this.set("id", Value.fromString(id));
 
     this.set("pledger", Value.fromBytes(Bytes.empty()));
-    this.set("amount", Value.fromBigInt(BigInt.zero()));
     this.set("commonGood", Value.fromString(""));
+    this.set("amount", Value.fromBigInt(BigInt.zero()));
+    this.set("pledges", Value.fromI32(0));
+    this.set("withdrawals", Value.fromI32(0));
   }
 
   save(): void {
@@ -296,6 +327,24 @@ export class PledgeCG extends Entity {
     this.set("pledger", Value.fromBytes(value));
   }
 
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get events(): Array<string> {
+    let value = this.get("events");
+    return value!.toStringArray();
+  }
+
+  set events(value: Array<string>) {
+    this.set("events", Value.fromStringArray(value));
+  }
+
   get amount(): BigInt {
     let value = this.get("amount");
     return value!.toBigInt();
@@ -305,6 +354,80 @@ export class PledgeCG extends Entity {
     this.set("amount", Value.fromBigInt(value));
   }
 
+  get pledges(): i32 {
+    let value = this.get("pledges");
+    return value!.toI32();
+  }
+
+  set pledges(value: i32) {
+    this.set("pledges", Value.fromI32(value));
+  }
+
+  get withdrawals(): i32 {
+    let value = this.get("withdrawals");
+    return value!.toI32();
+  }
+
+  set withdrawals(value: i32) {
+    this.set("withdrawals", Value.fromI32(value));
+  }
+}
+
+export class Event extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+
+    this.set("commonGood", Value.fromString(""));
+    this.set("by", Value.fromBytes(Bytes.empty()));
+    this.set("timestamp", Value.fromBigInt(BigInt.zero()));
+    this.set("commonGoodState", Value.fromString(""));
+    this.set("commonGoodTotalPledged", Value.fromBigInt(BigInt.zero()));
+    this.set("commonGoodPledges", Value.fromBigInt(BigInt.zero()));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save Event entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type Event must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("Event", id.toString(), this);
+    }
+  }
+
+  static load(id: string): Event | null {
+    return changetype<Event | null>(store.get("Event", id));
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get type(): string | null {
+    let value = this.get("type");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set type(value: string | null) {
+    if (!value) {
+      this.unset("type");
+    } else {
+      this.set("type", Value.fromString(<string>value));
+    }
+  }
+
   get commonGood(): string {
     let value = this.get("commonGood");
     return value!.toString();
@@ -312,5 +435,67 @@ export class PledgeCG extends Entity {
 
   set commonGood(value: string) {
     this.set("commonGood", Value.fromString(value));
+  }
+
+  get pledge(): string | null {
+    let value = this.get("pledge");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set pledge(value: string | null) {
+    if (!value) {
+      this.unset("pledge");
+    } else {
+      this.set("pledge", Value.fromString(<string>value));
+    }
+  }
+
+  get by(): Bytes {
+    let value = this.get("by");
+    return value!.toBytes();
+  }
+
+  set by(value: Bytes) {
+    this.set("by", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGoodState(): string {
+    let value = this.get("commonGoodState");
+    return value!.toString();
+  }
+
+  set commonGoodState(value: string) {
+    this.set("commonGoodState", Value.fromString(value));
+  }
+
+  get commonGoodTotalPledged(): BigInt {
+    let value = this.get("commonGoodTotalPledged");
+    return value!.toBigInt();
+  }
+
+  set commonGoodTotalPledged(value: BigInt) {
+    this.set("commonGoodTotalPledged", Value.fromBigInt(value));
+  }
+
+  get commonGoodPledges(): BigInt {
+    let value = this.get("commonGoodPledges");
+    return value!.toBigInt();
+  }
+
+  set commonGoodPledges(value: BigInt) {
+    this.set("commonGoodPledges", Value.fromBigInt(value));
   }
 }

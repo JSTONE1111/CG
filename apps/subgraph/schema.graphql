@@ -1,7 +1,19 @@
+# Note: mutability is not supported in GraphQL, but we want to make sure it is easy to know which of the properties are mutable or not
+# Rule: All properties are immutable unless specified mutable in comment.
+
+
 type Factory @entity {
   id: ID!
-  count: BigInt!
-  commonGoods: [CommonGoodProcess!]! @derivedFrom(field: "factory") 
+  count: BigInt! # mutable
+  commonGoods: [CommonGoodProcess!]! @derivedFrom(field: "factory") # mutable
+}
+
+enum State {
+  ACTIVE,
+  SUCCESS,
+  FAILED_JUDGE,
+  FAILED_TIMEOUT_PROCESS
+  FAILED_TIMEOUT_MIN_PLEDGE
 }
 
 type CommonGoodProcess @entity {
@@ -14,17 +26,56 @@ type CommonGoodProcess @entity {
   minPledgeDueTime: BigInt!
   processDueTime: BigInt!
   pledgeToken: Bytes!
-  status: String!
   factory: Factory!
-  totalPledge: BigInt!
-  pledges: [PledgeCG!] @derivedFrom(field: "commonGood")
-  winner: Bytes
-  lastUpdateTime: BigInt!
-}
 
+  # mutable properties:
+  state: State! # mutable
+  totalPledge: BigInt! # mutable
+  pledges: [PledgeCG!] @derivedFrom(field: "commonGood") # mutable
+  pledgerCount: Int! # mutable
+  withdrawnPledgerCount: Int! # mutable
+  events: [Event!]! @derivedFrom(field: "commonGood") # mutable
+  winner: Bytes # mutable
+  lastUpdateTime: BigInt! # mutable
+}
 type PledgeCG @entity {
   id: ID!
   pledger: Bytes!
-  amount: BigInt!
   commonGood: CommonGoodProcess!
+  events: [Event!]! @derivedFrom(field: "pledge")
+
+  # mutable properties:
+  amount: BigInt! # mutable if pledge amount is 0 the funds were withdrawn
+  # How many pledges the user has made
+  pledges: Int!
+  # How many pledges the user has withdrawn
+  withdrawals: Int!
+}
+
+enum EventType {
+  CREATED
+  PLEDGE
+  PLEDGE_WITHDRAWN
+  VERDICT_SUCCESS
+  VERDICT_FAILURE
+  TIMEOUT_PROCESS
+  TIMEOUT_MIN_PLEDGE
+}
+
+# Events are immutable
+type Event @entity {
+  id: ID!
+  type: EventType
+  commonGood: CommonGoodProcess!
+  # optionals
+  # when a event is pledge event with pledge withdrawn event:
+  pledge: PledgeCG
+
+  by: Bytes!
+  timestamp: BigInt!
+
+  # common good state:
+  commonGoodState: State!
+  commonGoodTotalPledged: BigInt!
+  commonGoodPledges: BigInt!
 }
