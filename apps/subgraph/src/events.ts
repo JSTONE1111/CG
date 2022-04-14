@@ -29,7 +29,7 @@ export const addCommonGoodCreatedEvent = (
     eventId,
     EventType.CREATED,
     commonGood,
-    event.block.author,
+    event.transaction.from,
     event.block.timestamp
   );
   eventEnt.save();
@@ -47,7 +47,7 @@ export const addVerdictEvent = (
       ? EventType.VERDICT_SUCCESS
       : EventType.VERDICT_FAILURE,
     commonGood,
-    event.block.author,
+    event.transaction.from,
     event.block.timestamp
   );
   eventEnt.save();
@@ -63,7 +63,7 @@ export const addTimeOutProcessEvent = (
     eventId,
     EventType.TIMEOUT_PROCESS,
     commonGood,
-    event.block.author,
+    event.transaction.from,
     event.block.timestamp
   );
   eventEnt.save();
@@ -79,7 +79,7 @@ export const addTimeOutMinPledgeEvent = (
     eventId,
     EventType.TIMEOUT_MIN_PLEDGE,
     commonGood,
-    event.block.author,
+    event.transaction.from,
     event.block.timestamp
   );
   eventEnt.save();
@@ -96,7 +96,7 @@ export const addPledgeEvent = (
     eventId,
     EventType.PLEDGE,
     commonGood,
-    event.block.author,
+    event.transaction.from,
     event.block.timestamp
   );
   eventEnt.pledge = pledge.id;
@@ -114,7 +114,7 @@ export const addWithdrawPledgeEvent = (
     eventId,
     EventType.PLEDGE_WITHDRAWN,
     commonGood,
-    event.block.author,
+    event.transaction.from,
     event.block.timestamp
   );
   eventEnt.pledge = pledge.id;
