@@ -10,7 +10,6 @@ export class FormValidationError extends Error {
     super(m);
     this.path = path;
     this.innerMessage = message;
-    console.log(Error);
     if (typeof Error.captureStackTrace === 'function') {
       Error.captureStackTrace(this, FormValidationError);
     } else {

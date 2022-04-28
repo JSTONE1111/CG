@@ -3,14 +3,14 @@ module.exports = {
   documents: ['apps/client/src/**/*.subgraph.graphql'],
   overwrite: true,
   generates: {
-    'apps/client/src/generated/subgraph.tsx': {
+    'apps/client/src/api/subgraph/generated/index.tsx': {
       plugins: [
         'typescript',
         'typescript-operations',
         'typescript-react-apollo',
       ],
       config: {
-        withHooks: true,
+        withHooks: false,
         withHOC: false,
         withComponent: false,
         reactApolloVersion: 3,

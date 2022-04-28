@@ -70,3 +70,13 @@ export const Link = styled.a`
   color: #4453cb;
   text-decoration: none;
 `;
+
+export const UpdateBox = styled.div`
+  width: 719px;
+  height: 28px;
+  font-family: AvenirNextLTPro-Demi;
+  font-size: 14px;
+  line-height: 28px;
+  text-align: left;
+  color: #7786ff;
+`;

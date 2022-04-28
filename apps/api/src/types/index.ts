@@ -19,19 +19,20 @@ export interface CGMetadata {
   projectChannel?: string;
   createdAt?: number; // date
 }
+export interface PledgeToken {
+  address: string;
+  symbol: string;
+  decimals: number;
+}
 export interface CGContractData {
-  status: string;
+  status: number;
   judge: string;
   processDueTime: number; // Unix time
   minPledge: number;
   minPledgeDueTime: number; // Unix time
   totalPledge: number;
   initialiser: string;
-  pledgeToken: {
-    address: string;
-    symbol: string;
-    decimals: number;
-  };
+  pledgeToken: PledgeToken;
 }
 
 export declare type CGGetResponse = CGContractData & {

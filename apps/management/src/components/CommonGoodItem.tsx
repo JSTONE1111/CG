@@ -21,7 +21,9 @@ export const CommonGoodItem: React.VFC<{ commonGood: CommonGoodStore }> =
               ? `: Failed ${commonGood.error || 'unknown'}`
               : !commonGood.data
               ? ''
-              : `: ${commonGood.data.metadata?.title || 'unknown title'}`
+              : `(${commonGood.data.metadata.judgeInfo?.length || 0}): ${
+                  commonGood.data.metadata?.title || 'unknown title'
+                }`
           }`}</Typography>
         </Link>
       </Col>

@@ -1,3 +1,1 @@
-import PledgeModal from './PledgeModal';
-
-export { PledgeModal };
+export * from './PledgeModal';

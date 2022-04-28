@@ -11,7 +11,7 @@ const AppRouter = () => {
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/common-good/:id" element={<CommonGoodScreen />} />
+        <Route path="/common-good/:address" element={<CommonGoodScreen />} />
       </Routes>
     </Router>
   );

@@ -1,77 +1,30 @@
-import React, { useContext } from 'react';
+import React, { useCallback, useContext, useMemo } from 'react';
 import CloseIcon from '@mui/icons-material/Close';
 import * as SC from './style';
+import { observer } from 'mobx-react-lite';
 import { Box, Stack } from '@mui/material';
 import {
-  CommonGoodContext,
   ModalContext,
-  Web3Context,
+  useAccountStore,
+  useCommonGood,
 } from '../../../../context';
-import { useRefundPledgeQuery } from '../../../../generated/subgraph';
-import { usePledgeToken } from '../../../../hooks/usePledgeToken';
-import { ethers } from 'ethers';
-import { useEnsAddressQuery } from '../../../../hooks/useEnsAddressQuery';
+import { RefundInfoField } from './RefundInfoField';
+import { createRefundPledgeModalStore } from './RefundPledgeModalStore';
 
-interface RefundPledgeModalProps {}
-
-function InfoField({
-  label,
-  value,
-  suffix,
-}: {
-  label: string;
-  value?: string;
-  suffix?: string;
-}) {
-  return (
-    <SC.InfoField>
-      <SC.InfoFieldLabel>{label}</SC.InfoFieldLabel>
-      <SC.InfoFieldValueBox>
-        <SC.InfoFieldValue>{value}</SC.InfoFieldValue>
-        {suffix ? (
-          <SC.InfoFieldValueSuffix>{suffix}</SC.InfoFieldValueSuffix>
-        ) : null}
-      </SC.InfoFieldValueBox>
-    </SC.InfoField>
-  );
-}
-export const RefundPledgeModal: React.VFC<RefundPledgeModalProps> = () => {
-  const commonGood = useContext(CommonGoodContext);
-  const [isLoading, setIsLoading] = React.useState(false);
-  const { context, withdrawPledge } = useContext(Web3Context);
-  const pledgeToken = usePledgeToken();
-  const { data } = useRefundPledgeQuery({
-    variables: {
-      id: `${commonGood.address.toLowerCase()}-${context?.account?.toLowerCase()}`,
-    },
-  });
+export const RefundPledgeModal = observer(() => {
+  const commonGood = useCommonGood();
   const { open, handleClose } = useContext(ModalContext);
-  const pledge = data?.pledgeCG;
-
-  const ensAddressResult = useEnsAddressQuery(pledge?.pledger);
-  const formatAmount = (amount: number) => {
-    const val = amount || 0;
-    return ethers.utils
-      .formatUnits(String(val), pledgeToken?.decimals || 0)
-      .toLocaleString();
-  };
-
-  function onClose() {
-    if (isLoading) {
-      return;
-    }
-    handleClose();
-  }
-
-  async function onRefund() {
-    setIsLoading(true);
-    try {
-      await withdrawPledge(commonGood.address);
+  const accountStore = useAccountStore();
+  const { pledgeAmount, ensAddress, isLoading, withdrawPledge } = useMemo(
+    // both the commonGood, accountStore are not likely to change as pointers but their observable content will:
+    () => createRefundPledgeModalStore(commonGood, accountStore),
+    [commonGood, accountStore]
+  );
+  const onClose = useCallback(() => {
+    if (!isLoading) {
       handleClose();
-    } finally {
-      setIsLoading(false);
     }
-  }
+  }, [isLoading, handleClose]);
 
   return (
     <SC.Modal open={open} onClose={onClose}>
@@ -94,24 +47,19 @@ export const RefundPledgeModal: React.VFC<RefundPledgeModalProps> = () => {
           should be payed).
         </SC.ModalDescription>
         <Stack spacing={3} mt={3}>
-          <InfoField
+          <RefundInfoField
             label="Pledge amount"
-            value={formatAmount(pledge?.amount)}
-            suffix={pledgeToken.symbol}
+            value={pledgeAmount}
+            suffix={commonGood.contractToken.symbol}
           />
-          <InfoField
-            label="Wallet address"
-            value={
-              !ensAddressResult.isLoading ? ensAddressResult.data?.address : ''
-            }
-          />
+          <RefundInfoField label="Wallet address" value={ensAddress || ''} />
         </Stack>
         <Box display="flex" justifyContent="flex-end" mt={3}>
           <SC.SubmitButton
             disabled={isLoading}
             disableRipple
             variant="contained"
-            onClick={onRefund}
+            onClick={withdrawPledge}
           >
             Refund
           </SC.SubmitButton>
@@ -119,4 +67,4 @@ export const RefundPledgeModal: React.VFC<RefundPledgeModalProps> = () => {
       </SC.ModalContent>
     </SC.Modal>
   );
-};
+});

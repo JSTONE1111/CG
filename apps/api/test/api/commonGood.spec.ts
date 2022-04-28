@@ -147,7 +147,7 @@ describe('Common Good', () => {
 
   describe('Get', () => {
     const mockContract: CGGetResponse = {
-      status: '',
+      status: 0,
       judge: 'contract.judge',
       processDueTime: moment().add(5, 'days').unix(),
       minPledge: 100,

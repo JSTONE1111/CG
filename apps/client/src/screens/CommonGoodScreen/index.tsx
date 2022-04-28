@@ -1,66 +1,59 @@
-import React, { useContext, useEffect, useState } from 'react';
+import * as React from 'react';
 import { useParams } from 'react-router';
-
-import { CommonGoodContext } from '../../context';
-import AppBar from '../../components/AppBar';
+import { observer, useLocalObservable } from 'mobx-react-lite';
+import AppBar from '../../components/CommonGoodScreen/AppBar';
 import DataPanel from '../../components/DataPanel';
-import Tabs from '../../components/Tabs';
-import { CommonGoodAPI } from '../../api';
-import { CGGetResponse } from '../../api/types';
-import { usePrevious } from '../../hooks/usePrevious';
-import { useCommonGoodProcessQuery } from '../../generated/subgraph';
-import { usePledgeToken } from '../../hooks/usePledgeToken';
+import { Tabs } from '../../components/Tabs';
+import { CommonGoodStore, CommonGoodStoreProvider } from '../../context';
 
-export const CommonGoodScreen = () => {
-  const { id } = useParams<{ id: string }>();
-  const { updateState } = useContext(CommonGoodContext);
-  const { loading: commongoodSgLoading } = useCommonGoodProcessQuery({
-    skip: !id,
-    variables: { id: (id || '').toLowerCase() },
-  });
-  const pledgeToken = usePledgeToken();
-  const [state, setState] = useState<
-    CGGetResponse | 'Loading...' | 'Not Found'
-  >('Loading...');
+declare global {
+  interface Window {
+    commonGoodStore?: CommonGoodStore;
+  }
+}
 
-  useEffect(() => {
-    CommonGoodAPI.getCommonGood(id!)
-      .then((apiResponse) => {
-        setState(apiResponse);
-        updateState(id!, apiResponse);
-      })
-      .catch(() => {
-        setState('Not Found');
-      });
-  }, [id, updateState]);
-
-  const isLoading =
-    commongoodSgLoading || state === 'Loading...' || !pledgeToken?.symbol;
-
-  return typeof state === 'string' || id === undefined || isLoading ? (
-    <h1>{isLoading ? 'Loading...' : state}</h1>
-  ) : (
-    <CommonGoodComponent address={id} state={state} />
+export const CommonGoodScreen = observer(() => {
+  const { address } = useParams<{ address: string }>();
+  const commonGoodStore = useLocalObservable(
+    () => new CommonGoodStore(address!)
   );
-};
 
-const CommonGoodComponent: React.VFC<{
-  address: string;
-  state: CGGetResponse | undefined;
-}> = ({ address, state }) => {
-  const commonGood = useContext(CommonGoodContext);
-  const prevState = usePrevious(state);
-  const prevAddress = usePrevious(address);
-  useEffect(() => {
-    if ((state !== prevState || address !== prevAddress) && state)
-      commonGood.updateState(address, state);
-  }, [prevState, state, address, prevAddress, commonGood]);
+  if (!commonGoodStore) {
+    return <h1>Not Found</h1>;
+  }
 
-  return (
-    <>
-      <AppBar />
-      <DataPanel />
-      <Tabs />
-    </>
-  );
-};
+  React.useEffect(() => {
+    window.commonGoodStore = commonGoodStore;
+    if (address) {
+      commonGoodStore.address = address;
+      const fetchPromise = commonGoodStore.fetch();
+      return () => {
+        window.commonGoodStore = undefined;
+        fetchPromise.cancel();
+      };
+    }
+    return () => {
+      window.commonGoodStore = undefined;
+    };
+  }, [commonGoodStore, address]);
+
+  const { commonGoodTask } = commonGoodStore;
+  if (commonGoodTask.isError) {
+    let message = 'Not Found';
+    if (commonGoodTask.error instanceof Error) {
+      message = commonGoodTask.error.message;
+    }
+    return <h1>{message}</h1>;
+  }
+  if (commonGoodTask.isSuccess) {
+    return (
+      <CommonGoodStoreProvider store={commonGoodStore}>
+        <AppBar />
+        <DataPanel />
+        <Tabs />
+      </CommonGoodStoreProvider>
+    );
+  }
+
+  return <h1>Loading...</h1>;
+});

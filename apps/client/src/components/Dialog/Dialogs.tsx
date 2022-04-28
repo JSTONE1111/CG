@@ -1,6 +1,5 @@
 import { observer } from 'mobx-react-lite';
-import { DialogType } from '../../context/DialogStore';
-import { useDialogStore } from '../../context/RootStoreContext';
+import { useDialogStore, DialogType } from '../../context';
 import { WrongNetworkDialog } from './views/WrongNetworkDialog';
 
 export const Dialogs = observer(() => {

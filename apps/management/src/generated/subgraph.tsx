@@ -23,6 +23,10 @@ export type Scalars = {
 
 
 
+export type BlockChangedFilter = {
+  number_gte: Scalars['Int'];
+};
+
 export type Block_Height = {
   hash?: Maybe<Scalars['Bytes']>;
   number?: Maybe<Scalars['Int']>;
@@ -41,10 +45,13 @@ export type CommonGoodProcess = {
   minPledgeDueTime: Scalars['BigInt'];
   processDueTime: Scalars['BigInt'];
   pledgeToken: Scalars['Bytes'];
-  status: Scalars['String'];
   factory: Factory;
+  state: State;
   totalPledge: Scalars['BigInt'];
   pledges?: Maybe<Array<PledgeCg>>;
+  pledgerCount: Scalars['Int'];
+  withdrawnPledgerCount: Scalars['Int'];
+  events: Array<Event>;
   winner?: Maybe<Scalars['Bytes']>;
   lastUpdateTime: Scalars['BigInt'];
 };
@@ -56,6 +63,15 @@ export type CommonGoodProcessPledgesArgs = {
   orderBy?: Maybe<PledgeCg_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
   where?: Maybe<PledgeCg_Filter>;
+};
+
+
+export type CommonGoodProcessEventsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<Event_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<Event_Filter>;
 };
 
 export type CommonGoodProcess_Filter = {
@@ -121,20 +137,6 @@ export type CommonGoodProcess_Filter = {
   pledgeToken_not_in?: Maybe<Array<Scalars['Bytes']>>;
   pledgeToken_contains?: Maybe<Scalars['Bytes']>;
   pledgeToken_not_contains?: Maybe<Scalars['Bytes']>;
-  status?: Maybe<Scalars['String']>;
-  status_not?: Maybe<Scalars['String']>;
-  status_gt?: Maybe<Scalars['String']>;
-  status_lt?: Maybe<Scalars['String']>;
-  status_gte?: Maybe<Scalars['String']>;
-  status_lte?: Maybe<Scalars['String']>;
-  status_in?: Maybe<Array<Scalars['String']>>;
-  status_not_in?: Maybe<Array<Scalars['String']>>;
-  status_contains?: Maybe<Scalars['String']>;
-  status_not_contains?: Maybe<Scalars['String']>;
-  status_starts_with?: Maybe<Scalars['String']>;
-  status_not_starts_with?: Maybe<Scalars['String']>;
-  status_ends_with?: Maybe<Scalars['String']>;
-  status_not_ends_with?: Maybe<Scalars['String']>;
   factory?: Maybe<Scalars['String']>;
   factory_not?: Maybe<Scalars['String']>;
   factory_gt?: Maybe<Scalars['String']>;
@@ -144,11 +146,21 @@ export type CommonGoodProcess_Filter = {
   factory_in?: Maybe<Array<Scalars['String']>>;
   factory_not_in?: Maybe<Array<Scalars['String']>>;
   factory_contains?: Maybe<Scalars['String']>;
+  factory_contains_nocase?: Maybe<Scalars['String']>;
   factory_not_contains?: Maybe<Scalars['String']>;
+  factory_not_contains_nocase?: Maybe<Scalars['String']>;
   factory_starts_with?: Maybe<Scalars['String']>;
+  factory_starts_with_nocase?: Maybe<Scalars['String']>;
   factory_not_starts_with?: Maybe<Scalars['String']>;
+  factory_not_starts_with_nocase?: Maybe<Scalars['String']>;
   factory_ends_with?: Maybe<Scalars['String']>;
+  factory_ends_with_nocase?: Maybe<Scalars['String']>;
   factory_not_ends_with?: Maybe<Scalars['String']>;
+  factory_not_ends_with_nocase?: Maybe<Scalars['String']>;
+  state?: Maybe<State>;
+  state_not?: Maybe<State>;
+  state_in?: Maybe<Array<State>>;
+  state_not_in?: Maybe<Array<State>>;
   totalPledge?: Maybe<Scalars['BigInt']>;
   totalPledge_not?: Maybe<Scalars['BigInt']>;
   totalPledge_gt?: Maybe<Scalars['BigInt']>;
@@ -157,6 +169,22 @@ export type CommonGoodProcess_Filter = {
   totalPledge_lte?: Maybe<Scalars['BigInt']>;
   totalPledge_in?: Maybe<Array<Scalars['BigInt']>>;
   totalPledge_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  pledgerCount?: Maybe<Scalars['Int']>;
+  pledgerCount_not?: Maybe<Scalars['Int']>;
+  pledgerCount_gt?: Maybe<Scalars['Int']>;
+  pledgerCount_lt?: Maybe<Scalars['Int']>;
+  pledgerCount_gte?: Maybe<Scalars['Int']>;
+  pledgerCount_lte?: Maybe<Scalars['Int']>;
+  pledgerCount_in?: Maybe<Array<Scalars['Int']>>;
+  pledgerCount_not_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawnPledgerCount?: Maybe<Scalars['Int']>;
+  withdrawnPledgerCount_not?: Maybe<Scalars['Int']>;
+  withdrawnPledgerCount_gt?: Maybe<Scalars['Int']>;
+  withdrawnPledgerCount_lt?: Maybe<Scalars['Int']>;
+  withdrawnPledgerCount_gte?: Maybe<Scalars['Int']>;
+  withdrawnPledgerCount_lte?: Maybe<Scalars['Int']>;
+  withdrawnPledgerCount_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawnPledgerCount_not_in?: Maybe<Array<Scalars['Int']>>;
   winner?: Maybe<Scalars['Bytes']>;
   winner_not?: Maybe<Scalars['Bytes']>;
   winner_in?: Maybe<Array<Scalars['Bytes']>>;
@@ -171,6 +199,8 @@ export type CommonGoodProcess_Filter = {
   lastUpdateTime_lte?: Maybe<Scalars['BigInt']>;
   lastUpdateTime_in?: Maybe<Array<Scalars['BigInt']>>;
   lastUpdateTime_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  /** Filter for the block changed event. */
+  _change_block?: Maybe<BlockChangedFilter>;
 };
 
 export enum CommonGoodProcess_OrderBy {
@@ -183,12 +213,141 @@ export enum CommonGoodProcess_OrderBy {
   MinPledgeDueTime = 'minPledgeDueTime',
   ProcessDueTime = 'processDueTime',
   PledgeToken = 'pledgeToken',
-  Status = 'status',
   Factory = 'factory',
+  State = 'state',
   TotalPledge = 'totalPledge',
   Pledges = 'pledges',
+  PledgerCount = 'pledgerCount',
+  WithdrawnPledgerCount = 'withdrawnPledgerCount',
+  Events = 'events',
   Winner = 'winner',
   LastUpdateTime = 'lastUpdateTime'
+}
+
+export type Event = {
+  __typename?: 'Event';
+  id: Scalars['ID'];
+  type?: Maybe<EventType>;
+  commonGood: CommonGoodProcess;
+  pledge?: Maybe<PledgeCg>;
+  by: Scalars['Bytes'];
+  timestamp: Scalars['BigInt'];
+  commonGoodState: State;
+  commonGoodTotalPledged: Scalars['BigInt'];
+  commonGoodPledges: Scalars['BigInt'];
+};
+
+export enum EventType {
+  Created = 'CREATED',
+  Pledge = 'PLEDGE',
+  PledgeWithdrawn = 'PLEDGE_WITHDRAWN',
+  VerdictSuccess = 'VERDICT_SUCCESS',
+  VerdictFailure = 'VERDICT_FAILURE',
+  TimeoutProcess = 'TIMEOUT_PROCESS',
+  TimeoutMinPledge = 'TIMEOUT_MIN_PLEDGE'
+}
+
+export type Event_Filter = {
+  id?: Maybe<Scalars['ID']>;
+  id_not?: Maybe<Scalars['ID']>;
+  id_gt?: Maybe<Scalars['ID']>;
+  id_lt?: Maybe<Scalars['ID']>;
+  id_gte?: Maybe<Scalars['ID']>;
+  id_lte?: Maybe<Scalars['ID']>;
+  id_in?: Maybe<Array<Scalars['ID']>>;
+  id_not_in?: Maybe<Array<Scalars['ID']>>;
+  type?: Maybe<EventType>;
+  type_not?: Maybe<EventType>;
+  type_in?: Maybe<Array<EventType>>;
+  type_not_in?: Maybe<Array<EventType>>;
+  commonGood?: Maybe<Scalars['String']>;
+  commonGood_not?: Maybe<Scalars['String']>;
+  commonGood_gt?: Maybe<Scalars['String']>;
+  commonGood_lt?: Maybe<Scalars['String']>;
+  commonGood_gte?: Maybe<Scalars['String']>;
+  commonGood_lte?: Maybe<Scalars['String']>;
+  commonGood_in?: Maybe<Array<Scalars['String']>>;
+  commonGood_not_in?: Maybe<Array<Scalars['String']>>;
+  commonGood_contains?: Maybe<Scalars['String']>;
+  commonGood_contains_nocase?: Maybe<Scalars['String']>;
+  commonGood_not_contains?: Maybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: Maybe<Scalars['String']>;
+  commonGood_starts_with?: Maybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: Maybe<Scalars['String']>;
+  commonGood_not_starts_with?: Maybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: Maybe<Scalars['String']>;
+  commonGood_ends_with?: Maybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: Maybe<Scalars['String']>;
+  commonGood_not_ends_with?: Maybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: Maybe<Scalars['String']>;
+  pledge?: Maybe<Scalars['String']>;
+  pledge_not?: Maybe<Scalars['String']>;
+  pledge_gt?: Maybe<Scalars['String']>;
+  pledge_lt?: Maybe<Scalars['String']>;
+  pledge_gte?: Maybe<Scalars['String']>;
+  pledge_lte?: Maybe<Scalars['String']>;
+  pledge_in?: Maybe<Array<Scalars['String']>>;
+  pledge_not_in?: Maybe<Array<Scalars['String']>>;
+  pledge_contains?: Maybe<Scalars['String']>;
+  pledge_contains_nocase?: Maybe<Scalars['String']>;
+  pledge_not_contains?: Maybe<Scalars['String']>;
+  pledge_not_contains_nocase?: Maybe<Scalars['String']>;
+  pledge_starts_with?: Maybe<Scalars['String']>;
+  pledge_starts_with_nocase?: Maybe<Scalars['String']>;
+  pledge_not_starts_with?: Maybe<Scalars['String']>;
+  pledge_not_starts_with_nocase?: Maybe<Scalars['String']>;
+  pledge_ends_with?: Maybe<Scalars['String']>;
+  pledge_ends_with_nocase?: Maybe<Scalars['String']>;
+  pledge_not_ends_with?: Maybe<Scalars['String']>;
+  pledge_not_ends_with_nocase?: Maybe<Scalars['String']>;
+  by?: Maybe<Scalars['Bytes']>;
+  by_not?: Maybe<Scalars['Bytes']>;
+  by_in?: Maybe<Array<Scalars['Bytes']>>;
+  by_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  by_contains?: Maybe<Scalars['Bytes']>;
+  by_not_contains?: Maybe<Scalars['Bytes']>;
+  timestamp?: Maybe<Scalars['BigInt']>;
+  timestamp_not?: Maybe<Scalars['BigInt']>;
+  timestamp_gt?: Maybe<Scalars['BigInt']>;
+  timestamp_lt?: Maybe<Scalars['BigInt']>;
+  timestamp_gte?: Maybe<Scalars['BigInt']>;
+  timestamp_lte?: Maybe<Scalars['BigInt']>;
+  timestamp_in?: Maybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  commonGoodState?: Maybe<State>;
+  commonGoodState_not?: Maybe<State>;
+  commonGoodState_in?: Maybe<Array<State>>;
+  commonGoodState_not_in?: Maybe<Array<State>>;
+  commonGoodTotalPledged?: Maybe<Scalars['BigInt']>;
+  commonGoodTotalPledged_not?: Maybe<Scalars['BigInt']>;
+  commonGoodTotalPledged_gt?: Maybe<Scalars['BigInt']>;
+  commonGoodTotalPledged_lt?: Maybe<Scalars['BigInt']>;
+  commonGoodTotalPledged_gte?: Maybe<Scalars['BigInt']>;
+  commonGoodTotalPledged_lte?: Maybe<Scalars['BigInt']>;
+  commonGoodTotalPledged_in?: Maybe<Array<Scalars['BigInt']>>;
+  commonGoodTotalPledged_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  commonGoodPledges?: Maybe<Scalars['BigInt']>;
+  commonGoodPledges_not?: Maybe<Scalars['BigInt']>;
+  commonGoodPledges_gt?: Maybe<Scalars['BigInt']>;
+  commonGoodPledges_lt?: Maybe<Scalars['BigInt']>;
+  commonGoodPledges_gte?: Maybe<Scalars['BigInt']>;
+  commonGoodPledges_lte?: Maybe<Scalars['BigInt']>;
+  commonGoodPledges_in?: Maybe<Array<Scalars['BigInt']>>;
+  commonGoodPledges_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  /** Filter for the block changed event. */
+  _change_block?: Maybe<BlockChangedFilter>;
+};
+
+export enum Event_OrderBy {
+  Id = 'id',
+  Type = 'type',
+  CommonGood = 'commonGood',
+  Pledge = 'pledge',
+  By = 'by',
+  Timestamp = 'timestamp',
+  CommonGoodState = 'commonGoodState',
+  CommonGoodTotalPledged = 'commonGoodTotalPledged',
+  CommonGoodPledges = 'commonGoodPledges'
 }
 
 export type Factory = {
@@ -224,6 +383,8 @@ export type Factory_Filter = {
   count_lte?: Maybe<Scalars['BigInt']>;
   count_in?: Maybe<Array<Scalars['BigInt']>>;
   count_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  /** Filter for the block changed event. */
+  _change_block?: Maybe<BlockChangedFilter>;
 };
 
 export enum Factory_OrderBy {
@@ -232,6 +393,7 @@ export enum Factory_OrderBy {
   CommonGoods = 'commonGoods'
 }
 
+/** Defines the order direction, either ascending or descending */
 export enum OrderDirection {
   Asc = 'asc',
   Desc = 'desc'
@@ -241,8 +403,20 @@ export type PledgeCg = {
   __typename?: 'PledgeCG';
   id: Scalars['ID'];
   pledger: Scalars['Bytes'];
-  amount: Scalars['BigInt'];
   commonGood: CommonGoodProcess;
+  events: Array<Event>;
+  amount: Scalars['BigInt'];
+  pledges: Scalars['Int'];
+  withdrawals: Scalars['Int'];
+};
+
+
+export type PledgeCgEventsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<Event_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<Event_Filter>;
 };
 
 export type PledgeCg_Filter = {
@@ -260,14 +434,6 @@ export type PledgeCg_Filter = {
   pledger_not_in?: Maybe<Array<Scalars['Bytes']>>;
   pledger_contains?: Maybe<Scalars['Bytes']>;
   pledger_not_contains?: Maybe<Scalars['Bytes']>;
-  amount?: Maybe<Scalars['BigInt']>;
-  amount_not?: Maybe<Scalars['BigInt']>;
-  amount_gt?: Maybe<Scalars['BigInt']>;
-  amount_lt?: Maybe<Scalars['BigInt']>;
-  amount_gte?: Maybe<Scalars['BigInt']>;
-  amount_lte?: Maybe<Scalars['BigInt']>;
-  amount_in?: Maybe<Array<Scalars['BigInt']>>;
-  amount_not_in?: Maybe<Array<Scalars['BigInt']>>;
   commonGood?: Maybe<Scalars['String']>;
   commonGood_not?: Maybe<Scalars['String']>;
   commonGood_gt?: Maybe<Scalars['String']>;
@@ -277,18 +443,53 @@ export type PledgeCg_Filter = {
   commonGood_in?: Maybe<Array<Scalars['String']>>;
   commonGood_not_in?: Maybe<Array<Scalars['String']>>;
   commonGood_contains?: Maybe<Scalars['String']>;
+  commonGood_contains_nocase?: Maybe<Scalars['String']>;
   commonGood_not_contains?: Maybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: Maybe<Scalars['String']>;
   commonGood_starts_with?: Maybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: Maybe<Scalars['String']>;
   commonGood_not_starts_with?: Maybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: Maybe<Scalars['String']>;
   commonGood_ends_with?: Maybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: Maybe<Scalars['String']>;
   commonGood_not_ends_with?: Maybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: Maybe<Scalars['String']>;
+  amount?: Maybe<Scalars['BigInt']>;
+  amount_not?: Maybe<Scalars['BigInt']>;
+  amount_gt?: Maybe<Scalars['BigInt']>;
+  amount_lt?: Maybe<Scalars['BigInt']>;
+  amount_gte?: Maybe<Scalars['BigInt']>;
+  amount_lte?: Maybe<Scalars['BigInt']>;
+  amount_in?: Maybe<Array<Scalars['BigInt']>>;
+  amount_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  pledges?: Maybe<Scalars['Int']>;
+  pledges_not?: Maybe<Scalars['Int']>;
+  pledges_gt?: Maybe<Scalars['Int']>;
+  pledges_lt?: Maybe<Scalars['Int']>;
+  pledges_gte?: Maybe<Scalars['Int']>;
+  pledges_lte?: Maybe<Scalars['Int']>;
+  pledges_in?: Maybe<Array<Scalars['Int']>>;
+  pledges_not_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawals?: Maybe<Scalars['Int']>;
+  withdrawals_not?: Maybe<Scalars['Int']>;
+  withdrawals_gt?: Maybe<Scalars['Int']>;
+  withdrawals_lt?: Maybe<Scalars['Int']>;
+  withdrawals_gte?: Maybe<Scalars['Int']>;
+  withdrawals_lte?: Maybe<Scalars['Int']>;
+  withdrawals_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawals_not_in?: Maybe<Array<Scalars['Int']>>;
+  /** Filter for the block changed event. */
+  _change_block?: Maybe<BlockChangedFilter>;
 };
 
 export enum PledgeCg_OrderBy {
   Id = 'id',
   Pledger = 'pledger',
+  CommonGood = 'commonGood',
+  Events = 'events',
   Amount = 'amount',
-  CommonGood = 'commonGood'
+  Pledges = 'pledges',
+  Withdrawals = 'withdrawals'
 }
 
 export type Query = {
@@ -299,6 +500,8 @@ export type Query = {
   commonGoodProcesses: Array<CommonGoodProcess>;
   pledgeCG?: Maybe<PledgeCg>;
   pledgeCGs: Array<PledgeCg>;
+  event?: Maybe<Event>;
+  events: Array<Event>;
   /** Access to subgraph metadata */
   _meta?: Maybe<_Meta_>;
 };
@@ -358,9 +561,35 @@ export type QueryPledgeCGsArgs = {
 };
 
 
+export type QueryEventArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QueryEventsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<Event_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<Event_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
 export type Query_MetaArgs = {
   block?: Maybe<Block_Height>;
 };
+
+export enum State {
+  Active = 'ACTIVE',
+  Success = 'SUCCESS',
+  FailedJudge = 'FAILED_JUDGE',
+  FailedTimeoutProcess = 'FAILED_TIMEOUT_PROCESS',
+  FailedTimeoutMinPledge = 'FAILED_TIMEOUT_MIN_PLEDGE'
+}
 
 export type Subscription = {
   __typename?: 'Subscription';
@@ -370,6 +599,8 @@ export type Subscription = {
   commonGoodProcesses: Array<CommonGoodProcess>;
   pledgeCG?: Maybe<PledgeCg>;
   pledgeCGs: Array<PledgeCg>;
+  event?: Maybe<Event>;
+  events: Array<Event>;
   /** Access to subgraph metadata */
   _meta?: Maybe<_Meta_>;
 };
@@ -424,6 +655,24 @@ export type SubscriptionPledgeCGsArgs = {
   orderBy?: Maybe<PledgeCg_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
   where?: Maybe<PledgeCg_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionEventArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionEventsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<Event_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<Event_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };

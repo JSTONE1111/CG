@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 
 let db: mongoose.Connection;
+let connectionCount = 0;
 
 // mongoose.connect('mongodb://username:password@host:port/database?options...', {useNewUrlParser: true});
 // cb(callback) input will be executed after database started
@@ -28,6 +29,7 @@ export const startDatabase = (
   });
   db.once('open', () => {
     console.log('Started mongodb');
+    connectionCount++;
     cb(null);
   });
 };
@@ -44,7 +46,8 @@ export const startDatabaseAsync = (): Promise<void> => {
 };
 
 export const stopDatabase = (): void => {
-  if (db) {
+  connectionCount = Math.max(0, connectionCount - 1);
+  if (db && connectionCount === 0) {
     db.close();
   }
 };

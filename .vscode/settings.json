@@ -1,20 +1,26 @@
 {
   "cSpell.words": [
     "arrayify",
+    "Avenir",
     "bgcolor",
     "bignumber",
     "codegen",
     "commongood",
+    "craco",
     "cssmodule",
     "Daostack",
+    "datasource",
     "ethersproject",
     "initialiser",
+    "ipfs",
     "newcase",
     "nrwl",
+    "Numberish",
     "swipeable",
     "toastify",
     "typechain",
     "upsert",
     "virtuals"
-  ]
+  ],
+  "typescript.preferences.importModuleSpecifier": "relative"
 }

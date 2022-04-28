@@ -12,11 +12,17 @@ export const getCommonGood = async (
   const contract: Contract = web3Service.getCommonGoodContract(address);
   const creationEvent = await getCommonGoodCreationLogs(address);
   if (!creationEvent) return;
-  const status = await contract.methods.status().call();
+  const status = parseInt(await contract.methods.status().call(), 10);
   const judge = await contract.methods.judge().call();
-  const processDueTime = await contract.methods.processDueTime().call();
+  const processDueTime = parseInt(
+    await contract.methods.processDueTime().call(),
+    10
+  );
   const minPledge = await contract.methods.minPledge().call();
-  const minPledgeDueTime = await contract.methods.minPledgeDueTime().call();
+  const minPledgeDueTime = parseInt(
+    await contract.methods.minPledgeDueTime().call(),
+    10
+  );
   const totalPledge = await contract.methods.totalPledge().call();
   const pledgeTokenAddress = await contract.methods.pledgeToken().call();
   const pledgeTokenContract = web3Service.getPledgeToken(pledgeTokenAddress);
@@ -36,7 +42,7 @@ export const getCommonGood = async (
     pledgeToken: {
       address: pledgeTokenAddress,
       symbol: pledgeTokenSymbol,
-      decimals: pledgeTokenDecimals,
+      decimals: parseInt(pledgeTokenDecimals, 10),
     },
   };
 };

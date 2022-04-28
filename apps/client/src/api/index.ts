@@ -1,3 +1,2 @@
-import * as CommonGoodAPI from './commonGood';
-
-export { CommonGoodAPI };
+export * from './getCommonGoodMetadata';
+export * from './getCommonGood';

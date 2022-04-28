@@ -4,12 +4,12 @@ pragma solidity ^0.8.2;
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 
-/// @notice Common Good process 
-contract CommonGood is Initializable { 
+/// @notice Common Good process
+contract CommonGood is Initializable {
 
     enum Status{PROCESS_ACTIVE, PROCESS_SUCCESS, PROCESS_FAILURE}
 
-    Status public status; 
+    Status public status;
     address public judge;
     uint public processDueTime;
     uint public minPledge;
@@ -26,9 +26,9 @@ contract CommonGood is Initializable {
 
     /**
     * @param _judge The judge in the process
-    * @param _processDueTime Final time of the process. If this time is reached with no suceess of the executor, 
+    * @param _processDueTime Final time of the process. If this time is reached with no suceess of the executor,
        the process is considered as failed and pledgers can withraw their pledge
-    * @param _minPledge Minimal pledge required to reach within a predefined time. If not reached the process is considered 
+    * @param _minPledge Minimal pledge required to reach within a predefined time. If not reached the process is considered
        as failed and pledgers can withraw their pledge
     * @param _minPledgeDueTime predefined time for the minimal pledge to be reached
     * @param _pledgeToken The pledge token in the process
@@ -41,7 +41,7 @@ contract CommonGood is Initializable {
         address _pledgeToken
         )
         public initializer
-    { 
+    {
         judge = _judge;
         processDueTime = _processDueTime;
         minPledge = _minPledge;
@@ -54,7 +54,7 @@ contract CommonGood is Initializable {
     * @notice Called by the judge to decide that an executor succeeded. Allowed only after minimal pledge time and amount have
     *  been reached and before process timeout.
     */
-    function judgeSuccess(address winner) public 
+    function judgeSuccess(address winner) public
     {
         require(msg.sender == judge, "Only judge");
         require(!timeOutMinPledge(), "Minimal pledge timeout");
@@ -78,7 +78,7 @@ contract CommonGood is Initializable {
     /**
     * @notice Contribute a pledge for the process. Allowed while the process has not timed out or has been finalized by the judge
     * @param amount The amount of tokens to pledge
-    * @dev An approve of the ERC20 token is required before calling this function  
+    * @dev An approve of the ERC20 token is required before calling this function
     */
     function pledge(uint amount) public  {
         require(status == Status.PROCESS_ACTIVE, "Process is not active anymore");
@@ -95,16 +95,16 @@ contract CommonGood is Initializable {
     /**
     * @notice Withraw pledge in case the process has failed
     */
-    function withrawPledge() public 
+    function withrawPledge() public
     {
         uint pledgeAmount = pledges[msg.sender];
         require(pledgeAmount > 0, "Only pledgers");
         require(status != Status.PROCESS_SUCCESS, "Successful project");
         if (status == Status.PROCESS_FAILURE ||
-            timeOutMinPledge() || 
+            timeOutMinPledge() ||
             timeOutProcess())
         {
-            pledges[msg.sender] = 0; 
+            pledges[msg.sender] = 0;
             totalPledge -= pledgeAmount;
             pledgeToken.transfer(msg.sender, pledgeAmount);
             emit WithrawPledge(msg.sender, pledgeAmount);
@@ -120,7 +120,7 @@ contract CommonGood is Initializable {
     function timeOutProcess() public returns(bool){
         if ((processDueTime < block.timestamp)){
             if (status == Status.PROCESS_ACTIVE){
-                emit TimeOutProcess(block.timestamp); 
+                emit TimeOutProcess(block.timestamp);
                 status = Status.PROCESS_FAILURE;
             }
             return true;
@@ -134,7 +134,7 @@ contract CommonGood is Initializable {
     function timeOutMinPledge() public returns(bool){
         if (minPledgeDueTime < block.timestamp && totalPledge < minPledge){
             if (status == Status.PROCESS_ACTIVE){
-                emit TimeOutMinPledge(block.timestamp, totalPledge); 
+                emit TimeOutMinPledge(block.timestamp, totalPledge);
                 status = Status.PROCESS_FAILURE;
             }
             return true;

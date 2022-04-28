@@ -1,10 +1,9 @@
-import * as React from 'react';
 import { useQuery } from 'react-query';
-import { Web3Context } from '../context';
+import { useRootStore } from '../context';
 
 export function useEnsAddressQuery(address?: string) {
-  const { context: web3Context } = React.useContext(Web3Context);
-  const ethersProvider = web3Context.library;
+  const { accountStore } = useRootStore();
+  const ethersProvider = accountStore.connection?.provider;
   const result = useQuery(['ens-lookup', address], async () => {
     if (ethersProvider && address) {
       const name = await ethersProvider.lookupAddress(address);

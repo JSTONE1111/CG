@@ -1,6 +1,0 @@
-query Pledger($pledger: Bytes) {
-  pledgeCGs(where: { pledger: $pledger }) {
-    id
-    amount
-  }
-}

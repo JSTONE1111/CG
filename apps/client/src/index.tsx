@@ -1,31 +1,21 @@
-import { Web3ReactProvider } from '@web3-react/core';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import {
-  getLibrary,
-  Web3ContextProvider,
-  CommonGoodContextProvider,
-} from './context';
-
 import App from './App';
 import './index.css';
 import './fonts.css';
 import reportWebVitals from './reportWebVitals';
+import { Provider } from './context/Provider';
 
 const queryClient = new QueryClient();
 
 ReactDOM.render(
   <React.StrictMode>
-    <Web3ReactProvider getLibrary={getLibrary}>
-      <Web3ContextProvider>
-        <CommonGoodContextProvider>
-          <QueryClientProvider client={queryClient}>
-            <App />
-          </QueryClientProvider>
-        </CommonGoodContextProvider>
-      </Web3ContextProvider>
-    </Web3ReactProvider>
+    <Provider>
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    </Provider>
   </React.StrictMode>,
   document.getElementById('root')
 );

@@ -1,0 +1,70 @@
+query CommonGoodProcess($id: ID!) {
+  commonGoodProcess(id: $id) {
+    id
+    contractAddress
+    initialiser
+    judge
+    contentId
+    minPledge
+    minPledgeDueTime
+    processDueTime
+    pledgeToken
+    state
+    winner
+    withdrawnPledgerCount
+    lastUpdateTime
+    totalPledge
+    pledgerCount
+    events {
+      type
+      pledge {
+        amount
+        pledger
+        withdrawals
+      }
+      by
+      timestamp
+    }
+  }
+}
+
+query getCommonGoodEvents($id: ID!) {
+  commonGoodProcess(id: $id) {
+    events {
+      timestamp
+      type
+      pledge {
+        pledger,
+        amount,
+        withdrawals
+      }
+      by
+      commonGoodState
+      commonGoodTotalPledged
+      commonGoodPledges
+    }
+  }
+}
+
+subscription getCommonGood($id: ID!) {
+  commonGoodProcess(id: $id) {
+    id
+    contractAddress
+    initialiser
+    judge
+    contentId
+    minPledge
+    minPledgeDueTime
+    processDueTime
+    pledgeToken
+    state
+    totalPledge
+    winner
+    lastUpdateTime
+    pledges  {
+      amount
+      pledger
+      id
+    }
+  }
+}

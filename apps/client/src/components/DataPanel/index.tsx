@@ -1,73 +1,84 @@
 import moment from 'moment';
 import { ethers } from 'ethers';
-import { useContext } from 'react';
-import { CommonGoodContext } from '../../context';
-import { DataBox } from '..';
+import { observer } from 'mobx-react-lite';
 import * as SC from './style';
-import { DataBoxProps } from '../DataBox';
-import { usePledgeToken } from '../../hooks/usePledgeToken';
+import DataBox, { DataBoxProps } from '../DataBox';
+import { ObservableCommonGood, useCommonGood } from '../../context';
 
-const DataPanel = () => {
-  const commonGood = useContext(CommonGoodContext);
-  const pledgeToken = usePledgeToken();
-  const { metadata, minPledge, totalPledge, minPledgeDueTime, processDueTime } =
-    commonGood.data;
-  console.log(
-    '🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ ...abb',
-    totalPledge
-  );
-  console.log(
-    '🚀 ~ file: index.tsx ~ line 12 ~ DataPanel ~ minPledge',
-    minPledge
-  );
-  const createdAt = metadata?.createdAt;
-  const updates: string[] = [];
+const toEpochValue = 0;
+const dataPanelItems: Record<
+  string,
+  (commonGood: ObservableCommonGood) => DataBoxProps
+> = {
+  amountPledged: (commonGood: ObservableCommonGood) => ({
+    label: 'Amount pledged',
+    value: ethers.utils
+      .formatUnits(
+        commonGood.totalPledge,
+        commonGood.metadata.contractToken.decimals
+      )
+      .toLocaleString(),
+    unit: commonGood.metadata.contractToken.symbol,
+    toEpochValue,
+  }),
+  minimalRaisingTarget: (commonGood: ObservableCommonGood) => ({
+    label: 'Minimal raising target',
+    value: ethers.utils
+      .formatUnits(
+        commonGood.minPledge,
+        commonGood.metadata.contractToken.decimals
+      )
+      .toLocaleString(),
+    unit: commonGood.metadata.contractToken.symbol,
+    toEpochValue,
+  }),
+  raisingTargetDeadline: (commonGood: ObservableCommonGood) => ({
+    label: 'Raising target deadline',
+    value: moment(commonGood.minPledgeDueTime || 0).fromNow(),
+  }),
+  projectDeadline: (commonGood: ObservableCommonGood) => ({
+    label: 'Project deadline',
+    value: moment(commonGood.processDueTime || 0).fromNow(),
+    toEpochValue,
+  }),
+  initiatedAt: (commonGood: ObservableCommonGood) => ({
+    label: 'Initiated at',
+    value: moment(commonGood.createdAt || 0).fromNow(),
+    toEpochValue,
+  }),
+};
 
-  const formatAmount = (amount: number) => {
-    const val = amount || 0;
-    return ethers.utils
-      .formatUnits(String(val), pledgeToken?.decimals || 0)
-      .toLocaleString();
-  };
+const DataPanelBox: React.VFC<DataBoxProps> = ({
+  value,
+  label,
+  unit,
+  toEpochValue = 0,
+}) => (
+  <DataBox
+    value={value}
+    label={label}
+    key={label}
+    toEpochValue={toEpochValue}
+    unit={unit}
+  />
+);
 
-  const items: DataBoxProps[] = [
-    {
-      label: 'Amount pledged',
-      value: formatAmount(totalPledge),
-      unit: pledgeToken?.symbol,
-    },
-    {
-      label: 'Minimal raising target',
-      value: formatAmount(minPledge),
-      unit: pledgeToken?.symbol,
-    },
-    {
-      label: 'Raising target deadline',
-      value: moment.unix(minPledgeDueTime).format('DD/MM/YYYY'),
-    },
-    {
-      label: 'Project deadline',
-      value: moment.unix(processDueTime).format('DD/MM/YYYY'),
-    },
-    { label: 'Initiated at', value: moment(createdAt).format('DD/MM/YYYY') },
-  ];
-
+const DataPanel = observer(() => {
+  const commonGood = useCommonGood();
   return (
-    <SC.DataPanelWrapper itemCount={items.length}>
-      {items.map((item) => (
-        <DataBox
-          value={item.value}
-          label={item.label}
-          key={item.label}
-          toEpochValue={item?.toEpochValue}
-          unit={item.unit}
-        />
+    <SC.DataPanelWrapper itemCount={Object.keys(dataPanelItems).length}>
+      {Object.entries(dataPanelItems).map(([key, fn]) => (
+        <DataPanelBox key={key} {...fn(commonGood)} />
       ))}
-      {updates === undefined || updates.length === 0 ? null : (
-        <DataBox value={updates[0]} label="Latest update" fullWidth />
-      )}
+      {commonGood.updates?.length > 0 ? (
+        <DataBox
+          value={moment(commonGood.updates[0].timestamp || 0).fromNow()}
+          label="Latest update"
+          fullWidth
+        />
+      ) : null}
     </SC.DataPanelWrapper>
   );
-};
+});
 
 export default DataPanel;

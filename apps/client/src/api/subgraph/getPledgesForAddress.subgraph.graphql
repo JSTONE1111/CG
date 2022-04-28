@@ -1,0 +1,14 @@
+query PledgesForAddress($address: Bytes!) {
+  pledgeCGs(where: { pledger: $address }) {
+      id
+      amount,
+      withdrawals
+      commonGood {
+        id
+      }
+      events {
+        timestamp,
+        type
+      }
+	  }
+}

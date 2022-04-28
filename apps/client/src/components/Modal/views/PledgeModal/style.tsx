@@ -6,7 +6,7 @@ import {
   ToggleButton,
 } from '@mui/material';
 import { TextFieldElement } from 'react-hook-form-mui';
-import ToggleButtonGroupElement from '../../../ReactHookFormMui/ToogleButtonGroupElement';
+import ToggleButtonGroupElement from '../../../ReactHookFormMui/ToggleButtonGroupElement';
 
 export const PledgeModal = styled(Modal)`
   && {
@@ -186,7 +186,7 @@ export const PledgeOptionsButtonGroup = muiStyled(ToggleButtonGroupElement)`
   }
 `;
 
-export const PledeOptionToggleButton = muiStyled(ToggleButton)`
+export const PledgeOptionToggleButton = muiStyled(ToggleButton)`
   background: white;
   padding: 4px 12px 4px;
   border-radius: 8px !important;

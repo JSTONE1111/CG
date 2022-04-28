@@ -7,6 +7,7 @@ export class RootStore {
   accountStore = new AccountStore();
   commonGoodsStore = new CommonGoodsStore();
   safeStore = new SafeStore(this);
+
   constructor() {
     makeAutoObservable(this);
   }

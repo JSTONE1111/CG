@@ -6,7 +6,7 @@
   "dependencies": {
   },
   "scripts": {
-    "start": "craco start",
+    "start": "PORT=3001 craco start",
     "build": "BUILD_PATH=../../dist/apps/management craco build",
     "test": "craco test",
     "eject": "react-scripts eject",

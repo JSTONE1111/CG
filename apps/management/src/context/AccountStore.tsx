@@ -100,7 +100,7 @@ export class AccountStore {
     }
     return undefined;
   }
-  get connected() {
+  get connected(): boolean {
     return !this.requestingAccess && !!this.connection;
   }
   get notOnNetworkWarning() {
