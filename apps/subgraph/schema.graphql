@@ -2,13 +2,13 @@
 # Rule: All properties are immutable unless specified mutable in comment.
 
 
-type Factory @entity {
+type FactoryRecord @entity {
   id: ID!
   count: BigInt! # mutable
-  commonGoods: [CommonGoodProcess!]! @derivedFrom(field: "factory") # mutable
+  commonGoods: [CommonGoodRecord!]! @derivedFrom(field: "factory") # mutable
 }
 
-enum State {
+enum CommonGoodRecordState {
   ACTIVE,
   SUCCESS,
   FAILED_JUDGE,
@@ -16,43 +16,44 @@ enum State {
   FAILED_TIMEOUT_MIN_PLEDGE
 }
 
-type CommonGoodProcess @entity {
+type CommonGoodRecord @entity {
   id: ID! #address
   contractAddress: Bytes!
-  initialiser: Bytes!
+  initialiser: EoaRecord!
   judge: Bytes!
-  contentId: Bytes!
+  CID: Bytes!
   minPledge: BigInt!
   minPledgeDueTime: BigInt!
   processDueTime: BigInt!
   pledgeToken: Bytes!
-  factory: Factory!
+  factory: FactoryRecord!
+  createdAt: BigInt!
 
   # mutable properties:
-  state: State! # mutable
+  state: CommonGoodRecordState! # mutable
   totalPledge: BigInt! # mutable
-  pledges: [PledgeCG!] @derivedFrom(field: "commonGood") # mutable
+  pledges: [PledgeRecord!] @derivedFrom(field: "commonGood") # mutable
   pledgerCount: Int! # mutable
   withdrawnPledgerCount: Int! # mutable
-  events: [Event!]! @derivedFrom(field: "commonGood") # mutable
+  events: [EventRecord!]! @derivedFrom(field: "commonGood") # mutable
   winner: Bytes # mutable
   lastUpdateTime: BigInt! # mutable
 }
-type PledgeCG @entity {
+type PledgeRecord @entity {
   id: ID!
-  pledger: Bytes!
-  commonGood: CommonGoodProcess!
-  events: [Event!]! @derivedFrom(field: "pledge")
+  pledger: EoaRecord!
+  commonGood: CommonGoodRecord!
+  events: [EventRecord!]! @derivedFrom(field: "pledge")
 
   # mutable properties:
   amount: BigInt! # mutable if pledge amount is 0 the funds were withdrawn
   # How many pledges the user has made
   pledges: Int!
   # How many pledges the user has withdrawn
-  withdrawals: Int!
+  withdrawCount: Int!
 }
 
-enum EventType {
+enum EventRecordType {
   CREATED
   PLEDGE
   PLEDGE_WITHDRAWN
@@ -62,20 +63,59 @@ enum EventType {
   TIMEOUT_MIN_PLEDGE
 }
 
-# Events are immutable
-type Event @entity {
-  id: ID!
-  type: EventType
-  commonGood: CommonGoodProcess!
+enum VerdictEventRecordType {
+  VERDICT_SUCCESS
+  VERDICT_FAILURE
+}
+
+# Events are Immutable
+type EventRecord @entity {
+  id: ID! # the transaction hash
+  type: EventRecordType
+  commonGood: CommonGoodRecord!
   # optionals
   # when a event is pledge event with pledge withdrawn event:
-  pledge: PledgeCG
+  pledge: PledgeRecord
 
-  by: Bytes!
+  by: EoaRecord!
   timestamp: BigInt!
 
   # common good state:
-  commonGoodState: State!
+  commonGoodState: CommonGoodRecordState!
+  # total amount pledged
   commonGoodTotalPledged: BigInt!
-  commonGoodPledges: BigInt!
+  # total count of pledgers including those who withdrew.
+  commonGoodPledgerCount: Int!
+}
+
+type VerdictEventRecord @entity {
+  id: ID! # the transaction hash
+  type: VerdictEventRecordType
+  commonGood: CommonGoodRecord!
+  by: EoaRecord!
+  timestamp: BigInt!
+}
+
+type EoaRecord @entity {
+  id: ID! # Address
+  createdAt: BigInt!
+
+  updatedAt: BigInt! #mutable
+
+  pledges: [PledgeRecord!]! @derivedFrom(field: "pledger") # mutable collection
+  pledgeCount: Int! # mutable aggregate
+  withdrawCount: Int! # mutable aggregate
+  pledgeTotal: BigInt! #mutable aggregate
+
+  # events:
+  #  CREATED
+  #  PLEDGE
+  #  PLEDGE_WITHDRAWN
+  #  VERDICT_SUCCESS
+  #  VERDICT_FAILURE
+  events: [EventRecord!]! @derivedFrom(field: "by") # mutable
+  # common goods that were initiated by the Address
+  founded: [CommonGoodRecord!]! @derivedFrom(field: "initialiser") # mutable collection
+  # common goods that the EOA provided verdict on
+  closed: [VerdictEventRecord!]! @derivedFrom(field: "by") # mutable collection
 }

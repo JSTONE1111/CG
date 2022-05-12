@@ -1,7 +1,7 @@
 import React from 'react';
 import { withCGSubgraphProvider } from './subgraph-hoc';
 import {
-  CommonGoodProcess,
+  CommonGoodRecord,
   useCommonGoodProcessesQuery,
 } from '../generated/subgraph';
 import { RootStore } from './RootStore';
@@ -30,7 +30,7 @@ export const RootStoreProvider: React.FC = withCGSubgraphProvider(
     React.useEffect(() => {
       store.commonGoodsStore.updateFromSubgraph({
         subgraphCommonGoods:
-          (data?.commonGoodProcesses as CommonGoodProcess[]) || [],
+          (data?.commonGoodRecords as CommonGoodRecord[]) || [],
         error,
         loading,
       });

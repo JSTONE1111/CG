@@ -24,7 +24,7 @@ export class UserStore {
             pledges.map((pledge) => ({
               commonGoodId: pledge.commonGood.id,
               amount: BigNumber.from(pledge.amount),
-              withdrawals: pledge.withdrawals,
+              withdrawals: pledge.withdrawCount,
             }))
           )
         );

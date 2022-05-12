@@ -1,8 +1,8 @@
-query PledgesForAddress($address: Bytes!) {
-  pledgeCGs(where: { pledger: $address }) {
+query PledgesForAddress($address: String!) {
+  pledgeRecords(where: { pledger: $address }) {
       id
       amount,
-      withdrawals
+      withdrawCount
       commonGood {
         id
       }

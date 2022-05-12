@@ -1,4 +1,4 @@
-import { Address, BigInt, Bytes, ValueKind } from '@graphprotocol/graph-ts';
+import { Address, BigInt } from '@graphprotocol/graph-ts';
 import {
   Pledge,
   Verdict,
@@ -7,9 +7,13 @@ import {
   WithrawPledge as WithdrawPledge,
 } from '../generated/templates/CommonGood/CommonGood';
 import { CommonGoodCreated } from '../generated/CommonGoodFactory/CommonGoodFactory';
-import { CommonGoodProcess, Event, PledgeCG } from '../generated/schema';
+import {
+  CommonGoodRecord,
+  EventRecord,
+  PledgeRecord,
+} from '../generated/schema';
 
-namespace EventType {
+namespace EventRecordType {
   export const CREATED = 'CREATED';
   export const PLEDGE = 'PLEDGE';
   export const PLEDGE_WITHDRAWN = 'PLEDGE_WITHDRAWN';
@@ -18,16 +22,16 @@ namespace EventType {
   export const TIMEOUT_PROCESS = 'TIMEOUT_PROCESS';
   export const TIMEOUT_MIN_PLEDGE = 'TIMEOUT_MIN_PLEDGE';
 }
-type EventType = string;
+type EventRecordType = string;
 
 export const addCommonGoodCreatedEvent = (
   event: CommonGoodCreated,
-  commonGood: CommonGoodProcess
-): Event => {
+  commonGood: CommonGoodRecord
+): EventRecord => {
   const eventId = event.transaction.hash.toHex();
   const eventEnt = createBaseEvent(
     eventId,
-    EventType.CREATED,
+    EventRecordType.CREATED,
     commonGood,
     event.transaction.from,
     event.block.timestamp
@@ -38,14 +42,14 @@ export const addCommonGoodCreatedEvent = (
 
 export const addVerdictEvent = (
   event: Verdict,
-  commonGood: CommonGoodProcess
-): Event => {
+  commonGood: CommonGoodRecord
+): EventRecord => {
   const eventId = event.transaction.hash.toHex();
   const eventEnt = createBaseEvent(
     eventId,
     event.params.winner.toString() !== Address.zero().toString()
-      ? EventType.VERDICT_SUCCESS
-      : EventType.VERDICT_FAILURE,
+      ? EventRecordType.VERDICT_SUCCESS
+      : EventRecordType.VERDICT_FAILURE,
     commonGood,
     event.transaction.from,
     event.block.timestamp
@@ -56,12 +60,12 @@ export const addVerdictEvent = (
 
 export const addTimeOutProcessEvent = (
   event: TimeOutProcess,
-  commonGood: CommonGoodProcess
-): Event => {
+  commonGood: CommonGoodRecord
+): EventRecord => {
   const eventId = event.transaction.hash.toHex();
   const eventEnt = createBaseEvent(
     eventId,
-    EventType.TIMEOUT_PROCESS,
+    EventRecordType.TIMEOUT_PROCESS,
     commonGood,
     event.transaction.from,
     event.block.timestamp
@@ -72,12 +76,12 @@ export const addTimeOutProcessEvent = (
 
 export const addTimeOutMinPledgeEvent = (
   event: TimeOutMinPledge,
-  commonGood: CommonGoodProcess
-): Event => {
+  commonGood: CommonGoodRecord
+): EventRecord => {
   const eventId = event.transaction.hash.toHex();
   const eventEnt = createBaseEvent(
     eventId,
-    EventType.TIMEOUT_MIN_PLEDGE,
+    EventRecordType.TIMEOUT_MIN_PLEDGE,
     commonGood,
     event.transaction.from,
     event.block.timestamp
@@ -88,13 +92,13 @@ export const addTimeOutMinPledgeEvent = (
 
 export const addPledgeEvent = (
   event: Pledge,
-  commonGood: CommonGoodProcess,
-  pledge: PledgeCG
-): Event => {
+  commonGood: CommonGoodRecord,
+  pledge: PledgeRecord
+): EventRecord => {
   const eventId = event.transaction.hash.toHex();
   const eventEnt = createBaseEvent(
     eventId,
-    EventType.PLEDGE,
+    EventRecordType.PLEDGE,
     commonGood,
     event.transaction.from,
     event.block.timestamp
@@ -106,13 +110,13 @@ export const addPledgeEvent = (
 
 export const addWithdrawPledgeEvent = (
   event: WithdrawPledge,
-  commonGood: CommonGoodProcess,
-  pledge: PledgeCG
-): Event => {
+  commonGood: CommonGoodRecord,
+  pledge: PledgeRecord
+): EventRecord => {
   const eventId = event.transaction.hash.toHex();
   const eventEnt = createBaseEvent(
     eventId,
-    EventType.PLEDGE_WITHDRAWN,
+    EventRecordType.PLEDGE_WITHDRAWN,
     commonGood,
     event.transaction.from,
     event.block.timestamp
@@ -124,26 +128,18 @@ export const addWithdrawPledgeEvent = (
 
 function createBaseEvent(
   id: string,
-  type: EventType,
-  commonGood: CommonGoodProcess,
-  by: Bytes,
+  type: EventRecordType,
+  commonGood: CommonGoodRecord,
+  by: Address,
   timestamp: BigInt
-): Event {
-  const eventEnt = new Event(id);
+): EventRecord {
+  const eventEnt = new EventRecord(id);
   // eventEnt.creatorRole = creatorRole;
-  eventEnt.by = by;
+  eventEnt.by = by.toHexString();
   eventEnt.timestamp = timestamp;
   eventEnt.type = type;
   eventEnt.commonGood = commonGood.id;
   eventEnt.commonGoodState = commonGood.state;
   eventEnt.commonGoodTotalPledged = commonGood.totalPledge;
-  const commonGoodPledges = commonGood.get('pledges');
-  if (!commonGoodPledges || commonGoodPledges.kind == ValueKind.NULL) {
-    eventEnt.commonGoodPledges = BigInt.fromU32(0);
-  } else {
-    eventEnt.commonGoodPledges = BigInt.fromU32(
-      commonGoodPledges.toStringArray().length
-    );
-  }
   return eventEnt;
 }

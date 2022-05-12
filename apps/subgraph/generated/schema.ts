@@ -11,7 +11,7 @@ import {
   BigDecimal
 } from "@graphprotocol/graph-ts";
 
-export class Factory extends Entity {
+export class FactoryRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
@@ -21,18 +21,18 @@ export class Factory extends Entity {
 
   save(): void {
     let id = this.get("id");
-    assert(id != null, "Cannot save Factory entity without an ID");
+    assert(id != null, "Cannot save FactoryRecord entity without an ID");
     if (id) {
       assert(
         id.kind == ValueKind.STRING,
-        `Entities of type Factory must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+        `Entities of type FactoryRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
-      store.set("Factory", id.toString(), this);
+      store.set("FactoryRecord", id.toString(), this);
     }
   }
 
-  static load(id: string): Factory | null {
-    return changetype<Factory | null>(store.get("Factory", id));
+  static load(id: string): FactoryRecord | null {
+    return changetype<FactoryRecord | null>(store.get("FactoryRecord", id));
   }
 
   get id(): string {
@@ -63,20 +63,21 @@ export class Factory extends Entity {
   }
 }
 
-export class CommonGoodProcess extends Entity {
+export class CommonGoodRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
 
     this.set("contractAddress", Value.fromBytes(Bytes.empty()));
-    this.set("initialiser", Value.fromBytes(Bytes.empty()));
+    this.set("initialiser", Value.fromString(""));
     this.set("judge", Value.fromBytes(Bytes.empty()));
-    this.set("contentId", Value.fromBytes(Bytes.empty()));
+    this.set("CID", Value.fromBytes(Bytes.empty()));
     this.set("minPledge", Value.fromBigInt(BigInt.zero()));
     this.set("minPledgeDueTime", Value.fromBigInt(BigInt.zero()));
     this.set("processDueTime", Value.fromBigInt(BigInt.zero()));
     this.set("pledgeToken", Value.fromBytes(Bytes.empty()));
     this.set("factory", Value.fromString(""));
+    this.set("createdAt", Value.fromBigInt(BigInt.zero()));
     this.set("state", Value.fromString(""));
     this.set("totalPledge", Value.fromBigInt(BigInt.zero()));
     this.set("pledgerCount", Value.fromI32(0));
@@ -86,19 +87,19 @@ export class CommonGoodProcess extends Entity {
 
   save(): void {
     let id = this.get("id");
-    assert(id != null, "Cannot save CommonGoodProcess entity without an ID");
+    assert(id != null, "Cannot save CommonGoodRecord entity without an ID");
     if (id) {
       assert(
         id.kind == ValueKind.STRING,
-        `Entities of type CommonGoodProcess must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+        `Entities of type CommonGoodRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
-      store.set("CommonGoodProcess", id.toString(), this);
+      store.set("CommonGoodRecord", id.toString(), this);
     }
   }
 
-  static load(id: string): CommonGoodProcess | null {
-    return changetype<CommonGoodProcess | null>(
-      store.get("CommonGoodProcess", id)
+  static load(id: string): CommonGoodRecord | null {
+    return changetype<CommonGoodRecord | null>(
+      store.get("CommonGoodRecord", id)
     );
   }
 
@@ -120,13 +121,13 @@ export class CommonGoodProcess extends Entity {
     this.set("contractAddress", Value.fromBytes(value));
   }
 
-  get initialiser(): Bytes {
+  get initialiser(): string {
     let value = this.get("initialiser");
-    return value!.toBytes();
+    return value!.toString();
   }
 
-  set initialiser(value: Bytes) {
-    this.set("initialiser", Value.fromBytes(value));
+  set initialiser(value: string) {
+    this.set("initialiser", Value.fromString(value));
   }
 
   get judge(): Bytes {
@@ -138,13 +139,13 @@ export class CommonGoodProcess extends Entity {
     this.set("judge", Value.fromBytes(value));
   }
 
-  get contentId(): Bytes {
-    let value = this.get("contentId");
+  get CID(): Bytes {
+    let value = this.get("CID");
     return value!.toBytes();
   }
 
-  set contentId(value: Bytes) {
-    this.set("contentId", Value.fromBytes(value));
+  set CID(value: Bytes) {
+    this.set("CID", Value.fromBytes(value));
   }
 
   get minPledge(): BigInt {
@@ -190,6 +191,15 @@ export class CommonGoodProcess extends Entity {
 
   set factory(value: string) {
     this.set("factory", Value.fromString(value));
+  }
+
+  get createdAt(): BigInt {
+    let value = this.get("createdAt");
+    return value!.toBigInt();
+  }
+
+  set createdAt(value: BigInt) {
+    this.set("createdAt", Value.fromBigInt(value));
   }
 
   get state(): string {
@@ -281,32 +291,32 @@ export class CommonGoodProcess extends Entity {
   }
 }
 
-export class PledgeCG extends Entity {
+export class PledgeRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
 
-    this.set("pledger", Value.fromBytes(Bytes.empty()));
+    this.set("pledger", Value.fromString(""));
     this.set("commonGood", Value.fromString(""));
     this.set("amount", Value.fromBigInt(BigInt.zero()));
     this.set("pledges", Value.fromI32(0));
-    this.set("withdrawals", Value.fromI32(0));
+    this.set("withdrawCount", Value.fromI32(0));
   }
 
   save(): void {
     let id = this.get("id");
-    assert(id != null, "Cannot save PledgeCG entity without an ID");
+    assert(id != null, "Cannot save PledgeRecord entity without an ID");
     if (id) {
       assert(
         id.kind == ValueKind.STRING,
-        `Entities of type PledgeCG must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+        `Entities of type PledgeRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
-      store.set("PledgeCG", id.toString(), this);
+      store.set("PledgeRecord", id.toString(), this);
     }
   }
 
-  static load(id: string): PledgeCG | null {
-    return changetype<PledgeCG | null>(store.get("PledgeCG", id));
+  static load(id: string): PledgeRecord | null {
+    return changetype<PledgeRecord | null>(store.get("PledgeRecord", id));
   }
 
   get id(): string {
@@ -318,13 +328,13 @@ export class PledgeCG extends Entity {
     this.set("id", Value.fromString(value));
   }
 
-  get pledger(): Bytes {
+  get pledger(): string {
     let value = this.get("pledger");
-    return value!.toBytes();
+    return value!.toString();
   }
 
-  set pledger(value: Bytes) {
-    this.set("pledger", Value.fromBytes(value));
+  set pledger(value: string) {
+    this.set("pledger", Value.fromString(value));
   }
 
   get commonGood(): string {
@@ -363,43 +373,43 @@ export class PledgeCG extends Entity {
     this.set("pledges", Value.fromI32(value));
   }
 
-  get withdrawals(): i32 {
-    let value = this.get("withdrawals");
+  get withdrawCount(): i32 {
+    let value = this.get("withdrawCount");
     return value!.toI32();
   }
 
-  set withdrawals(value: i32) {
-    this.set("withdrawals", Value.fromI32(value));
+  set withdrawCount(value: i32) {
+    this.set("withdrawCount", Value.fromI32(value));
   }
 }
 
-export class Event extends Entity {
+export class EventRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
 
     this.set("commonGood", Value.fromString(""));
-    this.set("by", Value.fromBytes(Bytes.empty()));
+    this.set("by", Value.fromString(""));
     this.set("timestamp", Value.fromBigInt(BigInt.zero()));
     this.set("commonGoodState", Value.fromString(""));
     this.set("commonGoodTotalPledged", Value.fromBigInt(BigInt.zero()));
-    this.set("commonGoodPledges", Value.fromBigInt(BigInt.zero()));
+    this.set("commonGoodPledgerCount", Value.fromI32(0));
   }
 
   save(): void {
     let id = this.get("id");
-    assert(id != null, "Cannot save Event entity without an ID");
+    assert(id != null, "Cannot save EventRecord entity without an ID");
     if (id) {
       assert(
         id.kind == ValueKind.STRING,
-        `Entities of type Event must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+        `Entities of type EventRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
-      store.set("Event", id.toString(), this);
+      store.set("EventRecord", id.toString(), this);
     }
   }
 
-  static load(id: string): Event | null {
-    return changetype<Event | null>(store.get("Event", id));
+  static load(id: string): EventRecord | null {
+    return changetype<EventRecord | null>(store.get("EventRecord", id));
   }
 
   get id(): string {
@@ -454,13 +464,13 @@ export class Event extends Entity {
     }
   }
 
-  get by(): Bytes {
+  get by(): string {
     let value = this.get("by");
-    return value!.toBytes();
+    return value!.toString();
   }
 
-  set by(value: Bytes) {
-    this.set("by", Value.fromBytes(value));
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
   }
 
   get timestamp(): BigInt {
@@ -490,12 +500,213 @@ export class Event extends Entity {
     this.set("commonGoodTotalPledged", Value.fromBigInt(value));
   }
 
-  get commonGoodPledges(): BigInt {
-    let value = this.get("commonGoodPledges");
+  get commonGoodPledgerCount(): i32 {
+    let value = this.get("commonGoodPledgerCount");
+    return value!.toI32();
+  }
+
+  set commonGoodPledgerCount(value: i32) {
+    this.set("commonGoodPledgerCount", Value.fromI32(value));
+  }
+}
+
+export class VerdictEventRecord extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+
+    this.set("commonGood", Value.fromString(""));
+    this.set("by", Value.fromString(""));
+    this.set("timestamp", Value.fromBigInt(BigInt.zero()));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save VerdictEventRecord entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type VerdictEventRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("VerdictEventRecord", id.toString(), this);
+    }
+  }
+
+  static load(id: string): VerdictEventRecord | null {
+    return changetype<VerdictEventRecord | null>(
+      store.get("VerdictEventRecord", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get type(): string | null {
+    let value = this.get("type");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set type(value: string | null) {
+    if (!value) {
+      this.unset("type");
+    } else {
+      this.set("type", Value.fromString(<string>value));
+    }
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
     return value!.toBigInt();
   }
 
-  set commonGoodPledges(value: BigInt) {
-    this.set("commonGoodPledges", Value.fromBigInt(value));
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+}
+
+export class EoaRecord extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+
+    this.set("createdAt", Value.fromBigInt(BigInt.zero()));
+    this.set("updatedAt", Value.fromBigInt(BigInt.zero()));
+    this.set("pledgeCount", Value.fromI32(0));
+    this.set("withdrawCount", Value.fromI32(0));
+    this.set("pledgeTotal", Value.fromBigInt(BigInt.zero()));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save EoaRecord entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type EoaRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("EoaRecord", id.toString(), this);
+    }
+  }
+
+  static load(id: string): EoaRecord | null {
+    return changetype<EoaRecord | null>(store.get("EoaRecord", id));
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get createdAt(): BigInt {
+    let value = this.get("createdAt");
+    return value!.toBigInt();
+  }
+
+  set createdAt(value: BigInt) {
+    this.set("createdAt", Value.fromBigInt(value));
+  }
+
+  get updatedAt(): BigInt {
+    let value = this.get("updatedAt");
+    return value!.toBigInt();
+  }
+
+  set updatedAt(value: BigInt) {
+    this.set("updatedAt", Value.fromBigInt(value));
+  }
+
+  get pledges(): Array<string> {
+    let value = this.get("pledges");
+    return value!.toStringArray();
+  }
+
+  set pledges(value: Array<string>) {
+    this.set("pledges", Value.fromStringArray(value));
+  }
+
+  get pledgeCount(): i32 {
+    let value = this.get("pledgeCount");
+    return value!.toI32();
+  }
+
+  set pledgeCount(value: i32) {
+    this.set("pledgeCount", Value.fromI32(value));
+  }
+
+  get withdrawCount(): i32 {
+    let value = this.get("withdrawCount");
+    return value!.toI32();
+  }
+
+  set withdrawCount(value: i32) {
+    this.set("withdrawCount", Value.fromI32(value));
+  }
+
+  get pledgeTotal(): BigInt {
+    let value = this.get("pledgeTotal");
+    return value!.toBigInt();
+  }
+
+  set pledgeTotal(value: BigInt) {
+    this.set("pledgeTotal", Value.fromBigInt(value));
+  }
+
+  get events(): Array<string> {
+    let value = this.get("events");
+    return value!.toStringArray();
+  }
+
+  set events(value: Array<string>) {
+    this.set("events", Value.fromStringArray(value));
+  }
+
+  get founded(): Array<string> {
+    let value = this.get("founded");
+    return value!.toStringArray();
+  }
+
+  set founded(value: Array<string>) {
+    this.set("founded", Value.fromStringArray(value));
+  }
+
+  get closed(): Array<string> {
+    let value = this.get("closed");
+    return value!.toStringArray();
+  }
+
+  set closed(value: Array<string>) {
+    this.set("closed", Value.fromStringArray(value));
   }
 }

@@ -1,5 +1,5 @@
 import { makeAutoObservable } from 'mobx';
-import { CommonGoodProcess } from '../generated/subgraph';
+import { CommonGoodRecord } from '../generated/subgraph';
 import { CommonGoodStore } from './CommonGoodStore';
 
 export class CommonGoodsStore {
@@ -16,7 +16,7 @@ export class CommonGoodsStore {
     return this._loading;
   }
   updateFromSubgraph = (subscription: {
-    subgraphCommonGoods: CommonGoodProcess[];
+    subgraphCommonGoods: CommonGoodRecord[];
     error: unknown;
     loading: boolean;
   }) => {

@@ -1,5 +1,5 @@
 import { BigInt } from '@graphprotocol/graph-ts';
-import { PledgeCG, CommonGoodProcess } from '../generated/schema';
+import { PledgeRecord, CommonGoodRecord } from '../generated/schema';
 import {
   Pledge,
   WithrawPledge,
@@ -21,24 +21,22 @@ export function makePledgeId(commonGoodId: string, pledger: string): string {
  */
 export const handlePledge = (
   event: Pledge,
-  commonGood: CommonGoodProcess
-): PledgeCG => {
+  commonGood: CommonGoodRecord
+): PledgeRecord => {
   /**
    * @discussion Since the Pledge Record is unique for an address/user common good pair, Its ID is created by combining the address/user and the common good address.
    * This makes it easier to grab from memory, but it might make more sense and be faster to grad an already existing pledge form the common good's pledge array instead.
    */
-  const pledger = event.params.from;
-  const pledgeId = makePledgeId(commonGood.id, pledger.toHexString());
-  let pledge = PledgeCG.load(pledgeId);
+  const pledger = event.params.from.toHexString();
+  const pledgeId = makePledgeId(commonGood.id, pledger);
+  let pledge = PledgeRecord.load(pledgeId);
   if (!pledge) {
-    pledge = new PledgeCG(pledgeId);
+    pledge = new PledgeRecord(pledgeId);
     pledge.amount = BigInt.zero();
     pledge.pledger = pledger;
-    // TODO: test it gets
-    // added to to the common good array:
     pledge.commonGood = commonGood.id;
     pledge.pledges = 0;
-    pledge.withdrawals = 0;
+    pledge.withdrawCount = 0;
   }
   pledge.pledges = pledge.pledges + 1;
   pledge.amount = pledge.amount.plus(event.params.amount);
@@ -47,18 +45,19 @@ export const handlePledge = (
 
 export const handleWithdraw = (
   event: WithrawPledge,
-  commonGood: CommonGoodProcess
-): PledgeCG => {
+  commonGood: CommonGoodRecord
+): PledgeRecord => {
   /**
    * @discussion Since the Pledge Record is unique for an address/user common good pair, Its ID is created by combining the address/user and the common good address.
    * This makes it easier to grab from memory, but it might make more sense and be faster to grad an already existing pledge form the common good's pledge array instead.
    */
   const pledger = event.params.supporter;
   const pledgeId = makePledgeId(commonGood.id, pledger.toHexString());
-  const pledge = PledgeCG.load(pledgeId)!;
+  const pledge = PledgeRecord.load(pledgeId)!;
   /**
    * @discussion Since we don't want to remove the pledge and it's history, we just going to modify the amount of the pledge to 0
    */
   pledge.amount = BigInt.zero();
+  pledge.withdrawCount += 1;
   return pledge;
 };

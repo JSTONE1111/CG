@@ -14,7 +14,7 @@ dataSources:
       apiVersion: 0.0.5
       language: wasm/assemblyscript
       entities:
-        - Factory
+        - FactoryRecord
       abis:
         - name: CommonGoodFactory
           file: ./abis/CommonGoodFactory.json
@@ -35,9 +35,11 @@ templates:
       apiVersion: 0.0.5
       language: wasm/assemblyscript
       entities:
-        - CommonGoodProcess
-        - PledgeCG
-        - Event
+        - CommonGoodRecord
+        - PledgeRecord
+        - EventRecord
+        - EoaRecord
+        - VerdictEventRecord
       abis:
         - name: CommonGood
           file: ./abis/CommonGood.json

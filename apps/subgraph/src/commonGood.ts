@@ -1,4 +1,4 @@
-import { PledgeCG } from './../generated/schema';
+import { PledgeRecord } from './../generated/schema';
 import { CommonGood as CommonGoodTemplate } from '../generated/templates';
 import { Address, BigInt, ethereum } from '@graphprotocol/graph-ts';
 import { CommonGood as CommonGoodContract } from '../generated/templates/CommonGood/CommonGood';
@@ -10,7 +10,7 @@ import {
   TimeOutMinPledge,
   WithrawPledge as WithdrawPledge,
 } from '../generated/templates/CommonGood/CommonGood';
-import { CommonGoodProcess, Factory } from '../generated/schema';
+import { CommonGoodRecord, FactoryRecord } from '../generated/schema';
 import * as PledgeHandlers from './pledge';
 import {
   addPledgeEvent,
@@ -34,7 +34,7 @@ type CommonGoodState = string;
  * @param commonGood
  * @param state
  */
-function setState(commonGood: CommonGoodProcess, state: CommonGoodState): void {
+function setState(commonGood: CommonGoodRecord, state: CommonGoodState): void {
   commonGood.state = state;
 }
 
@@ -46,20 +46,20 @@ export function makePledgeId(commonGoodId: string, pledger: string): string {
   return commonGoodId.concat('-').concat(pledger);
 }
 
-export function getCommonGood(event: ethereum.Event): CommonGoodProcess | null {
-  return CommonGoodProcess.load(event.address.toHexString())!;
+export function getCommonGood(event: ethereum.Event): CommonGoodRecord | null {
+  return CommonGoodRecord.load(event.address.toHexString())!;
 }
 
 export function createCommonGood(
   event: CommonGoodCreated,
-  factory: Factory
-): CommonGoodProcess {
+  factory: FactoryRecord
+): CommonGoodRecord {
   CommonGoodTemplate.create(event.params.newCommonGood);
 
   const cgId = event.params.newCommonGood.toHexString();
-  const cg = new CommonGoodProcess(cgId);
-  cg.initialiser = event.params.initialiser;
-  cg.contentId = event.params.conditionDataId;
+  const cg = new CommonGoodRecord(cgId);
+  cg.initialiser = event.params.initialiser.toHex();
+  cg.CID = event.params.conditionDataId;
   cg.contractAddress = event.params.newCommonGood;
   cg.factory = factory.id;
   cg.totalPledge = BigInt.fromI32(0);
@@ -68,6 +68,7 @@ export function createCommonGood(
   cg.lastUpdateTime = event.block.timestamp;
   cg.pledgerCount = 0;
   cg.withdrawnPledgerCount = 0;
+  cg.createdAt = event.block.timestamp;
 
   const cgContract = CommonGoodContract.bind(event.params.newCommonGood);
   cg.judge = cgContract.judge();
@@ -79,7 +80,10 @@ export function createCommonGood(
   return cg;
 }
 
-export function handlePledge(event: Pledge, cg: CommonGoodProcess): PledgeCG {
+export function handlePledge(
+  event: Pledge,
+  cg: CommonGoodRecord
+): PledgeRecord {
   cg.totalPledge = cg.totalPledge.plus(event.params.amount);
   cg.lastUpdateTime = event.block.timestamp;
   const pledge = PledgeHandlers.handlePledge(event, cg);
@@ -93,7 +97,7 @@ export function handlePledge(event: Pledge, cg: CommonGoodProcess): PledgeCG {
 
 export function handleWithdrawPledge(
   event: WithdrawPledge,
-  cg: CommonGoodProcess
+  cg: CommonGoodRecord
 ): void {
   cg.totalPledge = cg.totalPledge.minus(event.params.amount);
   cg.lastUpdateTime = event.block.timestamp;
@@ -103,7 +107,7 @@ export function handleWithdrawPledge(
   pledge.save();
 }
 
-export function handleVerdict(event: Verdict, cg: CommonGoodProcess): void {
+export function handleVerdict(event: Verdict, cg: CommonGoodRecord): void {
   cg.winner = event.params.winner;
   cg.lastUpdateTime = event.block.timestamp;
   setState(
@@ -117,7 +121,7 @@ export function handleVerdict(event: Verdict, cg: CommonGoodProcess): void {
 
 export function handleTimeOutProcess(
   event: TimeOutProcess,
-  cg: CommonGoodProcess
+  cg: CommonGoodRecord
 ): void {
   cg.lastUpdateTime = event.block.timestamp;
   setState(cg, CommonGoodState.FAILED_TIMEOUT_PROCESS);
@@ -126,7 +130,7 @@ export function handleTimeOutProcess(
 
 export function handleTimeOutMinPledge(
   event: TimeOutMinPledge,
-  cg: CommonGoodProcess
+  cg: CommonGoodRecord
 ): void {
   cg.lastUpdateTime = event.block.timestamp;
   setState(cg, CommonGoodState.FAILED_TIMEOUT_MIN_PLEDGE);

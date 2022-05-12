@@ -33,47 +33,56 @@ export type Block_Height = {
 };
 
 
-export type CommonGoodProcess = {
-  __typename?: 'CommonGoodProcess';
+export type CommonGoodRecord = {
+  __typename?: 'CommonGoodRecord';
   id: Scalars['ID'];
   contractAddress: Scalars['Bytes'];
-  initialiser: Scalars['Bytes'];
+  initialiser: EoaRecord;
   judge: Scalars['Bytes'];
-  contentId: Scalars['Bytes'];
+  CID: Scalars['Bytes'];
   minPledge: Scalars['BigInt'];
   minPledgeDueTime: Scalars['BigInt'];
   processDueTime: Scalars['BigInt'];
   pledgeToken: Scalars['Bytes'];
-  factory: Factory;
-  state: State;
+  factory: FactoryRecord;
+  createdAt: Scalars['BigInt'];
+  state: CommonGoodRecordState;
   totalPledge: Scalars['BigInt'];
-  pledges?: Maybe<Array<PledgeCg>>;
+  pledges?: Maybe<Array<PledgeRecord>>;
   pledgerCount: Scalars['Int'];
   withdrawnPledgerCount: Scalars['Int'];
-  events: Array<Event>;
+  events: Array<EventRecord>;
   winner?: Maybe<Scalars['Bytes']>;
   lastUpdateTime: Scalars['BigInt'];
 };
 
 
-export type CommonGoodProcessPledgesArgs = {
+export type CommonGoodRecordPledgesArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<PledgeCg_OrderBy>;
+  orderBy?: Maybe<PledgeRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<PledgeCg_Filter>;
+  where?: Maybe<PledgeRecord_Filter>;
 };
 
 
-export type CommonGoodProcessEventsArgs = {
+export type CommonGoodRecordEventsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<Event_OrderBy>;
+  orderBy?: Maybe<EventRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<Event_Filter>;
+  where?: Maybe<EventRecord_Filter>;
 };
 
-export type CommonGoodProcess_Filter = {
+export enum CommonGoodRecordState {
+  Active = 'ACTIVE',
+  Success = 'SUCCESS',
+  FailedJudge = 'FAILED_JUDGE',
+  FailedTimeoutProcess = 'FAILED_TIMEOUT_PROCESS',
+  FailedTimeoutMinPledge = 'FAILED_TIMEOUT_MIN_PLEDGE'
+}
+
+export type CommonGoodRecord_Filter = {
   id?: Maybe<Scalars['ID']>;
   id_not?: Maybe<Scalars['ID']>;
   id_gt?: Maybe<Scalars['ID']>;
@@ -88,24 +97,38 @@ export type CommonGoodProcess_Filter = {
   contractAddress_not_in?: Maybe<Array<Scalars['Bytes']>>;
   contractAddress_contains?: Maybe<Scalars['Bytes']>;
   contractAddress_not_contains?: Maybe<Scalars['Bytes']>;
-  initialiser?: Maybe<Scalars['Bytes']>;
-  initialiser_not?: Maybe<Scalars['Bytes']>;
-  initialiser_in?: Maybe<Array<Scalars['Bytes']>>;
-  initialiser_not_in?: Maybe<Array<Scalars['Bytes']>>;
-  initialiser_contains?: Maybe<Scalars['Bytes']>;
-  initialiser_not_contains?: Maybe<Scalars['Bytes']>;
+  initialiser?: Maybe<Scalars['String']>;
+  initialiser_not?: Maybe<Scalars['String']>;
+  initialiser_gt?: Maybe<Scalars['String']>;
+  initialiser_lt?: Maybe<Scalars['String']>;
+  initialiser_gte?: Maybe<Scalars['String']>;
+  initialiser_lte?: Maybe<Scalars['String']>;
+  initialiser_in?: Maybe<Array<Scalars['String']>>;
+  initialiser_not_in?: Maybe<Array<Scalars['String']>>;
+  initialiser_contains?: Maybe<Scalars['String']>;
+  initialiser_contains_nocase?: Maybe<Scalars['String']>;
+  initialiser_not_contains?: Maybe<Scalars['String']>;
+  initialiser_not_contains_nocase?: Maybe<Scalars['String']>;
+  initialiser_starts_with?: Maybe<Scalars['String']>;
+  initialiser_starts_with_nocase?: Maybe<Scalars['String']>;
+  initialiser_not_starts_with?: Maybe<Scalars['String']>;
+  initialiser_not_starts_with_nocase?: Maybe<Scalars['String']>;
+  initialiser_ends_with?: Maybe<Scalars['String']>;
+  initialiser_ends_with_nocase?: Maybe<Scalars['String']>;
+  initialiser_not_ends_with?: Maybe<Scalars['String']>;
+  initialiser_not_ends_with_nocase?: Maybe<Scalars['String']>;
   judge?: Maybe<Scalars['Bytes']>;
   judge_not?: Maybe<Scalars['Bytes']>;
   judge_in?: Maybe<Array<Scalars['Bytes']>>;
   judge_not_in?: Maybe<Array<Scalars['Bytes']>>;
   judge_contains?: Maybe<Scalars['Bytes']>;
   judge_not_contains?: Maybe<Scalars['Bytes']>;
-  contentId?: Maybe<Scalars['Bytes']>;
-  contentId_not?: Maybe<Scalars['Bytes']>;
-  contentId_in?: Maybe<Array<Scalars['Bytes']>>;
-  contentId_not_in?: Maybe<Array<Scalars['Bytes']>>;
-  contentId_contains?: Maybe<Scalars['Bytes']>;
-  contentId_not_contains?: Maybe<Scalars['Bytes']>;
+  CID?: Maybe<Scalars['Bytes']>;
+  CID_not?: Maybe<Scalars['Bytes']>;
+  CID_in?: Maybe<Array<Scalars['Bytes']>>;
+  CID_not_in?: Maybe<Array<Scalars['Bytes']>>;
+  CID_contains?: Maybe<Scalars['Bytes']>;
+  CID_not_contains?: Maybe<Scalars['Bytes']>;
   minPledge?: Maybe<Scalars['BigInt']>;
   minPledge_not?: Maybe<Scalars['BigInt']>;
   minPledge_gt?: Maybe<Scalars['BigInt']>;
@@ -156,10 +179,18 @@ export type CommonGoodProcess_Filter = {
   factory_ends_with_nocase?: Maybe<Scalars['String']>;
   factory_not_ends_with?: Maybe<Scalars['String']>;
   factory_not_ends_with_nocase?: Maybe<Scalars['String']>;
-  state?: Maybe<State>;
-  state_not?: Maybe<State>;
-  state_in?: Maybe<Array<State>>;
-  state_not_in?: Maybe<Array<State>>;
+  createdAt?: Maybe<Scalars['BigInt']>;
+  createdAt_not?: Maybe<Scalars['BigInt']>;
+  createdAt_gt?: Maybe<Scalars['BigInt']>;
+  createdAt_lt?: Maybe<Scalars['BigInt']>;
+  createdAt_gte?: Maybe<Scalars['BigInt']>;
+  createdAt_lte?: Maybe<Scalars['BigInt']>;
+  createdAt_in?: Maybe<Array<Scalars['BigInt']>>;
+  createdAt_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  state?: Maybe<CommonGoodRecordState>;
+  state_not?: Maybe<CommonGoodRecordState>;
+  state_in?: Maybe<Array<CommonGoodRecordState>>;
+  state_not_in?: Maybe<Array<CommonGoodRecordState>>;
   totalPledge?: Maybe<Scalars['BigInt']>;
   totalPledge_not?: Maybe<Scalars['BigInt']>;
   totalPledge_gt?: Maybe<Scalars['BigInt']>;
@@ -202,17 +233,18 @@ export type CommonGoodProcess_Filter = {
   _change_block?: Maybe<BlockChangedFilter>;
 };
 
-export enum CommonGoodProcess_OrderBy {
+export enum CommonGoodRecord_OrderBy {
   Id = 'id',
   ContractAddress = 'contractAddress',
   Initialiser = 'initialiser',
   Judge = 'judge',
-  ContentId = 'contentId',
+  Cid = 'CID',
   MinPledge = 'minPledge',
   MinPledgeDueTime = 'minPledgeDueTime',
   ProcessDueTime = 'processDueTime',
   PledgeToken = 'pledgeToken',
   Factory = 'factory',
+  CreatedAt = 'createdAt',
   State = 'state',
   TotalPledge = 'totalPledge',
   Pledges = 'pledges',
@@ -223,20 +255,136 @@ export enum CommonGoodProcess_OrderBy {
   LastUpdateTime = 'lastUpdateTime'
 }
 
-export type Event = {
-  __typename?: 'Event';
+export type EoaRecord = {
+  __typename?: 'EoaRecord';
   id: Scalars['ID'];
-  type?: Maybe<EventType>;
-  commonGood: CommonGoodProcess;
-  pledge?: Maybe<PledgeCg>;
-  by: Scalars['Bytes'];
-  timestamp: Scalars['BigInt'];
-  commonGoodState: State;
-  commonGoodTotalPledged: Scalars['BigInt'];
-  commonGoodPledges: Scalars['BigInt'];
+  createdAt: Scalars['BigInt'];
+  updatedAt: Scalars['BigInt'];
+  pledges: Array<PledgeRecord>;
+  pledgeCount: Scalars['Int'];
+  withdrawCount: Scalars['Int'];
+  pledgeTotal: Scalars['BigInt'];
+  events: Array<EventRecord>;
+  founded: Array<CommonGoodRecord>;
+  closed: Array<VerdictEventRecord>;
 };
 
-export enum EventType {
+
+export type EoaRecordPledgesArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<PledgeRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<PledgeRecord_Filter>;
+};
+
+
+export type EoaRecordEventsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<EventRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<EventRecord_Filter>;
+};
+
+
+export type EoaRecordFoundedArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<CommonGoodRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<CommonGoodRecord_Filter>;
+};
+
+
+export type EoaRecordClosedArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<VerdictEventRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<VerdictEventRecord_Filter>;
+};
+
+export type EoaRecord_Filter = {
+  id?: Maybe<Scalars['ID']>;
+  id_not?: Maybe<Scalars['ID']>;
+  id_gt?: Maybe<Scalars['ID']>;
+  id_lt?: Maybe<Scalars['ID']>;
+  id_gte?: Maybe<Scalars['ID']>;
+  id_lte?: Maybe<Scalars['ID']>;
+  id_in?: Maybe<Array<Scalars['ID']>>;
+  id_not_in?: Maybe<Array<Scalars['ID']>>;
+  createdAt?: Maybe<Scalars['BigInt']>;
+  createdAt_not?: Maybe<Scalars['BigInt']>;
+  createdAt_gt?: Maybe<Scalars['BigInt']>;
+  createdAt_lt?: Maybe<Scalars['BigInt']>;
+  createdAt_gte?: Maybe<Scalars['BigInt']>;
+  createdAt_lte?: Maybe<Scalars['BigInt']>;
+  createdAt_in?: Maybe<Array<Scalars['BigInt']>>;
+  createdAt_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  updatedAt?: Maybe<Scalars['BigInt']>;
+  updatedAt_not?: Maybe<Scalars['BigInt']>;
+  updatedAt_gt?: Maybe<Scalars['BigInt']>;
+  updatedAt_lt?: Maybe<Scalars['BigInt']>;
+  updatedAt_gte?: Maybe<Scalars['BigInt']>;
+  updatedAt_lte?: Maybe<Scalars['BigInt']>;
+  updatedAt_in?: Maybe<Array<Scalars['BigInt']>>;
+  updatedAt_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  pledgeCount?: Maybe<Scalars['Int']>;
+  pledgeCount_not?: Maybe<Scalars['Int']>;
+  pledgeCount_gt?: Maybe<Scalars['Int']>;
+  pledgeCount_lt?: Maybe<Scalars['Int']>;
+  pledgeCount_gte?: Maybe<Scalars['Int']>;
+  pledgeCount_lte?: Maybe<Scalars['Int']>;
+  pledgeCount_in?: Maybe<Array<Scalars['Int']>>;
+  pledgeCount_not_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawCount?: Maybe<Scalars['Int']>;
+  withdrawCount_not?: Maybe<Scalars['Int']>;
+  withdrawCount_gt?: Maybe<Scalars['Int']>;
+  withdrawCount_lt?: Maybe<Scalars['Int']>;
+  withdrawCount_gte?: Maybe<Scalars['Int']>;
+  withdrawCount_lte?: Maybe<Scalars['Int']>;
+  withdrawCount_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawCount_not_in?: Maybe<Array<Scalars['Int']>>;
+  pledgeTotal?: Maybe<Scalars['BigInt']>;
+  pledgeTotal_not?: Maybe<Scalars['BigInt']>;
+  pledgeTotal_gt?: Maybe<Scalars['BigInt']>;
+  pledgeTotal_lt?: Maybe<Scalars['BigInt']>;
+  pledgeTotal_gte?: Maybe<Scalars['BigInt']>;
+  pledgeTotal_lte?: Maybe<Scalars['BigInt']>;
+  pledgeTotal_in?: Maybe<Array<Scalars['BigInt']>>;
+  pledgeTotal_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  /** Filter for the block changed event. */
+  _change_block?: Maybe<BlockChangedFilter>;
+};
+
+export enum EoaRecord_OrderBy {
+  Id = 'id',
+  CreatedAt = 'createdAt',
+  UpdatedAt = 'updatedAt',
+  Pledges = 'pledges',
+  PledgeCount = 'pledgeCount',
+  WithdrawCount = 'withdrawCount',
+  PledgeTotal = 'pledgeTotal',
+  Events = 'events',
+  Founded = 'founded',
+  Closed = 'closed'
+}
+
+export type EventRecord = {
+  __typename?: 'EventRecord';
+  id: Scalars['ID'];
+  type?: Maybe<EventRecordType>;
+  commonGood: CommonGoodRecord;
+  pledge?: Maybe<PledgeRecord>;
+  by: EoaRecord;
+  timestamp: Scalars['BigInt'];
+  commonGoodState: CommonGoodRecordState;
+  commonGoodTotalPledged: Scalars['BigInt'];
+  commonGoodPledgerCount: Scalars['Int'];
+};
+
+export enum EventRecordType {
   Created = 'CREATED',
   Pledge = 'PLEDGE',
   PledgeWithdrawn = 'PLEDGE_WITHDRAWN',
@@ -246,7 +394,7 @@ export enum EventType {
   TimeoutMinPledge = 'TIMEOUT_MIN_PLEDGE'
 }
 
-export type Event_Filter = {
+export type EventRecord_Filter = {
   id?: Maybe<Scalars['ID']>;
   id_not?: Maybe<Scalars['ID']>;
   id_gt?: Maybe<Scalars['ID']>;
@@ -255,10 +403,10 @@ export type Event_Filter = {
   id_lte?: Maybe<Scalars['ID']>;
   id_in?: Maybe<Array<Scalars['ID']>>;
   id_not_in?: Maybe<Array<Scalars['ID']>>;
-  type?: Maybe<EventType>;
-  type_not?: Maybe<EventType>;
-  type_in?: Maybe<Array<EventType>>;
-  type_not_in?: Maybe<Array<EventType>>;
+  type?: Maybe<EventRecordType>;
+  type_not?: Maybe<EventRecordType>;
+  type_in?: Maybe<Array<EventRecordType>>;
+  type_not_in?: Maybe<Array<EventRecordType>>;
   commonGood?: Maybe<Scalars['String']>;
   commonGood_not?: Maybe<Scalars['String']>;
   commonGood_gt?: Maybe<Scalars['String']>;
@@ -299,12 +447,26 @@ export type Event_Filter = {
   pledge_ends_with_nocase?: Maybe<Scalars['String']>;
   pledge_not_ends_with?: Maybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: Maybe<Scalars['String']>;
-  by?: Maybe<Scalars['Bytes']>;
-  by_not?: Maybe<Scalars['Bytes']>;
-  by_in?: Maybe<Array<Scalars['Bytes']>>;
-  by_not_in?: Maybe<Array<Scalars['Bytes']>>;
-  by_contains?: Maybe<Scalars['Bytes']>;
-  by_not_contains?: Maybe<Scalars['Bytes']>;
+  by?: Maybe<Scalars['String']>;
+  by_not?: Maybe<Scalars['String']>;
+  by_gt?: Maybe<Scalars['String']>;
+  by_lt?: Maybe<Scalars['String']>;
+  by_gte?: Maybe<Scalars['String']>;
+  by_lte?: Maybe<Scalars['String']>;
+  by_in?: Maybe<Array<Scalars['String']>>;
+  by_not_in?: Maybe<Array<Scalars['String']>>;
+  by_contains?: Maybe<Scalars['String']>;
+  by_contains_nocase?: Maybe<Scalars['String']>;
+  by_not_contains?: Maybe<Scalars['String']>;
+  by_not_contains_nocase?: Maybe<Scalars['String']>;
+  by_starts_with?: Maybe<Scalars['String']>;
+  by_starts_with_nocase?: Maybe<Scalars['String']>;
+  by_not_starts_with?: Maybe<Scalars['String']>;
+  by_not_starts_with_nocase?: Maybe<Scalars['String']>;
+  by_ends_with?: Maybe<Scalars['String']>;
+  by_ends_with_nocase?: Maybe<Scalars['String']>;
+  by_not_ends_with?: Maybe<Scalars['String']>;
+  by_not_ends_with_nocase?: Maybe<Scalars['String']>;
   timestamp?: Maybe<Scalars['BigInt']>;
   timestamp_not?: Maybe<Scalars['BigInt']>;
   timestamp_gt?: Maybe<Scalars['BigInt']>;
@@ -313,10 +475,10 @@ export type Event_Filter = {
   timestamp_lte?: Maybe<Scalars['BigInt']>;
   timestamp_in?: Maybe<Array<Scalars['BigInt']>>;
   timestamp_not_in?: Maybe<Array<Scalars['BigInt']>>;
-  commonGoodState?: Maybe<State>;
-  commonGoodState_not?: Maybe<State>;
-  commonGoodState_in?: Maybe<Array<State>>;
-  commonGoodState_not_in?: Maybe<Array<State>>;
+  commonGoodState?: Maybe<CommonGoodRecordState>;
+  commonGoodState_not?: Maybe<CommonGoodRecordState>;
+  commonGoodState_in?: Maybe<Array<CommonGoodRecordState>>;
+  commonGoodState_not_in?: Maybe<Array<CommonGoodRecordState>>;
   commonGoodTotalPledged?: Maybe<Scalars['BigInt']>;
   commonGoodTotalPledged_not?: Maybe<Scalars['BigInt']>;
   commonGoodTotalPledged_gt?: Maybe<Scalars['BigInt']>;
@@ -325,19 +487,19 @@ export type Event_Filter = {
   commonGoodTotalPledged_lte?: Maybe<Scalars['BigInt']>;
   commonGoodTotalPledged_in?: Maybe<Array<Scalars['BigInt']>>;
   commonGoodTotalPledged_not_in?: Maybe<Array<Scalars['BigInt']>>;
-  commonGoodPledges?: Maybe<Scalars['BigInt']>;
-  commonGoodPledges_not?: Maybe<Scalars['BigInt']>;
-  commonGoodPledges_gt?: Maybe<Scalars['BigInt']>;
-  commonGoodPledges_lt?: Maybe<Scalars['BigInt']>;
-  commonGoodPledges_gte?: Maybe<Scalars['BigInt']>;
-  commonGoodPledges_lte?: Maybe<Scalars['BigInt']>;
-  commonGoodPledges_in?: Maybe<Array<Scalars['BigInt']>>;
-  commonGoodPledges_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  commonGoodPledgerCount?: Maybe<Scalars['Int']>;
+  commonGoodPledgerCount_not?: Maybe<Scalars['Int']>;
+  commonGoodPledgerCount_gt?: Maybe<Scalars['Int']>;
+  commonGoodPledgerCount_lt?: Maybe<Scalars['Int']>;
+  commonGoodPledgerCount_gte?: Maybe<Scalars['Int']>;
+  commonGoodPledgerCount_lte?: Maybe<Scalars['Int']>;
+  commonGoodPledgerCount_in?: Maybe<Array<Scalars['Int']>>;
+  commonGoodPledgerCount_not_in?: Maybe<Array<Scalars['Int']>>;
   /** Filter for the block changed event. */
   _change_block?: Maybe<BlockChangedFilter>;
 };
 
-export enum Event_OrderBy {
+export enum EventRecord_OrderBy {
   Id = 'id',
   Type = 'type',
   CommonGood = 'commonGood',
@@ -346,26 +508,26 @@ export enum Event_OrderBy {
   Timestamp = 'timestamp',
   CommonGoodState = 'commonGoodState',
   CommonGoodTotalPledged = 'commonGoodTotalPledged',
-  CommonGoodPledges = 'commonGoodPledges'
+  CommonGoodPledgerCount = 'commonGoodPledgerCount'
 }
 
-export type Factory = {
-  __typename?: 'Factory';
+export type FactoryRecord = {
+  __typename?: 'FactoryRecord';
   id: Scalars['ID'];
   count: Scalars['BigInt'];
-  commonGoods: Array<CommonGoodProcess>;
+  commonGoods: Array<CommonGoodRecord>;
 };
 
 
-export type FactoryCommonGoodsArgs = {
+export type FactoryRecordCommonGoodsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<CommonGoodProcess_OrderBy>;
+  orderBy?: Maybe<CommonGoodRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<CommonGoodProcess_Filter>;
+  where?: Maybe<CommonGoodRecord_Filter>;
 };
 
-export type Factory_Filter = {
+export type FactoryRecord_Filter = {
   id?: Maybe<Scalars['ID']>;
   id_not?: Maybe<Scalars['ID']>;
   id_gt?: Maybe<Scalars['ID']>;
@@ -386,7 +548,7 @@ export type Factory_Filter = {
   _change_block?: Maybe<BlockChangedFilter>;
 };
 
-export enum Factory_OrderBy {
+export enum FactoryRecord_OrderBy {
   Id = 'id',
   Count = 'count',
   CommonGoods = 'commonGoods'
@@ -398,27 +560,27 @@ export enum OrderDirection {
   Desc = 'desc'
 }
 
-export type PledgeCg = {
-  __typename?: 'PledgeCG';
+export type PledgeRecord = {
+  __typename?: 'PledgeRecord';
   id: Scalars['ID'];
-  pledger: Scalars['Bytes'];
-  commonGood: CommonGoodProcess;
-  events: Array<Event>;
+  pledger: EoaRecord;
+  commonGood: CommonGoodRecord;
+  events: Array<EventRecord>;
   amount: Scalars['BigInt'];
   pledges: Scalars['Int'];
-  withdrawals: Scalars['Int'];
+  withdrawCount: Scalars['Int'];
 };
 
 
-export type PledgeCgEventsArgs = {
+export type PledgeRecordEventsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<Event_OrderBy>;
+  orderBy?: Maybe<EventRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<Event_Filter>;
+  where?: Maybe<EventRecord_Filter>;
 };
 
-export type PledgeCg_Filter = {
+export type PledgeRecord_Filter = {
   id?: Maybe<Scalars['ID']>;
   id_not?: Maybe<Scalars['ID']>;
   id_gt?: Maybe<Scalars['ID']>;
@@ -427,12 +589,26 @@ export type PledgeCg_Filter = {
   id_lte?: Maybe<Scalars['ID']>;
   id_in?: Maybe<Array<Scalars['ID']>>;
   id_not_in?: Maybe<Array<Scalars['ID']>>;
-  pledger?: Maybe<Scalars['Bytes']>;
-  pledger_not?: Maybe<Scalars['Bytes']>;
-  pledger_in?: Maybe<Array<Scalars['Bytes']>>;
-  pledger_not_in?: Maybe<Array<Scalars['Bytes']>>;
-  pledger_contains?: Maybe<Scalars['Bytes']>;
-  pledger_not_contains?: Maybe<Scalars['Bytes']>;
+  pledger?: Maybe<Scalars['String']>;
+  pledger_not?: Maybe<Scalars['String']>;
+  pledger_gt?: Maybe<Scalars['String']>;
+  pledger_lt?: Maybe<Scalars['String']>;
+  pledger_gte?: Maybe<Scalars['String']>;
+  pledger_lte?: Maybe<Scalars['String']>;
+  pledger_in?: Maybe<Array<Scalars['String']>>;
+  pledger_not_in?: Maybe<Array<Scalars['String']>>;
+  pledger_contains?: Maybe<Scalars['String']>;
+  pledger_contains_nocase?: Maybe<Scalars['String']>;
+  pledger_not_contains?: Maybe<Scalars['String']>;
+  pledger_not_contains_nocase?: Maybe<Scalars['String']>;
+  pledger_starts_with?: Maybe<Scalars['String']>;
+  pledger_starts_with_nocase?: Maybe<Scalars['String']>;
+  pledger_not_starts_with?: Maybe<Scalars['String']>;
+  pledger_not_starts_with_nocase?: Maybe<Scalars['String']>;
+  pledger_ends_with?: Maybe<Scalars['String']>;
+  pledger_ends_with_nocase?: Maybe<Scalars['String']>;
+  pledger_not_ends_with?: Maybe<Scalars['String']>;
+  pledger_not_ends_with_nocase?: Maybe<Scalars['String']>;
   commonGood?: Maybe<Scalars['String']>;
   commonGood_not?: Maybe<Scalars['String']>;
   commonGood_gt?: Maybe<Scalars['String']>;
@@ -469,110 +645,150 @@ export type PledgeCg_Filter = {
   pledges_lte?: Maybe<Scalars['Int']>;
   pledges_in?: Maybe<Array<Scalars['Int']>>;
   pledges_not_in?: Maybe<Array<Scalars['Int']>>;
-  withdrawals?: Maybe<Scalars['Int']>;
-  withdrawals_not?: Maybe<Scalars['Int']>;
-  withdrawals_gt?: Maybe<Scalars['Int']>;
-  withdrawals_lt?: Maybe<Scalars['Int']>;
-  withdrawals_gte?: Maybe<Scalars['Int']>;
-  withdrawals_lte?: Maybe<Scalars['Int']>;
-  withdrawals_in?: Maybe<Array<Scalars['Int']>>;
-  withdrawals_not_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawCount?: Maybe<Scalars['Int']>;
+  withdrawCount_not?: Maybe<Scalars['Int']>;
+  withdrawCount_gt?: Maybe<Scalars['Int']>;
+  withdrawCount_lt?: Maybe<Scalars['Int']>;
+  withdrawCount_gte?: Maybe<Scalars['Int']>;
+  withdrawCount_lte?: Maybe<Scalars['Int']>;
+  withdrawCount_in?: Maybe<Array<Scalars['Int']>>;
+  withdrawCount_not_in?: Maybe<Array<Scalars['Int']>>;
   /** Filter for the block changed event. */
   _change_block?: Maybe<BlockChangedFilter>;
 };
 
-export enum PledgeCg_OrderBy {
+export enum PledgeRecord_OrderBy {
   Id = 'id',
   Pledger = 'pledger',
   CommonGood = 'commonGood',
   Events = 'events',
   Amount = 'amount',
   Pledges = 'pledges',
-  Withdrawals = 'withdrawals'
+  WithdrawCount = 'withdrawCount'
 }
 
 export type Query = {
   __typename?: 'Query';
-  factory?: Maybe<Factory>;
-  factories: Array<Factory>;
-  commonGoodProcess?: Maybe<CommonGoodProcess>;
-  commonGoodProcesses: Array<CommonGoodProcess>;
-  pledgeCG?: Maybe<PledgeCg>;
-  pledgeCGs: Array<PledgeCg>;
-  event?: Maybe<Event>;
-  events: Array<Event>;
+  factoryRecord?: Maybe<FactoryRecord>;
+  factoryRecords: Array<FactoryRecord>;
+  commonGoodRecord?: Maybe<CommonGoodRecord>;
+  commonGoodRecords: Array<CommonGoodRecord>;
+  pledgeRecord?: Maybe<PledgeRecord>;
+  pledgeRecords: Array<PledgeRecord>;
+  eventRecord?: Maybe<EventRecord>;
+  eventRecords: Array<EventRecord>;
+  verdictEventRecord?: Maybe<VerdictEventRecord>;
+  verdictEventRecords: Array<VerdictEventRecord>;
+  eoaRecord?: Maybe<EoaRecord>;
+  eoaRecords: Array<EoaRecord>;
   /** Access to subgraph metadata */
   _meta?: Maybe<_Meta_>;
 };
 
 
-export type QueryFactoryArgs = {
+export type QueryFactoryRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryFactoriesArgs = {
+export type QueryFactoryRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<Factory_OrderBy>;
+  orderBy?: Maybe<FactoryRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<Factory_Filter>;
+  where?: Maybe<FactoryRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryCommonGoodProcessArgs = {
+export type QueryCommonGoodRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryCommonGoodProcessesArgs = {
+export type QueryCommonGoodRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<CommonGoodProcess_OrderBy>;
+  orderBy?: Maybe<CommonGoodRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<CommonGoodProcess_Filter>;
+  where?: Maybe<CommonGoodRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryPledgeCgArgs = {
+export type QueryPledgeRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryPledgeCGsArgs = {
+export type QueryPledgeRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<PledgeCg_OrderBy>;
+  orderBy?: Maybe<PledgeRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<PledgeCg_Filter>;
+  where?: Maybe<PledgeRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryEventArgs = {
+export type QueryEventRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryEventsArgs = {
+export type QueryEventRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<Event_OrderBy>;
+  orderBy?: Maybe<EventRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<Event_Filter>;
+  where?: Maybe<EventRecord_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QueryVerdictEventRecordArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QueryVerdictEventRecordsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<VerdictEventRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<VerdictEventRecord_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QueryEoaRecordArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QueryEoaRecordsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<EoaRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<EoaRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -582,96 +798,128 @@ export type Query_MetaArgs = {
   block?: Maybe<Block_Height>;
 };
 
-export enum State {
-  Active = 'ACTIVE',
-  Success = 'SUCCESS',
-  FailedJudge = 'FAILED_JUDGE',
-  FailedTimeoutProcess = 'FAILED_TIMEOUT_PROCESS',
-  FailedTimeoutMinPledge = 'FAILED_TIMEOUT_MIN_PLEDGE'
-}
-
 export type Subscription = {
   __typename?: 'Subscription';
-  factory?: Maybe<Factory>;
-  factories: Array<Factory>;
-  commonGoodProcess?: Maybe<CommonGoodProcess>;
-  commonGoodProcesses: Array<CommonGoodProcess>;
-  pledgeCG?: Maybe<PledgeCg>;
-  pledgeCGs: Array<PledgeCg>;
-  event?: Maybe<Event>;
-  events: Array<Event>;
+  factoryRecord?: Maybe<FactoryRecord>;
+  factoryRecords: Array<FactoryRecord>;
+  commonGoodRecord?: Maybe<CommonGoodRecord>;
+  commonGoodRecords: Array<CommonGoodRecord>;
+  pledgeRecord?: Maybe<PledgeRecord>;
+  pledgeRecords: Array<PledgeRecord>;
+  eventRecord?: Maybe<EventRecord>;
+  eventRecords: Array<EventRecord>;
+  verdictEventRecord?: Maybe<VerdictEventRecord>;
+  verdictEventRecords: Array<VerdictEventRecord>;
+  eoaRecord?: Maybe<EoaRecord>;
+  eoaRecords: Array<EoaRecord>;
   /** Access to subgraph metadata */
   _meta?: Maybe<_Meta_>;
 };
 
 
-export type SubscriptionFactoryArgs = {
+export type SubscriptionFactoryRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionFactoriesArgs = {
+export type SubscriptionFactoryRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<Factory_OrderBy>;
+  orderBy?: Maybe<FactoryRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<Factory_Filter>;
+  where?: Maybe<FactoryRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionCommonGoodProcessArgs = {
+export type SubscriptionCommonGoodRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionCommonGoodProcessesArgs = {
+export type SubscriptionCommonGoodRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<CommonGoodProcess_OrderBy>;
+  orderBy?: Maybe<CommonGoodRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<CommonGoodProcess_Filter>;
+  where?: Maybe<CommonGoodRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionPledgeCgArgs = {
+export type SubscriptionPledgeRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionPledgeCGsArgs = {
+export type SubscriptionPledgeRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<PledgeCg_OrderBy>;
+  orderBy?: Maybe<PledgeRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<PledgeCg_Filter>;
+  where?: Maybe<PledgeRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionEventArgs = {
+export type SubscriptionEventRecordArgs = {
   id: Scalars['ID'];
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionEventsArgs = {
+export type SubscriptionEventRecordsArgs = {
   skip?: Maybe<Scalars['Int']>;
   first?: Maybe<Scalars['Int']>;
-  orderBy?: Maybe<Event_OrderBy>;
+  orderBy?: Maybe<EventRecord_OrderBy>;
   orderDirection?: Maybe<OrderDirection>;
-  where?: Maybe<Event_Filter>;
+  where?: Maybe<EventRecord_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionVerdictEventRecordArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionVerdictEventRecordsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<VerdictEventRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<VerdictEventRecord_Filter>;
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionEoaRecordArgs = {
+  id: Scalars['ID'];
+  block?: Maybe<Block_Height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionEoaRecordsArgs = {
+  skip?: Maybe<Scalars['Int']>;
+  first?: Maybe<Scalars['Int']>;
+  orderBy?: Maybe<EoaRecord_OrderBy>;
+  orderDirection?: Maybe<OrderDirection>;
+  where?: Maybe<EoaRecord_Filter>;
   block?: Maybe<Block_Height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -680,6 +928,93 @@ export type SubscriptionEventsArgs = {
 export type Subscription_MetaArgs = {
   block?: Maybe<Block_Height>;
 };
+
+export type VerdictEventRecord = {
+  __typename?: 'VerdictEventRecord';
+  id: Scalars['ID'];
+  type?: Maybe<VerdictEventRecordType>;
+  commonGood: CommonGoodRecord;
+  by: EoaRecord;
+  timestamp: Scalars['BigInt'];
+};
+
+export enum VerdictEventRecordType {
+  VerdictSuccess = 'VERDICT_SUCCESS',
+  VerdictFailure = 'VERDICT_FAILURE'
+}
+
+export type VerdictEventRecord_Filter = {
+  id?: Maybe<Scalars['ID']>;
+  id_not?: Maybe<Scalars['ID']>;
+  id_gt?: Maybe<Scalars['ID']>;
+  id_lt?: Maybe<Scalars['ID']>;
+  id_gte?: Maybe<Scalars['ID']>;
+  id_lte?: Maybe<Scalars['ID']>;
+  id_in?: Maybe<Array<Scalars['ID']>>;
+  id_not_in?: Maybe<Array<Scalars['ID']>>;
+  type?: Maybe<VerdictEventRecordType>;
+  type_not?: Maybe<VerdictEventRecordType>;
+  type_in?: Maybe<Array<VerdictEventRecordType>>;
+  type_not_in?: Maybe<Array<VerdictEventRecordType>>;
+  commonGood?: Maybe<Scalars['String']>;
+  commonGood_not?: Maybe<Scalars['String']>;
+  commonGood_gt?: Maybe<Scalars['String']>;
+  commonGood_lt?: Maybe<Scalars['String']>;
+  commonGood_gte?: Maybe<Scalars['String']>;
+  commonGood_lte?: Maybe<Scalars['String']>;
+  commonGood_in?: Maybe<Array<Scalars['String']>>;
+  commonGood_not_in?: Maybe<Array<Scalars['String']>>;
+  commonGood_contains?: Maybe<Scalars['String']>;
+  commonGood_contains_nocase?: Maybe<Scalars['String']>;
+  commonGood_not_contains?: Maybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: Maybe<Scalars['String']>;
+  commonGood_starts_with?: Maybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: Maybe<Scalars['String']>;
+  commonGood_not_starts_with?: Maybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: Maybe<Scalars['String']>;
+  commonGood_ends_with?: Maybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: Maybe<Scalars['String']>;
+  commonGood_not_ends_with?: Maybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: Maybe<Scalars['String']>;
+  by?: Maybe<Scalars['String']>;
+  by_not?: Maybe<Scalars['String']>;
+  by_gt?: Maybe<Scalars['String']>;
+  by_lt?: Maybe<Scalars['String']>;
+  by_gte?: Maybe<Scalars['String']>;
+  by_lte?: Maybe<Scalars['String']>;
+  by_in?: Maybe<Array<Scalars['String']>>;
+  by_not_in?: Maybe<Array<Scalars['String']>>;
+  by_contains?: Maybe<Scalars['String']>;
+  by_contains_nocase?: Maybe<Scalars['String']>;
+  by_not_contains?: Maybe<Scalars['String']>;
+  by_not_contains_nocase?: Maybe<Scalars['String']>;
+  by_starts_with?: Maybe<Scalars['String']>;
+  by_starts_with_nocase?: Maybe<Scalars['String']>;
+  by_not_starts_with?: Maybe<Scalars['String']>;
+  by_not_starts_with_nocase?: Maybe<Scalars['String']>;
+  by_ends_with?: Maybe<Scalars['String']>;
+  by_ends_with_nocase?: Maybe<Scalars['String']>;
+  by_not_ends_with?: Maybe<Scalars['String']>;
+  by_not_ends_with_nocase?: Maybe<Scalars['String']>;
+  timestamp?: Maybe<Scalars['BigInt']>;
+  timestamp_not?: Maybe<Scalars['BigInt']>;
+  timestamp_gt?: Maybe<Scalars['BigInt']>;
+  timestamp_lt?: Maybe<Scalars['BigInt']>;
+  timestamp_gte?: Maybe<Scalars['BigInt']>;
+  timestamp_lte?: Maybe<Scalars['BigInt']>;
+  timestamp_in?: Maybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: Maybe<Array<Scalars['BigInt']>>;
+  /** Filter for the block changed event. */
+  _change_block?: Maybe<BlockChangedFilter>;
+};
+
+export enum VerdictEventRecord_OrderBy {
+  Id = 'id',
+  Type = 'type',
+  CommonGood = 'commonGood',
+  By = 'by',
+  Timestamp = 'timestamp'
+}
 
 export type _Block_ = {
   __typename?: '_Block_';
@@ -719,16 +1054,26 @@ export type CommonGoodProcessQueryVariables = Exact<{
 
 export type CommonGoodProcessQuery = (
   { __typename?: 'Query' }
-  & { commonGoodProcess?: Maybe<(
-    { __typename?: 'CommonGoodProcess' }
-    & Pick<CommonGoodProcess, 'id' | 'contractAddress' | 'initialiser' | 'judge' | 'contentId' | 'minPledge' | 'minPledgeDueTime' | 'processDueTime' | 'pledgeToken' | 'state' | 'winner' | 'withdrawnPledgerCount' | 'lastUpdateTime' | 'totalPledge' | 'pledgerCount'>
-    & { events: Array<(
-      { __typename?: 'Event' }
-      & Pick<Event, 'type' | 'by' | 'timestamp'>
+  & { commonGoodRecord?: Maybe<(
+    { __typename?: 'CommonGoodRecord' }
+    & Pick<CommonGoodRecord, 'id' | 'contractAddress' | 'judge' | 'CID' | 'minPledge' | 'minPledgeDueTime' | 'processDueTime' | 'pledgeToken' | 'state' | 'winner' | 'withdrawnPledgerCount' | 'lastUpdateTime' | 'totalPledge' | 'pledgerCount'>
+    & { initialiser: (
+      { __typename?: 'EoaRecord' }
+      & Pick<EoaRecord, 'id'>
+    ), events: Array<(
+      { __typename?: 'EventRecord' }
+      & Pick<EventRecord, 'type' | 'timestamp'>
       & { pledge?: Maybe<(
-        { __typename?: 'PledgeCG' }
-        & Pick<PledgeCg, 'amount' | 'pledger' | 'withdrawals'>
-      )> }
+        { __typename?: 'PledgeRecord' }
+        & Pick<PledgeRecord, 'amount' | 'withdrawCount'>
+        & { pledger: (
+          { __typename?: 'EoaRecord' }
+          & Pick<EoaRecord, 'id'>
+        ) }
+      )>, by: (
+        { __typename?: 'EoaRecord' }
+        & Pick<EoaRecord, 'id'>
+      ) }
     )> }
   )> }
 );
@@ -740,15 +1085,22 @@ export type GetCommonGoodEventsQueryVariables = Exact<{
 
 export type GetCommonGoodEventsQuery = (
   { __typename?: 'Query' }
-  & { commonGoodProcess?: Maybe<(
-    { __typename?: 'CommonGoodProcess' }
+  & { commonGoodRecord?: Maybe<(
+    { __typename?: 'CommonGoodRecord' }
     & { events: Array<(
-      { __typename?: 'Event' }
-      & Pick<Event, 'timestamp' | 'type' | 'by' | 'commonGoodState' | 'commonGoodTotalPledged' | 'commonGoodPledges'>
+      { __typename?: 'EventRecord' }
+      & Pick<EventRecord, 'timestamp' | 'type' | 'commonGoodState' | 'commonGoodTotalPledged'>
       & { pledge?: Maybe<(
-        { __typename?: 'PledgeCG' }
-        & Pick<PledgeCg, 'pledger' | 'amount' | 'withdrawals'>
-      )> }
+        { __typename?: 'PledgeRecord' }
+        & Pick<PledgeRecord, 'amount' | 'withdrawCount'>
+        & { pledger: (
+          { __typename?: 'EoaRecord' }
+          & Pick<EoaRecord, 'id'>
+        ) }
+      )>, by: (
+        { __typename?: 'EoaRecord' }
+        & Pick<EoaRecord, 'id'>
+      ) }
     )> }
   )> }
 );
@@ -760,32 +1112,39 @@ export type GetCommonGoodSubscriptionVariables = Exact<{
 
 export type GetCommonGoodSubscription = (
   { __typename?: 'Subscription' }
-  & { commonGoodProcess?: Maybe<(
-    { __typename?: 'CommonGoodProcess' }
-    & Pick<CommonGoodProcess, 'id' | 'contractAddress' | 'initialiser' | 'judge' | 'contentId' | 'minPledge' | 'minPledgeDueTime' | 'processDueTime' | 'pledgeToken' | 'state' | 'totalPledge' | 'winner' | 'lastUpdateTime'>
-    & { pledges?: Maybe<Array<(
-      { __typename?: 'PledgeCG' }
-      & Pick<PledgeCg, 'amount' | 'pledger' | 'id'>
+  & { commonGoodRecord?: Maybe<(
+    { __typename?: 'CommonGoodRecord' }
+    & Pick<CommonGoodRecord, 'id' | 'contractAddress' | 'judge' | 'CID' | 'minPledge' | 'minPledgeDueTime' | 'processDueTime' | 'pledgeToken' | 'state' | 'totalPledge' | 'winner' | 'lastUpdateTime'>
+    & { initialiser: (
+      { __typename?: 'EoaRecord' }
+      & Pick<EoaRecord, 'id'>
+    ), pledges?: Maybe<Array<(
+      { __typename?: 'PledgeRecord' }
+      & Pick<PledgeRecord, 'amount' | 'id'>
+      & { pledger: (
+        { __typename?: 'EoaRecord' }
+        & Pick<EoaRecord, 'id'>
+      ) }
     )>> }
   )> }
 );
 
 export type PledgesForAddressQueryVariables = Exact<{
-  address: Scalars['Bytes'];
+  address: Scalars['String'];
 }>;
 
 
 export type PledgesForAddressQuery = (
   { __typename?: 'Query' }
-  & { pledgeCGs: Array<(
-    { __typename?: 'PledgeCG' }
-    & Pick<PledgeCg, 'id' | 'amount' | 'withdrawals'>
+  & { pledgeRecords: Array<(
+    { __typename?: 'PledgeRecord' }
+    & Pick<PledgeRecord, 'id' | 'amount' | 'withdrawCount'>
     & { commonGood: (
-      { __typename?: 'CommonGoodProcess' }
-      & Pick<CommonGoodProcess, 'id'>
+      { __typename?: 'CommonGoodRecord' }
+      & Pick<CommonGoodRecord, 'id'>
     ), events: Array<(
-      { __typename?: 'Event' }
-      & Pick<Event, 'timestamp' | 'type'>
+      { __typename?: 'EventRecord' }
+      & Pick<EventRecord, 'timestamp' | 'type'>
     )> }
   )> }
 );
@@ -797,21 +1156,27 @@ export type RefundPledgeQueryVariables = Exact<{
 
 export type RefundPledgeQuery = (
   { __typename?: 'Query' }
-  & { pledgeCG?: Maybe<(
-    { __typename?: 'PledgeCG' }
-    & Pick<PledgeCg, 'pledger' | 'amount'>
+  & { pledgeRecord?: Maybe<(
+    { __typename?: 'PledgeRecord' }
+    & Pick<PledgeRecord, 'amount'>
+    & { pledger: (
+      { __typename?: 'EoaRecord' }
+      & Pick<EoaRecord, 'id'>
+    ) }
   )> }
 );
 
 
 export const CommonGoodProcessDocument = gql`
     query CommonGoodProcess($id: ID!) {
-  commonGoodProcess(id: $id) {
+  commonGoodRecord(id: $id) {
     id
     contractAddress
-    initialiser
+    initialiser {
+      id
+    }
     judge
-    contentId
+    CID
     minPledge
     minPledgeDueTime
     processDueTime
@@ -826,10 +1191,14 @@ export const CommonGoodProcessDocument = gql`
       type
       pledge {
         amount
-        pledger
-        withdrawals
+        pledger {
+          id
+        }
+        withdrawCount
       }
-      by
+      by {
+        id
+      }
       timestamp
     }
   }
@@ -842,19 +1211,22 @@ return client.query<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>(opt
 export type CommonGoodProcessQueryResult = ApolloReactCommon.QueryResult<CommonGoodProcessQuery, CommonGoodProcessQueryVariables>;
 export const GetCommonGoodEventsDocument = gql`
     query getCommonGoodEvents($id: ID!) {
-  commonGoodProcess(id: $id) {
+  commonGoodRecord(id: $id) {
     events {
       timestamp
       type
       pledge {
-        pledger
+        pledger {
+          id
+        }
         amount
-        withdrawals
+        withdrawCount
       }
-      by
+      by {
+        id
+      }
       commonGoodState
       commonGoodTotalPledged
-      commonGoodPledges
     }
   }
 }
@@ -866,12 +1238,14 @@ return client.query<GetCommonGoodEventsQuery, GetCommonGoodEventsQueryVariables>
 export type GetCommonGoodEventsQueryResult = ApolloReactCommon.QueryResult<GetCommonGoodEventsQuery, GetCommonGoodEventsQueryVariables>;
 export const GetCommonGoodDocument = gql`
     subscription getCommonGood($id: ID!) {
-  commonGoodProcess(id: $id) {
+  commonGoodRecord(id: $id) {
     id
     contractAddress
-    initialiser
+    initialiser {
+      id
+    }
     judge
-    contentId
+    CID
     minPledge
     minPledgeDueTime
     processDueTime
@@ -882,7 +1256,9 @@ export const GetCommonGoodDocument = gql`
     lastUpdateTime
     pledges {
       amount
-      pledger
+      pledger {
+        id
+      }
       id
     }
   }
@@ -894,11 +1270,11 @@ return client.subscribe<GetCommonGoodSubscription, GetCommonGoodSubscriptionVari
 }
 export type GetCommonGoodSubscriptionResult = ApolloReactCommon.SubscriptionResult<GetCommonGoodSubscription>;
 export const PledgesForAddressDocument = gql`
-    query PledgesForAddress($address: Bytes!) {
-  pledgeCGs(where: {pledger: $address}) {
+    query PledgesForAddress($address: String!) {
+  pledgeRecords(where: {pledger: $address}) {
     id
     amount
-    withdrawals
+    withdrawCount
     commonGood {
       id
     }
@@ -916,9 +1292,11 @@ return client.query<PledgesForAddressQuery, PledgesForAddressQueryVariables>(opt
 export type PledgesForAddressQueryResult = ApolloReactCommon.QueryResult<PledgesForAddressQuery, PledgesForAddressQueryVariables>;
 export const RefundPledgeDocument = gql`
     query RefundPledge($id: ID!) {
-  pledgeCG(id: $id) {
-    pledger
+  pledgeRecord(id: $id) {
     amount
+    pledger {
+      id
+    }
   }
 }
     `;

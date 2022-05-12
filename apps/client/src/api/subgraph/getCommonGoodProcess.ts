@@ -118,8 +118,8 @@ export const getCommonGoodProcess = (
     variables: { id: contractAddress.toLowerCase() },
     fetchPolicy: 'no-cache',
   })
-    .then(({ data: { commonGoodProcess } }) =>
-      queryCommonGoodProcessQueryResultsSchema.parse(commonGoodProcess)
+    .then(({ data: { commonGoodRecord } }) =>
+      queryCommonGoodProcessQueryResultsSchema.parse(commonGoodRecord)
     )
     .then((payload) => ({
       contract: toContract(payload),

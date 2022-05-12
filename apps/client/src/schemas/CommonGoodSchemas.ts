@@ -61,7 +61,6 @@ export const CommonGoodEventBaseSchema = z.object({
   timestamp: z.date(),
   commonGoodState: CommonGoodContractStateValueSchema,
   commonGoodTotalPledged: z.number(),
-  commonGoodPledges: z.number(),
 });
 
 export const CommonGoodPledgeEventSchema = CommonGoodEventBaseSchema.merge(

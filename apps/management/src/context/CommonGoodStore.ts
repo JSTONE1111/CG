@@ -1,15 +1,15 @@
 import { getCommonGood } from '../api/CommonGood';
 import { flow, makeAutoObservable } from 'mobx';
 import { CGGetResponse } from '../api/types';
-import { CommonGoodProcess } from '../generated/subgraph';
+import { CommonGoodRecord } from '../generated/subgraph';
 
 export class CommonGoodStore {
-  subgraph: Omit<CommonGoodProcess, '__typename'>;
+  subgraph: Omit<CommonGoodRecord, '__typename'>;
   data?: CGGetResponse;
   refreshing = false;
   error?: unknown;
 
-  constructor(subgraph: CommonGoodProcess) {
+  constructor(subgraph: CommonGoodRecord) {
     makeAutoObservable(this);
     this.subgraph = subgraph;
   }
@@ -24,7 +24,7 @@ export class CommonGoodStore {
       this.refreshing = false;
     }
   });
-  updateFromSubgraph = (subgraph: CommonGoodProcess) => {
+  updateFromSubgraph = (subgraph: CommonGoodRecord) => {
     this.subgraph = subgraph;
   };
   get prettyStatus() {
