@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { AvenirNextLTProRegularNormalRegalBl } from '../../style-mixins';
 
 export const DataBox = styled.div<{ fullWidth: boolean | undefined }>`
   padding: 1.5rem 2rem;
@@ -16,12 +17,15 @@ export const DataBox = styled.div<{ fullWidth: boolean | undefined }>`
 `;
 
 export const DataBoxLabel = styled.div`
-  font-family: 'Avenir', sans-serif;
+  ${AvenirNextLTProRegularNormalRegalBl}
+  min-height: 20px;
+  letter-spacing: 0;
+  line-height: 20px;
+  white-space: nowrap;
   font-size: 0.75rem;
   font-weight: normal;
   font-stretch: normal;
   font-style: normal;
-  line-height: 1.67;
   letter-spacing: normal;
   text-align: left;
   color: #0a4473;

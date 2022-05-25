@@ -3,7 +3,7 @@ import ConnectAccountButton from '../components/ConnectAccountButton';
 import Container from 'react-bootstrap/Container';
 import { Row } from 'react-bootstrap';
 import { Link as RouterLink } from 'react-router-dom';
-import { SubGraphCommonGoodsList } from '../components/SubGraphCommonGoodsList';
+import { CommonGoodsList } from '../components/CommonGoodsList';
 
 const Back = () => <RouterLink to="/">Back</RouterLink>;
 
@@ -13,6 +13,6 @@ export const CommonGoodsListScreen: React.VFC = () => (
       <ConnectAccountButton />
     </Row>
     <Back />
-    <SubGraphCommonGoodsList />
+    <CommonGoodsList />
   </Container>
 );

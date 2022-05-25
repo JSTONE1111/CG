@@ -3,7 +3,8 @@ import { ethers } from 'ethers';
 import { observer } from 'mobx-react-lite';
 import * as SC from './style';
 import DataBox, { DataBoxProps } from '../DataBox';
-import { ObservableCommonGood, useCommonGood } from '../../context';
+import { useCommonGood } from '../../context';
+import { ObservableCommonGood } from '@commongood/shared/models';
 
 const toEpochValue = 0;
 const dataPanelItems: Record<
@@ -15,10 +16,10 @@ const dataPanelItems: Record<
     value: ethers.utils
       .formatUnits(
         commonGood.totalPledge,
-        commonGood.metadata.contractToken.decimals
+        commonGood.metadata.pledgeToken.decimals
       )
       .toLocaleString(),
-    unit: commonGood.metadata.contractToken.symbol,
+    unit: commonGood.metadata.pledgeToken.symbol,
     toEpochValue,
   }),
   minimalRaisingTarget: (commonGood: ObservableCommonGood) => ({
@@ -26,10 +27,10 @@ const dataPanelItems: Record<
     value: ethers.utils
       .formatUnits(
         commonGood.minPledge,
-        commonGood.metadata.contractToken.decimals
+        commonGood.metadata.pledgeToken.decimals
       )
       .toLocaleString(),
-    unit: commonGood.metadata.contractToken.symbol,
+    unit: commonGood.metadata.pledgeToken.symbol,
     toEpochValue,
   }),
   raisingTargetDeadline: (commonGood: ObservableCommonGood) => ({
@@ -41,11 +42,11 @@ const dataPanelItems: Record<
     value: moment(commonGood.processDueTime || 0).fromNow(),
     toEpochValue,
   }),
-  initiatedAt: (commonGood: ObservableCommonGood) => ({
-    label: 'Initiated at',
-    value: moment(commonGood.createdAt || 0).fromNow(),
-    toEpochValue,
-  }),
+  // initiatedAt: (commonGood: ObservableCommonGood) => ({
+  //   label: 'Initiated at',
+  //   value: moment(commonGood.createdAt || 0).fromNow(),
+  //   toEpochValue,
+  // }),
 };
 
 const DataPanelBox: React.VFC<DataBoxProps> = ({
@@ -70,7 +71,8 @@ const DataPanel = observer(() => {
       {Object.entries(dataPanelItems).map(([key, fn]) => (
         <DataPanelBox key={key} {...fn(commonGood)} />
       ))}
-      {commonGood.updates?.length > 0 ? (
+      {commonGood.updates.filter((update) => update.type === 'ANNOUNCEMENT')
+        .length > 0 ? (
         <DataBox
           value={moment(commonGood.updates[0].timestamp || 0).fromNow()}
           label="Latest update"

@@ -12,16 +12,6 @@
       "options": {
         "lintFilePatterns": ["apps/management/**/*.{ts,js,jsx,tsx}"]
       }
-    },
-    "generate": {
-      "builder": "@nrwl/workspace:run-commands",
-      "options": {
-        "commands": [
-          {
-            "command": "npx graphql-codegen --config apps/management/subgraph.codegen.js"
-          }
-        ]
-      }
     }
   },
   "tags": []

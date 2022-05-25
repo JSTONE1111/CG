@@ -110,11 +110,13 @@ export const RaisingStageProgress = muiStyled(LinearProgress)(() => ({
 }));
 
 export const RaisingStageValue = styled.span<{ medium: boolean }>`
-  font-family: 'Avenir', sans-serif;
-  font-size: 0.875rem;
+  font-family: var(--font-family-avenir_next_lt_pro-medium);
+  font-weight: 500;
+  color: var(--pink);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0;
   line-height: 20px;
-  font-weight: ${(props) => (props.medium ? '500' : '400')};
-  color: #ffceca;
+  white-space: nowrap;
   margin-left: 0.7rem;
 `;
 
@@ -126,12 +128,13 @@ export const RaisingStageWrapper = styled.div`
 /** SubHeader Styles (Project Info) */
 
 export const Title = styled.h1`
-  font-family: 'Avenir', sans-serif;
-  font-size: 3rem;
+  margin-top: -1px;
+  font-family: var(--font-family-avenir_next_lt_pro-bold);
   font-weight: 700;
+  color: var(--white);
+  font-size: var(--font-size-xl);
+  letter-spacing: 0;
   line-height: 50px;
-  color: #00bacf;
-  margin-bottom: 1rem;
 `;
 
 export const SubHeaderToolbar = styled(Toolbar)`

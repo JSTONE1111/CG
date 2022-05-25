@@ -1,20 +1,25 @@
 import InputAdornment from '@mui/material/InputAdornment';
-import { PledgeTokenInfo } from '../../api/types';
+import { env } from '../../env';
+
 import {
   CurrencyAmountField,
   CurrencyAmountFieldProps,
 } from '../CurrencyAmountField';
 
 export const TokenAmountField: React.VFC<
-  { pledgeTokenInfo: PledgeTokenInfo } & CurrencyAmountFieldProps
-> = ({ pledgeTokenInfo, ...props }) => {
+  { pledgeTokenAddress: string } & CurrencyAmountFieldProps
+> = ({ pledgeTokenAddress, ...props }) => {
   return (
     <CurrencyAmountField
       {...props}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
-            {pledgeTokenInfo.symbol}
+            {
+              env.pledgeTokens.find(
+                (pledgeToken) => pledgeToken.address === pledgeTokenAddress
+              )?.symbol
+            }
           </InputAdornment>
         ),
         ...props.InputProps,

@@ -13,7 +13,7 @@ const ConnectAccountButton: React.VFC<{
   ({
     messages = {
       connecting: 'Waiting For Metamask',
-      connected: 'Disconnect',
+      connected: 'Connected',
       connect: 'Connect',
     },
   }) => {
@@ -23,12 +23,12 @@ const ConnectAccountButton: React.VFC<{
       <div>
         <Button
           variant="primary"
-          disabled={accountStore.requestingAccess || accountStore.notOnNetwork}
-          onClick={
+          disabled={
+            accountStore.requestingAccess ||
+            accountStore.notOnNetwork ||
             accountStore.connected
-              ? accountStore.disconnect
-              : accountStore.connect
           }
+          onClick={accountStore.connect}
         >
           {accountStore.requestingAccess
             ? messages.connecting
@@ -45,7 +45,7 @@ const ConnectAccountButton: React.VFC<{
           (accountStore.notOnNetwork && (
             <div>
               {`
-              Please connect to ${accountStore.supportedChain} currently on: ${accountStore.currentChain}`}
+              Please connect to ${accountStore.supportedChain.chainId} currently on: ${accountStore.currentChain}`}
             </div>
           ))}
       </div>

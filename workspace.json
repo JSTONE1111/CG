@@ -2,13 +2,19 @@
   "version": 2,
   "projects": {
     "api": "apps/api",
-    "cg-contract": "apps/cg-contract",
     "client": "apps/client",
+    "contracts": "apps/contracts",
     "data-access-subgraph": "libs/shared/data-access-subgraph",
     "management": "apps/management",
+    "shared-contracts": "libs/shared/contracts",
+    "shared-metadata": "libs/shared/metadata",
+    "shared-models": "libs/shared/models",
     "shared-react-utils": "libs/shared/react-utils",
+    "shared-schema": "libs/shared/schema",
+    "shared-stores": "libs/shared/stores",
+    "shared-subgraph-client": "libs/shared/subgraph-client",
     "shared-subgraph-utils": "libs/shared/subgraph-utils",
-    "signer": "libs/shared/signer",
-    "subgraph": "apps/subgraph"
+    "shared-utils": "libs/shared/utils",
+    "signer": "libs/shared/signer"
   }
 }

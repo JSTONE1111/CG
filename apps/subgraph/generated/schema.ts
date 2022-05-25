@@ -70,12 +70,12 @@ export class CommonGoodRecord extends Entity {
 
     this.set("contractAddress", Value.fromBytes(Bytes.empty()));
     this.set("initialiser", Value.fromString(""));
-    this.set("judge", Value.fromBytes(Bytes.empty()));
+    this.set("judgeAddress", Value.fromBytes(Bytes.empty()));
     this.set("CID", Value.fromBytes(Bytes.empty()));
     this.set("minPledge", Value.fromBigInt(BigInt.zero()));
     this.set("minPledgeDueTime", Value.fromBigInt(BigInt.zero()));
     this.set("processDueTime", Value.fromBigInt(BigInt.zero()));
-    this.set("pledgeToken", Value.fromBytes(Bytes.empty()));
+    this.set("pledgeTokenAddress", Value.fromBytes(Bytes.empty()));
     this.set("factory", Value.fromString(""));
     this.set("createdAt", Value.fromBigInt(BigInt.zero()));
     this.set("state", Value.fromString(""));
@@ -130,13 +130,13 @@ export class CommonGoodRecord extends Entity {
     this.set("initialiser", Value.fromString(value));
   }
 
-  get judge(): Bytes {
-    let value = this.get("judge");
+  get judgeAddress(): Bytes {
+    let value = this.get("judgeAddress");
     return value!.toBytes();
   }
 
-  set judge(value: Bytes) {
-    this.set("judge", Value.fromBytes(value));
+  set judgeAddress(value: Bytes) {
+    this.set("judgeAddress", Value.fromBytes(value));
   }
 
   get CID(): Bytes {
@@ -175,13 +175,13 @@ export class CommonGoodRecord extends Entity {
     this.set("processDueTime", Value.fromBigInt(value));
   }
 
-  get pledgeToken(): Bytes {
-    let value = this.get("pledgeToken");
+  get pledgeTokenAddress(): Bytes {
+    let value = this.get("pledgeTokenAddress");
     return value!.toBytes();
   }
 
-  set pledgeToken(value: Bytes) {
-    this.set("pledgeToken", Value.fromBytes(value));
+  set pledgeTokenAddress(value: Bytes) {
+    this.set("pledgeTokenAddress", Value.fromBytes(value));
   }
 
   get factory(): string {

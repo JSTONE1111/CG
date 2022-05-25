@@ -16,20 +16,29 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@commongood/contracts/types": ["apps/cg-contract/typechain"],
+      "@commongood/contracts": ["libs/shared/contracts/src/index.ts"],
       "@commongood/shared/data-access-subgraph": [
         "libs/shared/data-access-subgraph/src/index.ts"
       ],
       "@commongood/shared/data-access-subgraph/apollo": [
         "libs/shared/data-access-subgraph/src/apollo/index.ts"
       ],
+      "@commongood/shared/metadata": ["libs/shared/metadata/src/index.ts"],
+      "@commongood/shared/models": ["libs/shared/models/src/index.ts"],
       "@commongood/shared/react-utils": [
         "libs/shared/react-utils/src/index.ts"
       ],
+      "@commongood/shared/schema": ["libs/shared/schema/src/index.ts"],
       "@commongood/shared/signer": ["libs/shared/signer/src/index.ts"],
+      "@commongood/shared/stores": ["libs/shared/stores/src/index.ts"],
+      "@commongood/shared/subgraph-client": [
+        "libs/shared/subgraph-client/src/index.ts"
+      ],
       "@commongood/shared/subgraph-utils": [
         "libs/shared/subgraph-utils/src/index.ts"
-      ]
+      ],
+      "@commongood/shared/utils": ["libs/shared/utils/src/index.ts"],
+      "@commongood/shared/web3": ["libs/shared/web3/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

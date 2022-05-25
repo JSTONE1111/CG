@@ -1,38 +1,37 @@
 import * as dotenv from "dotenv";
+import pkgDir from 'pkg-dir'
 
-import { HardhatUserConfig, task } from "hardhat/config";
-import "@nomiclabs/hardhat-etherscan";
-import "@nomiclabs/hardhat-waffle";
-import "@typechain/hardhat";
-import "hardhat-gas-reporter";
-import "solidity-coverage";
+import '@typechain/hardhat';
+import '@nomiclabs/hardhat-ethers';
+import '@nomiclabs/hardhat-solhint';
+import '@nomiclabs/hardhat-waffle';
+import '@nomiclabs/hardhat-etherscan';
+import 'hardhat-deploy';
+import 'hardhat-gas-reporter';
+import 'hardhat-contract-sizer';
+import 'solidity-coverage';
+import '@openzeppelin/hardhat-upgrades';
+import 'tsconfig-paths/register';
+
+
+import { HardhatUserConfig } from 'hardhat/types';
 
 dotenv.config();
 
-// This is a sample Hardhat task. To learn how to create your own go to
-// https://hardhat.org/guides/create-task.html
-task("accounts", "Prints the list of accounts", async (taskArgs, hre) => {
-  const accounts = await hre.ethers.getSigners();
-
-  for (const account of accounts) {
-    console.log(account.address);
-  }
-});
-
-// You need to export an object to set up your config
-// Go to https://hardhat.org/config/ to learn more
+const rootPath = pkgDir.sync();
 
 const config: HardhatUserConfig = {
-  solidity: "0.8.4",
-  paths: {
-    artifacts: "build/artifacts",
-    cache: "build/hardhat-cache",
-    sources: "apps/cg-contract/src/contracts",
-  },
-  typechain: {
-    outDir: 'apps/cg-contract/typechain'
-  },
+  defaultNetwork: 'hardhat',
   networks: {
+    // Hardhat dev Ethereum network node running on localhost
+    // hardhat: {
+    //   chainId: 1337,
+    //   accounts: {
+    //     count: 100,
+    //     mnemonic: process.env.WALLET_MNEMONIC,
+    //   },
+    //   initialBaseFeePerGas: 0,
+    // },
     ropsten: {
       url: process.env.ROPSTEN_URL || "",
       accounts:
@@ -42,7 +41,6 @@ const config: HardhatUserConfig = {
       url: process.env.RINKEBY_URL || "",
       accounts:
         process.env.PRIVATE_KEY !== undefined ? [process.env.PRIVATE_KEY] : [],
-
     }
   },
   gasReporter: {
@@ -52,6 +50,20 @@ const config: HardhatUserConfig = {
   etherscan: {
     apiKey: process.env.ETHERSCAN_API_KEY,
   },
+  solidity: {
+    version: '0.8.4',
+  },
+  paths: {
+    root: './',
+    sources: './apps/contracts/src/contracts',
+    tests: './apps/contracts/src/tests',
+    cache: `${rootPath}/dist/apps/contracts/cache`,
+    artifacts: `${rootPath}/dist/apps/contracts/artifacts`,
+  },
+  typechain: {
+    outDir: `${rootPath}/libs/shared/contracts/src/generated`,
+    target: 'ethers-v5',
+  }
 };
 
 export default config;

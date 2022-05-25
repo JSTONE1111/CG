@@ -4,7 +4,9 @@ import { observer, useLocalObservable } from 'mobx-react-lite';
 import AppBar from '../../components/CommonGoodScreen/AppBar';
 import DataPanel from '../../components/DataPanel';
 import { Tabs } from '../../components/Tabs';
-import { CommonGoodStore, CommonGoodStoreProvider } from '../../context';
+import { CommonGoodStoreProvider } from '../../context';
+import { CommonGoodStore } from '@commongood/shared/stores';
+import { env } from '../../env';
 
 declare global {
   interface Window {
@@ -15,7 +17,7 @@ declare global {
 export const CommonGoodScreen = observer(() => {
   const { address } = useParams<{ address: string }>();
   const commonGoodStore = useLocalObservable(
-    () => new CommonGoodStore(address!)
+    () => new CommonGoodStore(address!, env.REACT_APP_IPFS_GATEWAY_HOST)
   );
 
   if (!commonGoodStore) {

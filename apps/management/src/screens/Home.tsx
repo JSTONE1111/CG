@@ -5,9 +5,6 @@ export const Home = () => {
   return (
     <ul>
       <li>
-        <Link to="/safe/">Safe</Link>
-      </li>
-      <li>
         <Link to="/create/">Create Common Good</Link>
       </li>
       <li>

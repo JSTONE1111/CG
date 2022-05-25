@@ -8,7 +8,7 @@ set -o nounset \
 setupDir=build
 
 
-if [ -d $setupDir ]; then 
+if [ -d $setupDir ]; then
     pushd $setupDir/safe-transaction-service
     echo -e "Starting safe transaction service"
     docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d
@@ -25,10 +25,10 @@ if [ -d $setupDir ]; then
     echo -e "REACT_APP_SAFE_PROXY ${REACT_APP_SAFE_PROXY}"
     echo -e "REACT_APP_SAFE_MASTER_COPY ${REACT_APP_SAFE_MASTER_COPY}"
     echo -e "REACT_APP_SAFE_MULTI_SEND ${REACT_APP_SAFE_MULTI_SEND}"
-    
+
     popd
 
-    pushd ../cg-contract
+    pushd ../contracts
     echo -e "Deploying CG contracts"
     DEPLOYMENT=$(yarn deploy:local)
     REACT_APP_COMMON_GOOD_FACTORY_ADDRESS=$(echo -e "${DEPLOYMENT}" | grep 'REACT_APP_COMMON_GOOD_FACTORY_ADDRESS' | cut -d'=' -f2)

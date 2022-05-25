@@ -35,11 +35,9 @@ export const ProjectDetailsTab = () => {
           <Observer>
             {() => (
               <>
-                <Address address={commonGood.initialiser} />
-                {commonGood.metadata.initiatorInfo && (
-                  <p style={{ marginTop: 16 }}>
-                    {commonGood.metadata.initiatorInfo}
-                  </p>
+                <Address address={commonGood.initiator.address} />
+                {commonGood.initiator.info && (
+                  <p style={{ marginTop: 16 }}>{commonGood.initiator.info}</p>
                 )}
               </>
             )}
@@ -48,7 +46,9 @@ export const ProjectDetailsTab = () => {
       </SC.TabSection>
       <SC.TabSection>
         <SC.TabSectionTitle>Project Contract</SC.TabSectionTitle>
-        <SC.TabSectionContent>{commonGood.address}</SC.TabSectionContent>
+        <SC.TabSectionContent>
+          {commonGood.contractAddress}
+        </SC.TabSectionContent>
       </SC.TabSection>
       <Observer>
         {() => {

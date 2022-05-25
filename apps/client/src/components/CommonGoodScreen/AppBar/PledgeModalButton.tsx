@@ -5,7 +5,7 @@ import {
   useCommonGood,
 } from '../../../context';
 import * as SC from './style';
-import { PledgeModal } from '../../Modal/views/PledgeModal';
+import { PledgeModal } from '../../Modal';
 import { observer } from 'mobx-react-lite';
 
 export const PledgeModalButton = observer(() => {

@@ -9,7 +9,7 @@ This project was generated using [Nx](https://nx.dev).
 
 ### Deploying Common Good contracts
 
-Refer to instructions in [cg-contract/README.md](apps/cg-contract/README.md)
+Refer to instructions in [contract/README.md](libs/shared/contracts/README.md)
 
 **Note the deployed contract addresses and update api/client/management environment variables accordingly**
 
@@ -43,19 +43,9 @@ The management service should be available on`localhost:3001` and the applicatio
 
 * If there are errors in pulling images just retry running the script :frowning_face:
 
-* If you can't create a safe, make sure that the the `safe-transaction-service_web` container isn't running. If not re-run it with :
-
-`docker-compose -f build/safe-transaction-service/docker-compose.yml -f build/safe-transaction-service/docker-compose.dev.yml up -d web`
-
-
-
 ## Instructions for setting up a local development environment
 
-
-
-Note: The setup described below assumes single judge CG processes. If you want to use Gnosis safe locally for multi-judge processes, you'll have to deploy the safe contracts and run the safe transaction services locally as well (out of scope for this document)
-
-
+Note: The setup described below assumes single judge CG processes.
 
 ### Prerequisites
 

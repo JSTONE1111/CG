@@ -8,7 +8,6 @@ import { PledgeForm } from './PledgeForm';
 export const PledgeModal = () => {
   const modalContext = useContext(ModalContext);
   const commonGood = useCommonGood();
-
   function onModalClose() {
     // Prevent the modal from closing if the form is submitting
     // if (pledgeForm.formState.isSubmitting) {

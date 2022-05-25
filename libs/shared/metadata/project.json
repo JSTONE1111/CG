@@ -1,0 +1,23 @@
+{
+  "root": "libs/shared/metadata",
+  "sourceRoot": "libs/shared/metadata/src",
+  "projectType": "library",
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/shared/metadata/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/shared/metadata"],
+      "options": {
+        "jestConfig": "libs/shared/metadata/jest.config.js",
+        "passWithNoTests": true
+      }
+    }
+  },
+  "tags": []
+}

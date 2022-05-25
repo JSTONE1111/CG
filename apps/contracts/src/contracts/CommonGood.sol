@@ -1,0 +1,137 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.2;
+
+import "../@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "../@openzeppelin/contracts/proxy/utils/Initializable.sol";
+
+/// @notice Common Good process
+contract CommonGood is Initializable {
+  enum Status {
+    PROCESS_ACTIVE,
+    PROCESS_SUCCESS,
+    PROCESS_FAILURE
+  }
+
+  Status public status;
+  address public judge;
+  uint256 public processDueTime;
+  uint256 public minPledge;
+  uint256 public minPledgeDueTime;
+  mapping(address => uint256) public pledges;
+  IERC20 public pledgeToken;
+  uint256 public totalPledge;
+
+  event Pledge(address indexed from, uint256 amount);
+  event Verdict(address winner);
+  event TimeOutProcess(uint256 time);
+  event TimeOutMinPledge(uint256 time, uint256 totalPledge);
+  event WithrawPledge(address indexed supporter, uint256 amount);
+
+  /**
+    * @param _judge The judge in the process
+    * @param _processDueTime Final time of the process. If this time is reached with no suceess of the executor,
+       the process is considered as failed and pledgers can withraw their pledge
+    * @param _minPledge Minimal pledge required to reach within a predefined time. If not reached the process is considered
+       as failed and pledgers can withraw their pledge
+    * @param _minPledgeDueTime predefined time for the minimal pledge to be reached
+    * @param _pledgeToken The pledge token in the process
+    */
+  function initialize(
+    address _judge,
+    uint256 _processDueTime,
+    uint256 _minPledge,
+    uint256 _minPledgeDueTime,
+    address _pledgeToken
+  ) public initializer {
+    judge = _judge;
+    processDueTime = _processDueTime;
+    minPledge = _minPledge;
+    minPledgeDueTime = _minPledgeDueTime;
+    pledgeToken = IERC20(_pledgeToken);
+    status = Status.PROCESS_ACTIVE;
+  }
+
+  /**
+   * @notice Called by the judge to decide that an executor succeeded. Allowed only after minimal pledge time and amount have
+   *  been reached and before process timeout.
+   */
+  function judgeSuccess(address winner) public {
+    require(msg.sender == judge, "Only judge");
+    require(!timeOutMinPledge(), "Minimal pledge timeout");
+    require(!timeOutProcess(), "Process timeout");
+    require(block.timestamp > minPledgeDueTime, "Only after minimal pledge time");
+    require(status == Status.PROCESS_ACTIVE, "Process is not active anymore");
+
+    if (winner == address(0)) {
+      status = Status.PROCESS_FAILURE;
+      emit Verdict(winner);
+    } else {
+      uint256 totalPledgeTemp = totalPledge;
+      totalPledge = 0;
+      status = Status.PROCESS_SUCCESS;
+      pledgeToken.transfer(winner, totalPledgeTemp);
+      emit Verdict(winner);
+    }
+  }
+
+  /**
+   * @notice Contribute a pledge for the process. Allowed while the process has not timed out or has been finalized by the judge
+   * @param amount The amount of tokens to pledge
+   * @dev An approve of the ERC20 token is required before calling this function
+   */
+  function pledge(uint256 amount) public {
+    require(status == Status.PROCESS_ACTIVE, "Process is not active anymore");
+    require(!timeOutMinPledge(), "Minimal pledge timeout");
+    require(!timeOutProcess(), "Process timeout");
+
+    pledgeToken.transferFrom(msg.sender, address(this), amount);
+    totalPledge += amount;
+    pledges[msg.sender] += amount;
+    emit Pledge(msg.sender, amount);
+  }
+
+  /**
+   * @notice Withraw pledge in case the process has failed
+   */
+  function withrawPledge() public {
+    uint256 pledgeAmount = pledges[msg.sender];
+    require(pledgeAmount > 0, "Only pledgers");
+    require(status != Status.PROCESS_SUCCESS, "Successful project");
+    if (status == Status.PROCESS_FAILURE || timeOutMinPledge() || timeOutProcess()) {
+      pledges[msg.sender] = 0;
+      totalPledge -= pledgeAmount;
+      pledgeToken.transfer(msg.sender, pledgeAmount);
+      emit WithrawPledge(msg.sender, pledgeAmount);
+    } else {
+      revert("withraw not allowed currently");
+    }
+  }
+
+  /**
+   * @notice check if process timeout was reached without success
+   */
+  function timeOutProcess() public returns (bool) {
+    if ((processDueTime < block.timestamp)) {
+      if (status == Status.PROCESS_ACTIVE) {
+        emit TimeOutProcess(block.timestamp);
+        status = Status.PROCESS_FAILURE;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * @notice check if minimal pledge amount was not reached within the predefined time
+   */
+  function timeOutMinPledge() public returns (bool) {
+    if (minPledgeDueTime < block.timestamp && totalPledge < minPledge) {
+      if (status == Status.PROCESS_ACTIVE) {
+        emit TimeOutMinPledge(block.timestamp, totalPledge);
+        status = Status.PROCESS_FAILURE;
+      }
+      return true;
+    }
+    return false;
+  }
+}

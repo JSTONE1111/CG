@@ -1,0 +1,33 @@
+{
+  "root": "libs/shared/subgraph-client",
+  "sourceRoot": "libs/shared/subgraph-client/src",
+  "projectType": "library",
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/shared/subgraph-client/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/shared/subgraph-client"],
+      "options": {
+        "jestConfig": "libs/shared/subgraph-client/jest.config.js",
+        "passWithNoTests": true
+      }
+    },
+    "generate": {
+      "builder": "@nrwl/workspace:run-commands",
+      "options": {
+        "commands": [
+          {
+            "command": "npx graphql-codegen --config libs/shared/subgraph-client/subgraph.codegen.js"
+          }
+        ]
+      }
+    }
+  },
+  "tags": []
+}

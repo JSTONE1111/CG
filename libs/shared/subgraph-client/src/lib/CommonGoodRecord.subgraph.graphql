@@ -1,0 +1,46 @@
+query CommonGoodRecord($id: ID!) {
+  commonGoodRecord(id: $id) {
+    id
+    contractAddress
+    initialiser {
+      id
+      createdAt
+      updatedAt
+      pledgeCount
+      withdrawCount
+      pledgeTotal
+    }
+    judgeAddress
+    CID
+    minPledge
+    minPledgeDueTime
+    processDueTime
+    pledgeTokenAddress
+    state
+    winner
+    withdrawnPledgerCount
+    lastUpdateTime
+    totalPledge
+    pledgerCount
+    createdAt
+    lastUpdateTime
+  }
+  eventRecords(
+    where: { commonGood: "0xbc1839768e0c6fabc33b9d017fdc20c642f58df8" }
+    orderBy: timestamp
+    orderDirection: desc
+  ) {
+    type
+    pledge {
+      amount
+      pledger {
+        id
+      }
+      withdrawCount
+    }
+    by {
+      id
+    }
+    timestamp
+  }
+}

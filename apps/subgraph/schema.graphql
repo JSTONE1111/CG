@@ -20,12 +20,12 @@ type CommonGoodRecord @entity {
   id: ID! #address
   contractAddress: Bytes!
   initialiser: EoaRecord!
-  judge: Bytes!
+  judgeAddress: Bytes!
   CID: Bytes!
   minPledge: BigInt!
   minPledgeDueTime: BigInt!
   processDueTime: BigInt!
-  pledgeToken: Bytes!
+  pledgeTokenAddress: Bytes!
   factory: FactoryRecord!
   createdAt: BigInt!
 
@@ -36,6 +36,7 @@ type CommonGoodRecord @entity {
   pledgerCount: Int! # mutable
   withdrawnPledgerCount: Int! # mutable
   events: [EventRecord!]! @derivedFrom(field: "commonGood") # mutable
+  # TODO: make optional EoaRecord.
   winner: Bytes # mutable
   lastUpdateTime: BigInt! # mutable
 }

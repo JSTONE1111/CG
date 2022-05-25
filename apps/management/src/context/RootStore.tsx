@@ -1,13 +1,10 @@
-import { SafeStore } from './SafeStore';
-import { CommonGoodsStore } from './CommonGoodsStore';
 import { makeAutoObservable } from 'mobx';
-import { AccountStore } from './AccountStore';
+import { AccountStore, CommonGoodsStore } from '@commongood/shared/stores';
+import { env } from '../env';
 
 export class RootStore {
-  accountStore = new AccountStore();
-  commonGoodsStore = new CommonGoodsStore();
-  safeStore = new SafeStore(this);
-
+  accountStore = new AccountStore(env);
+  commonGoodsStore = new CommonGoodsStore(env.REACT_APP_IPFS_GATEWAY_HOST);
   constructor() {
     makeAutoObservable(this);
   }

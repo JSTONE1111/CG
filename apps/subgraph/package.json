@@ -4,10 +4,10 @@
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
-    "deploy": "graph deploy --node https://api.thegraph.com/deploy/ danielr18/CommonGood",
-    "create-local": "graph create --node http://localhost:8020/ danielr18/CommonGood",
-    "remove-local": "graph remove --node http://localhost:8020/ danielr18/CommonGood",
-    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 danielr18/CommonGood"
+    "deploy": "graph deploy --node https://api.thegraph.com/deploy/ amosel/common-good",
+    "create-local": "graph create --node http://localhost:8020/ amosel/common-good",
+    "remove-local": "graph remove --node http://localhost:8020/ amosel/common-good",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 amosel/common-good"
   },
   "dependencies": {
   }

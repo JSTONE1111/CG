@@ -71,11 +71,11 @@ export function createCommonGood(
   cg.createdAt = event.block.timestamp;
 
   const cgContract = CommonGoodContract.bind(event.params.newCommonGood);
-  cg.judge = cgContract.judge();
+  cg.judgeAddress = cgContract.judge();
   cg.minPledge = cgContract.minPledge();
   cg.minPledgeDueTime = cgContract.minPledgeDueTime();
   cg.processDueTime = cgContract.processDueTime();
-  cg.pledgeToken = cgContract.pledgeToken();
+  cg.pledgeTokenAddress = cgContract.pledgeToken();
 
   return cg;
 }

@@ -1,6 +1,6 @@
 import moment from 'moment';
 import { VFC } from 'react';
-import { CommonGoodUpdate } from '../../types';
+import { CommonGoodUpdate } from '@commongood/shared/schema';
 import { formatAddress } from '../../utils';
 import { UpdateBox } from './style';
 
@@ -27,40 +27,40 @@ export const UpdateCell: VFC<{ update: CommonGoodUpdate }> = ({ update }) => {
   function getText(update: CommonGoodUpdate) {
     switch (update.type) {
       case 'CREATED': {
-        return `Project created by ${formatAddress(update.by)} at ${moment(
+        return `Project created by ${formatAddress(update.by.id)} at ${moment(
           update.timestamp
         ).fromNow()}`;
       }
       case 'PLEDGE': {
         return `${formatAddress(
-          update.by
+          update.by.id
         )} Pledged ${update.pledge.amount.toLocaleLowerCase()} ${moment(
           update.timestamp
         ).fromNow()}`;
       }
       case 'PLEDGE_WITHDRAWN': {
-        return `${formatAddress(update.by)} Withdrew ${moment(
+        return `${formatAddress(update.by.id)} Withdrew ${moment(
           update.timestamp
         ).fromNow()}`;
       }
       case 'TIMEOUT_MIN_PLEDGE': {
-        return `Commong failed to raise ${moment(update.timestamp).fromNow()}`;
+        return `Common failed to raise ${moment(update.timestamp).fromNow()}`;
       }
       case 'TIMEOUT_PROCESS': {
-        return `Commong Good Timed did not get a decision ${moment(
+        return `Common Good Timed did not get a decision ${moment(
           update.timestamp
         ).fromNow()}`;
       }
       case 'VERDICT_FAILURE': {
-        return `Commong Good Failed not executor ${moment(
+        return `Common Good Failed not executor ${moment(
           update.timestamp
         ).fromNow()}`;
       }
       case 'VERDICT_SUCCESS': {
-        return `Commong Good Succeeded ${moment(update.timestamp).fromNow()}`;
+        return `Common Good Succeeded ${moment(update.timestamp).fromNow()}`;
       }
-      case 'Announcement': {
-        return `Announcement from ${formatAddress(update.by)}, ${
+      case 'ANNOUNCEMENT': {
+        return `Announcement from ${formatAddress(update.by.id)}, ${
           update.message
         }`;
       }
