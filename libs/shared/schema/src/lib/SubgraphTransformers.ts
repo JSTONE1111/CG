@@ -1,12 +1,12 @@
 import { BigNumber } from 'ethers';
 import { z } from 'zod';
-import { getIpfsHashFromBytes32 } from '@commongood/shared/subgraph-utils';
+import { getIpfsHashFromBytes32 } from '@commongood/shared/ipfs';
 
 export const bigNumberSchema = z.instanceof(BigNumber);
 
 export const subgraphCIDSchema = z
   .string()
-  .length(64 + 2)
+  .length(64 + '0x'.length)
   .transform((s) =>
     getIpfsHashFromBytes32(
       // in previous implementation the CID was never used....

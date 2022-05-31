@@ -23,7 +23,7 @@
       "@commongood/shared/data-access-subgraph/apollo": [
         "libs/shared/data-access-subgraph/src/apollo/index.ts"
       ],
-      "@commongood/shared/metadata": ["libs/shared/metadata/src/index.ts"],
+      "@commongood/shared/ipfs": ["libs/shared/ipfs/src/index.ts"],
       "@commongood/shared/models": ["libs/shared/models/src/index.ts"],
       "@commongood/shared/react-utils": [
         "libs/shared/react-utils/src/index.ts"

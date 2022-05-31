@@ -2,10 +2,9 @@ import {
   CommonGoodMetadata,
   CommonGoodRecord,
 } from '@commongood/shared/schema';
-import { Pinata } from '@commongood/shared/metadata';
+import { Pinata, getIpfsHashFromBytes32 } from '@commongood/shared/ipfs';
 
 import { QueryTask } from '../QueryTask';
-import { getIpfsHashFromBytes32 } from '@commongood/shared/subgraph-utils';
 
 export const getCommonGoodMetadata = async ({
   ipfsGatewayHost,

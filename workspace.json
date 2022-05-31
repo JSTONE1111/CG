@@ -7,7 +7,7 @@
     "data-access-subgraph": "libs/shared/data-access-subgraph",
     "management": "apps/management",
     "shared-contracts": "libs/shared/contracts",
-    "shared-metadata": "libs/shared/metadata",
+    "shared-ipfs": "libs/shared/ipfs",
     "shared-models": "libs/shared/models",
     "shared-react-utils": "libs/shared/react-utils",
     "shared-schema": "libs/shared/schema",

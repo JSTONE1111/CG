@@ -10,6 +10,8 @@ contract CommonGoodFactory {
   CommonGood private master;
 
   event CommonGoodCreated(address initialiser, address newCommonGood, bytes32 conditionDataId);
+  error InvalidMinPledgeDueTime();
+  error InvalidProcessDueTime();
 
   /**
    * @notice Constructor for CommonGoodFactory contract
@@ -37,6 +39,13 @@ contract CommonGoodFactory {
     uint256 _minPledgeDueTime,
     address _pledgeToken
   ) external {
+    if (_minPledgeDueTime + 10000 >= block.timestamp) {
+      revert InvalidMinPledgeDueTime();
+    }
+    if (_minPledgeDueTime + 10000 >= _processDueTime) {
+      revert InvalidProcessDueTime();
+    }
+
     address proxy = Clones.clone(address(master));
     CommonGood(proxy).initialize(_judge, _processDueTime, _minPledge, _minPledgeDueTime, _pledgeToken);
 

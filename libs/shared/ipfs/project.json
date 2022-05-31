@@ -1,20 +1,20 @@
 {
-  "root": "libs/shared/metadata",
-  "sourceRoot": "libs/shared/metadata/src",
+  "root": "libs/shared/ipfs",
+  "sourceRoot": "libs/shared/ipfs/src",
   "projectType": "library",
   "targets": {
     "lint": {
       "executor": "@nrwl/linter:eslint",
       "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": ["libs/shared/metadata/**/*.ts"]
+        "lintFilePatterns": ["libs/shared/ipfs/**/*.ts"]
       }
     },
     "test": {
       "executor": "@nrwl/jest:jest",
-      "outputs": ["coverage/libs/shared/metadata"],
+      "outputs": ["coverage/libs/shared/ipfs"],
       "options": {
-        "jestConfig": "libs/shared/metadata/jest.config.js",
+        "jestConfig": "libs/shared/ipfs/jest.config.js",
         "passWithNoTests": true
       }
     }

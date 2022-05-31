@@ -4,9 +4,12 @@ import { QueryTask } from '../QueryTask';
 import { CreateCommonGoodFormSubmit } from '@commongood/shared/schema';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
 import { deployCommonGoodContract } from '@commongood/contracts';
-import { Pinata, PinataClientParams } from '@commongood/shared/metadata';
+import {
+  Pinata,
+  PinataClientParams,
+  getBytes32FromIpfsHash,
+} from '@commongood/shared/ipfs';
 import { FormValidationError } from '../FormValidation';
-import { getBytes32FromIpfsHash } from '@commongood/shared/subgraph-utils';
 
 const submitCreateCommonGoodForm = async ({
   processDueTime,

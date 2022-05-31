@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
-import { PinataClientParams } from '@commongood/shared/metadata';
+import { PinataClientParams } from '@commongood/shared/ipfs';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
 import { CreateCommonGoodFormSubmit } from '@commongood/shared/schema';
 import { CreateCommonGoodTask } from './queries';
