@@ -2,7 +2,10 @@ import { makeAutoObservable } from 'mobx';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
 import { PinataClientParams } from '@commongood/shared/ipfs';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
-import { CreateCommonGoodFormSubmit } from '@commongood/shared/schema';
+import {
+  CreateCommonGoodFormSubmit,
+  CreateCommonGoodFormSubmitSchema,
+} from '@commongood/shared/schema';
 import { CreateCommonGoodTask } from './queries';
 import { AccountStore } from './AccountStore';
 
@@ -27,13 +30,20 @@ export class CreateCommonGoodStore {
     if (!this.accountStore.connection) return;
     const { signer, account: from } = this.accountStore.connection;
     this.task.fetch({
-      ...form,
+      ...CreateCommonGoodFormSubmitSchema.parse({
+        ...form,
+        initiator: {
+          ...form.initiator,
+          address: from,
+        },
+        ...((form.projectChannel &&
+          form.projectChannel.length > 0 && {
+            projectChannel: form.projectChannel,
+          }) ||
+          null),
+      }),
       signer,
       from,
-      initiator: {
-        ...form.initiator,
-        address: from,
-      },
       clientParams: this.pinataClientParams,
       commonGoodFactoryAddress: this.commonGoodFactoryAddress,
     });

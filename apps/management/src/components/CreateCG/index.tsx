@@ -64,12 +64,11 @@ export const CreateCommonGood: React.VFC = observer(() => {
       <Stack spacing={10}>
         <Formik<CreateCommonGoodForm>
           initialValues={{
-            owner: '',
             pledgeTokenAddress: env.defaultPledgeToken.address,
             processDueTime: moment().add(5, 'days').toDate(),
             minPledgeDueTime: moment().add(1, 'days').toDate(),
             minPledge: 0,
-            judgeInfo: {
+            judge: {
               address: judge || '',
               info: '',
             },

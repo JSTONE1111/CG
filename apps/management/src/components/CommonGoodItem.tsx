@@ -18,7 +18,7 @@ export const CommonGoodItem: React.VFC<{ commonGood: CommonGoodItemStore }> =
               ? `: Failed ${getMetadataTask.error || 'unknown'}`
               : !getMetadataTask.data
               ? ''
-              : `(${getMetadataTask.data?.judgeInfo?.address || ''}): ${
+              : `(${getMetadataTask.data?.judge?.address || ''}): ${
                   getMetadataTask.data?.title || 'unknown title'
                 }`
           }`}</Typography>

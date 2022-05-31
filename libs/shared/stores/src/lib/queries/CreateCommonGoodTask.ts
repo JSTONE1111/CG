@@ -19,7 +19,7 @@ const submitCreateCommonGoodForm = async ({
   title,
   description,
   objectives,
-  judgeInfo,
+  judge,
   initiator,
   projectChannel,
   suggestedPledgeAmounts,
@@ -38,7 +38,7 @@ const submitCreateCommonGoodForm = async ({
       description,
       objectives,
       initiator,
-      judgeInfo,
+      judge,
       pledgeToken,
       projectChannel,
       suggestedPledgeAmounts: suggestedPledgeAmounts.map((amount, index) => {
@@ -62,7 +62,7 @@ const submitCreateCommonGoodForm = async ({
 
   return await deployCommonGoodContract(signer, commonGoodFactoryAddress, [
     // _judge: string,
-    judgeInfo.address,
+    judge.address,
     // _conditionDataId: ethers.utils.BytesLike,
     getBytes32FromIpfsHash(cid),
     // _processDueTime: ethers.BigNumberish,
@@ -85,6 +85,5 @@ export class CreateCommonGoodTask extends QueryTask<
   Parameters<typeof submitCreateCommonGoodForm>[0],
   FormValidationError<keyof CreateCommonGoodFormSubmit>
 > {
-  queryFn = (variables: Parameters<typeof submitCreateCommonGoodForm>[0]) =>
-    submitCreateCommonGoodForm(variables);
+  queryFn = submitCreateCommonGoodForm;
 }
