@@ -26,7 +26,7 @@ query CommonGoodRecord($id: ID!) {
     lastUpdateTime
   }
   eventRecords(
-    where: { commonGood: "0xbc1839768e0c6fabc33b9d017fdc20c642f58df8" }
+    where: { commonGood: $id }
     orderBy: timestamp
     orderDirection: desc
   ) {
