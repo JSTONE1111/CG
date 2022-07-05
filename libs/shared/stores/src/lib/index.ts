@@ -1,7 +1,6 @@
 export * from './AccountStore';
 export * from './CommonGoodStore';
 export * from './CommonGoodsStore';
-export * from './CommonGoodItemStore';
 export * from './FormValidation';
 export * from './CreateCommonGoodStore';
 export * from './RefundStore';

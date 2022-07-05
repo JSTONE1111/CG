@@ -34,8 +34,15 @@ export class AccountConnection {
   }
 }
 
+function hasOwnProperty<
+  X extends Record<string, unknown> | object,
+  Y extends PropertyKey
+>(obj: X, prop: Y): obj is X & Record<Y, unknown> {
+  return Object.prototype.hasOwnProperty.call(obj, prop);
+}
+
 export const connect = async () => {
-  if (window.ethereum) {
+  if (hasOwnProperty(window, 'ethereum') && window.ethereum) {
     // @ts-ignore
     await window.ethereum.request({ method: 'eth_requestAccounts' });
     // @ts-ignore
@@ -51,5 +58,5 @@ export const connect = async () => {
 export const isUserRejectedRequestError = (error: unknown) =>
   !!error &&
   typeof error === 'object' &&
-  'code' in error &&
-  error['code'] === errorCodes.provider.userRejectedRequest;
+  hasOwnProperty(error, 'code') &&
+  error.code === errorCodes.provider.userRejectedRequest;

@@ -1,8 +1,18 @@
 {
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "root": "apps/contracts",
   "projectType": "application",
   "sourceRoot": "apps/contracts/src",
   "targets": {
+    "tsc": {
+      "executor": "./tools/executors/tsc:tsc"
+    },
+    "compile": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/contracts && npx hardhat compile"
+      }
+    },
     "build": {
       "executor": "nx-hardhat:build"
     },
@@ -10,11 +20,36 @@
       "executor": "nx-hardhat:test",
       "outputs": ["coverage/apps/contracts"]
     },
+    "run": {
+      "executor": "nx-hardhat:run"
+    },
+    "deployCG": {
+      "executor": "nx-hardhat:run",
+      "options": {
+        "script": "./src/scripts/createCG.ts"
+      }
+    },
+    "run-dummy-data": {
+      "executor": "nx-hardhat:run",
+      "options": {
+        "script": "./scripts/dummy-data.ts",
+        "network": "rinkeby"
+      }
+    },
     "check": {
       "executor": "nx-hardhat:check"
     },
-    "deploy": {
-      "executor": "nx-hardhat:deploy"
+    "deploy-rinkeby": {
+      "executor": "nx-hardhat:deploy",
+      "options": {
+        "network": "rinkeby"
+      }
+    },
+    "deploy-mainnet": {
+      "executor": "nx-hardhat:deploy",
+      "options": {
+        "network": "mainnet"
+      }
     },
     "dev": {
       "executor": "nx-hardhat:node"
@@ -29,5 +64,5 @@
       }
     }
   },
-  "tags": []
+  "tags": ["scope:contracts"]
 }

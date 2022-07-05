@@ -1,0 +1,21 @@
+query PledgesForAddress($address: String!) {
+  pledgeRecords(where: { by_not_contains_nocase: $address }) {
+      id
+      raised
+      balance
+      withdrawnAmount
+      withdrawCount
+      commonGood {
+        id
+      }
+      events {
+        timestamp
+        pledged {
+          amount
+        }
+        withdrew {
+          amountWithdrawn
+        }
+      }
+	  }
+}

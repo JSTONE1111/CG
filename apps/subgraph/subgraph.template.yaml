@@ -1,0 +1,76 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: CommonGoodFactory
+    network: {{network}}
+    source:
+      address: "{{factoryContract.address}}"
+      abi: CommonGoodFactory
+      startBlock: {{factoryContract.block}}
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - FactoryRecord
+      abis:
+        - name: CommonGoodFactory
+          file: {{{paths.abi.commonGoodFactoryContract}}}
+        - name: CommonGood
+          file: {{{paths.abi.commonGoodContract}}}
+      eventHandlers:
+        - event: CommonGoodCreated(indexed address,indexed address,(bytes32,string))
+          handler: handleCommonGoodCreated
+      file: {{{mappingFilePath}}}
+templates:
+  - kind: ethereum/contract
+    name: CommonGood
+    network: {{network}}
+    source:
+      abi: CommonGood
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - FactoryRecord
+        - CommonGoodCreatedEvent
+        - PledgeEvent
+        - PledgeWithdrawnEvent
+        - MetadataUpdatedEvent
+        - AnnouncementEvent
+        - VerdictEvent
+        - FundRaisingTimedOutEvent
+        - JudgeEvaluationTimedOutEvent
+        - FundsClaimedEvent
+        - CommonGoodEventRecord
+        - CommonGoodRecord
+        - PledgeEventRecord
+        - PledgeRecord
+        - EoaEventRecord
+        - EoaRecord
+      abis:
+        - name: CommonGood
+          file: {{{paths.abi.commonGoodContract}}}
+      eventHandlers:
+          - event: Pledge(indexed address,uint256,string)
+            handler: handlePledge
+          - event: WithdrawPledge(indexed address,uint256)
+            handler: handleWithdrawPledge
+          - event: JudgeVerdict(indexed address,string)
+            handler: handleJudgeVerdict
+          - event: JudgeEvaluationTimedOut()
+            handler: handleJudgeEvaluationTimedOut
+          - event: FundRaisingTimedOut(uint256)
+            handler: handleFundRaisingTimedOut
+          - event: FundRaisingCompleted(uint256)
+            handler: handleFundRaisingCompleted
+          - event: Claimed(indexed address,uint256)
+            handler: handleClaimed
+          - event: MetadataUpdated(indexed bytes32,string)
+            handler: handleMetadataUpdated
+          - event: Announcement(indexed bytes32,string)
+            handler: handleAnnouncement
+      file: {{{mappingFilePath}}}

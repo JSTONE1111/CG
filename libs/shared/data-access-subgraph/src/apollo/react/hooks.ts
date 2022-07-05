@@ -20,7 +20,7 @@ import {
   MutationHookOptions,
 } from '@apollo/client';
 import { getApolloContext } from './context';
-import invariant from '@apollo/client/node_modules/ts-invariant';
+import invariant from 'ts-invariant';
 
 export function useSubscription<TData = any, TVariables = OperationVariables>(
   subscription: DocumentNode | TypedDocumentNode<TData, TVariables>,

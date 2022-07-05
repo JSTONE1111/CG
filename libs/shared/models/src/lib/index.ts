@@ -1,3 +1,2 @@
-export * from './ObservableCommonGood';
-export * from './ObservableCommonGoodState';
+export * from './CommonGoodsStoreModel';
 export * from './ObservableUpdate';

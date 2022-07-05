@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/interface/data-acccess-stores/src",
+  "projectType": "library",
+  "tags": ["scope:interface"],
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "libs/interface/data-acccess-stores/**/*.{ts,tsx,js,jsx}"
+        ]
+      }
+    }
+  }
+}

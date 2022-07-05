@@ -8,3 +8,4 @@ export * from './lib/CommonGoodEnvSchema';
 export * from './lib/CreateCommonGoodFormSchema';
 export * from './lib/PledgeFormSchema';
 export * from './lib/utils';
+export * from './lib/CommonGoodContractStatus';

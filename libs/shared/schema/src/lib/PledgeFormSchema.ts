@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 const amountOptionSchema = z
   .string({
-    required_error: 'An option must be selected',
+    required_error: 'Select an amount or whose custom one',
   })
   .regex(/(custom|suggested-\d+$)/m, 'An option must be selected');
 
@@ -11,7 +11,7 @@ const basePledgeFormSchema = z
   .object({
     amountOption: amountOptionSchema,
     amount: z.string().optional(),
-    comment: z.string().optional(),
+    comment: z.string(),
   })
   .superRefine((data, ctx) => {
     if (data.amountOption === 'custom' && (data.amount || '').length === 0) {

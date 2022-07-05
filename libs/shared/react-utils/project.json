@@ -1,8 +1,7 @@
 {
-  "root": "libs/shared/react-utils",
   "sourceRoot": "libs/shared/react-utils/src",
   "projectType": "library",
-  "tags": [],
+  "tags": ["scope:shared"],
   "targets": {
     "lint": {
       "executor": "@nrwl/linter:eslint",
@@ -15,7 +14,7 @@
       "executor": "@nrwl/jest:jest",
       "outputs": ["coverage/libs/shared/react-utils"],
       "options": {
-        "jestConfig": "libs/shared/react-utils/jest.config.js",
+        "jestConfig": "libs/shared/react-utils/jest.config.ts",
         "passWithNoTests": true
       }
     }

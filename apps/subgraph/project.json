@@ -1,13 +1,43 @@
 {
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "root": "apps/subgraph",
   "sourceRoot": "apps/subgraph/src",
   "projectType": "application",
   "targets": {
     "lint": {
       "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
+      "outputs": [
+        "{options.outputFile}"
+      ],
       "options": {
-        "lintFilePatterns": ["apps/subgraph/**/*.{ts,js,jsx,tsx}"]
+        "lintFilePatterns": [
+          "apps/subgraph/**/*.{ts,js,jsx,tsx}"
+        ]
+      }
+    },
+    "deploy-rinkeby": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/subgraph && graph deploy --node https://api.thegraph.com/deploy/ amosel/daostack-common-good"
+      }
+    },
+    "prepare-rinkeby": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "mustache apps/subgraph/config/rinkeby.json apps/subgraph/subgraph.template.yaml > apps/subgraph/subgraph.yaml"
+      }
+    },
+
+    "artifacts": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx hardhat export-artifacts apps/subgraph/abis"
+      }
+    },
+    "run-rinkeby": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx hardhat export-artifacts apps/subgraph/abis && mustache apps/subgraph/config/rinkeby.json apps/subgraph/subgraph.template.yaml > apps/subgraph/subgraph.yaml && cd apps/subgraph && graph codegen && graph deploy --node https://api.thegraph.com/deploy/ amosel/daostack-common-good"
       }
     }
   },

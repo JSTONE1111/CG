@@ -1,5 +1,4 @@
 {
-  "root": "libs/shared/signer",
   "sourceRoot": "libs/shared/signer/src",
   "projectType": "library",
   "targets": {
@@ -14,10 +13,10 @@
       "executor": "@nrwl/jest:jest",
       "outputs": ["coverage/libs/shared/signer"],
       "options": {
-        "jestConfig": "libs/shared/signer/jest.config.js",
+        "jestConfig": "libs/shared/signer/jest.config.ts",
         "passWithNoTests": true
       }
     }
   },
-  "tags": []
+  "tags": ["scope:shared"]
 }

@@ -2,10 +2,10 @@ import { flow, makeAutoObservable, toJS } from 'mobx';
 import { Chain } from './Chain';
 import {
   AccountConnection,
-  connect,
   isUserRejectedRequestError,
 } from '@commongood/shared/web3';
-import { DisconnectError } from './metamask';
+import { getChainIdFromMetamask } from '@commongood/shared/schema';
+import { DisconnectError, MetamaskEthereum } from './metamask';
 import { UserStore } from './UserStore';
 
 export enum AccountConnectionWarning {
@@ -41,12 +41,28 @@ type Event =
   | AccountDisconnectedEvent
   | MessageEvent;
 
+export type CreateConnectionParams = {
+  onProviderCreated?: (provider: MetamaskEthereum) => Promise<void>;
+};
+
+interface AccountStoreResolver {
+  supportedChain: Chain;
+}
+
+export interface AccountConnectionAdapter {
+  connectEager?: boolean;
+  connect: (
+    params: CreateConnectionParams
+  ) => Promise<AccountConnection | null>;
+}
 export class AccountStore {
   connection?: AccountConnection;
   requestingAccess = false;
   error?: unknown;
   initial = true;
   events: Event[] = [];
+  resolver: AccountStoreResolver;
+  connectionAdapter: AccountConnectionAdapter;
 
   disconnect = () => {
     this.connection = undefined;
@@ -79,10 +95,10 @@ export class AccountStore {
     this.connect();
   };
 
-  handleChainChanged = (metamaskChainId: string | number) => {
+  handleChainChanged = (chainId: string | number) => {
     this.events.push({
       type: 'chainChanged',
-      payload: [metamaskChainId],
+      payload: [chainId],
     });
     this.maybeNotify();
     this.connect();
@@ -99,7 +115,7 @@ export class AccountStore {
   };
 
   private _connect = flow(function* (this: AccountStore) {
-    if (this.notOnNetwork || !this.optedIn) {
+    if (this.notOnNetwork) {
       this.disconnect();
       this.initial = false;
       return;
@@ -113,7 +129,24 @@ export class AccountStore {
     this.requestingAccess = true;
     this.error = undefined;
     try {
-      this.connection = yield connect();
+      this.connection = yield this.connectionAdapter.connect({
+        onProviderCreated: async (provider) => {
+          if (this._unsubscribeProvider) {
+            this._unsubscribeProvider();
+          }
+          this._unsubscribeProvider = this.subscribeToProvider(provider);
+          try {
+            const chainId = await provider.request<string>({
+              method: 'eth_chainId',
+            });
+            if (typeof chainId === 'string') {
+              this.handleChainChanged(chainId);
+            }
+          } catch (err) {
+            console.error('Error getting current chain', err);
+          }
+        },
+      });
     } catch (error) {
       this.error = error;
       this.connection = undefined;
@@ -122,32 +155,40 @@ export class AccountStore {
     this.initial = false;
   });
 
-  private env: { chain: Chain };
-
-  constructor(env: { chain: Chain }) {
-    makeAutoObservable(this);
-    this.env = env;
-    window.ethereum?.on('connect', this.handleConnect);
-    window.ethereum?.on('accountsChanged', this.handleAccountsChanged);
-    window.ethereum?.on('chainChanged', this.handleChainChanged);
-    window.ethereum?.on('disconnect', this.handleAccountDisconnected);
-  }
+  private _unsubscribeProvider?: () => void;
 
   dispose() {
+    if (this._unsubscribeProvider) {
+      this._unsubscribeProvider();
+    }
+  }
+
+  private subscribeToProvider(provider: MetamaskEthereum) {
+    provider.on('connect', this.handleConnect);
+    provider.on('accountsChanged', this.handleAccountsChanged);
+    provider.on('chainChanged', this.handleChainChanged);
+    provider.on('disconnect', this.handleAccountDisconnected);
+
     return () => {
-      if (window.ethereum?.removeListener) {
-        window.ethereum.removeListener('connect', this.handleConnect);
-        window.ethereum.removeListener('chainChanged', this.handleChainChanged);
-        window.ethereum.removeListener(
-          'accountsChanged',
-          this.handleAccountsChanged
-        );
-        window.ethereum.removeListener(
-          'disconnect',
-          this.handleAccountDisconnected
-        );
+      if (provider && provider.removeListener) {
+        provider.removeListener('connect', this.handleConnect);
+        provider.removeListener('chainChanged', this.handleChainChanged);
+        provider.removeListener('accountsChanged', this.handleAccountsChanged);
+        provider.removeListener('disconnect', this.handleAccountDisconnected);
       }
     };
+  }
+
+  constructor(
+    resolver: AccountStoreResolver,
+    connectionAdapter: AccountConnectionAdapter
+  ) {
+    makeAutoObservable(this);
+    this.resolver = resolver;
+    this.connectionAdapter = connectionAdapter;
+    if (this.connectionAdapter.connectEager) {
+      this.connect();
+    }
   }
 
   async signMessage(
@@ -180,13 +221,13 @@ export class AccountStore {
     return !this.requestingAccess && !!this.connection;
   }
 
-  get currentChain() {
+  get currentChainId() {
     const lastChainEvent = this.lastChainEvent;
     if (lastChainEvent) {
       if (lastChainEvent.type === 'chainChanged') {
-        return new Chain(lastChainEvent.payload[0]);
+        return lastChainEvent.payload[0];
       } else if (lastChainEvent.type === 'connect') {
-        return new Chain(lastChainEvent.payload[0].chainId);
+        return lastChainEvent.payload[0].chainId;
       }
     }
     return undefined;
@@ -194,10 +235,9 @@ export class AccountStore {
 
   get optedIn() {
     return (
-      (this.lastAccountEvent?.type === 'accountsChanged' &&
-        this.lastAccountEvent.payload[0].length > 0) ||
-      (this.lastEvent?.type === 'connect' &&
-        this.lastEvent.payload[0].chainId === this.supportedChain.chainId)
+      this.lastEvent?.type === 'accountsChanged' ||
+      this.lastEvent?.type === 'connect' ||
+      this.lastEvent?.type === 'chainChanged'
     );
   }
 
@@ -252,8 +292,9 @@ export class AccountStore {
 
   get notOnNetwork() {
     return Boolean(
-      this.currentChain?.chainId &&
-        this.currentChain.chainId !== this.supportedChain.chainId
+      this.currentChainId &&
+        getChainIdFromMetamask(this.currentChainId) !==
+          this.supportedChain.chainId
     );
   }
 
@@ -266,7 +307,7 @@ export class AccountStore {
       lastChainEvent: toJS(this.lastChainEvent),
       disconnectError: this.disconnectError,
       disconnected: this.disconnected,
-      currentChainId: this.currentChain?.chainId,
+      currentChainId: this.currentChainId,
       connected: this.connected,
       notOnNetwork: this.notOnNetwork,
       supportedChain: this.supportedChain,
@@ -274,7 +315,7 @@ export class AccountStore {
   }
 
   get supportedChain() {
-    return this.env.chain;
+    return this.resolver.supportedChain;
   }
 
   get userRejectedRequest() {
@@ -282,6 +323,6 @@ export class AccountStore {
   }
 
   get userStore() {
-    return this.connection && new UserStore(this);
+    return new UserStore(this);
   }
 }

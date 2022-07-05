@@ -3,7 +3,7 @@ import { createApolloClient } from '@commongood/shared/data-access-subgraph';
 
 let subgraphClient: ApolloClient<NormalizedCacheObject>;
 export const getSubgraphClient = () => {
-  const clientUrl = process.env.REACT_APP_SUBGRAPH_URL;
+  const clientUrl = process.env.NEXT_PUBLIC_SUBGRAPH_URL;
   if (!clientUrl) {
     throw new Error('Subgraph Client Url not provided');
   }

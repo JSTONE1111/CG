@@ -1,8 +1,0 @@
-query RefundPledge($id: ID!) {
-  pledgeRecord(id:$id) {
-    amount
-    pledger {
-      id
-    }
-  }
-}

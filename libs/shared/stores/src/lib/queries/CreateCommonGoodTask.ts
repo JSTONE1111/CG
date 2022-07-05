@@ -11,15 +11,16 @@ import {
 } from '@commongood/shared/ipfs';
 import { FormValidationError } from '../FormValidation';
 
-const submitCreateCommonGoodForm = async ({
-  processDueTime,
-  minPledgeDueTime,
-  minPledge,
+export const submitCreateCommonGoodForm = async ({
+  verdictDueAt,
+  fundingDueAt,
+  minPledgeAmount,
   pledgeToken,
   title,
   description,
   objectives,
   judge,
+  operator,
   initiator,
   projectChannel,
   suggestedPledgeAmounts,
@@ -29,55 +30,47 @@ const submitCreateCommonGoodForm = async ({
 }: CreateCommonGoodFormSubmit & {
   signer: Signer;
   commonGoodFactoryAddress: string;
-  from: string;
   clientParams: PinataClientParams;
 }) => {
-  const cid = await Pinata.pinMetadata(
-    {
-      title,
-      description,
-      objectives,
-      initiator,
-      judge,
-      pledgeToken,
-      projectChannel,
-      suggestedPledgeAmounts: suggestedPledgeAmounts.map((amount, index) => {
-        try {
-          return ethers.utils
-            .parseUnits(amount, pledgeToken.decimals)
-            .toString();
-        } catch (err) {
-          //input amount metadata.suggestedPledgeAmounts.${}
-          throw new FormValidationError(
-            `metadata.suggestedPledgeAmounts.${index}`,
-            'Failed to parse'
-          );
-        }
-      }),
-    },
-    clientParams
-  );
-
-  // console.log('CID base', { version: cid.version, string: cid.toString() });
+  const contents = {
+    title,
+    description,
+    objectives,
+    initiator,
+    judge,
+    operator,
+    pledgeToken,
+    projectChannel,
+    suggestedPledgeAmounts: suggestedPledgeAmounts.map((amount, index) => {
+      try {
+        return ethers.utils.parseUnits(amount, pledgeToken.decimals).toString();
+      } catch (err) {
+        //input amount metadata.suggestedPledgeAmounts.${}
+        throw new FormValidationError(
+          `metadata.suggestedPledgeAmounts.${index}`,
+          'Failed to parse'
+        );
+      }
+    }),
+  };
+  const cid = await Pinata.pinJSON(contents, clientParams);
 
   return await deployCommonGoodContract(signer, commonGoodFactoryAddress, [
     // _judge: string,
     judge.address,
-    // _conditionDataId: ethers.utils.BytesLike,
-    getBytes32FromIpfsHash(cid),
-    // _processDueTime: ethers.BigNumberish,
-    ethers.BigNumber.from(moment(processDueTime).unix()),
-    // _minPledge: ethers.BigNumberish,
+    operator.address,
     ethers.utils.parseUnits(
-      minPledge.toString(),
+      minPledgeAmount.toString(),
       pledgeToken.decimals.toString()
     ),
-    // _minPledgeDueTime: ethers.BigNumberish,
-    ethers.BigNumber.from(moment(minPledgeDueTime).unix()),
-    // _pledgeToken: string
+    ethers.BigNumber.from(moment(verdictDueAt).unix()),
+    ethers.BigNumber.from(moment(fundingDueAt).unix()),
     pledgeToken.address,
-    {},
-  ]).then(({ contractAddress }) => contractAddress);
+    {
+      CID: getBytes32FromIpfsHash(cid),
+      contents: JSON.stringify(contents),
+    },
+  ]);
 };
 
 export class CreateCommonGoodTask extends QueryTask<

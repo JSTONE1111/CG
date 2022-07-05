@@ -17,8 +17,15 @@
     "default": {
       "runner": "@nrwl/nx-cloud",
       "options": {
-        "cacheableOperations": ["build", "lint", "test", "e2e"],
-        "runtimeCacheInputs": ["node runtimeCacheInputs.js"],
+        "cacheableOperations": [
+          "build",
+          "lint",
+          "test",
+          "e2e"
+        ],
+        "runtimeCacheInputs": [
+          "node runtimeCacheInputs.js"
+        ],
         "accessToken": "Yjc4ODdlNzUtNTBlNi00MWZiLTk3ODctMTRmNTE4NDg5M2EzfHJlYWQtd3JpdGU="
       }
     }
@@ -45,6 +52,13 @@
         "style": "css",
         "linter": "eslint"
       }
+    },
+    "@nrwl/next": {
+      "application": {
+        "style": "styled-jsx",
+        "linter": "eslint"
+      }
     }
-  }
+  },
+  "defaultProject": "interface"
 }

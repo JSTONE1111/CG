@@ -5,27 +5,29 @@ export enum MetamaskChainId {
   ropsten = '0x3',
   rinkeby = '0x4',
   goerli = '0x5',
-  kovan = '0x42',
+  kovan = '0x2a',
+  xDai = '0x64',
 }
 export const MetamaskChainSchema = z.nativeEnum(MetamaskChainId);
 
 export const localHostSchema = z.literal('localhost');
 
-export const SupportedChainIdSchema = z.union([
-  localHostSchema,
-  MetamaskChainSchema,
-]);
+export const SupportedChainIdSchema = z.string();
 export type LocalHostType = z.infer<typeof localHostSchema>;
 export type SupportedChainId = z.infer<typeof SupportedChainIdSchema>;
 
-export const ChainNetworkSchema = z.union([
-  localHostSchema,
-  z.literal('Mainnet'),
-  z.literal('Ropsten'),
-  z.literal('Rinkeby'),
-  z.literal('Goerli'),
-  z.literal('Kovan'),
-]);
+export const ChainNetworkSchema = z
+  .union([
+    localHostSchema,
+    z.literal('Mainnet'),
+    z.literal('Ropsten'),
+    z.literal('Rinkeby'),
+    z.literal('Goerli'),
+    z.literal('Kovan'),
+    z.literal('xDai'),
+  ])
+  .optional();
+
 export type ChainNetwork = z.infer<typeof ChainNetworkSchema>;
 
 export const getChainIdFromMetamask = (
@@ -48,7 +50,10 @@ export const getChainIdFromMetamask = (
         return MetamaskChainId.goerli;
       }
       case MetamaskChainId.kovan: {
-        return MetamaskChainId.goerli;
+        return MetamaskChainId.kovan;
+      }
+      case MetamaskChainId.xDai: {
+        return MetamaskChainId.xDai;
       }
       default: {
         console.warn('unsupported chainId', chainId);
@@ -62,6 +67,7 @@ export const getChainIdFromMetamask = (
       MetamaskChainId.rinkeby,
       MetamaskChainId.goerli,
       MetamaskChainId.kovan,
+      MetamaskChainId.xDai,
     ]
       .map((s) => s.substring(2))
       .includes(`${chainId}`)
@@ -71,7 +77,9 @@ export const getChainIdFromMetamask = (
   return;
 };
 
-export const getNetwork = (chainId: SupportedChainId): ChainNetwork => {
+export const getNetwork = (
+  chainId: SupportedChainId | string
+): ChainNetwork | undefined => {
   if (chainId === 'localhost') return chainId;
   switch (chainId) {
     case MetamaskChainId.mainnet:
@@ -84,5 +92,9 @@ export const getNetwork = (chainId: SupportedChainId): ChainNetwork => {
       return 'Goerli';
     case MetamaskChainId.kovan:
       return 'Kovan';
+    case MetamaskChainId.xDai:
+      return 'xDai';
+    default:
+      return undefined;
   }
 };

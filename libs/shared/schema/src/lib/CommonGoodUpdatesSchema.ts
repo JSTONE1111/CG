@@ -1,37 +1,6 @@
-import { CommonGoodRecordSchema, EoaRecordSchema } from './CommonGoodSchemas';
+import { EoaRecordSchema } from './CommonGoodSchemas';
 import { z } from 'zod';
-import { subgraphDateSchemaTransformer } from './SubgraphTransformers'
-/**
- * export const EventRecordSchema = z.object({
-    id: z.string(),
-    type: z.union([
-      z.literal('CREATED'),
-      z.literal('PLEDGE'),
-      z.literal('PLEDGE_WITHDRAWN'),
-      z.literal('VERDICT_SUCCESS'),
-      z.literal('VERDICT_FAILURE'),
-      z.literal('TIMEOUT_PROCESS'),
-      z.literal('TIMEOUT_MIN_PLEDGE'),
-    ]),
-    commonGood: CommonGoodRecordSchema,
-    pledge: PledgeRecordSchema,
-
-    by: EoaRecordSchema,
-    timestamp: subgraphDateSchemaTransformer,
-
-    commonGoodState: CommonGoodContractStateValueSchema,
-    commonGoodTotalPledged: z.number(),
-    commonGoodPledgerCount: z.number(),
-  });
-
-  export const CommonGoodEventsSchema = z.object({
-    events: z.array(EventRecordSchema),
-  });
-
-  export type CommonGoodEvents = z.infer<typeof CommonGoodEventsSchema>;
-
- */
-
+import { subgraphDateSchemaTransformer } from './SubgraphTransformers';
 export const CommonGoodContractUpdateBaseSchema = z.object({
   by: EoaRecordSchema,
   timestamp: subgraphDateSchemaTransformer,
@@ -85,43 +54,4 @@ export type CommonGoodUpdate = z.infer<typeof CommonGoodUpdateSchema>;
 
 export const PledgeRecordEventsSchema = z.object({
   events: z.array(CommonGoodPledgeUpdateSchema),
-});
-
-export const EoaRecordEventsSchema = z.object({
-  events: z.array(
-    CommonGoodContractUpdateBaseSchema.merge(
-      z.object({
-        commonGood: CommonGoodRecordSchema,
-        type: z.union([
-          z.literal('CREATED'),
-          z.literal('VERDICT_SUCCESS'),
-          z.literal('VERDICT_FAILURE'),
-        ]),
-      })
-    )
-  ),
-  founded: z.array(
-    CommonGoodContractUpdateBaseSchema.merge(
-      z.object({
-        type: z.union([
-          z.literal('CREATED'),
-          z.literal('VERDICT_SUCCESS'),
-          z.literal('VERDICT_FAILURE'),
-        ]),
-        commonGood: CommonGoodRecordSchema,
-      })
-    )
-  ),
-  closed: z.array(
-    z.object({
-      id: z.string(),
-      type: z.union([
-        z.literal('VERDICT_SUCCESS'),
-        z.literal('VERDICT_FAILURE'),
-      ]),
-      commonGood: CommonGoodRecordSchema,
-      by: EoaRecordSchema,
-      timestamp: subgraphDateSchemaTransformer,
-    })
-  ),
 });

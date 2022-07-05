@@ -1,0 +1,21 @@
+:root {
+  --black: #000000;
+  --blueberry: #7786ff;
+  --mercury: #e6e6e6;
+  --midnight: #001a2f;
+  --midnight-2: #001a2f99;
+  --mine-shaft: #303030;
+  --pink: #ffceca;
+  --regal-blue: #094372;
+  --white: #ffffff;
+
+  --font-size-l: 22px;
+  --font-size-m: 16px;
+  --font-size-s: 14px;
+  --font-size-xl: 48px;
+  --font-size-xs: 12px;
+
+  --font-family-avenir_next_lt_pro-bold: 'AvenirNextLTPro', Helvetica;
+  --font-family-avenir_next_lt_pro-medium: 'AvenirNextLTPro', Helvetica;
+  --font-family-avenir_next_lt_pro-regular: 'AvenirNextLTPro', Helvetica;
+}

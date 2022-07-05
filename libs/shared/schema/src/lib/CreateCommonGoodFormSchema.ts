@@ -9,9 +9,9 @@ import {
 } from './CommonGoodPledgeTokenSchema';
 
 export const CreateCommonGoodFormSchema = z.object({
-  processDueTime: z.date(), // Final time for the process
-  minPledgeDueTime: z.date(), // Time to reach minimal pledge
-  minPledge: z.preprocess(
+  verdictDueAt: z.date(), // Final time for the process
+  fundingDueAt: z.date(), // Time to reach minimal pledge
+  minPledgeAmount: z.preprocess(
     (a) =>
       typeof a === 'string'
         ? parseInt(a)
@@ -25,6 +25,7 @@ export const CreateCommonGoodFormSchema = z.object({
   description: z.string(),
   objectives: z.string(),
   judge: commonGoodMetadataUserInfoSchema,
+  operator: commonGoodMetadataUserInfoSchema,
   initiator: commonGoodMetadataUserInfoSchema,
   projectChannel: z.string().url().optional(),
   suggestedPledgeAmounts: CommonGoodSuggestedPledgeAmountSchema,

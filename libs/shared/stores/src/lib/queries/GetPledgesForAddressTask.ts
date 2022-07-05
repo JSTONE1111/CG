@@ -1,11 +1,10 @@
-import { queryPledgesForAddress } from '@commongood/shared/subgraph-client';
+import { getBuiltGraphSDK } from '@commongood/shared/subgraph-client';
 import { QueryTask } from '../QueryTask';
-import { getSubgraphClient } from './getSubgraphClient';
 
-export const getPledgesForAddress = async (address: string) =>
-  queryPledgesForAddress(getSubgraphClient(), {
-    variables: { address },
-  }).then((response) => response.data.pledgeRecords);
+const sdk = getBuiltGraphSDK();
+export const getPledgesForAddress = async (address: string) => {
+  return sdk.PledgesForAddress({ address }).then((data) => data.pledgeRecords);
+};
 
 export class GetPledgesForAddressTask extends QueryTask<
   Awaited<ReturnType<typeof getPledgesForAddress>>,

@@ -1,0 +1,86 @@
+diff --git a/node_modules/nx-hardhat/executors.json b/node_modules/nx-hardhat/executors.json
+index b3cbc02..51f69d8 100644
+--- a/node_modules/nx-hardhat/executors.json
++++ b/node_modules/nx-hardhat/executors.json
+@@ -11,6 +11,11 @@
+       "schema": "./src/executors/test/schema.json",
+       "description": "test executor"
+     },
++    "run": {
++      "implementation": "./src/executors/run/executor",
++      "schema": "./src/executors/run/schema.json",
++      "description": "run executor"
++    },
+     "check": {
+       "implementation": "./src/executors/check/executor",
+       "schema": "./src/executors/check/schema.json",
+diff --git a/node_modules/nx-hardhat/src/executors/run/executor.d.ts b/node_modules/nx-hardhat/src/executors/run/executor.d.ts
+new file mode 100644
+index 0000000..409b75f
+--- /dev/null
++++ b/node_modules/nx-hardhat/src/executors/run/executor.d.ts
+@@ -0,0 +1,5 @@
++import { ExecutorContext } from '@nrwl/devkit';
++import { CheckExecutorSchema } from './schema';
++export default function runExecutor(options: CheckExecutorSchema, context: ExecutorContext): Promise<{
++    success: boolean;
++}>;
+diff --git a/node_modules/nx-hardhat/src/executors/run/executor.js b/node_modules/nx-hardhat/src/executors/run/executor.js
+new file mode 100644
+index 0000000..8fc65c0
+--- /dev/null
++++ b/node_modules/nx-hardhat/src/executors/run/executor.js
+@@ -0,0 +1,24 @@
++"use strict";
++Object.defineProperty(exports, "__esModule", { value: true });
++const tslib_1 = require("tslib");
++const utils_1 = require("../../utils");
++const hardhat_utils_1 = require("../../hardhat-utils");
++function runExecutor(options, context) {
++    return tslib_1.__awaiter(this, void 0, void 0, function* () {
++        console.log('Executor ran for Run', options);
++        const workspaceRoot = utils_1.getWorkspaceRoot(context);
++        const projectRoot = utils_1.getProjectRoot(context);
++        const { _, script, ...argsObj } = options;
++        const args = Object.keys(argsObj).map(key => `--${key} ${argsObj[key]}`);
++        try {
++            const result = hardhat_utils_1.runHardhatCommand(workspaceRoot, projectRoot, 'run', script, args);
++            const success = !result.stdout.includes(' error ');
++            return { success };
++        }
++        catch (e) {
++            return { success: false };
++        }
++    });
++}
++exports.default = runExecutor;
++//# sourceMappingURL=executor.js.map
+diff --git a/node_modules/nx-hardhat/src/executors/run/executor.js.map b/node_modules/nx-hardhat/src/executors/run/executor.js.map
+new file mode 100644
+index 0000000..a10a39f
+--- /dev/null
++++ b/node_modules/nx-hardhat/src/executors/run/executor.js.map
+@@ -0,0 +1 @@
++{"version":3,"file":"executor.js","sourceRoot":"","sources":["../../../../../../packages/nx-hardhat/src/executors/run/executor.ts"],"names":[],"mappings":";;;AAEA,uCAA+D;AAC/D,uDAAwD;AAExD,SAA8B,WAAW,CACvC,OAA4B,EAC5B,OAAwB;;QAExB,OAAO,CAAC,GAAG,CAAC,wBAAwB,EAAE,OAAO,CAAC,CAAC;QAE/C,MAAM,aAAa,GAAG,wBAAgB,CAAC,OAAO,CAAC,CAAC;QAChD,MAAM,WAAW,GAAG,sBAAc,CAAC,OAAO,CAAC,CAAC;QAE5C,IAAI;YACF,MAAM,MAAM,GAAG,iCAAiB,CAAC,aAAa,EAAE,WAAW,EAAE,OAAO,CAAC,CAAC;YACtE,MAAM,OAAO,GAAG,CAAC,MAAM,CAAC,MAAM,CAAC,QAAQ,CAAC,SAAS,CAAC,CAAC;YACnD,OAAO,EAAE,OAAO,EAAE,CAAC;SACpB;QAAC,OAAO,CAAC,EAAE;YACV,OAAO,EAAE,OAAO,EAAE,KAAK,EAAE,CAAC;SAC3B;IACH,CAAC;CAAA;AAhBD,8BAgBC"}
+diff --git a/node_modules/nx-hardhat/src/executors/run/schema.d.ts b/node_modules/nx-hardhat/src/executors/run/schema.d.ts
+new file mode 100644
+index 0000000..95241d5
+--- /dev/null
++++ b/node_modules/nx-hardhat/src/executors/run/schema.d.ts
+@@ -0,0 +1 @@
++export interface CheckExecutorSchema {} // eslint-disable-line
+diff --git a/node_modules/nx-hardhat/src/executors/run/schema.json b/node_modules/nx-hardhat/src/executors/run/schema.json
+new file mode 100644
+index 0000000..44b68f7
+--- /dev/null
++++ b/node_modules/nx-hardhat/src/executors/run/schema.json
+@@ -0,0 +1,9 @@
++{
++  "$schema": "http://json-schema.org/schema",
++  "cli": "nx",
++  "title": "Run executor",
++  "description": "",
++  "type": "object",
++  "properties": {},
++  "required": []
++}

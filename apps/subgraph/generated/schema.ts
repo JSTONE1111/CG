@@ -15,8 +15,6 @@ export class FactoryRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
-
-    this.set("count", Value.fromBigInt(BigInt.zero()));
   }
 
   save(): void {
@@ -63,26 +61,1219 @@ export class FactoryRecord extends Entity {
   }
 }
 
+export class CommonGoodCreatedEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(
+      id != null,
+      "Cannot save CommonGoodCreatedEvent entity without an ID"
+    );
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type CommonGoodCreatedEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("CommonGoodCreatedEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): CommonGoodCreatedEvent | null {
+    return changetype<CommonGoodCreatedEvent | null>(
+      store.get("CommonGoodCreatedEvent", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get factory(): string {
+    let value = this.get("factory");
+    return value!.toString();
+  }
+
+  set factory(value: string) {
+    this.set("factory", Value.fromString(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get CID(): Bytes {
+    let value = this.get("CID");
+    return value!.toBytes();
+  }
+
+  set CID(value: Bytes) {
+    this.set("CID", Value.fromBytes(value));
+  }
+
+  get contents(): string {
+    let value = this.get("contents");
+    return value!.toString();
+  }
+
+  set contents(value: string) {
+    this.set("contents", Value.fromString(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+}
+
+export class PledgeEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save PledgeEvent entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type PledgeEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("PledgeEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): PledgeEvent | null {
+    return changetype<PledgeEvent | null>(store.get("PledgeEvent", id));
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get pledge(): string {
+    let value = this.get("pledge");
+    return value!.toString();
+  }
+
+  set pledge(value: string) {
+    this.set("pledge", Value.fromString(value));
+  }
+
+  get comment(): string | null {
+    let value = this.get("comment");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set comment(value: string | null) {
+    if (!value) {
+      this.unset("comment");
+    } else {
+      this.set("comment", Value.fromString(<string>value));
+    }
+  }
+
+  get amount(): BigInt {
+    let value = this.get("amount");
+    return value!.toBigInt();
+  }
+
+  set amount(value: BigInt) {
+    this.set("amount", Value.fromBigInt(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+
+  get pledgeBalance(): BigInt {
+    let value = this.get("pledgeBalance");
+    return value!.toBigInt();
+  }
+
+  set pledgeBalance(value: BigInt) {
+    this.set("pledgeBalance", Value.fromBigInt(value));
+  }
+
+  get pledgeRaised(): BigInt {
+    let value = this.get("pledgeRaised");
+    return value!.toBigInt();
+  }
+
+  set pledgeRaised(value: BigInt) {
+    this.set("pledgeRaised", Value.fromBigInt(value));
+  }
+
+  get pledgeWithdrawnAmount(): BigInt {
+    let value = this.get("pledgeWithdrawnAmount");
+    return value!.toBigInt();
+  }
+
+  set pledgeWithdrawnAmount(value: BigInt) {
+    this.set("pledgeWithdrawnAmount", Value.fromBigInt(value));
+  }
+
+  get pledgePledges(): i32 {
+    let value = this.get("pledgePledges");
+    return value!.toI32();
+  }
+
+  set pledgePledges(value: i32) {
+    this.set("pledgePledges", Value.fromI32(value));
+  }
+
+  get pledgeWithdrawCount(): i32 {
+    let value = this.get("pledgeWithdrawCount");
+    return value!.toI32();
+  }
+
+  set pledgeWithdrawCount(value: i32) {
+    this.set("pledgeWithdrawCount", Value.fromI32(value));
+  }
+
+  get commonGoodRaised(): BigInt {
+    let value = this.get("commonGoodRaised");
+    return value!.toBigInt();
+  }
+
+  set commonGoodRaised(value: BigInt) {
+    this.set("commonGoodRaised", Value.fromBigInt(value));
+  }
+
+  get commonGoodBalance(): BigInt {
+    let value = this.get("commonGoodBalance");
+    return value!.toBigInt();
+  }
+
+  set commonGoodBalance(value: BigInt) {
+    this.set("commonGoodBalance", Value.fromBigInt(value));
+  }
+
+  get commonGoodWithdrawnAmount(): BigInt {
+    let value = this.get("commonGoodWithdrawnAmount");
+    return value!.toBigInt();
+  }
+
+  set commonGoodWithdrawnAmount(value: BigInt) {
+    this.set("commonGoodWithdrawnAmount", Value.fromBigInt(value));
+  }
+
+  get commonGoodPledgerCount(): i32 {
+    let value = this.get("commonGoodPledgerCount");
+    return value!.toI32();
+  }
+
+  set commonGoodPledgerCount(value: i32) {
+    this.set("commonGoodPledgerCount", Value.fromI32(value));
+  }
+}
+
+export class PledgeWithdrawnEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save PledgeWithdrawnEvent entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type PledgeWithdrawnEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("PledgeWithdrawnEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): PledgeWithdrawnEvent | null {
+    return changetype<PledgeWithdrawnEvent | null>(
+      store.get("PledgeWithdrawnEvent", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get pledge(): string {
+    let value = this.get("pledge");
+    return value!.toString();
+  }
+
+  set pledge(value: string) {
+    this.set("pledge", Value.fromString(value));
+  }
+
+  get comment(): string | null {
+    let value = this.get("comment");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set comment(value: string | null) {
+    if (!value) {
+      this.unset("comment");
+    } else {
+      this.set("comment", Value.fromString(<string>value));
+    }
+  }
+
+  get amountWithdrawn(): BigInt {
+    let value = this.get("amountWithdrawn");
+    return value!.toBigInt();
+  }
+
+  set amountWithdrawn(value: BigInt) {
+    this.set("amountWithdrawn", Value.fromBigInt(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+
+  get pledgeBalance(): BigInt {
+    let value = this.get("pledgeBalance");
+    return value!.toBigInt();
+  }
+
+  set pledgeBalance(value: BigInt) {
+    this.set("pledgeBalance", Value.fromBigInt(value));
+  }
+
+  get pledgeRaised(): BigInt {
+    let value = this.get("pledgeRaised");
+    return value!.toBigInt();
+  }
+
+  set pledgeRaised(value: BigInt) {
+    this.set("pledgeRaised", Value.fromBigInt(value));
+  }
+
+  get pledgeWithdrawnAmount(): BigInt {
+    let value = this.get("pledgeWithdrawnAmount");
+    return value!.toBigInt();
+  }
+
+  set pledgeWithdrawnAmount(value: BigInt) {
+    this.set("pledgeWithdrawnAmount", Value.fromBigInt(value));
+  }
+
+  get pledgePledges(): i32 {
+    let value = this.get("pledgePledges");
+    return value!.toI32();
+  }
+
+  set pledgePledges(value: i32) {
+    this.set("pledgePledges", Value.fromI32(value));
+  }
+
+  get pledgeWithdrawCount(): i32 {
+    let value = this.get("pledgeWithdrawCount");
+    return value!.toI32();
+  }
+
+  set pledgeWithdrawCount(value: i32) {
+    this.set("pledgeWithdrawCount", Value.fromI32(value));
+  }
+
+  get commonGoodRaised(): BigInt {
+    let value = this.get("commonGoodRaised");
+    return value!.toBigInt();
+  }
+
+  set commonGoodRaised(value: BigInt) {
+    this.set("commonGoodRaised", Value.fromBigInt(value));
+  }
+
+  get commonGoodBalance(): BigInt {
+    let value = this.get("commonGoodBalance");
+    return value!.toBigInt();
+  }
+
+  set commonGoodBalance(value: BigInt) {
+    this.set("commonGoodBalance", Value.fromBigInt(value));
+  }
+
+  get commonGoodWithdrawnAmount(): BigInt {
+    let value = this.get("commonGoodWithdrawnAmount");
+    return value!.toBigInt();
+  }
+
+  set commonGoodWithdrawnAmount(value: BigInt) {
+    this.set("commonGoodWithdrawnAmount", Value.fromBigInt(value));
+  }
+
+  get commonGoodPledgerCount(): i32 {
+    let value = this.get("commonGoodPledgerCount");
+    return value!.toI32();
+  }
+
+  set commonGoodPledgerCount(value: i32) {
+    this.set("commonGoodPledgerCount", Value.fromI32(value));
+  }
+}
+
+export class MetadataUpdatedEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save MetadataUpdatedEvent entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type MetadataUpdatedEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("MetadataUpdatedEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): MetadataUpdatedEvent | null {
+    return changetype<MetadataUpdatedEvent | null>(
+      store.get("MetadataUpdatedEvent", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get CID(): Bytes {
+    let value = this.get("CID");
+    return value!.toBytes();
+  }
+
+  set CID(value: Bytes) {
+    this.set("CID", Value.fromBytes(value));
+  }
+
+  get contents(): string {
+    let value = this.get("contents");
+    return value!.toString();
+  }
+
+  set contents(value: string) {
+    this.set("contents", Value.fromString(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+}
+
+export class AnnouncementEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save AnnouncementEvent entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type AnnouncementEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("AnnouncementEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): AnnouncementEvent | null {
+    return changetype<AnnouncementEvent | null>(
+      store.get("AnnouncementEvent", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get CID(): Bytes {
+    let value = this.get("CID");
+    return value!.toBytes();
+  }
+
+  set CID(value: Bytes) {
+    this.set("CID", Value.fromBytes(value));
+  }
+
+  get message(): string {
+    let value = this.get("message");
+    return value!.toString();
+  }
+
+  set message(value: string) {
+    this.set("message", Value.fromString(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+}
+
+export class VerdictEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save VerdictEvent entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type VerdictEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("VerdictEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): VerdictEvent | null {
+    return changetype<VerdictEvent | null>(store.get("VerdictEvent", id));
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get winner(): string {
+    let value = this.get("winner");
+    return value!.toString();
+  }
+
+  set winner(value: string) {
+    this.set("winner", Value.fromString(value));
+  }
+
+  get comment(): string | null {
+    let value = this.get("comment");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set comment(value: string | null) {
+    if (!value) {
+      this.unset("comment");
+    } else {
+      this.set("comment", Value.fromString(<string>value));
+    }
+  }
+
+  get raised(): BigInt {
+    let value = this.get("raised");
+    return value!.toBigInt();
+  }
+
+  set raised(value: BigInt) {
+    this.set("raised", Value.fromBigInt(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+
+  get success(): boolean {
+    let value = this.get("success");
+    return value!.toBoolean();
+  }
+
+  set success(value: boolean) {
+    this.set("success", Value.fromBoolean(value));
+  }
+}
+
+export class FundRaisingTimedOutEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(
+      id != null,
+      "Cannot save FundRaisingTimedOutEvent entity without an ID"
+    );
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type FundRaisingTimedOutEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("FundRaisingTimedOutEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): FundRaisingTimedOutEvent | null {
+    return changetype<FundRaisingTimedOutEvent | null>(
+      store.get("FundRaisingTimedOutEvent", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get fundsRaised(): BigInt {
+    let value = this.get("fundsRaised");
+    return value!.toBigInt();
+  }
+
+  set fundsRaised(value: BigInt) {
+    this.set("fundsRaised", Value.fromBigInt(value));
+  }
+
+  get operator(): string {
+    let value = this.get("operator");
+    return value!.toString();
+  }
+
+  set operator(value: string) {
+    this.set("operator", Value.fromString(value));
+  }
+}
+
+export class JudgeEvaluationTimedOutEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(
+      id != null,
+      "Cannot save JudgeEvaluationTimedOutEvent entity without an ID"
+    );
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type JudgeEvaluationTimedOutEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("JudgeEvaluationTimedOutEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): JudgeEvaluationTimedOutEvent | null {
+    return changetype<JudgeEvaluationTimedOutEvent | null>(
+      store.get("JudgeEvaluationTimedOutEvent", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get judge(): string {
+    let value = this.get("judge");
+    return value!.toString();
+  }
+
+  set judge(value: string) {
+    this.set("judge", Value.fromString(value));
+  }
+}
+
+export class FundsClaimedEvent extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save FundsClaimedEvent entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type FundsClaimedEvent must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("FundsClaimedEvent", id.toString(), this);
+    }
+  }
+
+  static load(id: string): FundsClaimedEvent | null {
+    return changetype<FundsClaimedEvent | null>(
+      store.get("FundsClaimedEvent", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get by(): string {
+    let value = this.get("by");
+    return value!.toString();
+  }
+
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
+  }
+
+  get amount(): BigInt {
+    let value = this.get("amount");
+    return value!.toBigInt();
+  }
+
+  set amount(value: BigInt) {
+    this.set("amount", Value.fromBigInt(value));
+  }
+}
+
+export class CommonGoodEventRecord extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(
+      id != null,
+      "Cannot save CommonGoodEventRecord entity without an ID"
+    );
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type CommonGoodEventRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("CommonGoodEventRecord", id.toString(), this);
+    }
+  }
+
+  static load(id: string): CommonGoodEventRecord | null {
+    return changetype<CommonGoodEventRecord | null>(
+      store.get("CommonGoodEventRecord", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get commonGood(): string {
+    let value = this.get("commonGood");
+    return value!.toString();
+  }
+
+  set commonGood(value: string) {
+    this.set("commonGood", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get created(): string | null {
+    let value = this.get("created");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set created(value: string | null) {
+    if (!value) {
+      this.unset("created");
+    } else {
+      this.set("created", Value.fromString(<string>value));
+    }
+  }
+
+  get pledged(): string | null {
+    let value = this.get("pledged");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set pledged(value: string | null) {
+    if (!value) {
+      this.unset("pledged");
+    } else {
+      this.set("pledged", Value.fromString(<string>value));
+    }
+  }
+
+  get withdrew(): string | null {
+    let value = this.get("withdrew");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set withdrew(value: string | null) {
+    if (!value) {
+      this.unset("withdrew");
+    } else {
+      this.set("withdrew", Value.fromString(<string>value));
+    }
+  }
+
+  get verdict(): string | null {
+    let value = this.get("verdict");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set verdict(value: string | null) {
+    if (!value) {
+      this.unset("verdict");
+    } else {
+      this.set("verdict", Value.fromString(<string>value));
+    }
+  }
+
+  get fundRaisingTimedOut(): string | null {
+    let value = this.get("fundRaisingTimedOut");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set fundRaisingTimedOut(value: string | null) {
+    if (!value) {
+      this.unset("fundRaisingTimedOut");
+    } else {
+      this.set("fundRaisingTimedOut", Value.fromString(<string>value));
+    }
+  }
+
+  get judgementTimedOut(): string | null {
+    let value = this.get("judgementTimedOut");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set judgementTimedOut(value: string | null) {
+    if (!value) {
+      this.unset("judgementTimedOut");
+    } else {
+      this.set("judgementTimedOut", Value.fromString(<string>value));
+    }
+  }
+
+  get claimed(): string | null {
+    let value = this.get("claimed");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set claimed(value: string | null) {
+    if (!value) {
+      this.unset("claimed");
+    } else {
+      this.set("claimed", Value.fromString(<string>value));
+    }
+  }
+
+  get announcement(): string | null {
+    let value = this.get("announcement");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set announcement(value: string | null) {
+    if (!value) {
+      this.unset("announcement");
+    } else {
+      this.set("announcement", Value.fromString(<string>value));
+    }
+  }
+
+  get metadata(): string | null {
+    let value = this.get("metadata");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set metadata(value: string | null) {
+    if (!value) {
+      this.unset("metadata");
+    } else {
+      this.set("metadata", Value.fromString(<string>value));
+    }
+  }
+}
+
 export class CommonGoodRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
-
-    this.set("contractAddress", Value.fromBytes(Bytes.empty()));
-    this.set("initialiser", Value.fromString(""));
-    this.set("judgeAddress", Value.fromBytes(Bytes.empty()));
-    this.set("CID", Value.fromBytes(Bytes.empty()));
-    this.set("minPledge", Value.fromBigInt(BigInt.zero()));
-    this.set("minPledgeDueTime", Value.fromBigInt(BigInt.zero()));
-    this.set("processDueTime", Value.fromBigInt(BigInt.zero()));
-    this.set("pledgeTokenAddress", Value.fromBytes(Bytes.empty()));
-    this.set("factory", Value.fromString(""));
-    this.set("createdAt", Value.fromBigInt(BigInt.zero()));
-    this.set("state", Value.fromString(""));
-    this.set("totalPledge", Value.fromBigInt(BigInt.zero()));
-    this.set("pledgerCount", Value.fromI32(0));
-    this.set("withdrawnPledgerCount", Value.fromI32(0));
-    this.set("lastUpdateTime", Value.fromBigInt(BigInt.zero()));
   }
 
   save(): void {
@@ -121,58 +1312,76 @@ export class CommonGoodRecord extends Entity {
     this.set("contractAddress", Value.fromBytes(value));
   }
 
-  get initialiser(): string {
-    let value = this.get("initialiser");
+  get initializerAddress(): Bytes {
+    let value = this.get("initializerAddress");
+    return value!.toBytes();
+  }
+
+  set initializerAddress(value: Bytes) {
+    this.set("initializerAddress", Value.fromBytes(value));
+  }
+
+  get operatorAddress(): Bytes {
+    let value = this.get("operatorAddress");
+    return value!.toBytes();
+  }
+
+  set operatorAddress(value: Bytes) {
+    this.set("operatorAddress", Value.fromBytes(value));
+  }
+
+  get judge(): string {
+    let value = this.get("judge");
     return value!.toString();
   }
 
-  set initialiser(value: string) {
-    this.set("initialiser", Value.fromString(value));
+  set judge(value: string) {
+    this.set("judge", Value.fromString(value));
   }
 
-  get judgeAddress(): Bytes {
-    let value = this.get("judgeAddress");
+  get metadataCID(): Bytes {
+    let value = this.get("metadataCID");
     return value!.toBytes();
   }
 
-  set judgeAddress(value: Bytes) {
-    this.set("judgeAddress", Value.fromBytes(value));
+  set metadataCID(value: Bytes) {
+    this.set("metadataCID", Value.fromBytes(value));
   }
 
-  get CID(): Bytes {
-    let value = this.get("CID");
-    return value!.toBytes();
+  get metadataContents(): string {
+    let value = this.get("metadataContents");
+    return value!.toString();
   }
 
-  set CID(value: Bytes) {
-    this.set("CID", Value.fromBytes(value));
+  set metadataContents(value: string) {
+    this.set("metadataContents", Value.fromString(value));
   }
 
-  get minPledge(): BigInt {
-    let value = this.get("minPledge");
+  get minPledgeAmount(): BigInt {
+    let value = this.get("minPledgeAmount");
     return value!.toBigInt();
   }
 
-  set minPledge(value: BigInt) {
-    this.set("minPledge", Value.fromBigInt(value));
+  set minPledgeAmount(value: BigInt) {
+    this.set("minPledgeAmount", Value.fromBigInt(value));
   }
 
-  get minPledgeDueTime(): BigInt {
-    let value = this.get("minPledgeDueTime");
+  get fundingDueAt(): BigInt {
+    let value = this.get("fundingDueAt");
     return value!.toBigInt();
   }
 
-  set minPledgeDueTime(value: BigInt) {
-    this.set("minPledgeDueTime", Value.fromBigInt(value));
+  set fundingDueAt(value: BigInt) {
+    this.set("fundingDueAt", Value.fromBigInt(value));
   }
 
-  get processDueTime(): BigInt {
-    let value = this.get("processDueTime");
+  get verdictDueAt(): BigInt {
+    let value = this.get("verdictDueAt");
     return value!.toBigInt();
   }
 
-  set processDueTime(value: BigInt) {
-    this.set("processDueTime", Value.fromBigInt(value));
+  set verdictDueAt(value: BigInt) {
+    this.set("verdictDueAt", Value.fromBigInt(value));
   }
 
   get pledgeTokenAddress(): Bytes {
@@ -211,30 +1420,40 @@ export class CommonGoodRecord extends Entity {
     this.set("state", Value.fromString(value));
   }
 
-  get totalPledge(): BigInt {
-    let value = this.get("totalPledge");
+  get raisedAmount(): BigInt {
+    let value = this.get("raisedAmount");
     return value!.toBigInt();
   }
 
-  set totalPledge(value: BigInt) {
-    this.set("totalPledge", Value.fromBigInt(value));
+  set raisedAmount(value: BigInt) {
+    this.set("raisedAmount", Value.fromBigInt(value));
   }
 
-  get pledges(): Array<string> | null {
+  get withdrawnAmount(): BigInt {
+    let value = this.get("withdrawnAmount");
+    return value!.toBigInt();
+  }
+
+  set withdrawnAmount(value: BigInt) {
+    this.set("withdrawnAmount", Value.fromBigInt(value));
+  }
+
+  get balance(): BigInt {
+    let value = this.get("balance");
+    return value!.toBigInt();
+  }
+
+  set balance(value: BigInt) {
+    this.set("balance", Value.fromBigInt(value));
+  }
+
+  get pledges(): Array<string> {
     let value = this.get("pledges");
-    if (!value || value.kind == ValueKind.NULL) {
-      return null;
-    } else {
-      return value.toStringArray();
-    }
+    return value!.toStringArray();
   }
 
-  set pledges(value: Array<string> | null) {
-    if (!value) {
-      this.unset("pledges");
-    } else {
-      this.set("pledges", Value.fromStringArray(<Array<string>>value));
-    }
+  set pledges(value: Array<string>) {
+    this.set("pledges", Value.fromStringArray(value));
   }
 
   get pledgerCount(): i32 {
@@ -253,6 +1472,101 @@ export class CommonGoodRecord extends Entity {
 
   set withdrawnPledgerCount(value: i32) {
     this.set("withdrawnPledgerCount", Value.fromI32(value));
+  }
+
+  get createdEvent(): string {
+    let value = this.get("createdEvent");
+    return value!.toString();
+  }
+
+  set createdEvent(value: string) {
+    this.set("createdEvent", Value.fromString(value));
+  }
+
+  get pledgeWithdrawEvents(): Array<string> {
+    let value = this.get("pledgeWithdrawEvents");
+    return value!.toStringArray();
+  }
+
+  set pledgeWithdrawEvents(value: Array<string>) {
+    this.set("pledgeWithdrawEvents", Value.fromStringArray(value));
+  }
+
+  get pledgeEvents(): Array<string> {
+    let value = this.get("pledgeEvents");
+    return value!.toStringArray();
+  }
+
+  set pledgeEvents(value: Array<string>) {
+    this.set("pledgeEvents", Value.fromStringArray(value));
+  }
+
+  get verdictEvent(): string | null {
+    let value = this.get("verdictEvent");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set verdictEvent(value: string | null) {
+    if (!value) {
+      this.unset("verdictEvent");
+    } else {
+      this.set("verdictEvent", Value.fromString(<string>value));
+    }
+  }
+
+  get fundRaisingTimedOutEvent(): string | null {
+    let value = this.get("fundRaisingTimedOutEvent");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set fundRaisingTimedOutEvent(value: string | null) {
+    if (!value) {
+      this.unset("fundRaisingTimedOutEvent");
+    } else {
+      this.set("fundRaisingTimedOutEvent", Value.fromString(<string>value));
+    }
+  }
+
+  get judgementTimedOutEvent(): string | null {
+    let value = this.get("judgementTimedOutEvent");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set judgementTimedOutEvent(value: string | null) {
+    if (!value) {
+      this.unset("judgementTimedOutEvent");
+    } else {
+      this.set("judgementTimedOutEvent", Value.fromString(<string>value));
+    }
+  }
+
+  get claimedEvent(): string | null {
+    let value = this.get("claimedEvent");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set claimedEvent(value: string | null) {
+    if (!value) {
+      this.unset("claimedEvent");
+    } else {
+      this.set("claimedEvent", Value.fromString(<string>value));
+    }
   }
 
   get events(): Array<string> {
@@ -291,16 +1605,105 @@ export class CommonGoodRecord extends Entity {
   }
 }
 
+export class PledgeEventRecord extends Entity {
+  constructor(id: string) {
+    super();
+    this.set("id", Value.fromString(id));
+  }
+
+  save(): void {
+    let id = this.get("id");
+    assert(id != null, "Cannot save PledgeEventRecord entity without an ID");
+    if (id) {
+      assert(
+        id.kind == ValueKind.STRING,
+        `Entities of type PledgeEventRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+      );
+      store.set("PledgeEventRecord", id.toString(), this);
+    }
+  }
+
+  static load(id: string): PledgeEventRecord | null {
+    return changetype<PledgeEventRecord | null>(
+      store.get("PledgeEventRecord", id)
+    );
+  }
+
+  get id(): string {
+    let value = this.get("id");
+    return value!.toString();
+  }
+
+  set id(value: string) {
+    this.set("id", Value.fromString(value));
+  }
+
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
+  }
+
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
+  }
+
+  get pledge(): string {
+    let value = this.get("pledge");
+    return value!.toString();
+  }
+
+  set pledge(value: string) {
+    this.set("pledge", Value.fromString(value));
+  }
+
+  get timestamp(): BigInt {
+    let value = this.get("timestamp");
+    return value!.toBigInt();
+  }
+
+  set timestamp(value: BigInt) {
+    this.set("timestamp", Value.fromBigInt(value));
+  }
+
+  get pledged(): string | null {
+    let value = this.get("pledged");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set pledged(value: string | null) {
+    if (!value) {
+      this.unset("pledged");
+    } else {
+      this.set("pledged", Value.fromString(<string>value));
+    }
+  }
+
+  get withdrew(): string | null {
+    let value = this.get("withdrew");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set withdrew(value: string | null) {
+    if (!value) {
+      this.unset("withdrew");
+    } else {
+      this.set("withdrew", Value.fromString(<string>value));
+    }
+  }
+}
+
 export class PledgeRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
-
-    this.set("pledger", Value.fromString(""));
-    this.set("commonGood", Value.fromString(""));
-    this.set("amount", Value.fromBigInt(BigInt.zero()));
-    this.set("pledges", Value.fromI32(0));
-    this.set("withdrawCount", Value.fromI32(0));
   }
 
   save(): void {
@@ -328,13 +1731,13 @@ export class PledgeRecord extends Entity {
     this.set("id", Value.fromString(value));
   }
 
-  get pledger(): string {
-    let value = this.get("pledger");
+  get by(): string {
+    let value = this.get("by");
     return value!.toString();
   }
 
-  set pledger(value: string) {
-    this.set("pledger", Value.fromString(value));
+  set by(value: string) {
+    this.set("by", Value.fromString(value));
   }
 
   get commonGood(): string {
@@ -346,22 +1749,31 @@ export class PledgeRecord extends Entity {
     this.set("commonGood", Value.fromString(value));
   }
 
-  get events(): Array<string> {
-    let value = this.get("events");
-    return value!.toStringArray();
-  }
-
-  set events(value: Array<string>) {
-    this.set("events", Value.fromStringArray(value));
-  }
-
-  get amount(): BigInt {
-    let value = this.get("amount");
+  get balance(): BigInt {
+    let value = this.get("balance");
     return value!.toBigInt();
   }
 
-  set amount(value: BigInt) {
-    this.set("amount", Value.fromBigInt(value));
+  set balance(value: BigInt) {
+    this.set("balance", Value.fromBigInt(value));
+  }
+
+  get raised(): BigInt {
+    let value = this.get("raised");
+    return value!.toBigInt();
+  }
+
+  set raised(value: BigInt) {
+    this.set("raised", Value.fromBigInt(value));
+  }
+
+  get withdrawnAmount(): BigInt {
+    let value = this.get("withdrawnAmount");
+    return value!.toBigInt();
+  }
+
+  set withdrawnAmount(value: BigInt) {
+    this.set("withdrawnAmount", Value.fromBigInt(value));
   }
 
   get pledges(): i32 {
@@ -381,35 +1793,64 @@ export class PledgeRecord extends Entity {
   set withdrawCount(value: i32) {
     this.set("withdrawCount", Value.fromI32(value));
   }
+
+  get withdrawn(): boolean {
+    let value = this.get("withdrawn");
+    return value!.toBoolean();
+  }
+
+  set withdrawn(value: boolean) {
+    this.set("withdrawn", Value.fromBoolean(value));
+  }
+
+  get pledgeEvents(): Array<string> {
+    let value = this.get("pledgeEvents");
+    return value!.toStringArray();
+  }
+
+  set pledgeEvents(value: Array<string>) {
+    this.set("pledgeEvents", Value.fromStringArray(value));
+  }
+
+  get withdrawEvent(): Array<string> {
+    let value = this.get("withdrawEvent");
+    return value!.toStringArray();
+  }
+
+  set withdrawEvent(value: Array<string>) {
+    this.set("withdrawEvent", Value.fromStringArray(value));
+  }
+
+  get events(): Array<string> {
+    let value = this.get("events");
+    return value!.toStringArray();
+  }
+
+  set events(value: Array<string>) {
+    this.set("events", Value.fromStringArray(value));
+  }
 }
 
-export class EventRecord extends Entity {
+export class EoaEventRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
-
-    this.set("commonGood", Value.fromString(""));
-    this.set("by", Value.fromString(""));
-    this.set("timestamp", Value.fromBigInt(BigInt.zero()));
-    this.set("commonGoodState", Value.fromString(""));
-    this.set("commonGoodTotalPledged", Value.fromBigInt(BigInt.zero()));
-    this.set("commonGoodPledgerCount", Value.fromI32(0));
   }
 
   save(): void {
     let id = this.get("id");
-    assert(id != null, "Cannot save EventRecord entity without an ID");
+    assert(id != null, "Cannot save EoaEventRecord entity without an ID");
     if (id) {
       assert(
         id.kind == ValueKind.STRING,
-        `Entities of type EventRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
+        `Entities of type EoaEventRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
       );
-      store.set("EventRecord", id.toString(), this);
+      store.set("EoaEventRecord", id.toString(), this);
     }
   }
 
-  static load(id: string): EventRecord | null {
-    return changetype<EventRecord | null>(store.get("EventRecord", id));
+  static load(id: string): EoaEventRecord | null {
+    return changetype<EoaEventRecord | null>(store.get("EoaEventRecord", id));
   }
 
   get id(): string {
@@ -421,47 +1862,13 @@ export class EventRecord extends Entity {
     this.set("id", Value.fromString(value));
   }
 
-  get type(): string | null {
-    let value = this.get("type");
-    if (!value || value.kind == ValueKind.NULL) {
-      return null;
-    } else {
-      return value.toString();
-    }
+  get txHash(): Bytes {
+    let value = this.get("txHash");
+    return value!.toBytes();
   }
 
-  set type(value: string | null) {
-    if (!value) {
-      this.unset("type");
-    } else {
-      this.set("type", Value.fromString(<string>value));
-    }
-  }
-
-  get commonGood(): string {
-    let value = this.get("commonGood");
-    return value!.toString();
-  }
-
-  set commonGood(value: string) {
-    this.set("commonGood", Value.fromString(value));
-  }
-
-  get pledge(): string | null {
-    let value = this.get("pledge");
-    if (!value || value.kind == ValueKind.NULL) {
-      return null;
-    } else {
-      return value.toString();
-    }
-  }
-
-  set pledge(value: string | null) {
-    if (!value) {
-      this.unset("pledge");
-    } else {
-      this.set("pledge", Value.fromString(<string>value));
-    }
+  set txHash(value: Bytes) {
+    this.set("txHash", Value.fromBytes(value));
   }
 
   get by(): string {
@@ -482,73 +1889,8 @@ export class EventRecord extends Entity {
     this.set("timestamp", Value.fromBigInt(value));
   }
 
-  get commonGoodState(): string {
-    let value = this.get("commonGoodState");
-    return value!.toString();
-  }
-
-  set commonGoodState(value: string) {
-    this.set("commonGoodState", Value.fromString(value));
-  }
-
-  get commonGoodTotalPledged(): BigInt {
-    let value = this.get("commonGoodTotalPledged");
-    return value!.toBigInt();
-  }
-
-  set commonGoodTotalPledged(value: BigInt) {
-    this.set("commonGoodTotalPledged", Value.fromBigInt(value));
-  }
-
-  get commonGoodPledgerCount(): i32 {
-    let value = this.get("commonGoodPledgerCount");
-    return value!.toI32();
-  }
-
-  set commonGoodPledgerCount(value: i32) {
-    this.set("commonGoodPledgerCount", Value.fromI32(value));
-  }
-}
-
-export class VerdictEventRecord extends Entity {
-  constructor(id: string) {
-    super();
-    this.set("id", Value.fromString(id));
-
-    this.set("commonGood", Value.fromString(""));
-    this.set("by", Value.fromString(""));
-    this.set("timestamp", Value.fromBigInt(BigInt.zero()));
-  }
-
-  save(): void {
-    let id = this.get("id");
-    assert(id != null, "Cannot save VerdictEventRecord entity without an ID");
-    if (id) {
-      assert(
-        id.kind == ValueKind.STRING,
-        `Entities of type VerdictEventRecord must have an ID of type String but the id '${id.displayData()}' is of type ${id.displayKind()}`
-      );
-      store.set("VerdictEventRecord", id.toString(), this);
-    }
-  }
-
-  static load(id: string): VerdictEventRecord | null {
-    return changetype<VerdictEventRecord | null>(
-      store.get("VerdictEventRecord", id)
-    );
-  }
-
-  get id(): string {
-    let value = this.get("id");
-    return value!.toString();
-  }
-
-  set id(value: string) {
-    this.set("id", Value.fromString(value));
-  }
-
-  get type(): string | null {
-    let value = this.get("type");
+  get created(): string | null {
+    let value = this.get("created");
     if (!value || value.kind == ValueKind.NULL) {
       return null;
     } else {
@@ -556,39 +1898,148 @@ export class VerdictEventRecord extends Entity {
     }
   }
 
-  set type(value: string | null) {
+  set created(value: string | null) {
     if (!value) {
-      this.unset("type");
+      this.unset("created");
     } else {
-      this.set("type", Value.fromString(<string>value));
+      this.set("created", Value.fromString(<string>value));
     }
   }
 
-  get commonGood(): string {
-    let value = this.get("commonGood");
-    return value!.toString();
+  get pledged(): string | null {
+    let value = this.get("pledged");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
   }
 
-  set commonGood(value: string) {
-    this.set("commonGood", Value.fromString(value));
+  set pledged(value: string | null) {
+    if (!value) {
+      this.unset("pledged");
+    } else {
+      this.set("pledged", Value.fromString(<string>value));
+    }
   }
 
-  get by(): string {
-    let value = this.get("by");
-    return value!.toString();
+  get withdrew(): string | null {
+    let value = this.get("withdrew");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
   }
 
-  set by(value: string) {
-    this.set("by", Value.fromString(value));
+  set withdrew(value: string | null) {
+    if (!value) {
+      this.unset("withdrew");
+    } else {
+      this.set("withdrew", Value.fromString(<string>value));
+    }
   }
 
-  get timestamp(): BigInt {
-    let value = this.get("timestamp");
-    return value!.toBigInt();
+  get verdict(): string | null {
+    let value = this.get("verdict");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
   }
 
-  set timestamp(value: BigInt) {
-    this.set("timestamp", Value.fromBigInt(value));
+  set verdict(value: string | null) {
+    if (!value) {
+      this.unset("verdict");
+    } else {
+      this.set("verdict", Value.fromString(<string>value));
+    }
+  }
+
+  get claimed(): string | null {
+    let value = this.get("claimed");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set claimed(value: string | null) {
+    if (!value) {
+      this.unset("claimed");
+    } else {
+      this.set("claimed", Value.fromString(<string>value));
+    }
+  }
+
+  get judgeMissedVerdict(): string | null {
+    let value = this.get("judgeMissedVerdict");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set judgeMissedVerdict(value: string | null) {
+    if (!value) {
+      this.unset("judgeMissedVerdict");
+    } else {
+      this.set("judgeMissedVerdict", Value.fromString(<string>value));
+    }
+  }
+
+  get operatorMissedFundraising(): string | null {
+    let value = this.get("operatorMissedFundraising");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set operatorMissedFundraising(value: string | null) {
+    if (!value) {
+      this.unset("operatorMissedFundraising");
+    } else {
+      this.set("operatorMissedFundraising", Value.fromString(<string>value));
+    }
+  }
+
+  get updated(): string | null {
+    let value = this.get("updated");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set updated(value: string | null) {
+    if (!value) {
+      this.unset("updated");
+    } else {
+      this.set("updated", Value.fromString(<string>value));
+    }
+  }
+
+  get announced(): string | null {
+    let value = this.get("announced");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set announced(value: string | null) {
+    if (!value) {
+      this.unset("announced");
+    } else {
+      this.set("announced", Value.fromString(<string>value));
+    }
   }
 }
 
@@ -596,12 +2047,6 @@ export class EoaRecord extends Entity {
   constructor(id: string) {
     super();
     this.set("id", Value.fromString(id));
-
-    this.set("createdAt", Value.fromBigInt(BigInt.zero()));
-    this.set("updatedAt", Value.fromBigInt(BigInt.zero()));
-    this.set("pledgeCount", Value.fromI32(0));
-    this.set("withdrawCount", Value.fromI32(0));
-    this.set("pledgeTotal", Value.fromBigInt(BigInt.zero()));
   }
 
   save(): void {
@@ -647,15 +2092,6 @@ export class EoaRecord extends Entity {
     this.set("updatedAt", Value.fromBigInt(value));
   }
 
-  get pledges(): Array<string> {
-    let value = this.get("pledges");
-    return value!.toStringArray();
-  }
-
-  set pledges(value: Array<string>) {
-    this.set("pledges", Value.fromStringArray(value));
-  }
-
   get pledgeCount(): i32 {
     let value = this.get("pledgeCount");
     return value!.toI32();
@@ -674,13 +2110,210 @@ export class EoaRecord extends Entity {
     this.set("withdrawCount", Value.fromI32(value));
   }
 
-  get pledgeTotal(): BigInt {
-    let value = this.get("pledgeTotal");
+  get pledgeBestowed(): BigInt {
+    let value = this.get("pledgeBestowed");
     return value!.toBigInt();
   }
 
-  set pledgeTotal(value: BigInt) {
-    this.set("pledgeTotal", Value.fromBigInt(value));
+  set pledgeBestowed(value: BigInt) {
+    this.set("pledgeBestowed", Value.fromBigInt(value));
+  }
+
+  get pledgeWithdrew(): BigInt {
+    let value = this.get("pledgeWithdrew");
+    return value!.toBigInt();
+  }
+
+  set pledgeWithdrew(value: BigInt) {
+    this.set("pledgeWithdrew", Value.fromBigInt(value));
+  }
+
+  get claimedTotal(): BigInt {
+    let value = this.get("claimedTotal");
+    return value!.toBigInt();
+  }
+
+  set claimedTotal(value: BigInt) {
+    this.set("claimedTotal", Value.fromBigInt(value));
+  }
+
+  get createdCount(): i32 {
+    let value = this.get("createdCount");
+    return value!.toI32();
+  }
+
+  set createdCount(value: i32) {
+    this.set("createdCount", Value.fromI32(value));
+  }
+
+  get pledgedCount(): i32 {
+    let value = this.get("pledgedCount");
+    return value!.toI32();
+  }
+
+  set pledgedCount(value: i32) {
+    this.set("pledgedCount", Value.fromI32(value));
+  }
+
+  get withdrewCount(): i32 {
+    let value = this.get("withdrewCount");
+    return value!.toI32();
+  }
+
+  set withdrewCount(value: i32) {
+    this.set("withdrewCount", Value.fromI32(value));
+  }
+
+  get verdictCount(): i32 {
+    let value = this.get("verdictCount");
+    return value!.toI32();
+  }
+
+  set verdictCount(value: i32) {
+    this.set("verdictCount", Value.fromI32(value));
+  }
+
+  get claimedCount(): i32 {
+    let value = this.get("claimedCount");
+    return value!.toI32();
+  }
+
+  set claimedCount(value: i32) {
+    this.set("claimedCount", Value.fromI32(value));
+  }
+
+  get judgeMissedVerdictCount(): i32 {
+    let value = this.get("judgeMissedVerdictCount");
+    return value!.toI32();
+  }
+
+  set judgeMissedVerdictCount(value: i32) {
+    this.set("judgeMissedVerdictCount", Value.fromI32(value));
+  }
+
+  get operatorMissedFundraisingCount(): i32 {
+    let value = this.get("operatorMissedFundraisingCount");
+    return value!.toI32();
+  }
+
+  set operatorMissedFundraisingCount(value: i32) {
+    this.set("operatorMissedFundraisingCount", Value.fromI32(value));
+  }
+
+  get updatesCount(): i32 {
+    let value = this.get("updatesCount");
+    return value!.toI32();
+  }
+
+  set updatesCount(value: i32) {
+    this.set("updatesCount", Value.fromI32(value));
+  }
+
+  get announcementCount(): i32 {
+    let value = this.get("announcementCount");
+    return value!.toI32();
+  }
+
+  set announcementCount(value: i32) {
+    this.set("announcementCount", Value.fromI32(value));
+  }
+
+  get pledges(): Array<string> {
+    let value = this.get("pledges");
+    return value!.toStringArray();
+  }
+
+  set pledges(value: Array<string>) {
+    this.set("pledges", Value.fromStringArray(value));
+  }
+
+  get createdEvents(): Array<string> {
+    let value = this.get("createdEvents");
+    return value!.toStringArray();
+  }
+
+  set createdEvents(value: Array<string>) {
+    this.set("createdEvents", Value.fromStringArray(value));
+  }
+
+  get pledgedEvents(): Array<string> {
+    let value = this.get("pledgedEvents");
+    return value!.toStringArray();
+  }
+
+  set pledgedEvents(value: Array<string>) {
+    this.set("pledgedEvents", Value.fromStringArray(value));
+  }
+
+  get withdrewEvents(): Array<string> {
+    let value = this.get("withdrewEvents");
+    return value!.toStringArray();
+  }
+
+  set withdrewEvents(value: Array<string>) {
+    this.set("withdrewEvents", Value.fromStringArray(value));
+  }
+
+  get verdictEvents(): Array<string> {
+    let value = this.get("verdictEvents");
+    return value!.toStringArray();
+  }
+
+  set verdictEvents(value: Array<string>) {
+    this.set("verdictEvents", Value.fromStringArray(value));
+  }
+
+  get claimedEvents(): Array<string> {
+    let value = this.get("claimedEvents");
+    return value!.toStringArray();
+  }
+
+  set claimedEvents(value: Array<string>) {
+    this.set("claimedEvents", Value.fromStringArray(value));
+  }
+
+  get judgeMissedVerdictEvents(): Array<string> {
+    let value = this.get("judgeMissedVerdictEvents");
+    return value!.toStringArray();
+  }
+
+  set judgeMissedVerdictEvents(value: Array<string>) {
+    this.set("judgeMissedVerdictEvents", Value.fromStringArray(value));
+  }
+
+  get operatorMissedFundraisingEvents(): Array<string> {
+    let value = this.get("operatorMissedFundraisingEvents");
+    return value!.toStringArray();
+  }
+
+  set operatorMissedFundraisingEvents(value: Array<string>) {
+    this.set("operatorMissedFundraisingEvents", Value.fromStringArray(value));
+  }
+
+  get updatesEvents(): Array<string> {
+    let value = this.get("updatesEvents");
+    return value!.toStringArray();
+  }
+
+  set updatesEvents(value: Array<string>) {
+    this.set("updatesEvents", Value.fromStringArray(value));
+  }
+
+  get announcementEvents(): string | null {
+    let value = this.get("announcementEvents");
+    if (!value || value.kind == ValueKind.NULL) {
+      return null;
+    } else {
+      return value.toString();
+    }
+  }
+
+  set announcementEvents(value: string | null) {
+    if (!value) {
+      this.unset("announcementEvents");
+    } else {
+      this.set("announcementEvents", Value.fromString(<string>value));
+    }
   }
 
   get events(): Array<string> {
@@ -690,23 +2323,5 @@ export class EoaRecord extends Entity {
 
   set events(value: Array<string>) {
     this.set("events", Value.fromStringArray(value));
-  }
-
-  get founded(): Array<string> {
-    let value = this.get("founded");
-    return value!.toStringArray();
-  }
-
-  set founded(value: Array<string>) {
-    this.set("founded", Value.fromStringArray(value));
-  }
-
-  get closed(): Array<string> {
-    let value = this.get("closed");
-    return value!.toStringArray();
-  }
-
-  set closed(value: Array<string>) {
-    this.set("closed", Value.fromStringArray(value));
   }
 }

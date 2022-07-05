@@ -1,0 +1,18 @@
+{
+  "paths": {
+    "abi": {
+      "commonGoodFactoryContract": "./abis/commonGoodFactory.json",
+      "commonGoodContract": "./abis/commonGood.json"
+    }
+  },
+  "network": "rinkeby",
+  "commonGoodMaster": {
+    "address": "0x1d4aca4955F82F8421c680177Ee86517F4243DF2",
+    "block": 10887333
+  },
+  "factoryContract": {
+    "address": "0x7c2f960F55DEADdE02502Cc134Dc2c2d7546a1Bb",
+    "block": 10887333
+  },
+  "mappingFilePath": "./src/index.ts"
+}

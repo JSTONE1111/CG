@@ -1,0 +1,135 @@
+query CommonGoodPage($id: ID!, $commonGoodId: String!) {
+  commonGoodRecord(id: $id) {
+    id
+    contractAddress
+    judge {
+      id
+      verdictCount
+      verdictEvents {
+        commonGood {
+          id
+        }
+      }
+    }
+    operatorAddress
+    initializerAddress
+    metadataCID
+    metadataContents
+    minPledgeAmount
+    fundingDueAt
+    verdictDueAt
+    pledgeTokenAddress
+    state
+    winner
+    withdrawnPledgerCount
+    lastUpdateTime
+    raisedAmount
+    withdrawnAmount
+    balance
+    pledgerCount
+    createdAt
+    createdEvent {
+      by {
+        createdCount
+        id
+      }
+    }
+    verdictEvent {
+      success
+      comment
+      winner {
+        id
+      }
+    }
+  }
+  metadataUpdatedEvents(where: { commonGood:$commonGoodId}, orderBy: timestamp orderDirection: desc first: 1 ) {
+    contents
+    CID
+  }
+  commonGoodEventRecords(
+    where: { commonGood: $commonGoodId }
+    orderBy: timestamp
+    orderDirection: desc
+    first: 100
+  ) {
+    txHash,
+    timestamp,
+    created {
+      by {
+        createdCount
+      }
+      factory {
+        id
+      }
+      CID
+    }
+    pledged {
+      amount
+      pledge {
+        raised
+        withdrawnAmount
+        withdrawn
+      }
+    }
+    withdrew {
+      amountWithdrawn
+      pledge {
+        raised
+        withdrawnAmount
+        withdrawn
+      }
+    }
+    verdict{
+      winner {
+        id
+      }
+      success
+    }
+
+    fundRaisingTimedOut {
+      operator {
+        pledgeCount
+        claimedCount
+        updatedAt
+        operatorMissedFundraisingCount
+        operatorMissedFundraisingCount
+      }
+    }
+    judgementTimedOut{
+      judge {
+        judgeMissedVerdictCount
+      }
+    }
+    claimed {
+      amount
+      by {
+        claimedCount
+        claimedTotal
+      }
+    }
+    announcement{
+      by {
+        announcementCount
+      }
+      message
+    }
+    metadata{
+      CID
+      contents
+      by {
+        updatesCount
+      }
+    }
+
+  }
+  pledgeRecords(
+    where: { commonGood: $commonGoodId}
+    orderBy: balance
+    orderDirection: desc
+    first: 10
+) {
+    by {
+      id
+    }
+  }
+}

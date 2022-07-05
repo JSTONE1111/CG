@@ -1,8 +1,7 @@
 {
-  "root": "libs/shared/data-access-subgraph",
   "sourceRoot": "libs/shared/data-access-subgraph/src",
   "projectType": "library",
-  "tags": [],
+  "tags": ["scope:shared"],
   "targets": {
     "lint": {
       "executor": "@nrwl/linter:eslint",
@@ -17,12 +16,12 @@
       "executor": "@nrwl/jest:jest",
       "outputs": ["coverage/libs/shared/data-access-subgraph"],
       "options": {
-        "jestConfig": "libs/shared/data-access-subgraph/jest.config.js",
+        "jestConfig": "libs/shared/data-access-subgraph/jest.config.ts",
         "passWithNoTests": true
       }
     },
     "generate": {
-      "builder": "@nrwl/workspace:run-commands",
+      "executor": "@nrwl/workspace:run-commands",
       "options": {
         "commands": [
           {

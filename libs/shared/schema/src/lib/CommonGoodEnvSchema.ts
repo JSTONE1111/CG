@@ -22,8 +22,7 @@ export const CommonGoodAppEnvSchema = z.object({
     getChainIdFromMetamask,
     MetamaskChainSchema
   ),
-  REACT_APP_COMMON_GOOD_FACTORY_ADDRESS: addressSchema,
-  REACT_APP_COMMON_GOOD_PLEDGE_TOKEN_ADDRESS: addressSchema,
+  COMMON_GOOD_FACTORY_ADDRESS: addressSchema,
   REACT_APP_SUBGRAPH_URL: z.string().url(),
   REACT_APP_INFURA_IPFS_PROJECT_ID: z.string(),
   REACT_APP_INFURA_IPFS_PROJECT_SECRET: z.string(),

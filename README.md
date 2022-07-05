@@ -1,7 +1,6 @@
-# CG
+# CommonGood
 
 This is the repository for the Common Good project
-
 This project was generated using [Nx](https://nx.dev).
 
 <p style="text-align: center;"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="450"></p>
@@ -73,3 +72,23 @@ Start a local blockchain using ganache:
    `0x95e8f0aeaa40b61777d0cdf65df95972759786d0b1481d56ce60b93b2c025f1a`
 
       * Note: The pledger is the third (or number 2, zero-based) account created by ganache-cli. The local deployment script from step 2 already transferred tokens to this account.
+
+## 3rd party library patches
+
+- ### nx-hardhat
+
+  1. Added a `run` executor for the `hardhat run` command. It takes a `script` option, which is the path to the script relative to the project folder.
+  Additionally, the script and other parameters can be set in the command options in the `project.json`.
+
+      Examples:
+      - `yarn nx run contracts:run --script ./scripts/foo.ts --network rinkeby`
+      - ```
+        "run-foo": {
+          "executor": "nx-hardhat:run",
+          "options": {
+            "script": "./scripts/foo.ts",
+            "network": "rinkeby"
+          }
+        }
+        ```
+      

@@ -1,9 +1,10 @@
 {
   "cSpell.words": [
-    "arrayify",
+    "amosel",
     "Avenir",
     "bgcolor",
     "bignumber",
+    "chakra",
     "codegen",
     "commongood",
     "craco",
@@ -11,17 +12,26 @@
     "Daostack",
     "datasource",
     "ethersproject",
-    "initialiser",
+    "hdkey",
+    "hdwallet",
     "ipfs",
+    "keccak",
     "keyvalues",
     "newcase",
+    "nocase",
+    "nomiclabs",
     "nrwl",
     "Numberish",
-    "swipeable",
     "toastify",
     "typechain",
     "upsert",
     "virtuals"
   ],
-  "typescript.preferences.importModuleSpecifier": "relative"
+  "search.exclude": {
+    "apps/contracts/src/@openzeppelin": true,
+  },
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
 }

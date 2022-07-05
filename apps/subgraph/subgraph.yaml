@@ -6,9 +6,9 @@ dataSources:
     name: CommonGoodFactory
     network: rinkeby
     source:
-      address: "0x618fB94a92Ed58C108a19c66A9cc2355e8A7faf1"
+      address: "0x7c2f960F55DEADdE02502Cc134Dc2c2d7546a1Bb"
       abi: CommonGoodFactory
-      startBlock: 9640790
+      startBlock: 10887333
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
@@ -17,11 +17,11 @@ dataSources:
         - FactoryRecord
       abis:
         - name: CommonGoodFactory
-          file: ./abis/CommonGoodFactory.json
+          file: ./abis/commonGoodFactory.json
         - name: CommonGood
-          file: ./abis/CommonGood.json
+          file: ./abis/commonGood.json
       eventHandlers:
-        - event: CommonGoodCreated(address,address,bytes32)
+        - event: CommonGoodCreated(indexed address,indexed address,(bytes32,string))
           handler: handleCommonGoodCreated
       file: ./src/index.ts
 templates:
@@ -35,23 +35,42 @@ templates:
       apiVersion: 0.0.7
       language: wasm/assemblyscript
       entities:
+        - FactoryRecord
+        - CommonGoodCreatedEvent
+        - PledgeEvent
+        - PledgeWithdrawnEvent
+        - MetadataUpdatedEvent
+        - AnnouncementEvent
+        - VerdictEvent
+        - FundRaisingTimedOutEvent
+        - JudgeEvaluationTimedOutEvent
+        - FundsClaimedEvent
+        - CommonGoodEventRecord
         - CommonGoodRecord
+        - PledgeEventRecord
         - PledgeRecord
-        - EventRecord
+        - EoaEventRecord
         - EoaRecord
-        - VerdictEventRecord
       abis:
         - name: CommonGood
-          file: ./abis/CommonGood.json
+          file: ./abis/commonGood.json
       eventHandlers:
-        - event: Pledge(indexed address,uint256)
-          handler: handlePledge
-        - event: Verdict(address)
-          handler: handleVerdict
-        - event: TimeOutProcess(uint256)
-          handler: handleTimeOutProcess
-        - event: TimeOutMinPledge(uint256,uint256)
-          handler: handleTimeOutMinPledge
-        - event: WithrawPledge(indexed address,uint256)
-          handler: handleWithdrawPledge
+          - event: Pledge(indexed address,uint256,string)
+            handler: handlePledge
+          - event: WithdrawPledge(indexed address,uint256)
+            handler: handleWithdrawPledge
+          - event: JudgeVerdict(indexed address,string)
+            handler: handleJudgeVerdict
+          - event: JudgeEvaluationTimedOut()
+            handler: handleJudgeEvaluationTimedOut
+          - event: FundRaisingTimedOut(uint256)
+            handler: handleFundRaisingTimedOut
+          - event: FundRaisingCompleted(uint256)
+            handler: handleFundRaisingCompleted
+          - event: Claimed(indexed address,uint256)
+            handler: handleClaimed
+          - event: MetadataUpdated(indexed bytes32,string)
+            handler: handleMetadataUpdated
+          - event: Announcement(indexed bytes32,string)
+            handler: handleAnnouncement
       file: ./src/index.ts

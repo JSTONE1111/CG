@@ -1,3 +1,0 @@
-[functions]
-  external_node_modules = ["electron"]
-  directory = "src/functions"

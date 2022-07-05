@@ -1,0 +1,8 @@
+query RefundPledge($id: ID!) {
+  pledgeRecord(id:$id) {
+    withdrawnAmount
+    by {
+      id
+    }
+  }
+}

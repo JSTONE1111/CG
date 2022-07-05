@@ -1,0 +1,26 @@
+// {
+//   "extends": "../../tsconfig.base.json",
+//   "include": [
+//     "./scripts",
+//   ],
+//   "compilerOptions": {
+//     "lib": ["ESNext"],
+//     "jsx": "preserve",
+//     "allowJs": true,
+//     "esModuleInterop": true,
+//     "allowSyntheticDefaultImports": true,
+//     "strict": false,
+//     "forceConsistentCasingInFileNames": true,
+//     "noEmit": true,
+//     "resolveJsonModule": true,
+//     "isolatedModules": true,
+//     "incremental": true
+//   },
+//   "types": ["node", "ethers", "chai", "mocha"]
+// }
+// // "compilerOptions": {
+// //   "strict": true,
+// //   "outDir": "../../dist/out-tsc",
+// //   "types": ["node"]
+// // },
+// // "include": ["./scripts"],

@@ -1,5 +1,4 @@
 {
-  "root": "libs/shared/contracts",
   "sourceRoot": "libs/shared/contracts/src",
   "projectType": "library",
   "targets": {
@@ -14,10 +13,10 @@
       "executor": "@nrwl/jest:jest",
       "outputs": ["coverage/libs/shared/contracts"],
       "options": {
-        "jestConfig": "libs/shared/contracts/jest.config.js",
+        "jestConfig": "libs/shared/contracts/jest.config.ts",
         "passWithNoTests": true
       }
     }
   },
-  "tags": []
+  "tags": ["scope:shared"]
 }

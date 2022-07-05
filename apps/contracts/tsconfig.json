@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "files": [],
+  "files": ["../../hardhat.config.ts"],
   "include": [],
   "compilerOptions": {
     "esModuleInterop": true,

@@ -10,6 +10,162 @@ import {
   BigInt
 } from "@graphprotocol/graph-ts";
 
+export class Announcement extends ethereum.Event {
+  get params(): Announcement__Params {
+    return new Announcement__Params(this);
+  }
+}
+
+export class Announcement__Params {
+  _event: Announcement;
+
+  constructor(event: Announcement) {
+    this._event = event;
+  }
+
+  get cid(): Bytes {
+    return this._event.parameters[0].value.toBytes();
+  }
+
+  get message(): string {
+    return this._event.parameters[1].value.toString();
+  }
+}
+
+export class Claimed extends ethereum.Event {
+  get params(): Claimed__Params {
+    return new Claimed__Params(this);
+  }
+}
+
+export class Claimed__Params {
+  _event: Claimed;
+
+  constructor(event: Claimed) {
+    this._event = event;
+  }
+
+  get by(): Address {
+    return this._event.parameters[0].value.toAddress();
+  }
+
+  get amount(): BigInt {
+    return this._event.parameters[1].value.toBigInt();
+  }
+}
+
+export class FundRaisingCompleted extends ethereum.Event {
+  get params(): FundRaisingCompleted__Params {
+    return new FundRaisingCompleted__Params(this);
+  }
+}
+
+export class FundRaisingCompleted__Params {
+  _event: FundRaisingCompleted;
+
+  constructor(event: FundRaisingCompleted) {
+    this._event = event;
+  }
+
+  get totalPledge(): BigInt {
+    return this._event.parameters[0].value.toBigInt();
+  }
+}
+
+export class FundRaisingTimedOut extends ethereum.Event {
+  get params(): FundRaisingTimedOut__Params {
+    return new FundRaisingTimedOut__Params(this);
+  }
+}
+
+export class FundRaisingTimedOut__Params {
+  _event: FundRaisingTimedOut;
+
+  constructor(event: FundRaisingTimedOut) {
+    this._event = event;
+  }
+
+  get totalPledge(): BigInt {
+    return this._event.parameters[0].value.toBigInt();
+  }
+}
+
+export class Initialized extends ethereum.Event {
+  get params(): Initialized__Params {
+    return new Initialized__Params(this);
+  }
+}
+
+export class Initialized__Params {
+  _event: Initialized;
+
+  constructor(event: Initialized) {
+    this._event = event;
+  }
+
+  get version(): i32 {
+    return this._event.parameters[0].value.toI32();
+  }
+}
+
+export class JudgeEvaluationTimedOut extends ethereum.Event {
+  get params(): JudgeEvaluationTimedOut__Params {
+    return new JudgeEvaluationTimedOut__Params(this);
+  }
+}
+
+export class JudgeEvaluationTimedOut__Params {
+  _event: JudgeEvaluationTimedOut;
+
+  constructor(event: JudgeEvaluationTimedOut) {
+    this._event = event;
+  }
+}
+
+export class JudgeVerdict extends ethereum.Event {
+  get params(): JudgeVerdict__Params {
+    return new JudgeVerdict__Params(this);
+  }
+}
+
+export class JudgeVerdict__Params {
+  _event: JudgeVerdict;
+
+  constructor(event: JudgeVerdict) {
+    this._event = event;
+  }
+
+  get winner(): Address {
+    return this._event.parameters[0].value.toAddress();
+  }
+
+  get comment(): string {
+    return this._event.parameters[1].value.toString();
+  }
+}
+
+export class MetadataUpdated extends ethereum.Event {
+  get params(): MetadataUpdated__Params {
+    return new MetadataUpdated__Params(this);
+  }
+}
+
+export class MetadataUpdated__Params {
+  _event: MetadataUpdated;
+
+  constructor(event: MetadataUpdated) {
+    this._event = event;
+  }
+
+  get cid(): Bytes {
+    return this._event.parameters[0].value.toBytes();
+  }
+
+  get contents(): string {
+    return this._event.parameters[1].value.toString();
+  }
+}
+
 export class Pledge extends ethereum.Event {
   get params(): Pledge__Params {
     return new Pledge__Params(this);
@@ -30,76 +186,22 @@ export class Pledge__Params {
   get amount(): BigInt {
     return this._event.parameters[1].value.toBigInt();
   }
-}
 
-export class TimeOutMinPledge extends ethereum.Event {
-  get params(): TimeOutMinPledge__Params {
-    return new TimeOutMinPledge__Params(this);
+  get comment(): string {
+    return this._event.parameters[2].value.toString();
   }
 }
 
-export class TimeOutMinPledge__Params {
-  _event: TimeOutMinPledge;
-
-  constructor(event: TimeOutMinPledge) {
-    this._event = event;
-  }
-
-  get time(): BigInt {
-    return this._event.parameters[0].value.toBigInt();
-  }
-
-  get totalPledge(): BigInt {
-    return this._event.parameters[1].value.toBigInt();
+export class WithdrawPledge extends ethereum.Event {
+  get params(): WithdrawPledge__Params {
+    return new WithdrawPledge__Params(this);
   }
 }
 
-export class TimeOutProcess extends ethereum.Event {
-  get params(): TimeOutProcess__Params {
-    return new TimeOutProcess__Params(this);
-  }
-}
+export class WithdrawPledge__Params {
+  _event: WithdrawPledge;
 
-export class TimeOutProcess__Params {
-  _event: TimeOutProcess;
-
-  constructor(event: TimeOutProcess) {
-    this._event = event;
-  }
-
-  get time(): BigInt {
-    return this._event.parameters[0].value.toBigInt();
-  }
-}
-
-export class Verdict extends ethereum.Event {
-  get params(): Verdict__Params {
-    return new Verdict__Params(this);
-  }
-}
-
-export class Verdict__Params {
-  _event: Verdict;
-
-  constructor(event: Verdict) {
-    this._event = event;
-  }
-
-  get winner(): Address {
-    return this._event.parameters[0].value.toAddress();
-  }
-}
-
-export class WithrawPledge extends ethereum.Event {
-  get params(): WithrawPledge__Params {
-    return new WithrawPledge__Params(this);
-  }
-}
-
-export class WithrawPledge__Params {
-  _event: WithrawPledge;
-
-  constructor(event: WithrawPledge) {
+  constructor(event: WithdrawPledge) {
     this._event = event;
   }
 
@@ -117,14 +219,44 @@ export class CommonGood extends ethereum.SmartContract {
     return new CommonGood("CommonGood", address);
   }
 
-  judge(): Address {
-    let result = super.call("judge", "judge():(address)", []);
+  claiming(): boolean {
+    let result = super.call("claiming", "claiming():(bool)", []);
+
+    return result[0].toBoolean();
+  }
+
+  try_claiming(): ethereum.CallResult<boolean> {
+    let result = super.tryCall("claiming", "claiming():(bool)", []);
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toBoolean());
+  }
+
+  fundingDueAt(): BigInt {
+    let result = super.call("fundingDueAt", "fundingDueAt():(uint256)", []);
+
+    return result[0].toBigInt();
+  }
+
+  try_fundingDueAt(): ethereum.CallResult<BigInt> {
+    let result = super.tryCall("fundingDueAt", "fundingDueAt():(uint256)", []);
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
+  }
+
+  judgeAddress(): Address {
+    let result = super.call("judgeAddress", "judgeAddress():(address)", []);
 
     return result[0].toAddress();
   }
 
-  try_judge(): ethereum.CallResult<Address> {
-    let result = super.tryCall("judge", "judge():(address)", []);
+  try_judgeAddress(): ethereum.CallResult<Address> {
+    let result = super.tryCall("judgeAddress", "judgeAddress():(address)", []);
     if (result.reverted) {
       return new ethereum.CallResult();
     }
@@ -132,35 +264,20 @@ export class CommonGood extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(value[0].toAddress());
   }
 
-  minPledge(): BigInt {
-    let result = super.call("minPledge", "minPledge():(uint256)", []);
-
-    return result[0].toBigInt();
-  }
-
-  try_minPledge(): ethereum.CallResult<BigInt> {
-    let result = super.tryCall("minPledge", "minPledge():(uint256)", []);
-    if (result.reverted) {
-      return new ethereum.CallResult();
-    }
-    let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBigInt());
-  }
-
-  minPledgeDueTime(): BigInt {
+  minPledgeAmount(): BigInt {
     let result = super.call(
-      "minPledgeDueTime",
-      "minPledgeDueTime():(uint256)",
+      "minPledgeAmount",
+      "minPledgeAmount():(uint256)",
       []
     );
 
     return result[0].toBigInt();
   }
 
-  try_minPledgeDueTime(): ethereum.CallResult<BigInt> {
+  try_minPledgeAmount(): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
-      "minPledgeDueTime",
-      "minPledgeDueTime():(uint256)",
+      "minPledgeAmount",
+      "minPledgeAmount():(uint256)",
       []
     );
     if (result.reverted) {
@@ -168,6 +285,29 @@ export class CommonGood extends ethereum.SmartContract {
     }
     let value = result.value;
     return ethereum.CallResult.fromValue(value[0].toBigInt());
+  }
+
+  operatorAddress(): Address {
+    let result = super.call(
+      "operatorAddress",
+      "operatorAddress():(address)",
+      []
+    );
+
+    return result[0].toAddress();
+  }
+
+  try_operatorAddress(): ethereum.CallResult<Address> {
+    let result = super.tryCall(
+      "operatorAddress",
+      "operatorAddress():(address)",
+      []
+    );
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toAddress());
   }
 
   pledgeToken(): Address {
@@ -197,25 +337,6 @@ export class CommonGood extends ethereum.SmartContract {
     let result = super.tryCall("pledges", "pledges(address):(uint256)", [
       ethereum.Value.fromAddress(param0)
     ]);
-    if (result.reverted) {
-      return new ethereum.CallResult();
-    }
-    let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBigInt());
-  }
-
-  processDueTime(): BigInt {
-    let result = super.call("processDueTime", "processDueTime():(uint256)", []);
-
-    return result[0].toBigInt();
-  }
-
-  try_processDueTime(): ethereum.CallResult<BigInt> {
-    let result = super.tryCall(
-      "processDueTime",
-      "processDueTime():(uint256)",
-      []
-    );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
@@ -253,42 +374,94 @@ export class CommonGood extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(value[0].toBigInt());
   }
 
-  timeOutProcess(): boolean {
-    let result = super.call("timeOutProcess", "timeOutProcess():(bool)", []);
+  verdictDueAt(): BigInt {
+    let result = super.call("verdictDueAt", "verdictDueAt():(uint256)", []);
 
-    return result[0].toBoolean();
+    return result[0].toBigInt();
   }
 
-  try_timeOutProcess(): ethereum.CallResult<boolean> {
-    let result = super.tryCall("timeOutProcess", "timeOutProcess():(bool)", []);
+  try_verdictDueAt(): ethereum.CallResult<BigInt> {
+    let result = super.tryCall("verdictDueAt", "verdictDueAt():(uint256)", []);
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBoolean());
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
   }
 
-  timeOutMinPledge(): boolean {
-    let result = super.call(
-      "timeOutMinPledge",
-      "timeOutMinPledge():(bool)",
-      []
-    );
+  winner(): Address {
+    let result = super.call("winner", "winner():(address)", []);
 
-    return result[0].toBoolean();
+    return result[0].toAddress();
   }
 
-  try_timeOutMinPledge(): ethereum.CallResult<boolean> {
-    let result = super.tryCall(
-      "timeOutMinPledge",
-      "timeOutMinPledge():(bool)",
-      []
-    );
+  try_winner(): ethereum.CallResult<Address> {
+    let result = super.tryCall("winner", "winner():(address)", []);
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBoolean());
+    return ethereum.CallResult.fromValue(value[0].toAddress());
+  }
+}
+
+export class AnnounceCall extends ethereum.Call {
+  get inputs(): AnnounceCall__Inputs {
+    return new AnnounceCall__Inputs(this);
+  }
+
+  get outputs(): AnnounceCall__Outputs {
+    return new AnnounceCall__Outputs(this);
+  }
+}
+
+export class AnnounceCall__Inputs {
+  _call: AnnounceCall;
+
+  constructor(call: AnnounceCall) {
+    this._call = call;
+  }
+
+  get _cid(): Bytes {
+    return this._call.inputValues[0].value.toBytes();
+  }
+
+  get _message(): string {
+    return this._call.inputValues[1].value.toString();
+  }
+}
+
+export class AnnounceCall__Outputs {
+  _call: AnnounceCall;
+
+  constructor(call: AnnounceCall) {
+    this._call = call;
+  }
+}
+
+export class ClaimCall extends ethereum.Call {
+  get inputs(): ClaimCall__Inputs {
+    return new ClaimCall__Inputs(this);
+  }
+
+  get outputs(): ClaimCall__Outputs {
+    return new ClaimCall__Outputs(this);
+  }
+}
+
+export class ClaimCall__Inputs {
+  _call: ClaimCall;
+
+  constructor(call: ClaimCall) {
+    this._call = call;
+  }
+}
+
+export class ClaimCall__Outputs {
+  _call: ClaimCall;
+
+  constructor(call: ClaimCall) {
+    this._call = call;
   }
 }
 
@@ -309,24 +482,28 @@ export class InitializeCall__Inputs {
     this._call = call;
   }
 
-  get _judge(): Address {
+  get _judgeAddress(): Address {
     return this._call.inputValues[0].value.toAddress();
   }
 
-  get _processDueTime(): BigInt {
-    return this._call.inputValues[1].value.toBigInt();
+  get _operatorAddress(): Address {
+    return this._call.inputValues[1].value.toAddress();
   }
 
-  get _minPledge(): BigInt {
+  get _minPledgeAmount(): BigInt {
     return this._call.inputValues[2].value.toBigInt();
   }
 
-  get _minPledgeDueTime(): BigInt {
+  get _fundingDueAt(): BigInt {
     return this._call.inputValues[3].value.toBigInt();
   }
 
-  get _pledgeToken(): Address {
-    return this._call.inputValues[4].value.toAddress();
+  get _verdictDueAt(): BigInt {
+    return this._call.inputValues[4].value.toBigInt();
+  }
+
+  get _pledgeTokenAddress(): Address {
+    return this._call.inputValues[5].value.toAddress();
   }
 }
 
@@ -338,32 +515,36 @@ export class InitializeCall__Outputs {
   }
 }
 
-export class JudgeSuccessCall extends ethereum.Call {
-  get inputs(): JudgeSuccessCall__Inputs {
-    return new JudgeSuccessCall__Inputs(this);
+export class JudgeVerdictCall extends ethereum.Call {
+  get inputs(): JudgeVerdictCall__Inputs {
+    return new JudgeVerdictCall__Inputs(this);
   }
 
-  get outputs(): JudgeSuccessCall__Outputs {
-    return new JudgeSuccessCall__Outputs(this);
+  get outputs(): JudgeVerdictCall__Outputs {
+    return new JudgeVerdictCall__Outputs(this);
   }
 }
 
-export class JudgeSuccessCall__Inputs {
-  _call: JudgeSuccessCall;
+export class JudgeVerdictCall__Inputs {
+  _call: JudgeVerdictCall;
 
-  constructor(call: JudgeSuccessCall) {
+  constructor(call: JudgeVerdictCall) {
     this._call = call;
   }
 
-  get winner(): Address {
+  get winnerAddress(): Address {
     return this._call.inputValues[0].value.toAddress();
+  }
+
+  get comment(): string {
+    return this._call.inputValues[1].value.toString();
   }
 }
 
-export class JudgeSuccessCall__Outputs {
-  _call: JudgeSuccessCall;
+export class JudgeVerdictCall__Outputs {
+  _call: JudgeVerdictCall;
 
-  constructor(call: JudgeSuccessCall) {
+  constructor(call: JudgeVerdictCall) {
     this._call = call;
   }
 }
@@ -388,6 +569,10 @@ export class PledgeCall__Inputs {
   get amount(): BigInt {
     return this._call.inputValues[0].value.toBigInt();
   }
+
+  get comment(): string {
+    return this._call.inputValues[1].value.toString();
+  }
 }
 
 export class PledgeCall__Outputs {
@@ -398,88 +583,62 @@ export class PledgeCall__Outputs {
   }
 }
 
-export class WithrawPledgeCall extends ethereum.Call {
-  get inputs(): WithrawPledgeCall__Inputs {
-    return new WithrawPledgeCall__Inputs(this);
+export class SetMetadataCall extends ethereum.Call {
+  get inputs(): SetMetadataCall__Inputs {
+    return new SetMetadataCall__Inputs(this);
   }
 
-  get outputs(): WithrawPledgeCall__Outputs {
-    return new WithrawPledgeCall__Outputs(this);
+  get outputs(): SetMetadataCall__Outputs {
+    return new SetMetadataCall__Outputs(this);
   }
 }
 
-export class WithrawPledgeCall__Inputs {
-  _call: WithrawPledgeCall;
+export class SetMetadataCall__Inputs {
+  _call: SetMetadataCall;
 
-  constructor(call: WithrawPledgeCall) {
+  constructor(call: SetMetadataCall) {
+    this._call = call;
+  }
+
+  get _cid(): Bytes {
+    return this._call.inputValues[0].value.toBytes();
+  }
+
+  get _contents(): string {
+    return this._call.inputValues[1].value.toString();
+  }
+}
+
+export class SetMetadataCall__Outputs {
+  _call: SetMetadataCall;
+
+  constructor(call: SetMetadataCall) {
     this._call = call;
   }
 }
 
-export class WithrawPledgeCall__Outputs {
-  _call: WithrawPledgeCall;
+export class WithdrawPledgeCall extends ethereum.Call {
+  get inputs(): WithdrawPledgeCall__Inputs {
+    return new WithdrawPledgeCall__Inputs(this);
+  }
 
-  constructor(call: WithrawPledgeCall) {
+  get outputs(): WithdrawPledgeCall__Outputs {
+    return new WithdrawPledgeCall__Outputs(this);
+  }
+}
+
+export class WithdrawPledgeCall__Inputs {
+  _call: WithdrawPledgeCall;
+
+  constructor(call: WithdrawPledgeCall) {
     this._call = call;
   }
 }
 
-export class TimeOutProcessCall extends ethereum.Call {
-  get inputs(): TimeOutProcessCall__Inputs {
-    return new TimeOutProcessCall__Inputs(this);
-  }
+export class WithdrawPledgeCall__Outputs {
+  _call: WithdrawPledgeCall;
 
-  get outputs(): TimeOutProcessCall__Outputs {
-    return new TimeOutProcessCall__Outputs(this);
-  }
-}
-
-export class TimeOutProcessCall__Inputs {
-  _call: TimeOutProcessCall;
-
-  constructor(call: TimeOutProcessCall) {
+  constructor(call: WithdrawPledgeCall) {
     this._call = call;
-  }
-}
-
-export class TimeOutProcessCall__Outputs {
-  _call: TimeOutProcessCall;
-
-  constructor(call: TimeOutProcessCall) {
-    this._call = call;
-  }
-
-  get value0(): boolean {
-    return this._call.outputValues[0].value.toBoolean();
-  }
-}
-
-export class TimeOutMinPledgeCall extends ethereum.Call {
-  get inputs(): TimeOutMinPledgeCall__Inputs {
-    return new TimeOutMinPledgeCall__Inputs(this);
-  }
-
-  get outputs(): TimeOutMinPledgeCall__Outputs {
-    return new TimeOutMinPledgeCall__Outputs(this);
-  }
-}
-
-export class TimeOutMinPledgeCall__Inputs {
-  _call: TimeOutMinPledgeCall;
-
-  constructor(call: TimeOutMinPledgeCall) {
-    this._call = call;
-  }
-}
-
-export class TimeOutMinPledgeCall__Outputs {
-  _call: TimeOutMinPledgeCall;
-
-  constructor(call: TimeOutMinPledgeCall) {
-    this._call = call;
-  }
-
-  get value0(): boolean {
-    return this._call.outputValues[0].value.toBoolean();
   }
 }

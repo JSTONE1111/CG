@@ -10,10 +10,17 @@
         "@nrwl/nx/enforce-module-boundaries": [
           "error",
           {
-            "enforceBuildableLibDependency": true,
             "allow": [],
+            // update depConstraints based on your tags
             "depConstraints": [
-              { "sourceTag": "*", "onlyDependOnLibsWithTags": ["*"] }
+              {
+                "sourceTag": "scope:shared",
+                "onlyDependOnLibsWithTags": ["scope:shared"]
+              },
+              {
+                "sourceTag": "scope:interface",
+                "onlyDependOnLibsWithTags": ["scope:shared", "scope:interface"]
+              }
             ]
           }
         ]
@@ -26,9 +33,10 @@
         "eslint:recommended",
         "plugin:@typescript-eslint/recommended",
         "plugin:react/recommended",
-        "plugin:prettier/recommended"
+        "plugin:prettier/recommended",
+        "plugin:storybook/recommended"
       ],
-      "plugins": ["@typescript-eslint"],
+      "plugins": ["@typescript-eslint", "chakra-ui"],
       "rules": {
         "react/prop-types": "off",
         "react/react-in-jsx-scope": "off",
@@ -36,7 +44,14 @@
         "@typescript-eslint/ban-ts-comment": "off",
         "@typescript-eslint/explicit-module-boundary-types": ["off"],
         "@typescript-eslint/no-empty-interface": "off",
-        "@typescript-eslint/no-explicit-any": "off"
+        "@typescript-eslint/no-explicit-any": "off",
+        "react/jsx-curly-brace-presence": ["error", "never"],
+        "chakra-ui/props-order": ["warn"],
+        "chakra-ui/props-shorthand": ["error"],
+        "react/self-closing-comp": ["warn", {
+          "component": true,
+          "html": false
+        }]
       }
     },
     {

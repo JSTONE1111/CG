@@ -110,4 +110,15 @@ export abstract class QueryTask<
   get isSuccess() {
     return this.status === 'success';
   }
+
+  reset() {
+    if (this.isLoading) {
+      console.log('can not reset a loading task');
+    }
+    this.status = 'idle';
+    this.error = null;
+    this.data = undefined;
+    this.dataUpdatedAt = 0;
+    this.isFetching = false;
+  }
 }

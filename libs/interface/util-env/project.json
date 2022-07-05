@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/interface/util-env/src",
+  "projectType": "library",
+  "tags": ["scope:interface"],
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["libs/interface/util-env/**/*.{ts,tsx,js,jsx}"]
+      }
+    }
+  }
+}

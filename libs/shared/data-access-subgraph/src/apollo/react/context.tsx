@@ -1,5 +1,5 @@
 import { ApolloContextValue } from '@apollo/client';
-import invariant from '@apollo/client/node_modules/ts-invariant';
+import invariant from 'ts-invariant';
 import { ApolloProviderProps } from '@apollo/client/react/context';
 import { canUseSymbol } from '@apollo/client/utilities';
 import * as React from 'react'

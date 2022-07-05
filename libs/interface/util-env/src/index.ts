@@ -1,0 +1,18 @@
+import { InterfaceEnvSchema } from '@commongood/interface/schemas';
+
+export const appEnv = InterfaceEnvSchema.parse({
+  API_URL: process.env['NEXT_PUBLIC_API_URL'],
+  CLIENT_URL: process.env['NEXT_PUBLIC_CLIENT_URL'],
+  CHAIN_ID: process.env['NEXT_PUBLIC_CHAIN_ID'],
+  COMMON_GOOD_FACTORY_ADDRESS:
+    process.env['NEXT_PUBLIC_COMMON_GOOD_FACTORY_ADDRESS'],
+  SUBGRAPH_URL: process.env['NEXT_PUBLIC_SUBGRAPH_URL'],
+  INFURA_ID: process.env['NEXT_PUBLIC_INFURA_ID'],
+  FORTMATIC_API_KEY: process.env['NEXT_PUBLIC_FORTMATIC_API_KEY'],
+  INFURA_IPFS_PROJECT_ID: process.env['NEXT_PUBLIC_INFURA_IPFS_PROJECT_ID'],
+  INFURA_IPFS_PROJECT_SECRET:
+    process.env['NEXT_PUBLIC_INFURA_IPFS_PROJECT_SECRET'],
+  IPFS_GATEWAY_HOST: process.env['NEXT_PUBLIC_IPFS_GATEWAY_HOST'],
+  PINATA_API_KEY: process.env['NEXT_PUBLIC_PINATA_API_KEY'],
+  PINATA_SECRET_API_KEY: process.env['NEXT_PUBLIC_PINATA_SECRET_API_KEY'],
+});

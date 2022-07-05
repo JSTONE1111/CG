@@ -1,0 +1,7 @@
+sources:
+  - name: common-good
+    handler:
+      graphql:
+        endpoint: https://api.thegraph.com/subgraphs/name/amosel/daostack-common-good
+documents:
+  - './graphql/**/*.graphql'

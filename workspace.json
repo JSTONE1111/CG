@@ -1,12 +1,20 @@
 {
   "version": 2,
   "projects": {
-    "api": "apps/api",
-    "client": "apps/client",
     "contracts": "apps/contracts",
     "data-access-subgraph": "libs/shared/data-access-subgraph",
-    "management": "apps/management",
+    "interface": "apps/interface",
+    "interface-data-acccess-stores": "libs/interface/data-acccess-stores",
+    "interface-data-access-schemas": "libs/interface/data-access-schemas",
+    "interface-feature-components": "libs/interface/feature-components",
+    "interface-feature-layouts": "libs/interface/feature-layouts",
+    "interface-page-commongood": "libs/interface/page-commongood",
+    "interface-ui-assets": "libs/interface/ui-assets",
+    "interface-ui-theme": "libs/interface/ui-theme",
+    "interface-util-env": "libs/interface/util-env",
     "shared-contracts": "libs/shared/contracts",
+    "shared-data-access-schemas": "libs/shared/data-access-schemas",
+    "shared-hardhat": "libs/shared/hardhat",
     "shared-ipfs": "libs/shared/ipfs",
     "shared-models": "libs/shared/models",
     "shared-react-utils": "libs/shared/react-utils",
@@ -14,7 +22,9 @@
     "shared-stores": "libs/shared/stores",
     "shared-subgraph-client": "libs/shared/subgraph-client",
     "shared-subgraph-utils": "libs/shared/subgraph-utils",
+    "shared-typechain": "libs/shared/typechain",
     "shared-utils": "libs/shared/utils",
-    "signer": "libs/shared/signer"
+    "signer": "libs/shared/signer",
+    "subgraph": "apps/subgraph"
   }
 }

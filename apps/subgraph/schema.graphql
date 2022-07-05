@@ -8,115 +8,275 @@ type FactoryRecord @entity {
   commonGoods: [CommonGoodRecord!]! @derivedFrom(field: "factory") # mutable
 }
 
-enum CommonGoodRecordState {
-  ACTIVE,
-  SUCCESS,
-  FAILED_JUDGE,
-  FAILED_TIMEOUT_PROCESS
-  FAILED_TIMEOUT_MIN_PLEDGE
+type CommonGoodCreatedEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  factory: FactoryRecord!
+  commonGood: CommonGoodRecord!
+  CID: Bytes! # prepare for when CID change...
+  contents: String!
+  by: EoaRecord!
+}
+type PledgeEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  pledge: PledgeRecord!
+  comment: String
+  amount: BigInt!
+  by: EoaRecord!
+
+  # copy over pledge state
+  pledgeBalance: BigInt!
+  pledgeRaised: BigInt!
+  pledgeWithdrawnAmount: BigInt!
+  pledgePledges: Int!
+  pledgeWithdrawCount: Int!
+
+  # total amount pledged
+  commonGoodRaised: BigInt!
+  commonGoodBalance: BigInt!
+  commonGoodWithdrawnAmount: BigInt!
+  # total count of pledgers including those who withdrew.
+  commonGoodPledgerCount: Int!
+}
+type PledgeWithdrawnEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  pledge: PledgeRecord!
+  comment: String
+  amountWithdrawn: BigInt!
+  by: EoaRecord!
+
+  # copy over pledge state
+  pledgeBalance: BigInt! # no withdrawing partial funds, should be 0.
+  pledgeRaised: BigInt!
+  pledgeWithdrawnAmount: BigInt!
+  pledgePledges: Int!
+  pledgeWithdrawCount: Int!
+
+  # total amount pledged
+  commonGoodRaised: BigInt!
+  commonGoodBalance: BigInt!
+  commonGoodWithdrawnAmount: BigInt!
+  # total count of pledgers including those who withdrew.
+  commonGoodPledgerCount: Int!
 }
 
+type MetadataUpdatedEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  CID: Bytes!
+  contents: String!
+  by: EoaRecord!
+}
+
+type AnnouncementEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  CID: Bytes!
+  message: String!
+  by: EoaRecord!
+}
+
+type VerdictEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  winner: EoaRecord!
+  comment: String
+  raised: BigInt!
+  by: EoaRecord!
+  success: Boolean
+  # no need for common good state because the only change from here on out is when funds are claimed
+}
+type FundRaisingTimedOutEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  fundsRaised: BigInt!
+  operator: EoaRecord!
+}
+
+type JudgeEvaluationTimedOutEvent @entity {
+    id: ID!
+    txHash: Bytes!
+    timestamp: BigInt!
+    commonGood: CommonGoodRecord!
+    judge: EoaRecord!
+}
+type FundsClaimedEvent @entity {
+    id: ID!
+    txHash: Bytes!
+    timestamp: BigInt!
+    commonGood: CommonGoodRecord!
+    by: EoaRecord!
+    amount: BigInt!
+}
+
+# A helper entity that buckets all events of one common good.
+type CommonGoodEventRecord @entity {
+  id: ID! # the transaction hash
+  commonGood: CommonGoodRecord!
+  txHash: Bytes!
+  timestamp: BigInt!
+
+  # Only one of these events should exist, all events are immutable:
+  created: CommonGoodCreatedEvent
+  pledged: PledgeEvent
+  withdrew: PledgeWithdrawnEvent
+  verdict: VerdictEvent
+  fundRaisingTimedOut: FundRaisingTimedOutEvent
+  judgementTimedOut: JudgeEvaluationTimedOutEvent
+  claimed: FundsClaimedEvent
+  announcement: AnnouncementEvent
+  metadata: MetadataUpdatedEvent
+ }
+
+enum CommonGoodRecordState {
+  FUND_RAISING
+    FUND_RAISING_TIMED_OUT
+  JUDGE_EVALUATION
+    JUDGE_EVALUATION_TIMED_OUT
+    JUDGE_DENIED
+  JUDGE_APPROVED
+    FUNDS_CLAIMED
+}
 type CommonGoodRecord @entity {
   id: ID! #address
   contractAddress: Bytes!
-  initialiser: EoaRecord!
-  judgeAddress: Bytes!
-  CID: Bytes!
-  minPledge: BigInt!
-  minPledgeDueTime: BigInt!
-  processDueTime: BigInt!
+  initializerAddress: Bytes!
+  operatorAddress: Bytes!
+  judge: EoaRecord!
+
+  metadataCID: Bytes!
+  metadataContents: String!
+  minPledgeAmount: BigInt!
+  fundingDueAt: BigInt!
+  verdictDueAt: BigInt!
   pledgeTokenAddress: Bytes!
   factory: FactoryRecord!
   createdAt: BigInt!
 
   # mutable properties:
   state: CommonGoodRecordState! # mutable
-  totalPledge: BigInt! # mutable
-  pledges: [PledgeRecord!] @derivedFrom(field: "commonGood") # mutable
+  raisedAmount: BigInt! # mutable will accumulated amount raised with no regard to withdraws.
+  withdrawnAmount: BigInt! # mutable will accumulated amount withdrawn
+  balance: BigInt! # mutable the total amount raised minus all withdrawn amounts
+
+  pledges: [PledgeRecord!]! @derivedFrom(field: "commonGood") # mutable
   pledgerCount: Int! # mutable
   withdrawnPledgerCount: Int! # mutable
-  events: [EventRecord!]! @derivedFrom(field: "commonGood") # mutable
+
+  createdEvent: CommonGoodCreatedEvent! @derivedFrom(field: "commonGood")
+  pledgeWithdrawEvents:[PledgeWithdrawnEvent!]! @derivedFrom(field: "commonGood")
+  pledgeEvents:[PledgeEvent!]! @derivedFrom(field: "commonGood")
+  verdictEvent: VerdictEvent @derivedFrom(field: "commonGood")
+  fundRaisingTimedOutEvent: FundRaisingTimedOutEvent @derivedFrom(field: "commonGood")
+  judgementTimedOutEvent: JudgeEvaluationTimedOutEvent @derivedFrom(field: "commonGood")
+  claimedEvent: FundsClaimedEvent @derivedFrom(field: "commonGood")
+  events: [CommonGoodEventRecord!]! @derivedFrom(field: "commonGood") # mutable
+
   # TODO: make optional EoaRecord.
   winner: Bytes # mutable
   lastUpdateTime: BigInt! # mutable
 }
+
+
+# A helper entity that buckets all events of one pledge.
+type PledgeEventRecord @entity {
+  id: ID! # the transaction hash
+  txHash: Bytes!
+  pledge: PledgeRecord!
+  timestamp: BigInt!
+
+  # Only one of these events should exist, all events are immutable:
+  pledged: PledgeEvent
+  withdrew: PledgeWithdrawnEvent
+}
+
 type PledgeRecord @entity {
   id: ID!
-  pledger: EoaRecord!
+  by: EoaRecord!
   commonGood: CommonGoodRecord!
-  events: [EventRecord!]! @derivedFrom(field: "pledge")
 
-  # mutable properties:
-  amount: BigInt! # mutable if pledge amount is 0 the funds were withdrawn
+  # mutable state properties:
+  balance: BigInt! # mutable if pledge amount is 0 the funds were withdrawn
+  raised: BigInt! # mutable will accumulate all amount raised even after withdraw.
+  withdrawnAmount: BigInt! # mutable will accumulate after each withdraw
   # How many pledges the user has made
   pledges: Int!
-  # How many pledges the user has withdrawn
+  # How many withdrawn the user has made
   withdrawCount: Int!
+
+  # How many pledges the user has withdrawn
+  withdrawn: Boolean!
+
+  # mutable event properties:
+  pledgeEvents:[PledgeEvent!]! @derivedFrom(field: "pledge")
+  withdrawEvent:[PledgeWithdrawnEvent!]! @derivedFrom(field: "pledge")
+  events: [PledgeEventRecord!]! @derivedFrom(field: "pledge")
 }
 
-enum EventRecordType {
-  CREATED
-  PLEDGE
-  PLEDGE_WITHDRAWN
-  VERDICT_SUCCESS
-  VERDICT_FAILURE
-  TIMEOUT_PROCESS
-  TIMEOUT_MIN_PLEDGE
-}
-
-enum VerdictEventRecordType {
-  VERDICT_SUCCESS
-  VERDICT_FAILURE
-}
-
-# Events are Immutable
-type EventRecord @entity {
+type EoaEventRecord @entity {
   id: ID! # the transaction hash
-  type: EventRecordType
-  commonGood: CommonGoodRecord!
-  # optionals
-  # when a event is pledge event with pledge withdrawn event:
-  pledge: PledgeRecord
-
+  txHash: Bytes!
   by: EoaRecord!
   timestamp: BigInt!
 
-  # common good state:
-  commonGoodState: CommonGoodRecordState!
-  # total amount pledged
-  commonGoodTotalPledged: BigInt!
-  # total count of pledgers including those who withdrew.
-  commonGoodPledgerCount: Int!
-}
-
-type VerdictEventRecord @entity {
-  id: ID! # the transaction hash
-  type: VerdictEventRecordType
-  commonGood: CommonGoodRecord!
-  by: EoaRecord!
-  timestamp: BigInt!
+  # Only one of these events should exist, all events are immutable:
+  created: CommonGoodCreatedEvent
+  pledged: PledgeEvent
+  withdrew: PledgeWithdrawnEvent
+  verdict: VerdictEvent
+  claimed: FundsClaimedEvent
+  judgeMissedVerdict: JudgeEvaluationTimedOutEvent
+  operatorMissedFundraising: FundRaisingTimedOutEvent
+  updated: MetadataUpdatedEvent
+  announced: AnnouncementEvent
 }
 
 type EoaRecord @entity {
   id: ID! # Address
   createdAt: BigInt!
-
   updatedAt: BigInt! #mutable
-
-  pledges: [PledgeRecord!]! @derivedFrom(field: "pledger") # mutable collection
   pledgeCount: Int! # mutable aggregate
   withdrawCount: Int! # mutable aggregate
-  pledgeTotal: BigInt! #mutable aggregate
+  pledgeBestowed: BigInt! #mutable aggregate
+  pledgeWithdrew: BigInt! #mutable aggregate
+  claimedTotal: BigInt! #mutable aggregate
+  createdCount: Int!  #mutable aggregate
+  pledgedCount: Int!  #mutable aggregate
+  withdrewCount: Int!  #mutable aggregate
+  verdictCount: Int!  #mutable aggregate
+  claimedCount: Int!  #mutable aggregate
+  judgeMissedVerdictCount: Int!  #mutable aggregate
+  operatorMissedFundraisingCount: Int!  #mutable aggregate
+  updatesCount: Int!  #mutable aggregate
+  announcementCount: Int!  #mutable aggregate
 
-  # events:
-  #  CREATED
-  #  PLEDGE
-  #  PLEDGE_WITHDRAWN
-  #  VERDICT_SUCCESS
-  #  VERDICT_FAILURE
-  events: [EventRecord!]! @derivedFrom(field: "by") # mutable
-  # common goods that were initiated by the Address
-  founded: [CommonGoodRecord!]! @derivedFrom(field: "initialiser") # mutable collection
-  # common goods that the EOA provided verdict on
-  closed: [VerdictEventRecord!]! @derivedFrom(field: "by") # mutable collection
+
+  pledges: [PledgeRecord!]! @derivedFrom(field: "by") # mutable collection
+
+  createdEvents: [CommonGoodCreatedEvent!]! @derivedFrom(field: "by") # mutable
+  pledgedEvents: [PledgeEvent!]! @derivedFrom(field: "by") # mutable
+  withdrewEvents: [PledgeWithdrawnEvent!]! @derivedFrom(field: "by") # mutable
+  verdictEvents: [VerdictEvent!]! @derivedFrom(field: "by") # mutable
+  claimedEvents: [FundsClaimedEvent!]! @derivedFrom(field: "by") # mutable
+  judgeMissedVerdictEvents: [JudgeEvaluationTimedOutEvent!]! @derivedFrom(field: "judge") # mutable
+  operatorMissedFundraisingEvents: [FundRaisingTimedOutEvent!]! @derivedFrom(field: "operator") # mutable -- as an operator
+  updatesEvents: [MetadataUpdatedEvent!]! @derivedFrom(field: "by") # mutable -- as an operator
+  announcementEvents: AnnouncementEvent @derivedFrom(field: "by") # mutable -- as an operator
+
+  events: [EoaEventRecord!]! @derivedFrom(field: "by") # mutable
 }

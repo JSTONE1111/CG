@@ -1,12 +1,9 @@
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
-import { CommonGoodFactory__factory, CommonGoodFactory } from '../generated';
+import {
+  CommonGoodFactory__factory,
+  CommonGoodFactory,
+} from '@commongood/shared/typechain';
 import { ethers } from 'ethers';
-
-interface CommonGoodCreatedEvent {
-  initialiser: string;
-  newCommonGood: string;
-  conditionDataId: string;
-}
 
 export type DeployCommonGoodContractData = Parameters<
   CommonGoodFactory['functions']['createCommonGood']
@@ -16,21 +13,29 @@ export type DeployCommonGoodContractData = Parameters<
  * @param signer
  * @param commonGoodFactoryAddress
  * @param data
- * @returns the address of the new common good.
+ * @returns transaction receipt
  */
 export const deployCommonGoodContract = async (
   signer: ethers.Signer,
   commonGoodFactoryAddress: string,
   data: DeployCommonGoodContractData
-): Promise<{ contractAddress: string }> => {
+) => {
+  console.log('Submitting transaction for a new common good');
   const commonGoodFactory = CommonGoodFactory__factory.connect(
     commonGoodFactoryAddress,
-    // *must provider a signer not a provider*
     signer
   );
-  console.log('Submitting transaction for a new common good');
   const tx = await commonGoodFactory.createCommonGood(...data);
+  console.log('transaction', { tx });
   const receipt = await tx.wait();
-  const event = receipt.events![0].args as unknown as CommonGoodCreatedEvent;
-  return { contractAddress: event.newCommonGood };
+  console.log('transaction receipt', receipt);
+  return receipt;
 };
+
+// interface CommonGoodCreatedEvent {
+//   initializer: string;
+//   newCommonGood: string;
+//   CID: string;
+// }
+// const event = receipt.events![0].args as unknown as CommonGoodCreatedEvent;
+// return { contractAddress: event.newCommonGood };

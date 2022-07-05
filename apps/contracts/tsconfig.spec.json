@@ -2,9 +2,11 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "strict": true,
-    "outDir": "../../dist/out-tsc",
-    "types": ["mocha", "chai", "node"]
+    "composite": true,
+    "outDir": "../../dist/out-tsc"
   },
-  "files": ["hardhat.config.ts"],
-  "include": ["./test"]
+  "files": ["../../hardhat.config.ts"],
+  "include": ["./src/test"],
+  "lib": ["DOM", "DOM.Iterable", "ESNext"],
+  "types": ["node", "ethers", "chai", "mocha"]
 }

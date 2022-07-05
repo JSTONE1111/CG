@@ -1,10 +1,7 @@
-import { BigNumber } from 'ethers';
+import { CommonGoodsStoreModel } from '@commongood/shared/models';
 
-export function getPercentPledge(record: {
-  minPledge: BigNumber;
-  totalPledge: BigNumber;
-}) {
-  return record.minPledge.eq(0)
+export function getPercentPledge(record: CommonGoodsStoreModel) {
+  return record.minPledgeAmount.eq(0)
     ? 100
-    : record.totalPledge.mul(100).div(record.minPledge).toNumber();
+    : record.balance.mul(100).div(record.minPledgeAmount).toNumber();
 }

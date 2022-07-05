@@ -2,13 +2,12 @@
   "name": "subgraph",
   "license": "UNLICENSED",
   "scripts": {
+    "prepare:rinkeby": "npx hardhat export-artifacts ./abi && mustache config.rinkeby.json subgraph.template.yaml > subgraph.yaml && yarn codegen",
     "codegen": "graph codegen",
     "build": "graph build",
-    "deploy": "graph deploy --node https://api.thegraph.com/deploy/ amosel/common-good",
-    "create-local": "graph create --node http://localhost:8020/ amosel/common-good",
-    "remove-local": "graph remove --node http://localhost:8020/ amosel/common-good",
-    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 amosel/common-good"
-  },
-  "dependencies": {
+    "deploy": "graph deploy --node https://api.thegraph.com/deploy/ amosel/daostack-common-good",
+    "create-local": "graph create --node http://localhost:8020/ amosel/daostack-common-good",
+    "remove-local": "graph remove --node http://localhost:8020/ amosel/daostack-common-good",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 amosel/daostack-common-good"
   }
 }

@@ -1,4 +1,3 @@
-import { CommonGoodMetadata } from '@commongood/shared/schema';
 import pinataClient, { PinataClient } from '@pinata/sdk';
 import axios from 'axios';
 
@@ -21,13 +20,13 @@ const handleHandle = (handle?: string) =>
   handle ? `cg-@${handle}-metadata` : 'cg-metadata.json';
 
 export class Pinata {
-  static pinMetadata = async (
-    metadata: CommonGoodMetadata,
+  static pinJSON = async <T>(
+    json: T,
     clientPrams: PinataClientParams,
     handle?: string
   ) =>
     getClient(clientPrams)
-      .pinJSONToIPFS(metadata, {
+      .pinJSONToIPFS(json, {
         pinataMetadata: {
           keyvalues: {
             tag: process.env.NODE_ENV === 'production' ? TAG : 'dev_' + TAG,
@@ -43,11 +42,10 @@ export class Pinata {
         }
       });
 
-  static getMetadata = async (ipfsHash: string, host: string) =>
-    axios
-      .get<CommonGoodMetadata>(`https://${host}/ipfs/${ipfsHash}`)
-      .then((response) => {
-        debugger;
-        return response.data;
-      });
+  static getMetadata = async <T>(ipfsHash: string, host: string) => {
+    const url = `https://${host}/ipfs/${ipfsHash}`;
+    return axios.get<T>(url).then((response) => {
+      return response.data;
+    });
+  };
 }

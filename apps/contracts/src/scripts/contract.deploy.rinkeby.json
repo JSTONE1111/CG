@@ -1,0 +1,12 @@
+{
+  "network": "rinkeby",
+  "commonGoodMaster": {
+    "address": "0x41affD16AA3482cD45BD42F9f0202B8c08661aD4",
+    "block": 10847026
+  },
+  "factoryContract": {
+    "address": "0xADB71bcaC9F7D082541da13B3edbdF93Bf824735",
+    "block": 10847026
+  },
+  "mappingFilePath": "./src/index.ts"
+}

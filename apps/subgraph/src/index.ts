@@ -1,17 +1,17 @@
 import { CommonGoodCreated } from '../generated/CommonGoodFactory/CommonGoodFactory';
-import { PledgeRecord } from '../generated/schema';
 import {
   Pledge,
-  Verdict,
-  TimeOutProcess,
-  TimeOutMinPledge,
-  WithrawPledge as WithdrawPledge,
+  JudgeVerdict,
+  WithdrawPledge,
+  FundRaisingCompleted,
+  Claimed,
+  MetadataUpdated,
+  Announcement,
+  FundRaisingTimedOut,
+  JudgeEvaluationTimedOut,
 } from '../generated/templates/CommonGood/CommonGood';
 import * as CommonGoodHandlers from './commonGood';
-import { EOAHandler } from './eoa';
 import { addCommonGoodToFactory } from './factory';
-import { makePledgeId } from './pledge';
-import { addVerdictEvent } from './verdictEvents';
 
 /**
  * Mapping handlers can't be defined as arrow functions.
@@ -22,54 +22,84 @@ import { addVerdictEvent } from './verdictEvents';
  * Handle the creation of a common good.
  */
 export function handleCommonGoodCreated(event: CommonGoodCreated): void {
-  const factory = addCommonGoodToFactory(event);
-  factory.save();
-  EOAHandler.handleCommonGoodCreatedByInitialiser(event);
+  addCommonGoodToFactory(event);
+  const commonGood = CommonGoodHandlers.createCommonGood(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleCommonGoodCreated(event, commonGood);
+    commonGood.save();
+  }
 }
 
 export function handlePledge(event: Pledge): void {
-  const commonGood = CommonGoodHandlers.getCommonGood(event);
-  if (commonGood !== null) {
-    const pledger = event.params.from.toHexString();
-    const pledgeId = makePledgeId(commonGood.id, pledger);
-    const previousPledge = PledgeRecord.load(pledgeId);
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
     CommonGoodHandlers.handlePledge(event, commonGood);
     commonGood.save();
-    EOAHandler.handlePledged(event, previousPledge);
   }
 }
 
 export function handleWithdrawPledge(event: WithdrawPledge): void {
-  const commonGood = CommonGoodHandlers.getCommonGood(event);
-  if (commonGood !== null) {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
     CommonGoodHandlers.handleWithdrawPledge(event, commonGood);
     commonGood.save();
   }
-  EOAHandler.handleWithdraw(event);
 }
 
-export function handleVerdict(event: Verdict): void {
-  const commonGood = CommonGoodHandlers.getCommonGood(event);
-  if (commonGood !== null) {
-    CommonGoodHandlers.handleVerdict(event, commonGood);
-    addVerdictEvent(event, commonGood);
-    commonGood.save();
-  }
-  EOAHandler.handleVerdict(event);
-}
-
-export function handleTimeOutProcess(event: TimeOutProcess): void {
-  const commonGood = CommonGoodHandlers.getCommonGood(event);
-  if (commonGood !== null) {
-    CommonGoodHandlers.handleTimeOutProcess(event, commonGood);
+export function handleJudgeVerdict(event: JudgeVerdict): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleJudgeVerdict(event, commonGood);
     commonGood.save();
   }
 }
 
-export function handleTimeOutMinPledge(event: TimeOutMinPledge): void {
-  const commonGood = CommonGoodHandlers.getCommonGood(event);
-  if (commonGood !== null) {
-    CommonGoodHandlers.handleTimeOutMinPledge(event, commonGood);
+export function handleJudgeEvaluationTimedOut(
+  event: JudgeEvaluationTimedOut
+): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleJudgeEvaluationTimedOut(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleFundRaisingTimedOut(event: FundRaisingTimedOut): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleFundRaisingTimedOut(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleFundRaisingCompleted(event: FundRaisingCompleted): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleFundRaisingCompleted(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleClaimed(event: Claimed): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleClaimed(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleMetadataUpdated(event: MetadataUpdated): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleMetadataUpdated(event, commonGood);
+    commonGood.save();
+  }
+}
+
+export function handleAnnouncement(event: Announcement): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    CommonGoodHandlers.handleAnnouncement(event, commonGood);
     commonGood.save();
   }
 }

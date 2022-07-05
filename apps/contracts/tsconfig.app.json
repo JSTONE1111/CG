@@ -1,10 +1,16 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "target": "es5",
+    "module": "commonjs",
     "strict": true,
+    "esModuleInterop": true,
+    "composite": true,
+    "moduleResolution": "node",
+    "forceConsistentCasingInFileNames": true,
     "outDir": "../../dist/out-tsc",
     "types": ["node"]
   },
-  "files": ["./hardhat.config.ts"],
-  "include": ["./scripts"]
+  "include": ["../../hardhat.config.ts", "./scripts", "src/scripts/**/*.ts"],
 }
+

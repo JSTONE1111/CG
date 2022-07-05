@@ -23,7 +23,7 @@ export class CommonGoodCreated__Params {
     this._event = event;
   }
 
-  get initialiser(): Address {
+  get initializer(): Address {
     return this._event.parameters[0].value.toAddress();
   }
 
@@ -31,8 +31,20 @@ export class CommonGoodCreated__Params {
     return this._event.parameters[1].value.toAddress();
   }
 
-  get conditionDataId(): Bytes {
-    return this._event.parameters[2].value.toBytes();
+  get created(): CommonGoodCreatedCreatedStruct {
+    return changetype<CommonGoodCreatedCreatedStruct>(
+      this._event.parameters[2].value.toTuple()
+    );
+  }
+}
+
+export class CommonGoodCreatedCreatedStruct extends ethereum.Tuple {
+  get CID(): Bytes {
+    return this[0].toBytes();
+  }
+
+  get contents(): string {
+    return this[1].toString();
   }
 }
 
@@ -89,28 +101,34 @@ export class CreateCommonGoodCall__Inputs {
     this._call = call;
   }
 
-  get _judge(): Address {
+  get _judgeAddress(): Address {
     return this._call.inputValues[0].value.toAddress();
   }
 
-  get _conditionDataId(): Bytes {
-    return this._call.inputValues[1].value.toBytes();
+  get _operatorAddress(): Address {
+    return this._call.inputValues[1].value.toAddress();
   }
 
-  get _processDueTime(): BigInt {
+  get _minPledgeAmount(): BigInt {
     return this._call.inputValues[2].value.toBigInt();
   }
 
-  get _minPledge(): BigInt {
+  get _fundingDueAt(): BigInt {
     return this._call.inputValues[3].value.toBigInt();
   }
 
-  get _minPledgeDueTime(): BigInt {
+  get _verdictDueAt(): BigInt {
     return this._call.inputValues[4].value.toBigInt();
   }
 
-  get _pledgeToken(): Address {
+  get _pledgeTokenAddress(): Address {
     return this._call.inputValues[5].value.toAddress();
+  }
+
+  get _created(): CreateCommonGoodCall_createdStruct {
+    return changetype<CreateCommonGoodCall_createdStruct>(
+      this._call.inputValues[6].value.toTuple()
+    );
   }
 }
 
@@ -119,5 +137,15 @@ export class CreateCommonGoodCall__Outputs {
 
   constructor(call: CreateCommonGoodCall) {
     this._call = call;
+  }
+}
+
+export class CreateCommonGoodCall_createdStruct extends ethereum.Tuple {
+  get CID(): Bytes {
+    return this[0].toBytes();
+  }
+
+  get contents(): string {
+    return this[1].toString();
   }
 }

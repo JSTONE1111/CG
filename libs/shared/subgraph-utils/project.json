@@ -1,5 +1,4 @@
 {
-  "root": "libs/shared/subgraph-utils",
   "sourceRoot": "libs/shared/subgraph-utils/src",
   "projectType": "library",
   "targets": {
@@ -14,10 +13,10 @@
       "executor": "@nrwl/jest:jest",
       "outputs": ["coverage/libs/shared/subgraph-utils"],
       "options": {
-        "jestConfig": "libs/shared/subgraph-utils/jest.config.js",
+        "jestConfig": "libs/shared/subgraph-utils/jest.config.ts",
         "passWithNoTests": true
       }
     }
   },
-  "tags": []
+  "tags": ["scope:shared"]
 }

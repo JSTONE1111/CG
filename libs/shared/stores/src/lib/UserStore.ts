@@ -1,7 +1,7 @@
-import { BigNumber } from 'ethers';
 import { AccountStore } from './AccountStore';
 import { GetPledgesForAddressTask } from './queries';
 import { IReactionDisposer, reaction } from 'mobx';
+import { BigNumber } from 'ethers';
 
 export class UserStore {
   accountStore: AccountStore;
@@ -23,19 +23,11 @@ export class UserStore {
     );
   }
 
-  get pledges(): {
-    commonGoodId: string;
-    amount: BigNumber;
-    withdrawCount: number;
-  }[] {
-    if (this.pledgesTask.data) {
-      return this.pledgesTask.data.map((pledge) => ({
-        commonGoodId: pledge.commonGood.id,
-        amount: BigNumber.from(pledge.amount),
-        withdrawCount: pledge.withdrawCount,
-      }));
-    }
-    return [];
+  get pledges() {
+    return (this.pledgesTask.data || []).map((pledge) => ({
+      commonGoodId: pledge.commonGood.id,
+      balance: BigNumber.from(pledge.balance),
+    }));
   }
 
   dispose() {

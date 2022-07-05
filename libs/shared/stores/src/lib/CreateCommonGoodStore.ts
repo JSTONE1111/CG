@@ -43,7 +43,6 @@ export class CreateCommonGoodStore {
           null),
       }),
       signer,
-      from,
       clientParams: this.pinataClientParams,
       commonGoodFactoryAddress: this.commonGoodFactoryAddress,
     });

@@ -1,22 +1,12 @@
-import { ethers } from 'hardhat';
-
-const getFactories = async () => {
-  const erc20Factory = await ethers.getContractFactory('ERC20');
-  return { erc20Factory };
-};
-
-const deployContracts = async ({ erc20Factory }) => {
-  const erc20 = await erc20Factory.deploy('Test ERC20', 'T20');
-  return { erc20 };
-};
-
-const printContractAddresses = ({ erc20 }) => {
-  console.log('ERC20 address:', erc20.address);
-};
+import { ethers, run } from 'hardhat';
+import { deployCommonGoodFactoryContract } from '@commongood/shared/hardhat';
 
 async function main() {
   const [deployer] = await ethers.getSigners();
   const network = await ethers.provider.getNetwork();
+
+  console.log('Compiling contracts');
+  await run('compile');
 
   console.log(
     `Deploying contracts to ${network.name} (${network.chainId}) with account: ${deployer.address}`,
@@ -24,23 +14,11 @@ async function main() {
   );
 
   console.log('Account balance:', (await deployer.getBalance()).toString());
+  const [commonGoodFactoryContract,commonGoodMasterContract] = await deployCommonGoodFactoryContract();
+  console.log(
+    `Common good factory contract address: ${commonGoodFactoryContract.address}, master: ${commonGoodMasterContract.address}`,
 
-  const factories = await getFactories();
-
-  // Do something different for local development
-  if (network.chainId === 1337) {
-    const { erc20 } = await deployContracts({
-      ...factories,
-    });
-    printContractAddresses({ erc20 });
-  } else if (network.chainId === 3) {
-    // Ropsten testnet
-
-    const { erc20 } = await deployContracts({
-      ...factories,
-    });
-    printContractAddresses({ erc20 });
-  }
+  );
 }
 
 main()
