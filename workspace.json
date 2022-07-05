@@ -4,6 +4,7 @@
     "contracts": "apps/contracts",
     "data-access-subgraph": "libs/shared/data-access-subgraph",
     "interface": "apps/interface",
+    "interface-create": "libs/interface/create",
     "interface-data-acccess-stores": "libs/interface/data-acccess-stores",
     "interface-data-access-schemas": "libs/interface/data-access-schemas",
     "interface-feature-components": "libs/interface/feature-components",

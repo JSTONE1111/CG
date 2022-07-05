@@ -3,9 +3,9 @@ import { pledgeTokens } from '@commongood/shared/schema';
 import {
   CurrencyAmountField,
   CurrencyAmountFieldProps,
-} from '../CurrencyAmountField';
+} from './CurrencyAmountField';
 
-export const TokenAmountField: React.VFC<
+export const TokenAmountField: React.FC<
   { pledgeTokenAddress: string } & CurrencyAmountFieldProps
 > = ({ pledgeTokenAddress, ...props }) => {
   return (

@@ -1,3 +1,4 @@
+import { CommonGoodMetadata } from '@commongood/shared/schema';
 import { Signer, ethers } from 'ethers';
 import moment from 'moment';
 import { QueryTask } from '../QueryTask';
@@ -32,7 +33,7 @@ export const submitCreateCommonGoodForm = async ({
   commonGoodFactoryAddress: string;
   clientParams: PinataClientParams;
 }) => {
-  const contents = {
+  const contents: CommonGoodMetadata = {
     title,
     description,
     objectives,

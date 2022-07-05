@@ -21,6 +21,7 @@
       "@commongood/interface/components": [
         "libs/interface/feature-components/src/index.ts"
       ],
+      "@commongood/interface/create": ["libs/interface/create/src/index.ts"],
       "@commongood/interface/data-stores": [
         "libs/interface/data-acccess-stores/src/index.ts"
       ],

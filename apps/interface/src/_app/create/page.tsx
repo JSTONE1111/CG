@@ -2,7 +2,7 @@ import { Box, ChakraProvider } from '@chakra-ui/react';
 import { Navbar } from '@commongood/interface/layouts';
 import { theme } from '@commongood/interface/theme';
 import Container from '@mui/material/Container';
-import { CreateCommonGood } from '../../components/management/CreateCG';
+import { CreateCommonGood } from '@commongood/interface/create';
 
 export interface CreateScreenProps {}
 export default function CreateScreen(props: CreateScreenProps) {

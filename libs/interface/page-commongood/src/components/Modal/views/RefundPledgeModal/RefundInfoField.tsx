@@ -1,7 +1,7 @@
 import React from 'react';
 import * as SC from './style';
 
-export const RefundInfoField: React.VFC<{
+export const RefundInfoField: React.FC<{
   label: string;
   value?: string;
   suffix?: string;

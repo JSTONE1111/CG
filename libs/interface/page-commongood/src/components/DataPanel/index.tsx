@@ -43,7 +43,7 @@ const dataPanelItems: Record<
   // }),
 };
 
-const DataPanelBox: React.VFC<DataBoxProps> = ({
+const DataPanelBox: React.FC<DataBoxProps> = ({
   value,
   label,
   unit,

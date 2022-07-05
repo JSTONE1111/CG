@@ -1,11 +1,11 @@
 import { MenuItem, Select } from '@mui/material';
 import { pledgeTokens } from '@commongood/shared/schema';
 
-export const SelectPledgeToken: React.VFC<{
+export const SelectPledgeToken: React.FC<{
   items: string[];
   field: Record<string, unknown>;
   form: Record<string, unknown>;
-}> = ({ field, form, ...props }) => (
+}> = ({ field, ...props }) => (
   <Select {...field} {...props}>
     {pledgeTokens
       .map(({ address }) => address)

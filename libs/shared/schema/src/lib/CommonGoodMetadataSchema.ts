@@ -21,6 +21,7 @@ export const CommonGoodMetadataSchema = z.object({
   objectives: z.string(),
   judge: commonGoodMetadataUserInfoSchema,
   initiator: commonGoodMetadataUserInfoSchema,
+  operator: commonGoodMetadataUserInfoSchema,
   projectChannel: z.string().url().optional(),
   suggestedPledgeAmounts: CommonGoodSuggestedPledgeAmountSchema,
 });

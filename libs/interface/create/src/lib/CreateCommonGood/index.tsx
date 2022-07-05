@@ -20,7 +20,7 @@ import { TokenAmountField } from './TokenAmountField';
 import { SelectPledgeToken } from './SelectPledgeToken';
 import { useRootStore } from '@commongood/interface/components';
 
-export const CreateCommonGood: React.VFC = observer(() => {
+export const CreateCommonGood: React.FC = observer(() => {
   const {
     createCommonGoodStore: { task, submit, result },
   } = useRootStore();
