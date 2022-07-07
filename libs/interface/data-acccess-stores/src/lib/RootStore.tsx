@@ -4,10 +4,7 @@ import {
   Chain,
   CreateCommonGoodStore,
   CommonGoodsStore,
-  CreateConnectionParams,
 } from '@commongood/shared/stores';
-import Web3Modal from 'web3modal';
-import { ethers } from 'ethers';
 import { getChainIdFromMetamask } from '@commongood/shared/schema';
 import { InterfaceEnv } from '@commongood/interface/schemas';
 import {
@@ -16,8 +13,6 @@ import {
   SerializedSubgraphQueries,
 } from '@commongood/shared/subgraph-client';
 import { enableStaticRendering } from 'mobx-react-lite';
-import { AccountConnection } from '@commongood/shared/web3';
-import { initWeb3Modal } from './web3Modal';
 import { createConnectionAdapter } from './connectionAdapter';
 
 // there is no window object on the server
