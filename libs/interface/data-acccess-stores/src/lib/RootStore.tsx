@@ -1,11 +1,10 @@
 import { makeAutoObservable } from 'mobx';
 import {
   AccountStore,
-  Chain,
   CreateCommonGoodStore,
   CommonGoodsStore,
 } from '@commongood/shared/stores';
-import { getChainIdFromMetamask } from '@commongood/shared/schema';
+import { parseChainIdInt } from '@commongood/shared/web3';
 import { InterfaceEnv } from '@commongood/interface/schemas';
 import {
   serializeQueries,
@@ -42,7 +41,7 @@ export class RootStore {
 
     this.accountStore = new AccountStore(
       {
-        supportedChain: new Chain(env.CHAIN_ID),
+        supportedChainId: parseChainIdInt(env.CHAIN_ID),
       },
       createConnectionAdapter(env)
     );
@@ -65,13 +64,6 @@ export class RootStore {
       },
       this.env.COMMON_GOOD_FACTORY_ADDRESS
     );
-  }
-  get supportedChain() {
-    const supportedChain = getChainIdFromMetamask(this.env.CHAIN_ID);
-    if (!supportedChain) {
-      throw new Error(`Unsupported ChainId, ${this.env.CHAIN_ID}`);
-    }
-    return new Chain(supportedChain);
   }
 
   get commonGoodStore() {

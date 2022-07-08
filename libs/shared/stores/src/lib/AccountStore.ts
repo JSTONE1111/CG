@@ -1,10 +1,9 @@
 import { flow, makeAutoObservable, toJS } from 'mobx';
-import { Chain } from './Chain';
 import {
   AccountConnection,
   isUserRejectedRequestError,
 } from '@commongood/shared/web3';
-import { getChainIdFromMetamask } from '@commongood/shared/schema';
+import { parseChainIdInt } from '@commongood/shared/web3';
 import { DisconnectError, MetamaskEthereum } from './metamask';
 import { UserStore } from './UserStore';
 
@@ -46,7 +45,7 @@ export type CreateConnectionParams = {
 };
 
 interface AccountStoreResolver {
-  supportedChain: Chain;
+  supportedChainId: number;
 }
 
 export interface AccountConnectionAdapter {
@@ -225,9 +224,9 @@ export class AccountStore {
     const lastChainEvent = this.lastChainEvent;
     if (lastChainEvent) {
       if (lastChainEvent.type === 'chainChanged') {
-        return lastChainEvent.payload[0];
+        return parseChainIdInt(`${lastChainEvent.payload[0]}`);
       } else if (lastChainEvent.type === 'connect') {
-        return lastChainEvent.payload[0].chainId;
+        return parseChainIdInt(lastChainEvent.payload[0].chainId);
       }
     }
     return undefined;
@@ -293,8 +292,7 @@ export class AccountStore {
   get notOnNetwork() {
     return Boolean(
       this.currentChainId &&
-        getChainIdFromMetamask(this.currentChainId) !==
-          this.supportedChain.chainId
+        this.currentChainId !== this.resolver.supportedChainId
     );
   }
 
@@ -310,12 +308,7 @@ export class AccountStore {
       currentChainId: this.currentChainId,
       connected: this.connected,
       notOnNetwork: this.notOnNetwork,
-      supportedChain: this.supportedChain,
     };
-  }
-
-  get supportedChain() {
-    return this.resolver.supportedChain;
   }
 
   get userRejectedRequest() {

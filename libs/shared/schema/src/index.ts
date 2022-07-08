@@ -3,8 +3,6 @@ export * from './lib/CommonGoodUpdatesSchema';
 export * from './lib/CommonGoodMetadataSchema';
 export * from './lib/CommonGoodPledgeTokenSchema';
 export * from './lib/SubgraphTransformers';
-export * from './lib/MetamaskSchema';
-export * from './lib/CommonGoodEnvSchema';
 export * from './lib/CreateCommonGoodFormSchema';
 export * from './lib/PledgeFormSchema';
 export * from './lib/utils';
