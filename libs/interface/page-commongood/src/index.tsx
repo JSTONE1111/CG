@@ -1,3 +1,63 @@
-export { default as AppBar } from './components/AppBar';
-export { default as DataPanel } from './components/DataPanel';
-export { Tabs } from './components/Tabs';
+import {
+  Box,
+  SimpleGrid,
+  Container,
+  ThemeProvider,
+  GridItem,
+  Tabs,
+  TabList,
+  Tab,
+  TabPanels,
+  TabPanel,
+  Flex,
+} from '@chakra-ui/react';
+import { themeV2 } from '@commongood/interface/theme';
+import { Hero } from './components/Hero';
+import { MilestonesTimeline } from './components/Timeline';
+import { Pledges } from './components/Pledges';
+import { PledgeModalButton } from './components/PledgeModalButton';
+import { ExitModalButton } from './components/ExitModalButton';
+
+export function CommonGoodPage() {
+  return (
+    <ThemeProvider theme={themeV2}>
+      <Box minW="62em">
+        <Hero />
+        <Container variant="primary">
+          <SimpleGrid minH="1000px" my="8" columns={12}>
+            <GridItem colSpan={8}>
+              <MilestonesTimeline />
+            </GridItem>
+            <GridItem pl="4" colSpan={4}>
+              <Flex align="flex-end" justify="space-between" direction="row">
+                <PledgeModalButton />
+                <ExitModalButton />
+              </Flex>
+              <Flex h="full">
+                <Box
+                  w="1px"
+                  h="full"
+                  bg="linear-gradient(180deg, rgba(217, 217, 217, 0) 0%, #D9D9D9 50.52%, rgba(217, 217, 217, 0) 100%)"
+                />
+                <Tabs flex="1" mt="10" ml="4">
+                  <TabList>
+                    <Tab>Pledges</Tab>
+                    {/* <Tab>Updates</Tab> */}
+                  </TabList>
+                  <TabPanels>
+                    <TabPanel>
+                      <Flex direction="column" gap="6">
+                        <Pledges />
+                      </Flex>
+                    </TabPanel>
+                    <TabPanel />
+                  </TabPanels>
+                </Tabs>
+              </Flex>
+            </GridItem>
+          </SimpleGrid>
+        </Container>
+      </Box>
+    </ThemeProvider>
+  );
+}

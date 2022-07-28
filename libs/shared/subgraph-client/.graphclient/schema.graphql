@@ -65,6 +65,7 @@ input AnnouncementEvent_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   CID: Bytes
   CID_not: Bytes
   CID_in: [Bytes!]
@@ -111,6 +112,7 @@ input AnnouncementEvent_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -195,6 +197,7 @@ input CommonGoodCreatedEvent_filter {
   factory_ends_with_nocase: String
   factory_not_ends_with: String
   factory_not_ends_with_nocase: String
+  factory_: FactoryRecord_filter
   commonGood: String
   commonGood_not: String
   commonGood_gt: String
@@ -215,6 +218,7 @@ input CommonGoodCreatedEvent_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   CID: Bytes
   CID_not: Bytes
   CID_in: [Bytes!]
@@ -261,6 +265,7 @@ input CommonGoodCreatedEvent_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -284,9 +289,9 @@ type CommonGoodEventRecord {
   created: CommonGoodCreatedEvent
   pledged: PledgeEvent
   withdrew: PledgeWithdrawnEvent
-  verdict: VerdictEvent
-  fundRaisingTimedOut: FundRaisingTimedOutEvent
-  judgementTimedOut: JudgeEvaluationTimedOutEvent
+  next: NextMilestoneStartedEvent
+  succeeded: ProjectSucceededFundraisingEvent
+  failed: ProjectFailedFundraisingEvent
   claimed: FundsClaimedEvent
   announcement: AnnouncementEvent
   metadata: MetadataUpdatedEvent
@@ -321,6 +326,7 @@ input CommonGoodEventRecord_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   txHash: Bytes
   txHash_not: Bytes
   txHash_in: [Bytes!]
@@ -355,6 +361,7 @@ input CommonGoodEventRecord_filter {
   created_ends_with_nocase: String
   created_not_ends_with: String
   created_not_ends_with_nocase: String
+  created_: CommonGoodCreatedEvent_filter
   pledged: String
   pledged_not: String
   pledged_gt: String
@@ -375,6 +382,7 @@ input CommonGoodEventRecord_filter {
   pledged_ends_with_nocase: String
   pledged_not_ends_with: String
   pledged_not_ends_with_nocase: String
+  pledged_: PledgeEvent_filter
   withdrew: String
   withdrew_not: String
   withdrew_gt: String
@@ -395,66 +403,70 @@ input CommonGoodEventRecord_filter {
   withdrew_ends_with_nocase: String
   withdrew_not_ends_with: String
   withdrew_not_ends_with_nocase: String
-  verdict: String
-  verdict_not: String
-  verdict_gt: String
-  verdict_lt: String
-  verdict_gte: String
-  verdict_lte: String
-  verdict_in: [String!]
-  verdict_not_in: [String!]
-  verdict_contains: String
-  verdict_contains_nocase: String
-  verdict_not_contains: String
-  verdict_not_contains_nocase: String
-  verdict_starts_with: String
-  verdict_starts_with_nocase: String
-  verdict_not_starts_with: String
-  verdict_not_starts_with_nocase: String
-  verdict_ends_with: String
-  verdict_ends_with_nocase: String
-  verdict_not_ends_with: String
-  verdict_not_ends_with_nocase: String
-  fundRaisingTimedOut: String
-  fundRaisingTimedOut_not: String
-  fundRaisingTimedOut_gt: String
-  fundRaisingTimedOut_lt: String
-  fundRaisingTimedOut_gte: String
-  fundRaisingTimedOut_lte: String
-  fundRaisingTimedOut_in: [String!]
-  fundRaisingTimedOut_not_in: [String!]
-  fundRaisingTimedOut_contains: String
-  fundRaisingTimedOut_contains_nocase: String
-  fundRaisingTimedOut_not_contains: String
-  fundRaisingTimedOut_not_contains_nocase: String
-  fundRaisingTimedOut_starts_with: String
-  fundRaisingTimedOut_starts_with_nocase: String
-  fundRaisingTimedOut_not_starts_with: String
-  fundRaisingTimedOut_not_starts_with_nocase: String
-  fundRaisingTimedOut_ends_with: String
-  fundRaisingTimedOut_ends_with_nocase: String
-  fundRaisingTimedOut_not_ends_with: String
-  fundRaisingTimedOut_not_ends_with_nocase: String
-  judgementTimedOut: String
-  judgementTimedOut_not: String
-  judgementTimedOut_gt: String
-  judgementTimedOut_lt: String
-  judgementTimedOut_gte: String
-  judgementTimedOut_lte: String
-  judgementTimedOut_in: [String!]
-  judgementTimedOut_not_in: [String!]
-  judgementTimedOut_contains: String
-  judgementTimedOut_contains_nocase: String
-  judgementTimedOut_not_contains: String
-  judgementTimedOut_not_contains_nocase: String
-  judgementTimedOut_starts_with: String
-  judgementTimedOut_starts_with_nocase: String
-  judgementTimedOut_not_starts_with: String
-  judgementTimedOut_not_starts_with_nocase: String
-  judgementTimedOut_ends_with: String
-  judgementTimedOut_ends_with_nocase: String
-  judgementTimedOut_not_ends_with: String
-  judgementTimedOut_not_ends_with_nocase: String
+  withdrew_: PledgeWithdrawnEvent_filter
+  next: String
+  next_not: String
+  next_gt: String
+  next_lt: String
+  next_gte: String
+  next_lte: String
+  next_in: [String!]
+  next_not_in: [String!]
+  next_contains: String
+  next_contains_nocase: String
+  next_not_contains: String
+  next_not_contains_nocase: String
+  next_starts_with: String
+  next_starts_with_nocase: String
+  next_not_starts_with: String
+  next_not_starts_with_nocase: String
+  next_ends_with: String
+  next_ends_with_nocase: String
+  next_not_ends_with: String
+  next_not_ends_with_nocase: String
+  next_: NextMilestoneStartedEvent_filter
+  succeeded: String
+  succeeded_not: String
+  succeeded_gt: String
+  succeeded_lt: String
+  succeeded_gte: String
+  succeeded_lte: String
+  succeeded_in: [String!]
+  succeeded_not_in: [String!]
+  succeeded_contains: String
+  succeeded_contains_nocase: String
+  succeeded_not_contains: String
+  succeeded_not_contains_nocase: String
+  succeeded_starts_with: String
+  succeeded_starts_with_nocase: String
+  succeeded_not_starts_with: String
+  succeeded_not_starts_with_nocase: String
+  succeeded_ends_with: String
+  succeeded_ends_with_nocase: String
+  succeeded_not_ends_with: String
+  succeeded_not_ends_with_nocase: String
+  succeeded_: ProjectSucceededFundraisingEvent_filter
+  failed: String
+  failed_not: String
+  failed_gt: String
+  failed_lt: String
+  failed_gte: String
+  failed_lte: String
+  failed_in: [String!]
+  failed_not_in: [String!]
+  failed_contains: String
+  failed_contains_nocase: String
+  failed_not_contains: String
+  failed_not_contains_nocase: String
+  failed_starts_with: String
+  failed_starts_with_nocase: String
+  failed_not_starts_with: String
+  failed_not_starts_with_nocase: String
+  failed_ends_with: String
+  failed_ends_with_nocase: String
+  failed_not_ends_with: String
+  failed_not_ends_with_nocase: String
+  failed_: ProjectFailedFundraisingEvent_filter
   claimed: String
   claimed_not: String
   claimed_gt: String
@@ -475,6 +487,7 @@ input CommonGoodEventRecord_filter {
   claimed_ends_with_nocase: String
   claimed_not_ends_with: String
   claimed_not_ends_with_nocase: String
+  claimed_: FundsClaimedEvent_filter
   announcement: String
   announcement_not: String
   announcement_gt: String
@@ -495,6 +508,7 @@ input CommonGoodEventRecord_filter {
   announcement_ends_with_nocase: String
   announcement_not_ends_with: String
   announcement_not_ends_with_nocase: String
+  announcement_: AnnouncementEvent_filter
   metadata: String
   metadata_not: String
   metadata_gt: String
@@ -515,6 +529,7 @@ input CommonGoodEventRecord_filter {
   metadata_ends_with_nocase: String
   metadata_not_ends_with: String
   metadata_not_ends_with_nocase: String
+  metadata_: MetadataUpdatedEvent_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -527,9 +542,9 @@ enum CommonGoodEventRecord_orderBy {
   created
   pledged
   withdrew
-  verdict
-  fundRaisingTimedOut
-  judgementTimedOut
+  next
+  succeeded
+  failed
   claimed
   announcement
   metadata
@@ -539,43 +554,38 @@ type CommonGoodRecord {
   id: ID!
   contractAddress: Bytes!
   initializerAddress: Bytes!
-  operatorAddress: Bytes!
-  judge: EoaRecord!
+  adminAddresses: [Bytes!]!
+  teamAddress: Bytes!
   metadataCID: Bytes!
   metadataContents: String!
-  minPledgeAmount: BigInt!
-  fundingDueAt: BigInt!
-  verdictDueAt: BigInt!
-  pledgeTokenAddress: Bytes!
   factory: FactoryRecord!
   createdAt: BigInt!
+  lastUpdateTime: BigInt!
   state: CommonGoodRecordState!
+  currentMilestoneStartDate: BigInt!
+  lastMilestoneEndDate: BigInt!
+  balance: BigInt!
   raisedAmount: BigInt!
   withdrawnAmount: BigInt!
-  balance: BigInt!
+  claimedAmount: BigInt!
+  milestones(skip: Int = 0, first: Int = 100, orderBy: MilestoneRecord_orderBy, orderDirection: OrderDirection, where: MilestoneRecord_filter): [MilestoneRecord!]!
   pledges(skip: Int = 0, first: Int = 100, orderBy: PledgeRecord_orderBy, orderDirection: OrderDirection, where: PledgeRecord_filter): [PledgeRecord!]!
   pledgerCount: Int!
   withdrawnPledgerCount: Int!
   createdEvent: CommonGoodCreatedEvent!
   pledgeWithdrawEvents(skip: Int = 0, first: Int = 100, orderBy: PledgeWithdrawnEvent_orderBy, orderDirection: OrderDirection, where: PledgeWithdrawnEvent_filter): [PledgeWithdrawnEvent!]!
   pledgeEvents(skip: Int = 0, first: Int = 100, orderBy: PledgeEvent_orderBy, orderDirection: OrderDirection, where: PledgeEvent_filter): [PledgeEvent!]!
-  verdictEvent: VerdictEvent
-  fundRaisingTimedOutEvent: FundRaisingTimedOutEvent
-  judgementTimedOutEvent: JudgeEvaluationTimedOutEvent
-  claimedEvent: FundsClaimedEvent
+  nextEvents(skip: Int = 0, first: Int = 100, orderBy: NextMilestoneStartedEvent_orderBy, orderDirection: OrderDirection, where: NextMilestoneStartedEvent_filter): [NextMilestoneStartedEvent!]!
+  succeeded: ProjectSucceededFundraisingEvent
+  failed: ProjectFailedFundraisingEvent
+  claimedEvents(skip: Int = 0, first: Int = 100, orderBy: FundsClaimedEvent_orderBy, orderDirection: OrderDirection, where: FundsClaimedEvent_filter): [FundsClaimedEvent!]!
   events(skip: Int = 0, first: Int = 100, orderBy: CommonGoodEventRecord_orderBy, orderDirection: OrderDirection, where: CommonGoodEventRecord_filter): [CommonGoodEventRecord!]!
-  winner: Bytes
-  lastUpdateTime: BigInt!
 }
 
 enum CommonGoodRecordState {
-  FUND_RAISING
-  FUND_RAISING_TIMED_OUT
-  JUDGE_EVALUATION
-  JUDGE_EVALUATION_TIMED_OUT
-  JUDGE_DENIED
-  JUDGE_APPROVED
-  FUNDS_CLAIMED
+  ACTIVE
+  FAILED
+  SUCCEEDED
 }
 
 input CommonGoodRecord_filter {
@@ -599,32 +609,18 @@ input CommonGoodRecord_filter {
   initializerAddress_not_in: [Bytes!]
   initializerAddress_contains: Bytes
   initializerAddress_not_contains: Bytes
-  operatorAddress: Bytes
-  operatorAddress_not: Bytes
-  operatorAddress_in: [Bytes!]
-  operatorAddress_not_in: [Bytes!]
-  operatorAddress_contains: Bytes
-  operatorAddress_not_contains: Bytes
-  judge: String
-  judge_not: String
-  judge_gt: String
-  judge_lt: String
-  judge_gte: String
-  judge_lte: String
-  judge_in: [String!]
-  judge_not_in: [String!]
-  judge_contains: String
-  judge_contains_nocase: String
-  judge_not_contains: String
-  judge_not_contains_nocase: String
-  judge_starts_with: String
-  judge_starts_with_nocase: String
-  judge_not_starts_with: String
-  judge_not_starts_with_nocase: String
-  judge_ends_with: String
-  judge_ends_with_nocase: String
-  judge_not_ends_with: String
-  judge_not_ends_with_nocase: String
+  adminAddresses: [Bytes!]
+  adminAddresses_not: [Bytes!]
+  adminAddresses_contains: [Bytes!]
+  adminAddresses_contains_nocase: [Bytes!]
+  adminAddresses_not_contains: [Bytes!]
+  adminAddresses_not_contains_nocase: [Bytes!]
+  teamAddress: Bytes
+  teamAddress_not: Bytes
+  teamAddress_in: [Bytes!]
+  teamAddress_not_in: [Bytes!]
+  teamAddress_contains: Bytes
+  teamAddress_not_contains: Bytes
   metadataCID: Bytes
   metadataCID_not: Bytes
   metadataCID_in: [Bytes!]
@@ -651,36 +647,6 @@ input CommonGoodRecord_filter {
   metadataContents_ends_with_nocase: String
   metadataContents_not_ends_with: String
   metadataContents_not_ends_with_nocase: String
-  minPledgeAmount: BigInt
-  minPledgeAmount_not: BigInt
-  minPledgeAmount_gt: BigInt
-  minPledgeAmount_lt: BigInt
-  minPledgeAmount_gte: BigInt
-  minPledgeAmount_lte: BigInt
-  minPledgeAmount_in: [BigInt!]
-  minPledgeAmount_not_in: [BigInt!]
-  fundingDueAt: BigInt
-  fundingDueAt_not: BigInt
-  fundingDueAt_gt: BigInt
-  fundingDueAt_lt: BigInt
-  fundingDueAt_gte: BigInt
-  fundingDueAt_lte: BigInt
-  fundingDueAt_in: [BigInt!]
-  fundingDueAt_not_in: [BigInt!]
-  verdictDueAt: BigInt
-  verdictDueAt_not: BigInt
-  verdictDueAt_gt: BigInt
-  verdictDueAt_lt: BigInt
-  verdictDueAt_gte: BigInt
-  verdictDueAt_lte: BigInt
-  verdictDueAt_in: [BigInt!]
-  verdictDueAt_not_in: [BigInt!]
-  pledgeTokenAddress: Bytes
-  pledgeTokenAddress_not: Bytes
-  pledgeTokenAddress_in: [Bytes!]
-  pledgeTokenAddress_not_in: [Bytes!]
-  pledgeTokenAddress_contains: Bytes
-  pledgeTokenAddress_not_contains: Bytes
   factory: String
   factory_not: String
   factory_gt: String
@@ -701,6 +667,7 @@ input CommonGoodRecord_filter {
   factory_ends_with_nocase: String
   factory_not_ends_with: String
   factory_not_ends_with_nocase: String
+  factory_: FactoryRecord_filter
   createdAt: BigInt
   createdAt_not: BigInt
   createdAt_gt: BigInt
@@ -709,10 +676,42 @@ input CommonGoodRecord_filter {
   createdAt_lte: BigInt
   createdAt_in: [BigInt!]
   createdAt_not_in: [BigInt!]
+  lastUpdateTime: BigInt
+  lastUpdateTime_not: BigInt
+  lastUpdateTime_gt: BigInt
+  lastUpdateTime_lt: BigInt
+  lastUpdateTime_gte: BigInt
+  lastUpdateTime_lte: BigInt
+  lastUpdateTime_in: [BigInt!]
+  lastUpdateTime_not_in: [BigInt!]
   state: CommonGoodRecordState
   state_not: CommonGoodRecordState
   state_in: [CommonGoodRecordState!]
   state_not_in: [CommonGoodRecordState!]
+  currentMilestoneStartDate: BigInt
+  currentMilestoneStartDate_not: BigInt
+  currentMilestoneStartDate_gt: BigInt
+  currentMilestoneStartDate_lt: BigInt
+  currentMilestoneStartDate_gte: BigInt
+  currentMilestoneStartDate_lte: BigInt
+  currentMilestoneStartDate_in: [BigInt!]
+  currentMilestoneStartDate_not_in: [BigInt!]
+  lastMilestoneEndDate: BigInt
+  lastMilestoneEndDate_not: BigInt
+  lastMilestoneEndDate_gt: BigInt
+  lastMilestoneEndDate_lt: BigInt
+  lastMilestoneEndDate_gte: BigInt
+  lastMilestoneEndDate_lte: BigInt
+  lastMilestoneEndDate_in: [BigInt!]
+  lastMilestoneEndDate_not_in: [BigInt!]
+  balance: BigInt
+  balance_not: BigInt
+  balance_gt: BigInt
+  balance_lt: BigInt
+  balance_gte: BigInt
+  balance_lte: BigInt
+  balance_in: [BigInt!]
+  balance_not_in: [BigInt!]
   raisedAmount: BigInt
   raisedAmount_not: BigInt
   raisedAmount_gt: BigInt
@@ -729,14 +728,16 @@ input CommonGoodRecord_filter {
   withdrawnAmount_lte: BigInt
   withdrawnAmount_in: [BigInt!]
   withdrawnAmount_not_in: [BigInt!]
-  balance: BigInt
-  balance_not: BigInt
-  balance_gt: BigInt
-  balance_lt: BigInt
-  balance_gte: BigInt
-  balance_lte: BigInt
-  balance_in: [BigInt!]
-  balance_not_in: [BigInt!]
+  claimedAmount: BigInt
+  claimedAmount_not: BigInt
+  claimedAmount_gt: BigInt
+  claimedAmount_lt: BigInt
+  claimedAmount_gte: BigInt
+  claimedAmount_lte: BigInt
+  claimedAmount_in: [BigInt!]
+  claimedAmount_not_in: [BigInt!]
+  milestones_: MilestoneRecord_filter
+  pledges_: PledgeRecord_filter
   pledgerCount: Int
   pledgerCount_not: Int
   pledgerCount_gt: Int
@@ -753,20 +754,54 @@ input CommonGoodRecord_filter {
   withdrawnPledgerCount_lte: Int
   withdrawnPledgerCount_in: [Int!]
   withdrawnPledgerCount_not_in: [Int!]
-  winner: Bytes
-  winner_not: Bytes
-  winner_in: [Bytes!]
-  winner_not_in: [Bytes!]
-  winner_contains: Bytes
-  winner_not_contains: Bytes
-  lastUpdateTime: BigInt
-  lastUpdateTime_not: BigInt
-  lastUpdateTime_gt: BigInt
-  lastUpdateTime_lt: BigInt
-  lastUpdateTime_gte: BigInt
-  lastUpdateTime_lte: BigInt
-  lastUpdateTime_in: [BigInt!]
-  lastUpdateTime_not_in: [BigInt!]
+  createdEvent_: CommonGoodCreatedEvent_filter
+  pledgeWithdrawEvents_: PledgeWithdrawnEvent_filter
+  pledgeEvents_: PledgeEvent_filter
+  nextEvents_: NextMilestoneStartedEvent_filter
+  succeeded: String
+  succeeded_not: String
+  succeeded_gt: String
+  succeeded_lt: String
+  succeeded_gte: String
+  succeeded_lte: String
+  succeeded_in: [String!]
+  succeeded_not_in: [String!]
+  succeeded_contains: String
+  succeeded_contains_nocase: String
+  succeeded_not_contains: String
+  succeeded_not_contains_nocase: String
+  succeeded_starts_with: String
+  succeeded_starts_with_nocase: String
+  succeeded_not_starts_with: String
+  succeeded_not_starts_with_nocase: String
+  succeeded_ends_with: String
+  succeeded_ends_with_nocase: String
+  succeeded_not_ends_with: String
+  succeeded_not_ends_with_nocase: String
+  succeeded_: ProjectSucceededFundraisingEvent_filter
+  failed: String
+  failed_not: String
+  failed_gt: String
+  failed_lt: String
+  failed_gte: String
+  failed_lte: String
+  failed_in: [String!]
+  failed_not_in: [String!]
+  failed_contains: String
+  failed_contains_nocase: String
+  failed_not_contains: String
+  failed_not_contains_nocase: String
+  failed_starts_with: String
+  failed_starts_with_nocase: String
+  failed_not_starts_with: String
+  failed_not_starts_with_nocase: String
+  failed_ends_with: String
+  failed_ends_with_nocase: String
+  failed_not_ends_with: String
+  failed_not_ends_with_nocase: String
+  failed_: ProjectFailedFundraisingEvent_filter
+  claimedEvents_: FundsClaimedEvent_filter
+  events_: CommonGoodEventRecord_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -775,33 +810,32 @@ enum CommonGoodRecord_orderBy {
   id
   contractAddress
   initializerAddress
-  operatorAddress
-  judge
+  adminAddresses
+  teamAddress
   metadataCID
   metadataContents
-  minPledgeAmount
-  fundingDueAt
-  verdictDueAt
-  pledgeTokenAddress
   factory
   createdAt
+  lastUpdateTime
   state
+  currentMilestoneStartDate
+  lastMilestoneEndDate
+  balance
   raisedAmount
   withdrawnAmount
-  balance
+  claimedAmount
+  milestones
   pledges
   pledgerCount
   withdrawnPledgerCount
   createdEvent
   pledgeWithdrawEvents
   pledgeEvents
-  verdictEvent
-  fundRaisingTimedOutEvent
-  judgementTimedOutEvent
-  claimedEvent
+  nextEvents
+  succeeded
+  failed
+  claimedEvents
   events
-  winner
-  lastUpdateTime
 }
 
 type EoaEventRecord {
@@ -812,10 +846,9 @@ type EoaEventRecord {
   created: CommonGoodCreatedEvent
   pledged: PledgeEvent
   withdrew: PledgeWithdrawnEvent
-  verdict: VerdictEvent
   claimed: FundsClaimedEvent
-  judgeMissedVerdict: JudgeEvaluationTimedOutEvent
-  operatorMissedFundraising: FundRaisingTimedOutEvent
+  teamSucceededFundraising: ProjectSucceededFundraisingEvent
+  teamMissedFundraising: ProjectFailedFundraisingEvent
   updated: MetadataUpdatedEvent
   announced: AnnouncementEvent
 }
@@ -855,6 +888,7 @@ input EoaEventRecord_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   timestamp: BigInt
   timestamp_not: BigInt
   timestamp_gt: BigInt
@@ -883,6 +917,7 @@ input EoaEventRecord_filter {
   created_ends_with_nocase: String
   created_not_ends_with: String
   created_not_ends_with_nocase: String
+  created_: CommonGoodCreatedEvent_filter
   pledged: String
   pledged_not: String
   pledged_gt: String
@@ -903,6 +938,7 @@ input EoaEventRecord_filter {
   pledged_ends_with_nocase: String
   pledged_not_ends_with: String
   pledged_not_ends_with_nocase: String
+  pledged_: PledgeEvent_filter
   withdrew: String
   withdrew_not: String
   withdrew_gt: String
@@ -923,26 +959,7 @@ input EoaEventRecord_filter {
   withdrew_ends_with_nocase: String
   withdrew_not_ends_with: String
   withdrew_not_ends_with_nocase: String
-  verdict: String
-  verdict_not: String
-  verdict_gt: String
-  verdict_lt: String
-  verdict_gte: String
-  verdict_lte: String
-  verdict_in: [String!]
-  verdict_not_in: [String!]
-  verdict_contains: String
-  verdict_contains_nocase: String
-  verdict_not_contains: String
-  verdict_not_contains_nocase: String
-  verdict_starts_with: String
-  verdict_starts_with_nocase: String
-  verdict_not_starts_with: String
-  verdict_not_starts_with_nocase: String
-  verdict_ends_with: String
-  verdict_ends_with_nocase: String
-  verdict_not_ends_with: String
-  verdict_not_ends_with_nocase: String
+  withdrew_: PledgeWithdrawnEvent_filter
   claimed: String
   claimed_not: String
   claimed_gt: String
@@ -963,46 +980,49 @@ input EoaEventRecord_filter {
   claimed_ends_with_nocase: String
   claimed_not_ends_with: String
   claimed_not_ends_with_nocase: String
-  judgeMissedVerdict: String
-  judgeMissedVerdict_not: String
-  judgeMissedVerdict_gt: String
-  judgeMissedVerdict_lt: String
-  judgeMissedVerdict_gte: String
-  judgeMissedVerdict_lte: String
-  judgeMissedVerdict_in: [String!]
-  judgeMissedVerdict_not_in: [String!]
-  judgeMissedVerdict_contains: String
-  judgeMissedVerdict_contains_nocase: String
-  judgeMissedVerdict_not_contains: String
-  judgeMissedVerdict_not_contains_nocase: String
-  judgeMissedVerdict_starts_with: String
-  judgeMissedVerdict_starts_with_nocase: String
-  judgeMissedVerdict_not_starts_with: String
-  judgeMissedVerdict_not_starts_with_nocase: String
-  judgeMissedVerdict_ends_with: String
-  judgeMissedVerdict_ends_with_nocase: String
-  judgeMissedVerdict_not_ends_with: String
-  judgeMissedVerdict_not_ends_with_nocase: String
-  operatorMissedFundraising: String
-  operatorMissedFundraising_not: String
-  operatorMissedFundraising_gt: String
-  operatorMissedFundraising_lt: String
-  operatorMissedFundraising_gte: String
-  operatorMissedFundraising_lte: String
-  operatorMissedFundraising_in: [String!]
-  operatorMissedFundraising_not_in: [String!]
-  operatorMissedFundraising_contains: String
-  operatorMissedFundraising_contains_nocase: String
-  operatorMissedFundraising_not_contains: String
-  operatorMissedFundraising_not_contains_nocase: String
-  operatorMissedFundraising_starts_with: String
-  operatorMissedFundraising_starts_with_nocase: String
-  operatorMissedFundraising_not_starts_with: String
-  operatorMissedFundraising_not_starts_with_nocase: String
-  operatorMissedFundraising_ends_with: String
-  operatorMissedFundraising_ends_with_nocase: String
-  operatorMissedFundraising_not_ends_with: String
-  operatorMissedFundraising_not_ends_with_nocase: String
+  claimed_: FundsClaimedEvent_filter
+  teamSucceededFundraising: String
+  teamSucceededFundraising_not: String
+  teamSucceededFundraising_gt: String
+  teamSucceededFundraising_lt: String
+  teamSucceededFundraising_gte: String
+  teamSucceededFundraising_lte: String
+  teamSucceededFundraising_in: [String!]
+  teamSucceededFundraising_not_in: [String!]
+  teamSucceededFundraising_contains: String
+  teamSucceededFundraising_contains_nocase: String
+  teamSucceededFundraising_not_contains: String
+  teamSucceededFundraising_not_contains_nocase: String
+  teamSucceededFundraising_starts_with: String
+  teamSucceededFundraising_starts_with_nocase: String
+  teamSucceededFundraising_not_starts_with: String
+  teamSucceededFundraising_not_starts_with_nocase: String
+  teamSucceededFundraising_ends_with: String
+  teamSucceededFundraising_ends_with_nocase: String
+  teamSucceededFundraising_not_ends_with: String
+  teamSucceededFundraising_not_ends_with_nocase: String
+  teamSucceededFundraising_: ProjectSucceededFundraisingEvent_filter
+  teamMissedFundraising: String
+  teamMissedFundraising_not: String
+  teamMissedFundraising_gt: String
+  teamMissedFundraising_lt: String
+  teamMissedFundraising_gte: String
+  teamMissedFundraising_lte: String
+  teamMissedFundraising_in: [String!]
+  teamMissedFundraising_not_in: [String!]
+  teamMissedFundraising_contains: String
+  teamMissedFundraising_contains_nocase: String
+  teamMissedFundraising_not_contains: String
+  teamMissedFundraising_not_contains_nocase: String
+  teamMissedFundraising_starts_with: String
+  teamMissedFundraising_starts_with_nocase: String
+  teamMissedFundraising_not_starts_with: String
+  teamMissedFundraising_not_starts_with_nocase: String
+  teamMissedFundraising_ends_with: String
+  teamMissedFundraising_ends_with_nocase: String
+  teamMissedFundraising_not_ends_with: String
+  teamMissedFundraising_not_ends_with_nocase: String
+  teamMissedFundraising_: ProjectFailedFundraisingEvent_filter
   updated: String
   updated_not: String
   updated_gt: String
@@ -1023,6 +1043,7 @@ input EoaEventRecord_filter {
   updated_ends_with_nocase: String
   updated_not_ends_with: String
   updated_not_ends_with_nocase: String
+  updated_: MetadataUpdatedEvent_filter
   announced: String
   announced_not: String
   announced_gt: String
@@ -1043,6 +1064,7 @@ input EoaEventRecord_filter {
   announced_ends_with_nocase: String
   announced_not_ends_with: String
   announced_not_ends_with_nocase: String
+  announced_: AnnouncementEvent_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -1055,10 +1077,9 @@ enum EoaEventRecord_orderBy {
   created
   pledged
   withdrew
-  verdict
   claimed
-  judgeMissedVerdict
-  operatorMissedFundraising
+  teamSucceededFundraising
+  teamMissedFundraising
   updated
   announced
 }
@@ -1075,20 +1096,18 @@ type EoaRecord {
   createdCount: Int!
   pledgedCount: Int!
   withdrewCount: Int!
-  verdictCount: Int!
   claimedCount: Int!
-  judgeMissedVerdictCount: Int!
-  operatorMissedFundraisingCount: Int!
+  teamFailedCount: Int!
+  teamSucceededCount: Int!
   updatesCount: Int!
   announcementCount: Int!
   pledges(skip: Int = 0, first: Int = 100, orderBy: PledgeRecord_orderBy, orderDirection: OrderDirection, where: PledgeRecord_filter): [PledgeRecord!]!
   createdEvents(skip: Int = 0, first: Int = 100, orderBy: CommonGoodCreatedEvent_orderBy, orderDirection: OrderDirection, where: CommonGoodCreatedEvent_filter): [CommonGoodCreatedEvent!]!
   pledgedEvents(skip: Int = 0, first: Int = 100, orderBy: PledgeEvent_orderBy, orderDirection: OrderDirection, where: PledgeEvent_filter): [PledgeEvent!]!
   withdrewEvents(skip: Int = 0, first: Int = 100, orderBy: PledgeWithdrawnEvent_orderBy, orderDirection: OrderDirection, where: PledgeWithdrawnEvent_filter): [PledgeWithdrawnEvent!]!
-  verdictEvents(skip: Int = 0, first: Int = 100, orderBy: VerdictEvent_orderBy, orderDirection: OrderDirection, where: VerdictEvent_filter): [VerdictEvent!]!
   claimedEvents(skip: Int = 0, first: Int = 100, orderBy: FundsClaimedEvent_orderBy, orderDirection: OrderDirection, where: FundsClaimedEvent_filter): [FundsClaimedEvent!]!
-  judgeMissedVerdictEvents(skip: Int = 0, first: Int = 100, orderBy: JudgeEvaluationTimedOutEvent_orderBy, orderDirection: OrderDirection, where: JudgeEvaluationTimedOutEvent_filter): [JudgeEvaluationTimedOutEvent!]!
-  operatorMissedFundraisingEvents(skip: Int = 0, first: Int = 100, orderBy: FundRaisingTimedOutEvent_orderBy, orderDirection: OrderDirection, where: FundRaisingTimedOutEvent_filter): [FundRaisingTimedOutEvent!]!
+  teamFailedEvents(skip: Int = 0, first: Int = 100, orderBy: ProjectFailedFundraisingEvent_orderBy, orderDirection: OrderDirection, where: ProjectFailedFundraisingEvent_filter): [ProjectFailedFundraisingEvent!]!
+  teamSucceededEvents(skip: Int = 0, first: Int = 100, orderBy: ProjectSucceededFundraisingEvent_orderBy, orderDirection: OrderDirection, where: ProjectSucceededFundraisingEvent_filter): [ProjectSucceededFundraisingEvent!]!
   updatesEvents(skip: Int = 0, first: Int = 100, orderBy: MetadataUpdatedEvent_orderBy, orderDirection: OrderDirection, where: MetadataUpdatedEvent_filter): [MetadataUpdatedEvent!]!
   announcementEvents: AnnouncementEvent
   events(skip: Int = 0, first: Int = 100, orderBy: EoaEventRecord_orderBy, orderDirection: OrderDirection, where: EoaEventRecord_filter): [EoaEventRecord!]!
@@ -1183,14 +1202,6 @@ input EoaRecord_filter {
   withdrewCount_lte: Int
   withdrewCount_in: [Int!]
   withdrewCount_not_in: [Int!]
-  verdictCount: Int
-  verdictCount_not: Int
-  verdictCount_gt: Int
-  verdictCount_lt: Int
-  verdictCount_gte: Int
-  verdictCount_lte: Int
-  verdictCount_in: [Int!]
-  verdictCount_not_in: [Int!]
   claimedCount: Int
   claimedCount_not: Int
   claimedCount_gt: Int
@@ -1199,22 +1210,22 @@ input EoaRecord_filter {
   claimedCount_lte: Int
   claimedCount_in: [Int!]
   claimedCount_not_in: [Int!]
-  judgeMissedVerdictCount: Int
-  judgeMissedVerdictCount_not: Int
-  judgeMissedVerdictCount_gt: Int
-  judgeMissedVerdictCount_lt: Int
-  judgeMissedVerdictCount_gte: Int
-  judgeMissedVerdictCount_lte: Int
-  judgeMissedVerdictCount_in: [Int!]
-  judgeMissedVerdictCount_not_in: [Int!]
-  operatorMissedFundraisingCount: Int
-  operatorMissedFundraisingCount_not: Int
-  operatorMissedFundraisingCount_gt: Int
-  operatorMissedFundraisingCount_lt: Int
-  operatorMissedFundraisingCount_gte: Int
-  operatorMissedFundraisingCount_lte: Int
-  operatorMissedFundraisingCount_in: [Int!]
-  operatorMissedFundraisingCount_not_in: [Int!]
+  teamFailedCount: Int
+  teamFailedCount_not: Int
+  teamFailedCount_gt: Int
+  teamFailedCount_lt: Int
+  teamFailedCount_gte: Int
+  teamFailedCount_lte: Int
+  teamFailedCount_in: [Int!]
+  teamFailedCount_not_in: [Int!]
+  teamSucceededCount: Int
+  teamSucceededCount_not: Int
+  teamSucceededCount_gt: Int
+  teamSucceededCount_lt: Int
+  teamSucceededCount_gte: Int
+  teamSucceededCount_lte: Int
+  teamSucceededCount_in: [Int!]
+  teamSucceededCount_not_in: [Int!]
   updatesCount: Int
   updatesCount_not: Int
   updatesCount_gt: Int
@@ -1231,6 +1242,16 @@ input EoaRecord_filter {
   announcementCount_lte: Int
   announcementCount_in: [Int!]
   announcementCount_not_in: [Int!]
+  pledges_: PledgeRecord_filter
+  createdEvents_: CommonGoodCreatedEvent_filter
+  pledgedEvents_: PledgeEvent_filter
+  withdrewEvents_: PledgeWithdrawnEvent_filter
+  claimedEvents_: FundsClaimedEvent_filter
+  teamFailedEvents_: ProjectFailedFundraisingEvent_filter
+  teamSucceededEvents_: ProjectSucceededFundraisingEvent_filter
+  updatesEvents_: MetadataUpdatedEvent_filter
+  announcementEvents_: AnnouncementEvent_filter
+  events_: EoaEventRecord_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -1247,20 +1268,18 @@ enum EoaRecord_orderBy {
   createdCount
   pledgedCount
   withdrewCount
-  verdictCount
   claimedCount
-  judgeMissedVerdictCount
-  operatorMissedFundraisingCount
+  teamFailedCount
+  teamSucceededCount
   updatesCount
   announcementCount
   pledges
   createdEvents
   pledgedEvents
   withdrewEvents
-  verdictEvents
   claimedEvents
-  judgeMissedVerdictEvents
-  operatorMissedFundraisingEvents
+  teamFailedEvents
+  teamSucceededEvents
   updatesEvents
   announcementEvents
   events
@@ -1289,6 +1308,7 @@ input FactoryRecord_filter {
   count_lte: BigInt
   count_in: [BigInt!]
   count_not_in: [BigInt!]
+  commonGoods_: CommonGoodRecord_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -1297,99 +1317,6 @@ enum FactoryRecord_orderBy {
   id
   count
   commonGoods
-}
-
-type FundRaisingTimedOutEvent {
-  id: ID!
-  txHash: Bytes!
-  timestamp: BigInt!
-  commonGood: CommonGoodRecord!
-  fundsRaised: BigInt!
-  operator: EoaRecord!
-}
-
-input FundRaisingTimedOutEvent_filter {
-  id: ID
-  id_not: ID
-  id_gt: ID
-  id_lt: ID
-  id_gte: ID
-  id_lte: ID
-  id_in: [ID!]
-  id_not_in: [ID!]
-  txHash: Bytes
-  txHash_not: Bytes
-  txHash_in: [Bytes!]
-  txHash_not_in: [Bytes!]
-  txHash_contains: Bytes
-  txHash_not_contains: Bytes
-  timestamp: BigInt
-  timestamp_not: BigInt
-  timestamp_gt: BigInt
-  timestamp_lt: BigInt
-  timestamp_gte: BigInt
-  timestamp_lte: BigInt
-  timestamp_in: [BigInt!]
-  timestamp_not_in: [BigInt!]
-  commonGood: String
-  commonGood_not: String
-  commonGood_gt: String
-  commonGood_lt: String
-  commonGood_gte: String
-  commonGood_lte: String
-  commonGood_in: [String!]
-  commonGood_not_in: [String!]
-  commonGood_contains: String
-  commonGood_contains_nocase: String
-  commonGood_not_contains: String
-  commonGood_not_contains_nocase: String
-  commonGood_starts_with: String
-  commonGood_starts_with_nocase: String
-  commonGood_not_starts_with: String
-  commonGood_not_starts_with_nocase: String
-  commonGood_ends_with: String
-  commonGood_ends_with_nocase: String
-  commonGood_not_ends_with: String
-  commonGood_not_ends_with_nocase: String
-  fundsRaised: BigInt
-  fundsRaised_not: BigInt
-  fundsRaised_gt: BigInt
-  fundsRaised_lt: BigInt
-  fundsRaised_gte: BigInt
-  fundsRaised_lte: BigInt
-  fundsRaised_in: [BigInt!]
-  fundsRaised_not_in: [BigInt!]
-  operator: String
-  operator_not: String
-  operator_gt: String
-  operator_lt: String
-  operator_gte: String
-  operator_lte: String
-  operator_in: [String!]
-  operator_not_in: [String!]
-  operator_contains: String
-  operator_contains_nocase: String
-  operator_not_contains: String
-  operator_not_contains_nocase: String
-  operator_starts_with: String
-  operator_starts_with_nocase: String
-  operator_not_starts_with: String
-  operator_not_starts_with_nocase: String
-  operator_ends_with: String
-  operator_ends_with_nocase: String
-  operator_not_ends_with: String
-  operator_not_ends_with_nocase: String
-  """Filter for the block changed event."""
-  _change_block: BlockChangedFilter
-}
-
-enum FundRaisingTimedOutEvent_orderBy {
-  id
-  txHash
-  timestamp
-  commonGood
-  fundsRaised
-  operator
 }
 
 type FundsClaimedEvent {
@@ -1444,6 +1371,7 @@ input FundsClaimedEvent_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   by: String
   by_not: String
   by_gt: String
@@ -1464,6 +1392,7 @@ input FundsClaimedEvent_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   amount: BigInt
   amount_not: BigInt
   amount_gt: BigInt
@@ -1483,89 +1412,6 @@ enum FundsClaimedEvent_orderBy {
   commonGood
   by
   amount
-}
-
-type JudgeEvaluationTimedOutEvent {
-  id: ID!
-  txHash: Bytes!
-  timestamp: BigInt!
-  commonGood: CommonGoodRecord!
-  judge: EoaRecord!
-}
-
-input JudgeEvaluationTimedOutEvent_filter {
-  id: ID
-  id_not: ID
-  id_gt: ID
-  id_lt: ID
-  id_gte: ID
-  id_lte: ID
-  id_in: [ID!]
-  id_not_in: [ID!]
-  txHash: Bytes
-  txHash_not: Bytes
-  txHash_in: [Bytes!]
-  txHash_not_in: [Bytes!]
-  txHash_contains: Bytes
-  txHash_not_contains: Bytes
-  timestamp: BigInt
-  timestamp_not: BigInt
-  timestamp_gt: BigInt
-  timestamp_lt: BigInt
-  timestamp_gte: BigInt
-  timestamp_lte: BigInt
-  timestamp_in: [BigInt!]
-  timestamp_not_in: [BigInt!]
-  commonGood: String
-  commonGood_not: String
-  commonGood_gt: String
-  commonGood_lt: String
-  commonGood_gte: String
-  commonGood_lte: String
-  commonGood_in: [String!]
-  commonGood_not_in: [String!]
-  commonGood_contains: String
-  commonGood_contains_nocase: String
-  commonGood_not_contains: String
-  commonGood_not_contains_nocase: String
-  commonGood_starts_with: String
-  commonGood_starts_with_nocase: String
-  commonGood_not_starts_with: String
-  commonGood_not_starts_with_nocase: String
-  commonGood_ends_with: String
-  commonGood_ends_with_nocase: String
-  commonGood_not_ends_with: String
-  commonGood_not_ends_with_nocase: String
-  judge: String
-  judge_not: String
-  judge_gt: String
-  judge_lt: String
-  judge_gte: String
-  judge_lte: String
-  judge_in: [String!]
-  judge_not_in: [String!]
-  judge_contains: String
-  judge_contains_nocase: String
-  judge_not_contains: String
-  judge_not_contains_nocase: String
-  judge_starts_with: String
-  judge_starts_with_nocase: String
-  judge_not_starts_with: String
-  judge_not_starts_with_nocase: String
-  judge_ends_with: String
-  judge_ends_with_nocase: String
-  judge_not_ends_with: String
-  judge_not_ends_with_nocase: String
-  """Filter for the block changed event."""
-  _change_block: BlockChangedFilter
-}
-
-enum JudgeEvaluationTimedOutEvent_orderBy {
-  id
-  txHash
-  timestamp
-  commonGood
-  judge
 }
 
 type MetadataUpdatedEvent {
@@ -1621,6 +1467,7 @@ input MetadataUpdatedEvent_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   CID: Bytes
   CID_not: Bytes
   CID_in: [Bytes!]
@@ -1667,6 +1514,7 @@ input MetadataUpdatedEvent_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -1681,6 +1529,206 @@ enum MetadataUpdatedEvent_orderBy {
   by
 }
 
+type MilestoneRecord {
+  id: ID!
+  index: Int!
+  startDate: BigInt!
+  duration: BigInt!
+  minRaisedAmount: BigInt!
+  fundReleaseAmount: BigInt!
+  CID: Bytes!
+  commonGood: CommonGoodRecord!
+  status: MilestoneRecordStatus!
+}
+
+enum MilestoneRecordStatus {
+  UPCOMING
+  ACTIVE
+  FAILED
+  SUCCEEDED
+}
+
+input MilestoneRecord_filter {
+  id: ID
+  id_not: ID
+  id_gt: ID
+  id_lt: ID
+  id_gte: ID
+  id_lte: ID
+  id_in: [ID!]
+  id_not_in: [ID!]
+  index: Int
+  index_not: Int
+  index_gt: Int
+  index_lt: Int
+  index_gte: Int
+  index_lte: Int
+  index_in: [Int!]
+  index_not_in: [Int!]
+  startDate: BigInt
+  startDate_not: BigInt
+  startDate_gt: BigInt
+  startDate_lt: BigInt
+  startDate_gte: BigInt
+  startDate_lte: BigInt
+  startDate_in: [BigInt!]
+  startDate_not_in: [BigInt!]
+  duration: BigInt
+  duration_not: BigInt
+  duration_gt: BigInt
+  duration_lt: BigInt
+  duration_gte: BigInt
+  duration_lte: BigInt
+  duration_in: [BigInt!]
+  duration_not_in: [BigInt!]
+  minRaisedAmount: BigInt
+  minRaisedAmount_not: BigInt
+  minRaisedAmount_gt: BigInt
+  minRaisedAmount_lt: BigInt
+  minRaisedAmount_gte: BigInt
+  minRaisedAmount_lte: BigInt
+  minRaisedAmount_in: [BigInt!]
+  minRaisedAmount_not_in: [BigInt!]
+  fundReleaseAmount: BigInt
+  fundReleaseAmount_not: BigInt
+  fundReleaseAmount_gt: BigInt
+  fundReleaseAmount_lt: BigInt
+  fundReleaseAmount_gte: BigInt
+  fundReleaseAmount_lte: BigInt
+  fundReleaseAmount_in: [BigInt!]
+  fundReleaseAmount_not_in: [BigInt!]
+  CID: Bytes
+  CID_not: Bytes
+  CID_in: [Bytes!]
+  CID_not_in: [Bytes!]
+  CID_contains: Bytes
+  CID_not_contains: Bytes
+  commonGood: String
+  commonGood_not: String
+  commonGood_gt: String
+  commonGood_lt: String
+  commonGood_gte: String
+  commonGood_lte: String
+  commonGood_in: [String!]
+  commonGood_not_in: [String!]
+  commonGood_contains: String
+  commonGood_contains_nocase: String
+  commonGood_not_contains: String
+  commonGood_not_contains_nocase: String
+  commonGood_starts_with: String
+  commonGood_starts_with_nocase: String
+  commonGood_not_starts_with: String
+  commonGood_not_starts_with_nocase: String
+  commonGood_ends_with: String
+  commonGood_ends_with_nocase: String
+  commonGood_not_ends_with: String
+  commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
+  status: MilestoneRecordStatus
+  status_not: MilestoneRecordStatus
+  status_in: [MilestoneRecordStatus!]
+  status_not_in: [MilestoneRecordStatus!]
+  """Filter for the block changed event."""
+  _change_block: BlockChangedFilter
+}
+
+enum MilestoneRecord_orderBy {
+  id
+  index
+  startDate
+  duration
+  minRaisedAmount
+  fundReleaseAmount
+  CID
+  commonGood
+  status
+}
+
+type NextMilestoneStartedEvent {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  current: MilestoneRecord!
+  commonGood: CommonGoodRecord!
+}
+
+input NextMilestoneStartedEvent_filter {
+  id: ID
+  id_not: ID
+  id_gt: ID
+  id_lt: ID
+  id_gte: ID
+  id_lte: ID
+  id_in: [ID!]
+  id_not_in: [ID!]
+  txHash: Bytes
+  txHash_not: Bytes
+  txHash_in: [Bytes!]
+  txHash_not_in: [Bytes!]
+  txHash_contains: Bytes
+  txHash_not_contains: Bytes
+  timestamp: BigInt
+  timestamp_not: BigInt
+  timestamp_gt: BigInt
+  timestamp_lt: BigInt
+  timestamp_gte: BigInt
+  timestamp_lte: BigInt
+  timestamp_in: [BigInt!]
+  timestamp_not_in: [BigInt!]
+  current: String
+  current_not: String
+  current_gt: String
+  current_lt: String
+  current_gte: String
+  current_lte: String
+  current_in: [String!]
+  current_not_in: [String!]
+  current_contains: String
+  current_contains_nocase: String
+  current_not_contains: String
+  current_not_contains_nocase: String
+  current_starts_with: String
+  current_starts_with_nocase: String
+  current_not_starts_with: String
+  current_not_starts_with_nocase: String
+  current_ends_with: String
+  current_ends_with_nocase: String
+  current_not_ends_with: String
+  current_not_ends_with_nocase: String
+  current_: MilestoneRecord_filter
+  commonGood: String
+  commonGood_not: String
+  commonGood_gt: String
+  commonGood_lt: String
+  commonGood_gte: String
+  commonGood_lte: String
+  commonGood_in: [String!]
+  commonGood_not_in: [String!]
+  commonGood_contains: String
+  commonGood_contains_nocase: String
+  commonGood_not_contains: String
+  commonGood_not_contains_nocase: String
+  commonGood_starts_with: String
+  commonGood_starts_with_nocase: String
+  commonGood_not_starts_with: String
+  commonGood_not_starts_with_nocase: String
+  commonGood_ends_with: String
+  commonGood_ends_with_nocase: String
+  commonGood_not_ends_with: String
+  commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
+  """Filter for the block changed event."""
+  _change_block: BlockChangedFilter
+}
+
+enum NextMilestoneStartedEvent_orderBy {
+  id
+  txHash
+  timestamp
+  current
+  commonGood
+}
+
 """Defines the order direction, either ascending or descending"""
 enum OrderDirection {
   asc
@@ -1693,7 +1741,7 @@ type PledgeEvent {
   timestamp: BigInt!
   commonGood: CommonGoodRecord!
   pledge: PledgeRecord!
-  comment: String
+  comment: String!
   amount: BigInt!
   by: EoaRecord!
   pledgeBalance: BigInt!
@@ -1712,6 +1760,7 @@ type PledgeEventRecord {
   txHash: Bytes!
   pledge: PledgeRecord!
   timestamp: BigInt!
+  commonGood: CommonGoodRecord!
   pledged: PledgeEvent
   withdrew: PledgeWithdrawnEvent
 }
@@ -1751,6 +1800,7 @@ input PledgeEventRecord_filter {
   pledge_ends_with_nocase: String
   pledge_not_ends_with: String
   pledge_not_ends_with_nocase: String
+  pledge_: PledgeRecord_filter
   timestamp: BigInt
   timestamp_not: BigInt
   timestamp_gt: BigInt
@@ -1759,6 +1809,27 @@ input PledgeEventRecord_filter {
   timestamp_lte: BigInt
   timestamp_in: [BigInt!]
   timestamp_not_in: [BigInt!]
+  commonGood: String
+  commonGood_not: String
+  commonGood_gt: String
+  commonGood_lt: String
+  commonGood_gte: String
+  commonGood_lte: String
+  commonGood_in: [String!]
+  commonGood_not_in: [String!]
+  commonGood_contains: String
+  commonGood_contains_nocase: String
+  commonGood_not_contains: String
+  commonGood_not_contains_nocase: String
+  commonGood_starts_with: String
+  commonGood_starts_with_nocase: String
+  commonGood_not_starts_with: String
+  commonGood_not_starts_with_nocase: String
+  commonGood_ends_with: String
+  commonGood_ends_with_nocase: String
+  commonGood_not_ends_with: String
+  commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   pledged: String
   pledged_not: String
   pledged_gt: String
@@ -1779,6 +1850,7 @@ input PledgeEventRecord_filter {
   pledged_ends_with_nocase: String
   pledged_not_ends_with: String
   pledged_not_ends_with_nocase: String
+  pledged_: PledgeEvent_filter
   withdrew: String
   withdrew_not: String
   withdrew_gt: String
@@ -1799,6 +1871,7 @@ input PledgeEventRecord_filter {
   withdrew_ends_with_nocase: String
   withdrew_not_ends_with: String
   withdrew_not_ends_with_nocase: String
+  withdrew_: PledgeWithdrawnEvent_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -1808,6 +1881,7 @@ enum PledgeEventRecord_orderBy {
   txHash
   pledge
   timestamp
+  commonGood
   pledged
   withdrew
 }
@@ -1855,6 +1929,7 @@ input PledgeEvent_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   pledge: String
   pledge_not: String
   pledge_gt: String
@@ -1875,6 +1950,7 @@ input PledgeEvent_filter {
   pledge_ends_with_nocase: String
   pledge_not_ends_with: String
   pledge_not_ends_with_nocase: String
+  pledge_: PledgeRecord_filter
   comment: String
   comment_not: String
   comment_gt: String
@@ -1923,6 +1999,7 @@ input PledgeEvent_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   pledgeBalance: BigInt
   pledgeBalance_not: BigInt
   pledgeBalance_gt: BigInt
@@ -2063,6 +2140,7 @@ input PledgeRecord_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   commonGood: String
   commonGood_not: String
   commonGood_gt: String
@@ -2083,6 +2161,7 @@ input PledgeRecord_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   balance: BigInt
   balance_not: BigInt
   balance_gt: BigInt
@@ -2127,6 +2206,9 @@ input PledgeRecord_filter {
   withdrawn_not: Boolean
   withdrawn_in: [Boolean!]
   withdrawn_not_in: [Boolean!]
+  pledgeEvents_: PledgeEvent_filter
+  withdrawEvent_: PledgeWithdrawnEvent_filter
+  events_: PledgeEventRecord_filter
   """Filter for the block changed event."""
   _change_block: BlockChangedFilter
 }
@@ -2152,7 +2234,7 @@ type PledgeWithdrawnEvent {
   timestamp: BigInt!
   commonGood: CommonGoodRecord!
   pledge: PledgeRecord!
-  comment: String
+  comment: String!
   amountWithdrawn: BigInt!
   by: EoaRecord!
   pledgeBalance: BigInt!
@@ -2209,6 +2291,7 @@ input PledgeWithdrawnEvent_filter {
   commonGood_ends_with_nocase: String
   commonGood_not_ends_with: String
   commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
   pledge: String
   pledge_not: String
   pledge_gt: String
@@ -2229,6 +2312,7 @@ input PledgeWithdrawnEvent_filter {
   pledge_ends_with_nocase: String
   pledge_not_ends_with: String
   pledge_not_ends_with_nocase: String
+  pledge_: PledgeRecord_filter
   comment: String
   comment_not: String
   comment_gt: String
@@ -2277,6 +2361,7 @@ input PledgeWithdrawnEvent_filter {
   by_ends_with_nocase: String
   by_not_ends_with: String
   by_not_ends_with_nocase: String
+  by_: EoaRecord_filter
   pledgeBalance: BigInt
   pledgeBalance_not: BigInt
   pledgeBalance_gt: BigInt
@@ -2371,6 +2456,242 @@ enum PledgeWithdrawnEvent_orderBy {
   commonGoodBalance
   commonGoodWithdrawnAmount
   commonGoodPledgerCount
+}
+
+type ProjectFailedFundraisingEvent {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  fundsRaised: BigInt!
+  team: EoaRecord!
+  milestone: MilestoneRecord!
+}
+
+input ProjectFailedFundraisingEvent_filter {
+  id: ID
+  id_not: ID
+  id_gt: ID
+  id_lt: ID
+  id_gte: ID
+  id_lte: ID
+  id_in: [ID!]
+  id_not_in: [ID!]
+  txHash: Bytes
+  txHash_not: Bytes
+  txHash_in: [Bytes!]
+  txHash_not_in: [Bytes!]
+  txHash_contains: Bytes
+  txHash_not_contains: Bytes
+  timestamp: BigInt
+  timestamp_not: BigInt
+  timestamp_gt: BigInt
+  timestamp_lt: BigInt
+  timestamp_gte: BigInt
+  timestamp_lte: BigInt
+  timestamp_in: [BigInt!]
+  timestamp_not_in: [BigInt!]
+  commonGood: String
+  commonGood_not: String
+  commonGood_gt: String
+  commonGood_lt: String
+  commonGood_gte: String
+  commonGood_lte: String
+  commonGood_in: [String!]
+  commonGood_not_in: [String!]
+  commonGood_contains: String
+  commonGood_contains_nocase: String
+  commonGood_not_contains: String
+  commonGood_not_contains_nocase: String
+  commonGood_starts_with: String
+  commonGood_starts_with_nocase: String
+  commonGood_not_starts_with: String
+  commonGood_not_starts_with_nocase: String
+  commonGood_ends_with: String
+  commonGood_ends_with_nocase: String
+  commonGood_not_ends_with: String
+  commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
+  fundsRaised: BigInt
+  fundsRaised_not: BigInt
+  fundsRaised_gt: BigInt
+  fundsRaised_lt: BigInt
+  fundsRaised_gte: BigInt
+  fundsRaised_lte: BigInt
+  fundsRaised_in: [BigInt!]
+  fundsRaised_not_in: [BigInt!]
+  team: String
+  team_not: String
+  team_gt: String
+  team_lt: String
+  team_gte: String
+  team_lte: String
+  team_in: [String!]
+  team_not_in: [String!]
+  team_contains: String
+  team_contains_nocase: String
+  team_not_contains: String
+  team_not_contains_nocase: String
+  team_starts_with: String
+  team_starts_with_nocase: String
+  team_not_starts_with: String
+  team_not_starts_with_nocase: String
+  team_ends_with: String
+  team_ends_with_nocase: String
+  team_not_ends_with: String
+  team_not_ends_with_nocase: String
+  team_: EoaRecord_filter
+  milestone: String
+  milestone_not: String
+  milestone_gt: String
+  milestone_lt: String
+  milestone_gte: String
+  milestone_lte: String
+  milestone_in: [String!]
+  milestone_not_in: [String!]
+  milestone_contains: String
+  milestone_contains_nocase: String
+  milestone_not_contains: String
+  milestone_not_contains_nocase: String
+  milestone_starts_with: String
+  milestone_starts_with_nocase: String
+  milestone_not_starts_with: String
+  milestone_not_starts_with_nocase: String
+  milestone_ends_with: String
+  milestone_ends_with_nocase: String
+  milestone_not_ends_with: String
+  milestone_not_ends_with_nocase: String
+  milestone_: MilestoneRecord_filter
+  """Filter for the block changed event."""
+  _change_block: BlockChangedFilter
+}
+
+enum ProjectFailedFundraisingEvent_orderBy {
+  id
+  txHash
+  timestamp
+  commonGood
+  fundsRaised
+  team
+  milestone
+}
+
+type ProjectSucceededFundraisingEvent {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  fundsRaised: BigInt!
+  team: EoaRecord!
+  milestone: MilestoneRecord!
+}
+
+input ProjectSucceededFundraisingEvent_filter {
+  id: ID
+  id_not: ID
+  id_gt: ID
+  id_lt: ID
+  id_gte: ID
+  id_lte: ID
+  id_in: [ID!]
+  id_not_in: [ID!]
+  txHash: Bytes
+  txHash_not: Bytes
+  txHash_in: [Bytes!]
+  txHash_not_in: [Bytes!]
+  txHash_contains: Bytes
+  txHash_not_contains: Bytes
+  timestamp: BigInt
+  timestamp_not: BigInt
+  timestamp_gt: BigInt
+  timestamp_lt: BigInt
+  timestamp_gte: BigInt
+  timestamp_lte: BigInt
+  timestamp_in: [BigInt!]
+  timestamp_not_in: [BigInt!]
+  commonGood: String
+  commonGood_not: String
+  commonGood_gt: String
+  commonGood_lt: String
+  commonGood_gte: String
+  commonGood_lte: String
+  commonGood_in: [String!]
+  commonGood_not_in: [String!]
+  commonGood_contains: String
+  commonGood_contains_nocase: String
+  commonGood_not_contains: String
+  commonGood_not_contains_nocase: String
+  commonGood_starts_with: String
+  commonGood_starts_with_nocase: String
+  commonGood_not_starts_with: String
+  commonGood_not_starts_with_nocase: String
+  commonGood_ends_with: String
+  commonGood_ends_with_nocase: String
+  commonGood_not_ends_with: String
+  commonGood_not_ends_with_nocase: String
+  commonGood_: CommonGoodRecord_filter
+  fundsRaised: BigInt
+  fundsRaised_not: BigInt
+  fundsRaised_gt: BigInt
+  fundsRaised_lt: BigInt
+  fundsRaised_gte: BigInt
+  fundsRaised_lte: BigInt
+  fundsRaised_in: [BigInt!]
+  fundsRaised_not_in: [BigInt!]
+  team: String
+  team_not: String
+  team_gt: String
+  team_lt: String
+  team_gte: String
+  team_lte: String
+  team_in: [String!]
+  team_not_in: [String!]
+  team_contains: String
+  team_contains_nocase: String
+  team_not_contains: String
+  team_not_contains_nocase: String
+  team_starts_with: String
+  team_starts_with_nocase: String
+  team_not_starts_with: String
+  team_not_starts_with_nocase: String
+  team_ends_with: String
+  team_ends_with_nocase: String
+  team_not_ends_with: String
+  team_not_ends_with_nocase: String
+  team_: EoaRecord_filter
+  milestone: String
+  milestone_not: String
+  milestone_gt: String
+  milestone_lt: String
+  milestone_gte: String
+  milestone_lte: String
+  milestone_in: [String!]
+  milestone_not_in: [String!]
+  milestone_contains: String
+  milestone_contains_nocase: String
+  milestone_not_contains: String
+  milestone_not_contains_nocase: String
+  milestone_starts_with: String
+  milestone_starts_with_nocase: String
+  milestone_not_starts_with: String
+  milestone_not_starts_with_nocase: String
+  milestone_ends_with: String
+  milestone_ends_with_nocase: String
+  milestone_not_ends_with: String
+  milestone_not_ends_with_nocase: String
+  milestone_: MilestoneRecord_filter
+  """Filter for the block changed event."""
+  _change_block: BlockChangedFilter
+}
+
+enum ProjectSucceededFundraisingEvent_orderBy {
+  id
+  txHash
+  timestamp
+  commonGood
+  fundsRaised
+  team
+  milestone
 }
 
 type Query {
@@ -2482,60 +2803,60 @@ type Query {
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [AnnouncementEvent!]!
-  verdictEvent(
+  nextMilestoneStartedEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): VerdictEvent
-  verdictEvents(
+  ): NextMilestoneStartedEvent
+  nextMilestoneStartedEvents(
     skip: Int = 0
     first: Int = 100
-    orderBy: VerdictEvent_orderBy
+    orderBy: NextMilestoneStartedEvent_orderBy
     orderDirection: OrderDirection
-    where: VerdictEvent_filter
+    where: NextMilestoneStartedEvent_filter
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): [VerdictEvent!]!
-  fundRaisingTimedOutEvent(
+  ): [NextMilestoneStartedEvent!]!
+  projectSucceededFundraisingEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): FundRaisingTimedOutEvent
-  fundRaisingTimedOutEvents(
+  ): ProjectSucceededFundraisingEvent
+  projectSucceededFundraisingEvents(
     skip: Int = 0
     first: Int = 100
-    orderBy: FundRaisingTimedOutEvent_orderBy
+    orderBy: ProjectSucceededFundraisingEvent_orderBy
     orderDirection: OrderDirection
-    where: FundRaisingTimedOutEvent_filter
+    where: ProjectSucceededFundraisingEvent_filter
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): [FundRaisingTimedOutEvent!]!
-  judgeEvaluationTimedOutEvent(
+  ): [ProjectSucceededFundraisingEvent!]!
+  projectFailedFundraisingEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): JudgeEvaluationTimedOutEvent
-  judgeEvaluationTimedOutEvents(
+  ): ProjectFailedFundraisingEvent
+  projectFailedFundraisingEvents(
     skip: Int = 0
     first: Int = 100
-    orderBy: JudgeEvaluationTimedOutEvent_orderBy
+    orderBy: ProjectFailedFundraisingEvent_orderBy
     orderDirection: OrderDirection
-    where: JudgeEvaluationTimedOutEvent_filter
+    where: ProjectFailedFundraisingEvent_filter
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): [JudgeEvaluationTimedOutEvent!]!
+  ): [ProjectFailedFundraisingEvent!]!
   fundsClaimedEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
@@ -2572,6 +2893,24 @@ type Query {
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodEventRecord!]!
+  milestoneRecord(
+    id: ID!
+    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    block: Block_height
+    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): MilestoneRecord
+  milestoneRecords(
+    skip: Int = 0
+    first: Int = 100
+    orderBy: MilestoneRecord_orderBy
+    orderDirection: OrderDirection
+    where: MilestoneRecord_filter
+    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    block: Block_height
+    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): [MilestoneRecord!]!
   commonGoodRecord(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
@@ -2775,60 +3114,60 @@ type Subscription {
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [AnnouncementEvent!]!
-  verdictEvent(
+  nextMilestoneStartedEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): VerdictEvent
-  verdictEvents(
+  ): NextMilestoneStartedEvent
+  nextMilestoneStartedEvents(
     skip: Int = 0
     first: Int = 100
-    orderBy: VerdictEvent_orderBy
+    orderBy: NextMilestoneStartedEvent_orderBy
     orderDirection: OrderDirection
-    where: VerdictEvent_filter
+    where: NextMilestoneStartedEvent_filter
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): [VerdictEvent!]!
-  fundRaisingTimedOutEvent(
+  ): [NextMilestoneStartedEvent!]!
+  projectSucceededFundraisingEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): FundRaisingTimedOutEvent
-  fundRaisingTimedOutEvents(
+  ): ProjectSucceededFundraisingEvent
+  projectSucceededFundraisingEvents(
     skip: Int = 0
     first: Int = 100
-    orderBy: FundRaisingTimedOutEvent_orderBy
+    orderBy: ProjectSucceededFundraisingEvent_orderBy
     orderDirection: OrderDirection
-    where: FundRaisingTimedOutEvent_filter
+    where: ProjectSucceededFundraisingEvent_filter
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): [FundRaisingTimedOutEvent!]!
-  judgeEvaluationTimedOutEvent(
+  ): [ProjectSucceededFundraisingEvent!]!
+  projectFailedFundraisingEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): JudgeEvaluationTimedOutEvent
-  judgeEvaluationTimedOutEvents(
+  ): ProjectFailedFundraisingEvent
+  projectFailedFundraisingEvents(
     skip: Int = 0
     first: Int = 100
-    orderBy: JudgeEvaluationTimedOutEvent_orderBy
+    orderBy: ProjectFailedFundraisingEvent_orderBy
     orderDirection: OrderDirection
-    where: JudgeEvaluationTimedOutEvent_filter
+    where: ProjectFailedFundraisingEvent_filter
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
     block: Block_height
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
-  ): [JudgeEvaluationTimedOutEvent!]!
+  ): [ProjectFailedFundraisingEvent!]!
   fundsClaimedEvent(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
@@ -2865,6 +3204,24 @@ type Subscription {
     """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodEventRecord!]!
+  milestoneRecord(
+    id: ID!
+    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    block: Block_height
+    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): MilestoneRecord
+  milestoneRecords(
+    skip: Int = 0
+    first: Int = 100
+    orderBy: MilestoneRecord_orderBy
+    orderDirection: OrderDirection
+    where: MilestoneRecord_filter
+    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    block: Block_height
+    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    subgraphError: _SubgraphErrorPolicy_! = deny
+  ): [MilestoneRecord!]!
   commonGoodRecord(
     id: ID!
     """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
@@ -2957,149 +3314,6 @@ type Subscription {
   ): [EoaRecord!]!
   """Access to subgraph metadata"""
   _meta(block: Block_height): _Meta_
-}
-
-type VerdictEvent {
-  id: ID!
-  txHash: Bytes!
-  timestamp: BigInt!
-  commonGood: CommonGoodRecord!
-  winner: EoaRecord!
-  comment: String
-  raised: BigInt!
-  by: EoaRecord!
-  success: Boolean
-}
-
-input VerdictEvent_filter {
-  id: ID
-  id_not: ID
-  id_gt: ID
-  id_lt: ID
-  id_gte: ID
-  id_lte: ID
-  id_in: [ID!]
-  id_not_in: [ID!]
-  txHash: Bytes
-  txHash_not: Bytes
-  txHash_in: [Bytes!]
-  txHash_not_in: [Bytes!]
-  txHash_contains: Bytes
-  txHash_not_contains: Bytes
-  timestamp: BigInt
-  timestamp_not: BigInt
-  timestamp_gt: BigInt
-  timestamp_lt: BigInt
-  timestamp_gte: BigInt
-  timestamp_lte: BigInt
-  timestamp_in: [BigInt!]
-  timestamp_not_in: [BigInt!]
-  commonGood: String
-  commonGood_not: String
-  commonGood_gt: String
-  commonGood_lt: String
-  commonGood_gte: String
-  commonGood_lte: String
-  commonGood_in: [String!]
-  commonGood_not_in: [String!]
-  commonGood_contains: String
-  commonGood_contains_nocase: String
-  commonGood_not_contains: String
-  commonGood_not_contains_nocase: String
-  commonGood_starts_with: String
-  commonGood_starts_with_nocase: String
-  commonGood_not_starts_with: String
-  commonGood_not_starts_with_nocase: String
-  commonGood_ends_with: String
-  commonGood_ends_with_nocase: String
-  commonGood_not_ends_with: String
-  commonGood_not_ends_with_nocase: String
-  winner: String
-  winner_not: String
-  winner_gt: String
-  winner_lt: String
-  winner_gte: String
-  winner_lte: String
-  winner_in: [String!]
-  winner_not_in: [String!]
-  winner_contains: String
-  winner_contains_nocase: String
-  winner_not_contains: String
-  winner_not_contains_nocase: String
-  winner_starts_with: String
-  winner_starts_with_nocase: String
-  winner_not_starts_with: String
-  winner_not_starts_with_nocase: String
-  winner_ends_with: String
-  winner_ends_with_nocase: String
-  winner_not_ends_with: String
-  winner_not_ends_with_nocase: String
-  comment: String
-  comment_not: String
-  comment_gt: String
-  comment_lt: String
-  comment_gte: String
-  comment_lte: String
-  comment_in: [String!]
-  comment_not_in: [String!]
-  comment_contains: String
-  comment_contains_nocase: String
-  comment_not_contains: String
-  comment_not_contains_nocase: String
-  comment_starts_with: String
-  comment_starts_with_nocase: String
-  comment_not_starts_with: String
-  comment_not_starts_with_nocase: String
-  comment_ends_with: String
-  comment_ends_with_nocase: String
-  comment_not_ends_with: String
-  comment_not_ends_with_nocase: String
-  raised: BigInt
-  raised_not: BigInt
-  raised_gt: BigInt
-  raised_lt: BigInt
-  raised_gte: BigInt
-  raised_lte: BigInt
-  raised_in: [BigInt!]
-  raised_not_in: [BigInt!]
-  by: String
-  by_not: String
-  by_gt: String
-  by_lt: String
-  by_gte: String
-  by_lte: String
-  by_in: [String!]
-  by_not_in: [String!]
-  by_contains: String
-  by_contains_nocase: String
-  by_not_contains: String
-  by_not_contains_nocase: String
-  by_starts_with: String
-  by_starts_with_nocase: String
-  by_not_starts_with: String
-  by_not_starts_with_nocase: String
-  by_ends_with: String
-  by_ends_with_nocase: String
-  by_not_ends_with: String
-  by_not_ends_with_nocase: String
-  success: Boolean
-  success_not: Boolean
-  success_in: [Boolean!]
-  success_not_in: [Boolean!]
-  """Filter for the block changed event."""
-  _change_block: BlockChangedFilter
-}
-
-enum VerdictEvent_orderBy {
-  id
-  txHash
-  timestamp
-  commonGood
-  winner
-  comment
-  raised
-  by
-  success
 }
 
 type _Block_ {

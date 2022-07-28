@@ -27,88 +27,118 @@ import type {
   OnEvent,
 } from "../common";
 
+export type MilestoneStruct = {
+  index: BigNumberish;
+  duration: BigNumberish;
+  minRaisedAmount: BigNumberish;
+  fundReleaseAmount: BigNumberish;
+  CID: BytesLike;
+};
+
+export type MilestoneStructOutput = [
+  BigNumber,
+  BigNumber,
+  BigNumber,
+  BigNumber,
+  string
+] & {
+  index: BigNumber;
+  duration: BigNumber;
+  minRaisedAmount: BigNumber;
+  fundReleaseAmount: BigNumber;
+  CID: string;
+};
+
 export interface CommonGoodInterface extends utils.Interface {
   functions: {
+    "adminAddresses(uint256)": FunctionFragment;
     "announce(bytes32,string)": FunctionFragment;
+    "balance()": FunctionFragment;
     "claim()": FunctionFragment;
-    "claiming()": FunctionFragment;
-    "fundingDueAt()": FunctionFragment;
-    "initialize(address,address,uint256,uint256,uint256,address)": FunctionFragment;
-    "judgeAddress()": FunctionFragment;
-    "judgeVerdict(address,string)": FunctionFragment;
-    "minPledgeAmount()": FunctionFragment;
-    "operatorAddress()": FunctionFragment;
-    "pledge(uint256,string)": FunctionFragment;
-    "pledgeToken()": FunctionFragment;
+    "claimableAmount()": FunctionFragment;
+    "claimed()": FunctionFragment;
+    "currentMilestoneStartDate()": FunctionFragment;
+    "getCurrentMilestone()": FunctionFragment;
+    "getMilestoneIndex()": FunctionFragment;
+    "getTotalRaisedAmount()": FunctionFragment;
+    "initialize(address[],address,uint256,uint256,(uint256,uint256,uint256,uint256,bytes32)[])": FunctionFragment;
+    "lastMilestoneEndDate()": FunctionFragment;
+    "milestones(uint256)": FunctionFragment;
+    "pledge(string)": FunctionFragment;
     "pledges(address)": FunctionFragment;
     "setMetadata(bytes32,string)": FunctionFragment;
     "status()": FunctionFragment;
-    "totalPledge()": FunctionFragment;
-    "verdictDueAt()": FunctionFragment;
-    "winner()": FunctionFragment;
+    "teamAddress()": FunctionFragment;
     "withdrawPledge()": FunctionFragment;
   };
 
   getFunction(
     nameOrSignatureOrTopic:
+      | "adminAddresses"
       | "announce"
+      | "balance"
       | "claim"
-      | "claiming"
-      | "fundingDueAt"
+      | "claimableAmount"
+      | "claimed"
+      | "currentMilestoneStartDate"
+      | "getCurrentMilestone"
+      | "getMilestoneIndex"
+      | "getTotalRaisedAmount"
       | "initialize"
-      | "judgeAddress"
-      | "judgeVerdict"
-      | "minPledgeAmount"
-      | "operatorAddress"
+      | "lastMilestoneEndDate"
+      | "milestones"
       | "pledge"
-      | "pledgeToken"
       | "pledges"
       | "setMetadata"
       | "status"
-      | "totalPledge"
-      | "verdictDueAt"
-      | "winner"
+      | "teamAddress"
       | "withdrawPledge"
   ): FunctionFragment;
 
   encodeFunctionData(
+    functionFragment: "adminAddresses",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
     functionFragment: "announce",
     values: [BytesLike, string]
   ): string;
+  encodeFunctionData(functionFragment: "balance", values?: undefined): string;
   encodeFunctionData(functionFragment: "claim", values?: undefined): string;
-  encodeFunctionData(functionFragment: "claiming", values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "fundingDueAt",
+    functionFragment: "claimableAmount",
+    values?: undefined
+  ): string;
+  encodeFunctionData(functionFragment: "claimed", values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: "currentMilestoneStartDate",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getCurrentMilestone",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getMilestoneIndex",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getTotalRaisedAmount",
     values?: undefined
   ): string;
   encodeFunctionData(
     functionFragment: "initialize",
-    values: [string, string, BigNumberish, BigNumberish, BigNumberish, string]
+    values: [string[], string, BigNumberish, BigNumberish, MilestoneStruct[]]
   ): string;
   encodeFunctionData(
-    functionFragment: "judgeAddress",
+    functionFragment: "lastMilestoneEndDate",
     values?: undefined
   ): string;
   encodeFunctionData(
-    functionFragment: "judgeVerdict",
-    values: [string, string]
+    functionFragment: "milestones",
+    values: [BigNumberish]
   ): string;
-  encodeFunctionData(
-    functionFragment: "minPledgeAmount",
-    values?: undefined
-  ): string;
-  encodeFunctionData(
-    functionFragment: "operatorAddress",
-    values?: undefined
-  ): string;
-  encodeFunctionData(
-    functionFragment: "pledge",
-    values: [BigNumberish, string]
-  ): string;
-  encodeFunctionData(
-    functionFragment: "pledgeToken",
-    values?: undefined
-  ): string;
+  encodeFunctionData(functionFragment: "pledge", values: [string]): string;
   encodeFunctionData(functionFragment: "pledges", values: [string]): string;
   encodeFunctionData(
     functionFragment: "setMetadata",
@@ -116,48 +146,49 @@ export interface CommonGoodInterface extends utils.Interface {
   ): string;
   encodeFunctionData(functionFragment: "status", values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "totalPledge",
+    functionFragment: "teamAddress",
     values?: undefined
   ): string;
-  encodeFunctionData(
-    functionFragment: "verdictDueAt",
-    values?: undefined
-  ): string;
-  encodeFunctionData(functionFragment: "winner", values?: undefined): string;
   encodeFunctionData(
     functionFragment: "withdrawPledge",
     values?: undefined
   ): string;
 
-  decodeFunctionResult(functionFragment: "announce", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "claim", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "claiming", data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "fundingDueAt",
+    functionFragment: "adminAddresses",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "announce", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "balance", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "claim", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "claimableAmount",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "claimed", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "currentMilestoneStartDate",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getCurrentMilestone",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getMilestoneIndex",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getTotalRaisedAmount",
     data: BytesLike
   ): Result;
   decodeFunctionResult(functionFragment: "initialize", data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "judgeAddress",
+    functionFragment: "lastMilestoneEndDate",
     data: BytesLike
   ): Result;
-  decodeFunctionResult(
-    functionFragment: "judgeVerdict",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "minPledgeAmount",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "operatorAddress",
-    data: BytesLike
-  ): Result;
+  decodeFunctionResult(functionFragment: "milestones", data: BytesLike): Result;
   decodeFunctionResult(functionFragment: "pledge", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "pledgeToken",
-    data: BytesLike
-  ): Result;
   decodeFunctionResult(functionFragment: "pledges", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "setMetadata",
@@ -165,84 +196,58 @@ export interface CommonGoodInterface extends utils.Interface {
   ): Result;
   decodeFunctionResult(functionFragment: "status", data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "totalPledge",
+    functionFragment: "teamAddress",
     data: BytesLike
   ): Result;
-  decodeFunctionResult(
-    functionFragment: "verdictDueAt",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "winner", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "withdrawPledge",
     data: BytesLike
   ): Result;
 
   events: {
-    "Announcement(bytes32,string)": EventFragment;
-    "Claimed(address,uint256)": EventFragment;
-    "FundRaisingCompleted(uint256)": EventFragment;
-    "FundRaisingTimedOut(uint256)": EventFragment;
+    "Announcement(address,bytes32,string)": EventFragment;
+    "Claimed(uint256,address)": EventFragment;
     "Initialized(uint8)": EventFragment;
-    "JudgeEvaluationTimedOut()": EventFragment;
-    "JudgeVerdict(address,string)": EventFragment;
-    "MetadataUpdated(bytes32,string)": EventFragment;
+    "MetadataUpdated(address,bytes32,string)": EventFragment;
+    "NextMilestoneStarted(tuple,tuple)": EventFragment;
     "Pledge(address,uint256,string)": EventFragment;
+    "ProjectFailedFundraising(tuple,uint256)": EventFragment;
+    "ProjectSucceededFundraising(tuple,uint256)": EventFragment;
     "WithdrawPledge(address,uint256)": EventFragment;
   };
 
   getEvent(nameOrSignatureOrTopic: "Announcement"): EventFragment;
   getEvent(nameOrSignatureOrTopic: "Claimed"): EventFragment;
-  getEvent(nameOrSignatureOrTopic: "FundRaisingCompleted"): EventFragment;
-  getEvent(nameOrSignatureOrTopic: "FundRaisingTimedOut"): EventFragment;
   getEvent(nameOrSignatureOrTopic: "Initialized"): EventFragment;
-  getEvent(nameOrSignatureOrTopic: "JudgeEvaluationTimedOut"): EventFragment;
-  getEvent(nameOrSignatureOrTopic: "JudgeVerdict"): EventFragment;
   getEvent(nameOrSignatureOrTopic: "MetadataUpdated"): EventFragment;
+  getEvent(nameOrSignatureOrTopic: "NextMilestoneStarted"): EventFragment;
   getEvent(nameOrSignatureOrTopic: "Pledge"): EventFragment;
+  getEvent(nameOrSignatureOrTopic: "ProjectFailedFundraising"): EventFragment;
+  getEvent(
+    nameOrSignatureOrTopic: "ProjectSucceededFundraising"
+  ): EventFragment;
   getEvent(nameOrSignatureOrTopic: "WithdrawPledge"): EventFragment;
 }
 
 export interface AnnouncementEventObject {
+  by: string;
   cid: string;
   message: string;
 }
 export type AnnouncementEvent = TypedEvent<
-  [string, string],
+  [string, string, string],
   AnnouncementEventObject
 >;
 
 export type AnnouncementEventFilter = TypedEventFilter<AnnouncementEvent>;
 
 export interface ClaimedEventObject {
-  by: string;
   amount: BigNumber;
+  by: string;
 }
-export type ClaimedEvent = TypedEvent<[string, BigNumber], ClaimedEventObject>;
+export type ClaimedEvent = TypedEvent<[BigNumber, string], ClaimedEventObject>;
 
 export type ClaimedEventFilter = TypedEventFilter<ClaimedEvent>;
-
-export interface FundRaisingCompletedEventObject {
-  totalPledge: BigNumber;
-}
-export type FundRaisingCompletedEvent = TypedEvent<
-  [BigNumber],
-  FundRaisingCompletedEventObject
->;
-
-export type FundRaisingCompletedEventFilter =
-  TypedEventFilter<FundRaisingCompletedEvent>;
-
-export interface FundRaisingTimedOutEventObject {
-  totalPledge: BigNumber;
-}
-export type FundRaisingTimedOutEvent = TypedEvent<
-  [BigNumber],
-  FundRaisingTimedOutEventObject
->;
-
-export type FundRaisingTimedOutEventFilter =
-  TypedEventFilter<FundRaisingTimedOutEvent>;
 
 export interface InitializedEventObject {
   version: number;
@@ -251,36 +256,29 @@ export type InitializedEvent = TypedEvent<[number], InitializedEventObject>;
 
 export type InitializedEventFilter = TypedEventFilter<InitializedEvent>;
 
-export interface JudgeEvaluationTimedOutEventObject {}
-export type JudgeEvaluationTimedOutEvent = TypedEvent<
-  [],
-  JudgeEvaluationTimedOutEventObject
->;
-
-export type JudgeEvaluationTimedOutEventFilter =
-  TypedEventFilter<JudgeEvaluationTimedOutEvent>;
-
-export interface JudgeVerdictEventObject {
-  winner: string;
-  comment: string;
-}
-export type JudgeVerdictEvent = TypedEvent<
-  [string, string],
-  JudgeVerdictEventObject
->;
-
-export type JudgeVerdictEventFilter = TypedEventFilter<JudgeVerdictEvent>;
-
 export interface MetadataUpdatedEventObject {
+  by: string;
   cid: string;
   contents: string;
 }
 export type MetadataUpdatedEvent = TypedEvent<
-  [string, string],
+  [string, string, string],
   MetadataUpdatedEventObject
 >;
 
 export type MetadataUpdatedEventFilter = TypedEventFilter<MetadataUpdatedEvent>;
+
+export interface NextMilestoneStartedEventObject {
+  previous: MilestoneStructOutput;
+  current: MilestoneStructOutput;
+}
+export type NextMilestoneStartedEvent = TypedEvent<
+  [MilestoneStructOutput, MilestoneStructOutput],
+  NextMilestoneStartedEventObject
+>;
+
+export type NextMilestoneStartedEventFilter =
+  TypedEventFilter<NextMilestoneStartedEvent>;
 
 export interface PledgeEventObject {
   from: string;
@@ -293,6 +291,30 @@ export type PledgeEvent = TypedEvent<
 >;
 
 export type PledgeEventFilter = TypedEventFilter<PledgeEvent>;
+
+export interface ProjectFailedFundraisingEventObject {
+  currentMilestone: MilestoneStructOutput;
+  totalRaisedAmount: BigNumber;
+}
+export type ProjectFailedFundraisingEvent = TypedEvent<
+  [MilestoneStructOutput, BigNumber],
+  ProjectFailedFundraisingEventObject
+>;
+
+export type ProjectFailedFundraisingEventFilter =
+  TypedEventFilter<ProjectFailedFundraisingEvent>;
+
+export interface ProjectSucceededFundraisingEventObject {
+  milestone: MilestoneStructOutput;
+  raised: BigNumber;
+}
+export type ProjectSucceededFundraisingEvent = TypedEvent<
+  [MilestoneStructOutput, BigNumber],
+  ProjectSucceededFundraisingEventObject
+>;
+
+export type ProjectSucceededFundraisingEventFilter =
+  TypedEventFilter<ProjectSucceededFundraisingEvent>;
 
 export interface WithdrawPledgeEventObject {
   supporter: string;
@@ -332,49 +354,69 @@ export interface CommonGood extends BaseContract {
   removeListener: OnEvent<this>;
 
   functions: {
+    adminAddresses(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<[string]>;
+
     announce(
       _cid: BytesLike,
       _message: string,
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<ContractTransaction>;
 
+    balance(overrides?: CallOverrides): Promise<[BigNumber]>;
+
     claim(
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<ContractTransaction>;
 
-    claiming(overrides?: CallOverrides): Promise<[boolean]>;
+    claimableAmount(overrides?: CallOverrides): Promise<[BigNumber]>;
 
-    fundingDueAt(overrides?: CallOverrides): Promise<[BigNumber]>;
+    claimed(overrides?: CallOverrides): Promise<[BigNumber]>;
+
+    currentMilestoneStartDate(overrides?: CallOverrides): Promise<[BigNumber]>;
+
+    getCurrentMilestone(
+      overrides?: Overrides & { from?: string | Promise<string> }
+    ): Promise<ContractTransaction>;
+
+    getMilestoneIndex(
+      overrides?: CallOverrides
+    ): Promise<[BigNumber] & { milestoneIndex: BigNumber }>;
+
+    getTotalRaisedAmount(
+      overrides?: CallOverrides
+    ): Promise<[BigNumber] & { totalRaisedAmount: BigNumber }>;
 
     initialize(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
+      _adminAddresses: string[],
+      _teamAddress: string,
+      _startDate: BigNumberish,
+      _lastMilestoneEndDate: BigNumberish,
+      _milestones: MilestoneStruct[],
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<ContractTransaction>;
 
-    judgeAddress(overrides?: CallOverrides): Promise<[string]>;
+    lastMilestoneEndDate(overrides?: CallOverrides): Promise<[BigNumber]>;
 
-    judgeVerdict(
-      winnerAddress: string,
-      comment: string,
-      overrides?: Overrides & { from?: string | Promise<string> }
-    ): Promise<ContractTransaction>;
-
-    minPledgeAmount(overrides?: CallOverrides): Promise<[BigNumber]>;
-
-    operatorAddress(overrides?: CallOverrides): Promise<[string]>;
+    milestones(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<
+      [BigNumber, BigNumber, BigNumber, BigNumber, string] & {
+        index: BigNumber;
+        duration: BigNumber;
+        minRaisedAmount: BigNumber;
+        fundReleaseAmount: BigNumber;
+        CID: string;
+      }
+    >;
 
     pledge(
-      amount: BigNumberish,
       comment: string,
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<ContractTransaction>;
-
-    pledgeToken(overrides?: CallOverrides): Promise<[string]>;
 
     pledges(arg0: string, overrides?: CallOverrides): Promise<[BigNumber]>;
 
@@ -386,16 +428,17 @@ export interface CommonGood extends BaseContract {
 
     status(overrides?: CallOverrides): Promise<[number]>;
 
-    totalPledge(overrides?: CallOverrides): Promise<[BigNumber]>;
-
-    verdictDueAt(overrides?: CallOverrides): Promise<[BigNumber]>;
-
-    winner(overrides?: CallOverrides): Promise<[string]>;
+    teamAddress(overrides?: CallOverrides): Promise<[string]>;
 
     withdrawPledge(
-      overrides?: Overrides & { from?: string | Promise<string> }
+      overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<ContractTransaction>;
   };
+
+  adminAddresses(
+    arg0: BigNumberish,
+    overrides?: CallOverrides
+  ): Promise<string>;
 
   announce(
     _cid: BytesLike,
@@ -403,43 +446,54 @@ export interface CommonGood extends BaseContract {
     overrides?: Overrides & { from?: string | Promise<string> }
   ): Promise<ContractTransaction>;
 
+  balance(overrides?: CallOverrides): Promise<BigNumber>;
+
   claim(
     overrides?: PayableOverrides & { from?: string | Promise<string> }
   ): Promise<ContractTransaction>;
 
-  claiming(overrides?: CallOverrides): Promise<boolean>;
+  claimableAmount(overrides?: CallOverrides): Promise<BigNumber>;
 
-  fundingDueAt(overrides?: CallOverrides): Promise<BigNumber>;
+  claimed(overrides?: CallOverrides): Promise<BigNumber>;
+
+  currentMilestoneStartDate(overrides?: CallOverrides): Promise<BigNumber>;
+
+  getCurrentMilestone(
+    overrides?: Overrides & { from?: string | Promise<string> }
+  ): Promise<ContractTransaction>;
+
+  getMilestoneIndex(overrides?: CallOverrides): Promise<BigNumber>;
+
+  getTotalRaisedAmount(overrides?: CallOverrides): Promise<BigNumber>;
 
   initialize(
-    _judgeAddress: string,
-    _operatorAddress: string,
-    _minPledgeAmount: BigNumberish,
-    _fundingDueAt: BigNumberish,
-    _verdictDueAt: BigNumberish,
-    _pledgeTokenAddress: string,
+    _adminAddresses: string[],
+    _teamAddress: string,
+    _startDate: BigNumberish,
+    _lastMilestoneEndDate: BigNumberish,
+    _milestones: MilestoneStruct[],
     overrides?: Overrides & { from?: string | Promise<string> }
   ): Promise<ContractTransaction>;
 
-  judgeAddress(overrides?: CallOverrides): Promise<string>;
+  lastMilestoneEndDate(overrides?: CallOverrides): Promise<BigNumber>;
 
-  judgeVerdict(
-    winnerAddress: string,
-    comment: string,
-    overrides?: Overrides & { from?: string | Promise<string> }
-  ): Promise<ContractTransaction>;
-
-  minPledgeAmount(overrides?: CallOverrides): Promise<BigNumber>;
-
-  operatorAddress(overrides?: CallOverrides): Promise<string>;
+  milestones(
+    arg0: BigNumberish,
+    overrides?: CallOverrides
+  ): Promise<
+    [BigNumber, BigNumber, BigNumber, BigNumber, string] & {
+      index: BigNumber;
+      duration: BigNumber;
+      minRaisedAmount: BigNumber;
+      fundReleaseAmount: BigNumber;
+      CID: string;
+    }
+  >;
 
   pledge(
-    amount: BigNumberish,
     comment: string,
     overrides?: PayableOverrides & { from?: string | Promise<string> }
   ): Promise<ContractTransaction>;
-
-  pledgeToken(overrides?: CallOverrides): Promise<string>;
 
   pledges(arg0: string, overrides?: CallOverrides): Promise<BigNumber>;
 
@@ -451,58 +505,67 @@ export interface CommonGood extends BaseContract {
 
   status(overrides?: CallOverrides): Promise<number>;
 
-  totalPledge(overrides?: CallOverrides): Promise<BigNumber>;
-
-  verdictDueAt(overrides?: CallOverrides): Promise<BigNumber>;
-
-  winner(overrides?: CallOverrides): Promise<string>;
+  teamAddress(overrides?: CallOverrides): Promise<string>;
 
   withdrawPledge(
-    overrides?: Overrides & { from?: string | Promise<string> }
+    overrides?: PayableOverrides & { from?: string | Promise<string> }
   ): Promise<ContractTransaction>;
 
   callStatic: {
+    adminAddresses(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<string>;
+
     announce(
       _cid: BytesLike,
       _message: string,
       overrides?: CallOverrides
     ): Promise<void>;
 
+    balance(overrides?: CallOverrides): Promise<BigNumber>;
+
     claim(overrides?: CallOverrides): Promise<void>;
 
-    claiming(overrides?: CallOverrides): Promise<boolean>;
+    claimableAmount(overrides?: CallOverrides): Promise<BigNumber>;
 
-    fundingDueAt(overrides?: CallOverrides): Promise<BigNumber>;
+    claimed(overrides?: CallOverrides): Promise<BigNumber>;
+
+    currentMilestoneStartDate(overrides?: CallOverrides): Promise<BigNumber>;
+
+    getCurrentMilestone(
+      overrides?: CallOverrides
+    ): Promise<MilestoneStructOutput>;
+
+    getMilestoneIndex(overrides?: CallOverrides): Promise<BigNumber>;
+
+    getTotalRaisedAmount(overrides?: CallOverrides): Promise<BigNumber>;
 
     initialize(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
+      _adminAddresses: string[],
+      _teamAddress: string,
+      _startDate: BigNumberish,
+      _lastMilestoneEndDate: BigNumberish,
+      _milestones: MilestoneStruct[],
       overrides?: CallOverrides
     ): Promise<void>;
 
-    judgeAddress(overrides?: CallOverrides): Promise<string>;
+    lastMilestoneEndDate(overrides?: CallOverrides): Promise<BigNumber>;
 
-    judgeVerdict(
-      winnerAddress: string,
-      comment: string,
+    milestones(
+      arg0: BigNumberish,
       overrides?: CallOverrides
-    ): Promise<void>;
+    ): Promise<
+      [BigNumber, BigNumber, BigNumber, BigNumber, string] & {
+        index: BigNumber;
+        duration: BigNumber;
+        minRaisedAmount: BigNumber;
+        fundReleaseAmount: BigNumber;
+        CID: string;
+      }
+    >;
 
-    minPledgeAmount(overrides?: CallOverrides): Promise<BigNumber>;
-
-    operatorAddress(overrides?: CallOverrides): Promise<string>;
-
-    pledge(
-      amount: BigNumberish,
-      comment: string,
-      overrides?: CallOverrides
-    ): Promise<void>;
-
-    pledgeToken(overrides?: CallOverrides): Promise<string>;
+    pledge(comment: string, overrides?: CallOverrides): Promise<void>;
 
     pledges(arg0: string, overrides?: CallOverrides): Promise<BigNumber>;
 
@@ -514,64 +577,51 @@ export interface CommonGood extends BaseContract {
 
     status(overrides?: CallOverrides): Promise<number>;
 
-    totalPledge(overrides?: CallOverrides): Promise<BigNumber>;
-
-    verdictDueAt(overrides?: CallOverrides): Promise<BigNumber>;
-
-    winner(overrides?: CallOverrides): Promise<string>;
+    teamAddress(overrides?: CallOverrides): Promise<string>;
 
     withdrawPledge(overrides?: CallOverrides): Promise<void>;
   };
 
   filters: {
-    "Announcement(bytes32,string)"(
+    "Announcement(address,bytes32,string)"(
+      by?: string | null,
       cid?: BytesLike | null,
       message?: null
     ): AnnouncementEventFilter;
     Announcement(
+      by?: string | null,
       cid?: BytesLike | null,
       message?: null
     ): AnnouncementEventFilter;
 
-    "Claimed(address,uint256)"(
-      by?: string | null,
-      amount?: null
+    "Claimed(uint256,address)"(
+      amount?: null,
+      by?: string | null
     ): ClaimedEventFilter;
-    Claimed(by?: string | null, amount?: null): ClaimedEventFilter;
-
-    "FundRaisingCompleted(uint256)"(
-      totalPledge?: null
-    ): FundRaisingCompletedEventFilter;
-    FundRaisingCompleted(totalPledge?: null): FundRaisingCompletedEventFilter;
-
-    "FundRaisingTimedOut(uint256)"(
-      totalPledge?: null
-    ): FundRaisingTimedOutEventFilter;
-    FundRaisingTimedOut(totalPledge?: null): FundRaisingTimedOutEventFilter;
+    Claimed(amount?: null, by?: string | null): ClaimedEventFilter;
 
     "Initialized(uint8)"(version?: null): InitializedEventFilter;
     Initialized(version?: null): InitializedEventFilter;
 
-    "JudgeEvaluationTimedOut()"(): JudgeEvaluationTimedOutEventFilter;
-    JudgeEvaluationTimedOut(): JudgeEvaluationTimedOutEventFilter;
-
-    "JudgeVerdict(address,string)"(
-      winner?: string | null,
-      comment?: null
-    ): JudgeVerdictEventFilter;
-    JudgeVerdict(
-      winner?: string | null,
-      comment?: null
-    ): JudgeVerdictEventFilter;
-
-    "MetadataUpdated(bytes32,string)"(
+    "MetadataUpdated(address,bytes32,string)"(
+      by?: string | null,
       cid?: BytesLike | null,
       contents?: null
     ): MetadataUpdatedEventFilter;
     MetadataUpdated(
+      by?: string | null,
       cid?: BytesLike | null,
       contents?: null
     ): MetadataUpdatedEventFilter;
+
+    "NextMilestoneStarted(tuple,tuple)"(
+      previous?: null,
+      current?: null
+    ): NextMilestoneStartedEventFilter;
+    NextMilestoneStarted(
+      previous?: null,
+      current?: null
+    ): NextMilestoneStartedEventFilter;
 
     "Pledge(address,uint256,string)"(
       from?: string | null,
@@ -584,6 +634,24 @@ export interface CommonGood extends BaseContract {
       comment?: null
     ): PledgeEventFilter;
 
+    "ProjectFailedFundraising(tuple,uint256)"(
+      currentMilestone?: null,
+      totalRaisedAmount?: null
+    ): ProjectFailedFundraisingEventFilter;
+    ProjectFailedFundraising(
+      currentMilestone?: null,
+      totalRaisedAmount?: null
+    ): ProjectFailedFundraisingEventFilter;
+
+    "ProjectSucceededFundraising(tuple,uint256)"(
+      milestone?: null,
+      raised?: null
+    ): ProjectSucceededFundraisingEventFilter;
+    ProjectSucceededFundraising(
+      milestone?: null,
+      raised?: null
+    ): ProjectSucceededFundraisingEventFilter;
+
     "WithdrawPledge(address,uint256)"(
       supporter?: string | null,
       amount?: null
@@ -595,49 +663,57 @@ export interface CommonGood extends BaseContract {
   };
 
   estimateGas: {
+    adminAddresses(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<BigNumber>;
+
     announce(
       _cid: BytesLike,
       _message: string,
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<BigNumber>;
 
+    balance(overrides?: CallOverrides): Promise<BigNumber>;
+
     claim(
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<BigNumber>;
 
-    claiming(overrides?: CallOverrides): Promise<BigNumber>;
+    claimableAmount(overrides?: CallOverrides): Promise<BigNumber>;
 
-    fundingDueAt(overrides?: CallOverrides): Promise<BigNumber>;
+    claimed(overrides?: CallOverrides): Promise<BigNumber>;
+
+    currentMilestoneStartDate(overrides?: CallOverrides): Promise<BigNumber>;
+
+    getCurrentMilestone(
+      overrides?: Overrides & { from?: string | Promise<string> }
+    ): Promise<BigNumber>;
+
+    getMilestoneIndex(overrides?: CallOverrides): Promise<BigNumber>;
+
+    getTotalRaisedAmount(overrides?: CallOverrides): Promise<BigNumber>;
 
     initialize(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
+      _adminAddresses: string[],
+      _teamAddress: string,
+      _startDate: BigNumberish,
+      _lastMilestoneEndDate: BigNumberish,
+      _milestones: MilestoneStruct[],
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<BigNumber>;
 
-    judgeAddress(overrides?: CallOverrides): Promise<BigNumber>;
+    lastMilestoneEndDate(overrides?: CallOverrides): Promise<BigNumber>;
 
-    judgeVerdict(
-      winnerAddress: string,
-      comment: string,
-      overrides?: Overrides & { from?: string | Promise<string> }
+    milestones(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
     ): Promise<BigNumber>;
-
-    minPledgeAmount(overrides?: CallOverrides): Promise<BigNumber>;
-
-    operatorAddress(overrides?: CallOverrides): Promise<BigNumber>;
 
     pledge(
-      amount: BigNumberish,
       comment: string,
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<BigNumber>;
-
-    pledgeToken(overrides?: CallOverrides): Promise<BigNumber>;
 
     pledges(arg0: string, overrides?: CallOverrides): Promise<BigNumber>;
 
@@ -649,61 +725,71 @@ export interface CommonGood extends BaseContract {
 
     status(overrides?: CallOverrides): Promise<BigNumber>;
 
-    totalPledge(overrides?: CallOverrides): Promise<BigNumber>;
-
-    verdictDueAt(overrides?: CallOverrides): Promise<BigNumber>;
-
-    winner(overrides?: CallOverrides): Promise<BigNumber>;
+    teamAddress(overrides?: CallOverrides): Promise<BigNumber>;
 
     withdrawPledge(
-      overrides?: Overrides & { from?: string | Promise<string> }
+      overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<BigNumber>;
   };
 
   populateTransaction: {
+    adminAddresses(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
+
     announce(
       _cid: BytesLike,
       _message: string,
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<PopulatedTransaction>;
 
+    balance(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
     claim(
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<PopulatedTransaction>;
 
-    claiming(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+    claimableAmount(overrides?: CallOverrides): Promise<PopulatedTransaction>;
 
-    fundingDueAt(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+    claimed(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    currentMilestoneStartDate(
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
+
+    getCurrentMilestone(
+      overrides?: Overrides & { from?: string | Promise<string> }
+    ): Promise<PopulatedTransaction>;
+
+    getMilestoneIndex(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    getTotalRaisedAmount(
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
 
     initialize(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
+      _adminAddresses: string[],
+      _teamAddress: string,
+      _startDate: BigNumberish,
+      _lastMilestoneEndDate: BigNumberish,
+      _milestones: MilestoneStruct[],
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<PopulatedTransaction>;
 
-    judgeAddress(overrides?: CallOverrides): Promise<PopulatedTransaction>;
-
-    judgeVerdict(
-      winnerAddress: string,
-      comment: string,
-      overrides?: Overrides & { from?: string | Promise<string> }
+    lastMilestoneEndDate(
+      overrides?: CallOverrides
     ): Promise<PopulatedTransaction>;
 
-    minPledgeAmount(overrides?: CallOverrides): Promise<PopulatedTransaction>;
-
-    operatorAddress(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+    milestones(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
 
     pledge(
-      amount: BigNumberish,
       comment: string,
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<PopulatedTransaction>;
-
-    pledgeToken(overrides?: CallOverrides): Promise<PopulatedTransaction>;
 
     pledges(
       arg0: string,
@@ -718,14 +804,10 @@ export interface CommonGood extends BaseContract {
 
     status(overrides?: CallOverrides): Promise<PopulatedTransaction>;
 
-    totalPledge(overrides?: CallOverrides): Promise<PopulatedTransaction>;
-
-    verdictDueAt(overrides?: CallOverrides): Promise<PopulatedTransaction>;
-
-    winner(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+    teamAddress(overrides?: CallOverrides): Promise<PopulatedTransaction>;
 
     withdrawPledge(
-      overrides?: Overrides & { from?: string | Promise<string> }
+      overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<PopulatedTransaction>;
   };
 }

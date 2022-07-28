@@ -1,16 +1,19 @@
 import { makeAutoObservable } from 'mobx';
-import { SerializedSubgraphQueries } from '@commongood/shared/subgraph-client';
+import {
+  PledgeHistory,
+  SerializedSubgraphQueries,
+} from '@commongood/shared/subgraph-client';
 import {
   createCommonGoodsStoreModel,
   CommonGoodsStoreModel,
 } from '@commongood/shared/models';
 import { AccountStore } from './AccountStore';
 import { CommonGoodStore } from './CommonGoodStore';
-import { GetCommonGoodQueryTask } from './queries';
+import { GetCommonGoodPageTask } from './queries';
 
 interface Resolver {
   accountStore: AccountStore;
-  queries: SerializedSubgraphQueries;
+  serializedQueries: SerializedSubgraphQueries;
 }
 
 export class CommonGoodsStore {
@@ -20,7 +23,7 @@ export class CommonGoodsStore {
     this.resolver = resolver;
   }
   get queries() {
-    return this.resolver.queries;
+    return this.resolver.serializedQueries;
   }
   get CommonGoodPage() {
     return this.queries.CommonGoodPage;
@@ -29,7 +32,10 @@ export class CommonGoodsStore {
     return this.queries.CommonGoodList;
   }
 
-  private createStore = (commonGood: CommonGoodsStoreModel) => {
+  private createStore = (
+    commonGood: CommonGoodsStoreModel,
+    pledgeHistory: PledgeHistory
+  ) => {
     const getRefetchTask = () =>
       this.getRefetchTask(commonGood.contractAddress);
     return new CommonGoodStore({
@@ -38,17 +44,21 @@ export class CommonGoodsStore {
         return getRefetchTask();
       },
       commonGood,
+      pledgeHistory,
     });
   };
 
   get stores(): CommonGoodStore[] {
     if (this.CommonGoodPage) {
       return [
-        this.createStore(createCommonGoodsStoreModel(this.CommonGoodPage)),
+        this.createStore(
+          createCommonGoodsStoreModel(this.CommonGoodPage.commonGoodRecord),
+          this.CommonGoodPage.pledgeEventRecords
+        ),
       ];
     } else if (this.CommonGoodList) {
       return this.CommonGoodList.map((commonGood) =>
-        this.createStore(createCommonGoodsStoreModel(commonGood))
+        this.createStore(createCommonGoodsStoreModel(commonGood), [])
       );
     }
     return [];
@@ -56,11 +66,13 @@ export class CommonGoodsStore {
 
   get commonGoodStore() {
     return this.stores.find(
-      (s) => s.contractAddress === this.CommonGoodPage?.contractAddress
+      (s) =>
+        s.contractAddress ===
+        this.CommonGoodPage?.commonGoodRecord.contractAddress
     );
   }
   getRefetchTask = (contractAddress: string) =>
-    new GetCommonGoodQueryTask({
+    new GetCommonGoodPageTask({
       contractAddress: contractAddress,
     });
 }

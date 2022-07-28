@@ -8,11 +8,12 @@ import * as React from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import { CacheProvider, EmotionCache } from '@emotion/react';
 import NextNProgress from 'nextjs-progressbar';
-import muiTheme from '../mui.theme';
+import { muiTheme } from '@commongood/interface/theme';
 import { createEmotionCache } from '../createEmotionCache';
 
 import '../global.css';
 import { CssBaseline } from '@mui/material';
+import { CSSReset } from '@chakra-ui/react';
 
 // Client-side cache, shared for the whole session of the user in the browser.
 const clientSideEmotionCache = createEmotionCache();
@@ -30,6 +31,7 @@ function CustomApp(props: CustomAppProps) {
       <RootStoreProvider env={appEnv} initialData={pageProps}>
         <ThemeProvider theme={muiTheme}>
           <CssBaseline />
+          <CSSReset />
           <NextNProgress color={muiTheme.palette.primary.main} />
           <Fonts />
           <Component {...pageProps} />

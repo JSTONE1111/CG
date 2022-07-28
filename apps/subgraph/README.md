@@ -15,3 +15,10 @@
   - generates the `subgraph.yaml` using the `subgraph.template.yaml` file and `config/rinkeby.json`.
   - runs the `graph codegen` to create the generated assembly script interface for the subgraph.
   - runs `graph deploy --node https://api.thegraph.com/deploy/ amosel/daostack-common-good`
+
+## Deploying on the networks
+
+```bash
+cd apps/subgraph &&
+graph deploy --studio -l 0.049 amos-common-good
+```

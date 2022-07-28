@@ -1,4 +1,4 @@
-import { Box, ChakraProvider } from '@chakra-ui/react';
+import { ChakraProvider } from '@chakra-ui/react';
 import { Navbar } from '@commongood/interface/layouts';
 import { theme } from '@commongood/interface/theme';
 import Container from '@mui/material/Container';
@@ -9,9 +9,7 @@ export default function CreateScreen(props: CreateScreenProps) {
   return (
     <>
       <ChakraProvider theme={theme}>
-        <Box bg="blue.dark">
-          <Navbar />
-        </Box>
+        <Navbar />
       </ChakraProvider>
       <Container>
         <CreateCommonGood />

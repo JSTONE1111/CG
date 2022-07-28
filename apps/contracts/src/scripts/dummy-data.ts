@@ -53,7 +53,7 @@ async function main(
   const pledgeTokenAddress = pledgeTokensConfig.rinkeby.LINK.address;
 
   // signers.judge.address,
-  // signers.operator.address,
+  // signers.team.address,
 
   // const result = await submitCreateCommonGoodForm({
   //   signer: signers.deployer,

@@ -1,11 +1,13 @@
 {
   "cSpell.words": [
     "amosel",
+    "arbitrum",
     "Avenir",
     "bgcolor",
     "bignumber",
     "chakra",
     "codegen",
+    "coinbasewallet",
     "commongood",
     "craco",
     "cssmodule",
@@ -22,10 +24,12 @@
     "nomiclabs",
     "nrwl",
     "Numberish",
+    "solhint",
     "toastify",
     "typechain",
     "upsert",
-    "virtuals"
+    "virtuals",
+    "xdai"
   ],
   "search.exclude": {
     "apps/contracts/src/@openzeppelin": true,
@@ -34,4 +38,8 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": true
   },
+  "cSpell.enableFiletypes": [
+    "sol"
+  ],
+  "deno.lint": false,
 }

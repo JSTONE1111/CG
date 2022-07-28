@@ -8,6 +8,12 @@ export const subgraphCIDSchema = z
   .length(64 + '0x'.length)
   .transform(getIpfsHashFromBytes32);
 
+export const subgraphTimeIntervalSchemaTransformer = z
+  .string()
+  // TODO: add this back when contract migration.
+  // .length(10)
+  .transform((s) => new Date(parseInt(s) * 1000).getTime());
+
 export const subgraphDateSchemaTransformer = z
   .string()
   // TODO: add this back when contract migration.

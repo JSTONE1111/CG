@@ -1,15 +1,33 @@
-# Deploy
+# Contracts
 
 We uses this [NX Hardhat Plugin](https://github.com/wighawag/hardhat-deploy) run all commands.
 
 1. Create a `./privateKey.secret` file containing the private key of the wallet used to deploy.
-2. Run
+2. Run the Nx command line*
 
 ```bash
-`yarn nx run contracts:deploy-{network}`
+yarn nx run contracts:deploy-{$network}
 ```
 
+or
+
+```bash
+yarn build contracts
+```
+
+```bash
+yarn build contracts
+```
+
+## Notes on command line execution
+
+- Simple hardhat CLI execution such as `npx hardhat compile/test/compile` may fail. This is because with Nx `tsconfig` files will not be found.
+
+- There may be a typechain bug in hardhat, thus double check that typechain is really generated. One way of forcing typechain to execute is by clearing the cache (in `hardhat.config.ts` look at the paths.cache)
+
 ## Verification
+
+Contract artifacts will be outputted to `./deployments/$network/**` and should be checked in to the repo.
 
 To verify the contracts on [Etherscan](https://etherscan.io), make sure you have an `ETHERSCAN_API_KEY` set in your `./.env` file. Then run the following:
 

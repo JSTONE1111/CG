@@ -1,29 +1,21 @@
+import { ONE_ETH } from './../constants/index';
 import { expect } from 'chai';
-import hre, { ethers } from 'hardhat';
+import { ethers } from 'hardhat';
 import {
-  test_deployCommonGoodFactory,
-  test_deployPledgeToken,
+  parseCreateCommonGoodTransaction,
+  test_setupCommonGoodFactoryDeployEnvironment,
 } from './CommonGoodTestHelper';
-import { getHardhatSigners } from '@commongood/shared/hardhat';
 import { CID, contents, SECONDS_IN_DAY } from '../constants';
+import {
+  createMilestones,
+  getMilestoneEndDate,
+  testMilestones,
+} from './CommonGoodMilestonesHelper';
+import { CommonGoodContractStatus } from './types';
 
-async function test_setupCommonGoodFactoryDeployEnvironment() {
-  const accounts = await getHardhatSigners(hre);
-  const timestamp = (await ethers.provider.getBlock('latest')).timestamp;
-  const pledgeToken = await test_deployPledgeToken(
-    accounts.deployer,
-    '10000000'
-  );
-  const commonGoodFactory = await test_deployCommonGoodFactory();
-  return {
-    accounts,
-    timestamp,
-    pledgeToken,
-    commonGoodFactory,
-  };
-}
+const oneEth = ethers.utils.parseEther('1');
 
-describe('CommonGoodFactory', () => {
+describe('creating new Common Good', () => {
   let deployEnv: Awaited<
     ReturnType<typeof test_setupCommonGoodFactoryDeployEnvironment>
   >;
@@ -32,65 +24,195 @@ describe('CommonGoodFactory', () => {
     deployEnv = await test_setupCommonGoodFactoryDeployEnvironment();
   });
 
-  it('fails deploying on InvalidMinPledgeDueTime', async () => {
-    const { accounts, timestamp, pledgeToken, commonGoodFactory } = deployEnv;
-
-    const fundRaisingDue = ethers.BigNumber.from(timestamp).add(1);
-
+  it('reverts if there are no milestones', async () => {
+    const { accounts, commonGoodFactory, timestamp } = deployEnv;
     await expect(
       commonGoodFactory.createCommonGood(
-        accounts.judge.address,
-        accounts.operator.address,
-        '1000000',
-        fundRaisingDue,
-        fundRaisingDue,
-        pledgeToken.address,
+        {
+          startDate: timestamp,
+          adminAddresses: [accounts.deployer.address, accounts.team.address],
+          // judgeAddress: accounts.judge.address,
+          milestones: [],
+          teamAddress: accounts.team.address,
+        },
         {
           CID,
-          contents
+          contents,
         }
       )
-    ).to.revertedWith('InvalidMinPledgeDueTime');
+    ).to.revertedWith('NoMilestones');
   });
-  it('fails deploying on InvalidProcessDueTime', async () => {
-    const { accounts, timestamp, pledgeToken, commonGoodFactory } = deployEnv;
-    const fundRaisingDue = ethers.BigNumber.from(timestamp).add(
-      SECONDS_IN_DAY + 10000
-    );
-    const verdictDue = ethers.BigNumber.from(fundRaisingDue).add(
-      SECONDS_IN_DAY - 1
-    );
+  it('reverts if there are more than 10 milestones', async () => {
+    const { accounts, commonGoodFactory, timestamp } = deployEnv;
     await expect(
       commonGoodFactory.createCommonGood(
-        accounts.deployer.address,
-        accounts.operator.address,
-        '1000000',
-        fundRaisingDue,
-        verdictDue,
-        pledgeToken.address,
-        {CID,contents}
+        {
+          startDate: timestamp,
+          adminAddresses: [accounts.deployer.address, accounts.team.address],
+          teamAddress: accounts.team.address,
+          milestones: createMilestones({
+            count: 11,
+          }),
+        },
+        {
+          CID,
+          contents,
+        }
       )
-    ).to.revertedWith('InvalidProcessDueTime');
+    ).to.revertedWith('TooManyMilestones');
   });
+  it('reverts if there are no admin addresses', async () => {
+    const { accounts, commonGoodFactory, timestamp } = deployEnv;
+    await expect(
+      commonGoodFactory.createCommonGood(
+        {
+          startDate: timestamp,
+          adminAddresses: [],
+          teamAddress: accounts.team.address,
+          milestones: createMilestones({
+            count: 2,
+          }),
+        },
+        {
+          CID,
+          contents,
+        }
+      )
+    ).to.revertedWith('ZeroAdminAddresses');
+  });
+  it('reverts if milestone duration is below a day', async () => {
+    const { accounts, commonGoodFactory, timestamp } = deployEnv;
+    await expect(
+      commonGoodFactory.createCommonGood(
+        {
+          startDate: timestamp,
+          adminAddresses: [accounts.team.address],
+          teamAddress: accounts.team.address,
+          milestones: createMilestones({
+            count: 2,
+            duration: SECONDS_IN_DAY - 1,
+          }),
+        },
+        {
+          CID,
+          contents,
+        }
+      )
+    ).to.revertedWith('MilestoneDurationMustBeBigger');
+  });
+  it('reverts if startDate is in the past', async () => {
+    const { accounts, commonGoodFactory, timestamp } = deployEnv;
+    await expect(
+      commonGoodFactory.createCommonGood(
+        {
+          startDate: timestamp.sub(ethers.BigNumber.from(SECONDS_IN_DAY)),
+          adminAddresses: [accounts.team.address],
+          teamAddress: accounts.team.address,
+          milestones: createMilestones({
+            count: 2,
+          }),
+        },
+        {
+          CID,
+          contents,
+        }
+      )
+    ).to.revertedWith('StartDateInThePast');
+  });
+  it('reverts if milestone min raised amount does not increment', async () => {
+    const { accounts, commonGoodFactory, timestamp } = deployEnv;
+    await expect(
+      commonGoodFactory.createCommonGood(
+        {
+          startDate: timestamp,
+          adminAddresses: [accounts.team.address],
+          teamAddress: accounts.team.address,
+          milestones: createMilestones({
+            count: 2,
+            incrementMinRaisedAmount: (amount) => amount,
+            fundReleaseAmount: () => ethers.BigNumber.from('0'),
+          }),
+        },
+        {
+          CID,
+          contents,
+        }
+      )
+    ).to.revertedWith('MilestoneMinRaisedAmountMustBeBigger');
+  });
+  it('reverts if milestone fund release amount is not lower than min balance', async () => {
+    const { accounts, commonGoodFactory, timestamp } = deployEnv;
+    await expect(
+      commonGoodFactory.createCommonGood(
+        {
+          startDate: timestamp,
+          adminAddresses: [accounts.team.address],
+          teamAddress: accounts.team.address,
+          milestones: createMilestones({
+            count: 2,
+            incrementMinRaisedAmount: (amount) => amount.add(ONE_ETH),
+            fundReleaseAmount: (index) => {
+              if(index === 0) {
+                return ONE_ETH.add(ethers.BigNumber.from('1'))
+              }
+              return ONE_ETH;
+            },
+          }),
+        },
+        {
+          CID,
+          contents,
+        }
+      )
+    ).to.revertedWith('MilestoneFundReleaseAmountMustBeLower');
+  });
+  it('succeeds with valid milestones and assigns values correctly', async () => {
+    const { accounts, commonGoodFactory, timestamp, commonGoodDeployer } =
+      deployEnv;
+    const metadata = {
+      CID,
+      contents,
+    };
+    const startDate = timestamp;
+    const adminAddresses = [accounts.deployer.address, accounts.team.address];
+    const teamAddress = accounts.team.address;
+    const milestones = createMilestones({
+      count: 2,
+      duration: SECONDS_IN_DAY + 10000,
+      incrementMinRaisedAmount: (amount) => amount.add(oneEth),
+      fundReleaseAmount: ethers.utils.parseUnits('10', 'finney'),
+    });
+    const { tx, commonGood } = await parseCreateCommonGoodTransaction(
+      await commonGoodFactory.createCommonGood(
+        {
+          milestones,
+          adminAddresses,
+          // judgeAddress,
+          teamAddress,
+          startDate,
+        },
+        metadata
+      ),
+      commonGoodDeployer
+    );
 
-  it('succeeds deploying with time points spread a day away', async () => {
-    const { accounts, timestamp, pledgeToken, commonGoodFactory } = deployEnv;
-    const fundRaisingDue = ethers.BigNumber.from(timestamp).add(
-      SECONDS_IN_DAY + 1000
+    // { commonGoodFactory, commonGoodDeployer },
+    expect(tx)
+      .to.emit(commonGoodFactory, 'CommonGoodCreated')
+      .withArgs([accounts.deployer.address, commonGood.address, startDate]);
+
+    testMilestones(commonGood, milestones, startDate);
+
+    expect(await commonGood.status()).to.eq(CommonGoodContractStatus.ACTIVE);
+    expect(await commonGood.lastMilestoneEndDate()).to.eq(
+      getMilestoneEndDate(milestones, startDate)
     );
-    const verdictDue = ethers.BigNumber.from(fundRaisingDue).add(
-      SECONDS_IN_DAY + 1100000000
-    );
-    await expect(
-      commonGoodFactory.createCommonGood(
-        accounts.deployer.address,
-        accounts.operator.address,
-        '1000000',
-        fundRaisingDue,
-        verdictDue,
-        pledgeToken.address,
-        {CID,contents}
-      )
-    ).to.emit(commonGoodFactory, 'CommonGoodCreated');
+
+    // expect(await commonGood.judgeAddress()).to.eq(judgeAddress);
+    adminAddresses.forEach(async (adminAddress, index) => {
+      expect(await commonGood.adminAddresses(index)).to.eq(adminAddress);
+    });
+    expect(await commonGood.teamAddress()).to.eq(teamAddress);
+    expect(await commonGood.currentMilestoneStartDate()).to.eq(startDate);
   });
 });

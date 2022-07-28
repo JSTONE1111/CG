@@ -2,6 +2,10 @@
   "sourceRoot": "libs/shared/subgraph-client/src",
   "projectType": "library",
   "targets": {
+    "tsc": {
+      "executor": "./tools/executors/tsc:tsc"
+    },
+
     "lint": {
       "executor": "@nrwl/linter:eslint",
       "outputs": ["{options.outputFile}"],

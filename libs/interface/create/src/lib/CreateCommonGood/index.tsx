@@ -1,29 +1,78 @@
-import React, { useEffect, useRef } from 'react';
-import { Formik, Form, Field, ErrorMessage, FieldArray } from 'formik';
+import React, { SyntheticEvent, useEffect, useRef } from 'react';
+import { Formik, Form, Field, useFormikContext, FieldAttributes } from 'formik';
+import get from 'lodash/get';
+import set from 'lodash/set';
+import cloneDeep from 'lodash/cloneDeep';
 import TextField from '@mui/material/TextField';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import DateTimePicker from '@mui/lab/DateTimePicker';
 import DateAdapter from '@mui/lab/AdapterMoment';
-import moment from 'moment';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Grid';
-import { Typography } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
-import { FormValidationError } from '@commongood/shared/stores';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import {
-  CreateCommonGoodForm,
-  defaultPledgeToken,
-  pledgeTokens,
-} from '@commongood/shared/schema';
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  IconButton,
+  Box,
+  Divider,
+  FormControl,
+} from '@mui/material';
+import ClearIcon from '@mui/icons-material/Clear';
+import { FormValidationError } from '@commongood/shared/stores';
+import { CommonGoodCreatePayload } from '@commongood/shared/schema';
 import { observer } from 'mobx-react-lite';
-import { TokenAmountField } from './TokenAmountField';
-import { SelectPledgeToken } from './SelectPledgeToken';
+import InputAdornment from '@mui/material/InputAdornment';
 import { useRootStore } from '@commongood/interface/components';
+import { ethers } from 'ethers';
+import * as SC from './styles';
+import {
+  DiscordIcon,
+  NotionIcon,
+  TelegramIcon,
+  TwitterIcon,
+  WebIcon,
+} from '@commongood/interface/assets';
+import moment from 'moment';
+import { CreateProgressModal } from './CreateProgressModal';
+import { useDisclosure } from '@chakra-ui/react';
+import {
+  CreateCgFormValues,
+  CreateCommonGoodFormSchema,
+} from './CreateCommonGoodFormSchema';
+
+type FormMilestone = {
+  dueDate: moment.Moment;
+  minRaisedAmount: string;
+  fundReleaseAmount: string;
+};
+
+function MuiFormikField(props: FieldAttributes<any>) {
+  const { errors, touched, submitCount } =
+    useFormikContext<Record<string, unknown>>();
+  const error = get(errors, props.name);
+  const isTouched = get(touched, props.name);
+  const shouldShowError = error != null && (isTouched || submitCount > 0);
+  return (
+    <Field
+      error={shouldShowError}
+      helperText={shouldShowError ? error : props.helperText}
+      {...props}
+    />
+  );
+}
 
 export const CreateCommonGood: React.FC = observer(() => {
   const {
-    createCommonGoodStore: { task, submit, result },
+    createCommonGoodStore: { task, submit },
   } = useRootStore();
+  const progressModalDisclosure = useDisclosure();
+
+  const mainPhotoInputRef = React.useRef<HTMLInputElement>(null);
 
   const setFieldError = useRef<(field: string, message: string) => void>();
   useEffect(() => {
@@ -39,226 +88,440 @@ export const CreateCommonGood: React.FC = observer(() => {
   const setSubmitting = useRef<(newValue: boolean) => void>();
   return (
     <LocalizationProvider dateAdapter={DateAdapter}>
-      <Typography variant="h2">Create Common Good</Typography>
-      <Stack spacing={10}>
-        <Formik<
-          Omit<CreateCommonGoodForm, 'verdictDueAt' | 'fundingDueAt'> & {
-            verdictDueAt: moment.Moment;
-            fundingDueAt: moment.Moment;
-          }
-        >
+      <SC.TitleHeader variant="h2">Create a Project</SC.TitleHeader>
+      <Stack spacing={10} mb={16}>
+        <Formik<CreateCgFormValues>
           initialValues={{
-            pledgeTokenAddress: defaultPledgeToken.address,
-            verdictDueAt: moment().add(5, 'days'),
-            fundingDueAt: moment().add(1, 'days'),
-            minPledgeAmount: 0,
-            judge: {
-              address: '', //TODO: use account connection address as default
-              info: '',
-            },
-            initiator: {
-              address: '',
-              info: '',
-            },
             title: '',
-            description: '',
-            objectives: '',
-            projectChannel: '',
-            suggestedPledgeAmounts: ['1', '10', '100', '200', '500', '1000'],
+            tagline: '',
+            team: {
+              address: '',
+            },
+            notionUrl: '',
+            discordUrl: '',
+            websiteUrl: '',
+            twitterUrl: '',
+            telegramUrl: '',
+            milestones: [],
           }}
-          // TODO: test validation
-          // validationSchema={toFormikValidationSchema(
-          //   CreateCommonGoodFormSchema
-          // )}
+          validationSchema={toFormikValidationSchema(
+            CreateCommonGoodFormSchema
+          )}
           onSubmit={async (values, options) => {
             setSubmitting.current = options.setSubmitting;
             setFieldError.current = options.setFieldError;
-            submit({
-              ...values,
-              verdictDueAt: values.verdictDueAt.toDate(),
-              fundingDueAt: values.fundingDueAt.toDate(),
-              pledgeToken: pledgeTokens.find(
-                (pt) => pt.address === values.pledgeTokenAddress
-              )!,
-            });
+            const {
+              mainPhoto,
+              discordUrl,
+              twitterUrl,
+              websiteUrl,
+              telegramUrl,
+              notionUrl,
+              milestones,
+              ...formValues
+            } = values;
+            progressModalDisclosure.onOpen();
+            const submitValues: Omit<CommonGoodCreatePayload, 'initiator'> = {
+              ...formValues,
+              photos: new Map(),
+              links: new Map(),
+              startDate: new Date(),
+              milestones: milestones.map((milestone) => {
+                const fundReleaseAmount = ethers.utils.parseEther(
+                  milestone.fundReleaseAmount
+                );
+                const minRaisedAmount = ethers.utils.parseEther(
+                  milestone.minRaisedAmount
+                );
+                return {
+                  title: `Ξ ${milestone.minRaisedAmount} pledged`,
+                  minRaisedAmount,
+                  fundReleaseAmount,
+                  dueDate: milestone.dueDate.toDate(),
+                };
+              }),
+            };
+            try {
+              if (mainPhoto) {
+                submitValues.photos.set('main', {
+                  file: mainPhoto.file,
+                });
+              }
+              if (discordUrl) {
+                submitValues.links.set('discord', { url: discordUrl });
+              }
+              if (twitterUrl) {
+                submitValues.links.set('twitter', { url: twitterUrl });
+              }
+              if (notionUrl) {
+                submitValues.links.set('notion', { url: notionUrl });
+              }
+              if (telegramUrl) {
+                submitValues.links.set('telegram', { url: telegramUrl });
+              }
+              if (websiteUrl) {
+                submitValues.links.set('webpage', { url: websiteUrl });
+              }
+              console.log(submitValues);
+              submit(submitValues);
+            } catch (err) {
+              console.error(err);
+            }
           }}
         >
-          {({ values, setFieldValue, isSubmitting, isValid, dirty }) => (
-            <Form>
-              <Grid container spacing={8}>
-                <Grid item xs={6}>
-                  <Stack spacing={2}>
-                    <h3>Contract data</h3>
-                    <div>
-                      <Field
-                        name="judge.address"
-                        as={TextField}
-                        label="Judge"
-                        fullWidth
-                      />
-                      <ErrorMessage name="judge.address" component="div" />
-                    </div>
-                    <div>
-                      <Field
-                        name="operator.address"
-                        as={TextField}
-                        label="Operator Address"
-                        fullWidth
-                      />
-                      <ErrorMessage name="operator.address" component="div" />
-                    </div>
-                    <div>
-                      <DateTimePicker
-                        label="Min pledge due time"
-                        clearable
-                        disablePast
-                        value={values.fundingDueAt}
-                        onChange={(date) => {
-                          setFieldValue('fundingDueAt', date, false);
-                        }}
-                        renderInput={(params) => <TextField {...params} />}
-                      />
-                      <ErrorMessage name="fundingDueAt" component="div" />
-                    </div>
-                    <div>
-                      <DateTimePicker
-                        label="Process due time"
-                        clearable
-                        disablePast
-                        value={values.verdictDueAt}
-                        onChange={(date) => {
-                          console.log(`setting date ${date}`);
-                          setFieldValue('verdictDueAt', date, false);
-                        }}
-                        renderInput={(params) => <TextField {...params} />}
-                      />
-                      <ErrorMessage name="verdictDueAt" component="div" />
-                    </div>
-                    <div>
-                      <Field
-                        component={SelectPledgeToken}
-                        label="Pledge Token"
-                        name="pledgeTokenAddress"
-                        fullWidth
-                      />
-                      <ErrorMessage name="pledgeTokenAddress" component="div" />
-                    </div>
-                    <div>
-                      <Field
-                        as={TokenAmountField}
-                        label="Min pledge"
-                        name="minPledgeAmount"
-                        pledgeTokenAddress={values.pledgeTokenAddress}
-                        value={values.minPledgeAmount}
-                      />
-                      <ErrorMessage name="minPledgeAmount" component="div" />
-                    </div>
-                  </Stack>
-                </Grid>
-                <Grid item xs={6}>
-                  <Stack spacing={2}>
-                    <h2> Metadata</h2>
-                    <div>
-                      <Field
-                        as={TextField}
-                        label="Title"
-                        name="title"
-                        fullWidth
-                      />
-                      <ErrorMessage name="title" component="div" />
-                    </div>
-                    <div>
-                      <Field
-                        as={TextField}
-                        label="Description"
-                        name="description"
-                        fullWidth
-                        multiline
-                        minRows={3}
-                      />
-                      <ErrorMessage name="description" component="div" />
-                    </div>
-                    <div>
-                      <Field
-                        as={TextField}
-                        label="Objectives"
-                        name="objectives"
-                        fullWidth
-                        multiline
-                        minRows={3}
-                      />
-                      <ErrorMessage name="objectives" component="div" />
-                    </div>
-                    <div>
-                      <Field
-                        as={TextField}
-                        label="Initiator Info"
-                        name="initiator.info"
-                        fullWidth
-                        multiline
-                        minRows={3}
-                      />
-                      <ErrorMessage name="initiator.info" component="div" />
-                    </div>
-                    <div>
-                      <Field
-                        as={TextField}
-                        label="Project Channel"
-                        name="projectChannel"
-                        fullWidth
-                      />
-                      <ErrorMessage name="projectChannel" component="div" />
-                    </div>
-                    <Typography variant="h6">
-                      Suggested Pledge Amounts
-                    </Typography>
-                    <FieldArray
-                      name="suggestedPledgeAmounts"
-                      render={() => {
-                        return (
-                          <Grid container columns={16} rowSpacing={2}>
-                            {(values.suggestedPledgeAmounts || []).map(
-                              (value, index) => (
-                                <Grid item xs={8} key={index}>
-                                  <div>
-                                    <Field
-                                      as={TokenAmountField}
-                                      label={`Amount ${index + 1}`}
-                                      name={`suggestedPledgeAmounts.${index}`}
-                                      pledgeTokenAddress={
-                                        values.pledgeTokenAddress
-                                      }
-                                      value={value}
-                                    />
-                                    <ErrorMessage
-                                      name={`suggestedPledgeAmounts.${index}`}
-                                      component="div"
-                                    />
-                                  </div>
-                                </Grid>
-                              )
+          {({ values, setFieldValue, touched, setTouched }) => {
+            function handlePhotoChange(
+              photoField: 'mainPhoto' | 'coverPhoto' | 'catalogPhoto'
+            ) {
+              return function (event: SyntheticEvent<HTMLInputElement>) {
+                const file = event.currentTarget.files?.[0];
+                if (file) {
+                  setFieldValue(photoField, {
+                    file,
+                    previewUrl: URL.createObjectURL(file),
+                  });
+                }
+              };
+            }
+
+            return (
+              <Form>
+                <Stack spacing={8}>
+                  <Box>
+                    <SC.FormSectionTitle>
+                      Project Introduction
+                    </SC.FormSectionTitle>
+                    <Grid container spacing={8}>
+                      <Grid item xs={12} md={6}>
+                        <Stack spacing={6}>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="Project Name"
+                              name="title"
+                              fullWidth
+                            />
+                          </FormControl>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="Tagline"
+                              name="tagline"
+                              fullWidth
+                              multiline
+                              minRows={3}
+                            />
+                          </FormControl>
+                          <FormControl>
+                            <input
+                              type="file"
+                              style={{ display: 'none' }}
+                              ref={mainPhotoInputRef}
+                              accept="image/*"
+                              onChange={handlePhotoChange('mainPhoto')}
+                            />
+                            {values.mainPhoto ? (
+                              <>
+                                <SC.MainImagePreview
+                                  src={values.mainPhoto.previewUrl}
+                                />
+                                <SC.LinkButton
+                                  onClick={() => {
+                                    mainPhotoInputRef.current?.click?.();
+                                  }}
+                                >
+                                  Change Photo
+                                </SC.LinkButton>
+                              </>
+                            ) : (
+                              <SC.LinkButton
+                                onClick={() => {
+                                  mainPhotoInputRef.current?.click?.();
+                                }}
+                              >
+                                + Add Photo
+                              </SC.LinkButton>
                             )}
-                          </Grid>
-                        );
-                      }}
-                    />
-                  </Stack>
-                </Grid>
-                <Grid item>
-                  <LoadingButton
+                          </FormControl>
+                        </Stack>
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <Stack spacing={6}>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="Project Website"
+                              name="websiteUrl"
+                              fullWidth
+                              InputProps={{
+                                startAdornment: (
+                                  <InputAdornment position="start">
+                                    <WebIcon />
+                                  </InputAdornment>
+                                ),
+                              }}
+                              variant="standard"
+                            />
+                          </FormControl>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="DAO Notion"
+                              name="notionUrl"
+                              fullWidth
+                              InputProps={{
+                                startAdornment: (
+                                  <InputAdornment position="start">
+                                    <NotionIcon />
+                                  </InputAdornment>
+                                ),
+                              }}
+                              variant="standard"
+                            />
+                          </FormControl>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="Project Twitter"
+                              name="twitterUrl"
+                              fullWidth
+                              InputProps={{
+                                startAdornment: (
+                                  <InputAdornment position="start">
+                                    <TwitterIcon />
+                                  </InputAdornment>
+                                ),
+                              }}
+                              variant="standard"
+                            />
+                          </FormControl>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="Discord"
+                              name="discordUrl"
+                              fullWidth
+                              InputProps={{
+                                startAdornment: (
+                                  <InputAdornment position="start">
+                                    <DiscordIcon />
+                                  </InputAdornment>
+                                ),
+                              }}
+                              variant="standard"
+                            />
+                          </FormControl>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="Telegram"
+                              name="telegramUrl"
+                              fullWidth
+                              InputProps={{
+                                startAdornment: (
+                                  <InputAdornment position="start">
+                                    <TelegramIcon />
+                                  </InputAdornment>
+                                ),
+                              }}
+                              variant="standard"
+                            />
+                          </FormControl>
+                        </Stack>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                  <Divider />
+                  <Box>
+                    <Grid container spacing={8}>
+                      <Grid item xs={12} md={6}>
+                        <Stack spacing={6}>
+                          <FormControl fullWidth>
+                            <MuiFormikField
+                              as={TextField}
+                              label="Team Address"
+                              name="team.address"
+                              fullWidth
+                            />
+                          </FormControl>
+                        </Stack>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                  <Divider />
+                  <Box>
+                    <SC.FormSectionTitle>
+                      Milestones Table{' '}
+                      <SC.FormSectionTitleExtra>
+                        (Min 1 Milestone)
+                      </SC.FormSectionTitleExtra>
+                    </SC.FormSectionTitle>
+                    <Grid container spacing={8}>
+                      <Grid item xs={12}>
+                        <TableContainer>
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            aria-label="simple table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell style={{ width: '26%' }}>
+                                  Fundraising (accumulative)
+                                </TableCell>
+                                <TableCell style={{ width: '37%' }}>
+                                  {`Due Date (According to the creator's time zone)`}
+                                </TableCell>
+                                <TableCell
+                                  align="right"
+                                  style={{ width: '37%' }}
+                                >
+                                  Funds release to team upon milestone success
+                                </TableCell>
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              {values.milestones.map((milestone, index) => (
+                                <TableRow
+                                  key={index}
+                                  sx={{
+                                    verticalAlign: 'baseline',
+                                    '&:last-child td, &:last-child th': {
+                                      border: 0,
+                                    },
+                                  }}
+                                >
+                                  <TableCell component="th" scope="row">
+                                    <MuiFormikField
+                                      name={`milestones[${index}].minRaisedAmount`}
+                                      as={TextField}
+                                      label="Fundraising Amount"
+                                      value={milestone.minRaisedAmount}
+                                      fullWidth
+                                    />
+                                  </TableCell>
+                                  <TableCell>
+                                    <DateTimePicker
+                                      label="Due Date"
+                                      clearable
+                                      disablePast
+                                      value={milestone.dueDate}
+                                      onChange={(date) => {
+                                        setFieldValue(
+                                          `milestones[${index}].dueDate`,
+                                          date,
+                                          false
+                                        );
+                                        const newTouched = cloneDeep(touched);
+                                        set(
+                                          newTouched,
+                                          `milestones[${index}].dueDate`,
+                                          true
+                                        );
+                                        console.log({ touched, newTouched });
+                                        setTouched(newTouched, true);
+                                      }}
+                                      renderInput={({ error, ...params }) => {
+                                        return (
+                                          <MuiFormikField
+                                            as={TextField}
+                                            name={`milestones[${index}].dueDate`}
+                                            fullWidth
+                                            {...params}
+                                          />
+                                        );
+                                      }}
+                                    />
+                                  </TableCell>
+                                  <TableCell align="right">
+                                    <MuiFormikField
+                                      name={`milestones[${index}].fundReleaseAmount`}
+                                      as={TextField}
+                                      label="Fund Release Amount"
+                                      value={milestone.fundReleaseAmount}
+                                      fullWidth
+                                    />
+                                  </TableCell>
+                                  <TableCell>
+                                    <IconButton
+                                      onClick={() => {
+                                        const newMilestonesValue =
+                                          values.milestones.filter(
+                                            (_, i) => i !== index
+                                          );
+                                        setFieldValue(
+                                          `milestones`,
+                                          newMilestonesValue
+                                        );
+                                      }}
+                                    >
+                                      <ClearIcon color="primary" />
+                                    </IconButton>
+                                  </TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                      </Grid>
+                      <Grid item>
+                        <SC.LinkButton
+                          onClick={() => {
+                            const prevMinRaisedAmount =
+                              values.milestones.length > 0
+                                ? ethers.BigNumber.from(
+                                    values.milestones[
+                                      values.milestones.length - 1
+                                    ].minRaisedAmount
+                                  )
+                                : null;
+                            const newMilestone: FormMilestone = {
+                              // Add 1 month between milestones by default
+                              dueDate: moment().add(
+                                values.milestones.length + 1,
+                                'months'
+                              ),
+                              fundReleaseAmount: '0',
+                              minRaisedAmount: prevMinRaisedAmount
+                                ? prevMinRaisedAmount
+                                    .add(ethers.BigNumber.from(1))
+                                    .toString()
+                                : '1',
+                            };
+                            setFieldValue(
+                              'milestones',
+                              values.milestones.concat([newMilestone])
+                            );
+                          }}
+                        >
+                          + Add Milestone
+                        </SC.LinkButton>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                </Stack>
+                <Box display="flex" justifyContent="center" mt={8}>
+                  <SC.SubmitButton
                     type="submit"
-                    disabled={isSubmitting || !(isValid && dirty)}
+                    disabled={task.isLoading}
                     variant="contained"
-                    loading={isSubmitting}
+                    loading={task.isLoading}
                   >
                     Submit
-                  </LoadingButton>
-                </Grid>
-              </Grid>
-            </Form>
-          )}
+                  </SC.SubmitButton>
+                  <CreateProgressModal
+                    isOpen={progressModalDisclosure.isOpen}
+                    onClose={() => {
+                      if (task.isLoading) {
+                        return;
+                      }
+                      progressModalDisclosure.onClose();
+                    }}
+                  />
+                </Box>
+              </Form>
+            );
+          }}
         </Formik>
-        {result && <div>{result}</div>}
       </Stack>
     </LocalizationProvider>
   );

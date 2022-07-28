@@ -1,14 +1,13 @@
 import { CommonGoodCreated } from '../generated/CommonGoodFactory/CommonGoodFactory';
 import {
   Pledge,
-  JudgeVerdict,
   WithdrawPledge,
-  FundRaisingCompleted,
   Claimed,
   MetadataUpdated,
   Announcement,
-  FundRaisingTimedOut,
-  JudgeEvaluationTimedOut,
+  ProjectFailedFundraising,
+  ProjectSucceededFundraising,
+  NextMilestoneStarted,
 } from '../generated/templates/CommonGood/CommonGood';
 import * as CommonGoodHandlers from './commonGood';
 import { addCommonGoodToFactory } from './factory';
@@ -21,6 +20,8 @@ import { addCommonGoodToFactory } from './factory';
 /**
  * Handle the creation of a common good.
  */
+
+// TODO: add milestones, milestone event support.
 export function handleCommonGoodCreated(event: CommonGoodCreated): void {
   addCommonGoodToFactory(event);
   const commonGood = CommonGoodHandlers.createCommonGood(event);
@@ -46,36 +47,34 @@ export function handleWithdrawPledge(event: WithdrawPledge): void {
   }
 }
 
-export function handleJudgeVerdict(event: JudgeVerdict): void {
-  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
-  if (commonGood) {
-    CommonGoodHandlers.handleJudgeVerdict(event, commonGood);
-    commonGood.save();
-  }
-}
-
-export function handleJudgeEvaluationTimedOut(
-  event: JudgeEvaluationTimedOut
+export function handleProjectSucceededFundraising(
+  event: ProjectSucceededFundraising
 ): void {
   const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
   if (commonGood) {
-    CommonGoodHandlers.handleJudgeEvaluationTimedOut(event, commonGood);
+    // TODO: finish implementation:
+    CommonGoodHandlers.handleProjectSucceededFundraising(event, commonGood);
+    commonGood.save();
+  }
+}
+// TODO: finish implementation:
+export function handleProjectFailedFundraising(
+  event: ProjectFailedFundraising
+): void {
+  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
+  if (commonGood) {
+    // TODO: finish implementation:
+    CommonGoodHandlers.handleProjectFailedFundraising(event, commonGood);
     commonGood.save();
   }
 }
 
-export function handleFundRaisingTimedOut(event: FundRaisingTimedOut): void {
+// TODO: finish implementation:
+export function handleNextMilestoneStarted(event: NextMilestoneStarted): void {
   const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
   if (commonGood) {
-    CommonGoodHandlers.handleFundRaisingTimedOut(event, commonGood);
-    commonGood.save();
-  }
-}
-
-export function handleFundRaisingCompleted(event: FundRaisingCompleted): void {
-  const commonGood = CommonGoodHandlers.getRecordForContractEvent(event);
-  if (commonGood) {
-    CommonGoodHandlers.handleFundRaisingCompleted(event, commonGood);
+    // TODO: finish implementation:
+    CommonGoodHandlers.handleNextMilestoneStarted(event, commonGood);
     commonGood.save();
   }
 }

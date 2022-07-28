@@ -6,9 +6,9 @@ dataSources:
     name: CommonGoodFactory
     network: rinkeby
     source:
-      address: "0x7c2f960F55DEADdE02502Cc134Dc2c2d7546a1Bb"
+      address: "0x0c2a047064Ab877fc424dE2D59A9AAb4f326Dd22"
       abi: CommonGoodFactory
-      startBlock: 10887333
+      startBlock: 11093916
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
@@ -21,7 +21,7 @@ dataSources:
         - name: CommonGood
           file: ./abis/commonGood.json
       eventHandlers:
-        - event: CommonGoodCreated(indexed address,indexed address,(bytes32,string))
+        - event: CommonGoodCreated(indexed address,indexed address,(string,bytes32),(address[],address,uint256,(uint256,uint256,uint256,uint256,bytes32)[]))
           handler: handleCommonGoodCreated
       file: ./src/index.ts
 templates:
@@ -36,14 +36,14 @@ templates:
       language: wasm/assemblyscript
       entities:
         - FactoryRecord
+        - MilestoneRecord
         - CommonGoodCreatedEvent
         - PledgeEvent
         - PledgeWithdrawnEvent
         - MetadataUpdatedEvent
         - AnnouncementEvent
-        - VerdictEvent
-        - FundRaisingTimedOutEvent
-        - JudgeEvaluationTimedOutEvent
+        - ProjectFailedFundraisingEvent
+        - ProjectSucceededFundraisingEvent
         - FundsClaimedEvent
         - CommonGoodEventRecord
         - CommonGoodRecord
@@ -59,18 +59,16 @@ templates:
             handler: handlePledge
           - event: WithdrawPledge(indexed address,uint256)
             handler: handleWithdrawPledge
-          - event: JudgeVerdict(indexed address,string)
-            handler: handleJudgeVerdict
-          - event: JudgeEvaluationTimedOut()
-            handler: handleJudgeEvaluationTimedOut
-          - event: FundRaisingTimedOut(uint256)
-            handler: handleFundRaisingTimedOut
-          - event: FundRaisingCompleted(uint256)
-            handler: handleFundRaisingCompleted
-          - event: Claimed(indexed address,uint256)
+          - event: Claimed(uint256,indexed address)
             handler: handleClaimed
-          - event: MetadataUpdated(indexed bytes32,string)
+          - event: MetadataUpdated(indexed address,indexed bytes32,string)
             handler: handleMetadataUpdated
-          - event: Announcement(indexed bytes32,string)
+          - event: Announcement(indexed address,indexed bytes32,string)
             handler: handleAnnouncement
+          - event: ProjectSucceededFundraising((uint256,uint256,uint256,uint256,bytes32),uint256)
+            handler: handleProjectSucceededFundraising
+          - event: ProjectFailedFundraising((uint256,uint256,uint256,uint256,bytes32),uint256)
+            handler: handleProjectFailedFundraising
+          - event: NextMilestoneStarted((uint256,uint256,uint256,uint256,bytes32),(uint256,uint256,uint256,uint256,bytes32))
+            handler: handleNextMilestoneStarted
       file: ./src/index.ts

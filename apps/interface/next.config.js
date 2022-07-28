@@ -11,6 +11,9 @@ const nextConfig = {
     // See: https://github.com/gregberge/svgr
     svgr: false,
   },
+  images: {
+    domains: ['gateway.pinata.cloud'],
+  },
   // reactStrictMode: true,
   webpack: (config) => {
     if (config.resolve) {

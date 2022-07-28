@@ -14,6 +14,7 @@ export const InterfaceEnvSchema = z.object({
   IPFS_GATEWAY_HOST: z.string(),
   PINATA_API_KEY: z.string(),
   PINATA_SECRET_API_KEY: z.string(),
+  ENVIRONMENT: z.union([z.literal('production'), z.literal('dev')]),
 });
 
 export type InterfaceEnv = z.infer<typeof InterfaceEnvSchema>;

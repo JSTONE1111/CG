@@ -1,19 +1,25 @@
 import {
   bigNumberSchema,
   subgraphDateSchemaTransformer,
+  zodArrayIgnoreUnknown,
 } from '@commongood/shared/schema';
 import { z } from 'zod';
-import { commonGoodRecordFragmentSchema } from './fragments/fragments';
+import { commonGoodRecordFragmentSchema } from './fragments/commonGoodRecord';
+import { pledgeHistorySchema } from './fragments/pledgeRecords';
 import { SubgraphQueries } from './types';
 
-export type SerializedSubgraphQueries = ReturnType<typeof serializeQueries>;
+export type SerializedSubgraphQueries = ReturnType<
+  typeof createSerializeQueries
+>;
 
-export const serializeQueries = (queries: SubgraphQueries) => ({
+export const createSerializeQueries = (queries: SubgraphQueries) => ({
   CommonGoodList:
     queries.CommonGoodList &&
     z
       .object({
-        commonGoodRecords: z.array(commonGoodRecordFragmentSchema),
+        commonGoodRecords: zodArrayIgnoreUnknown(
+          commonGoodRecordFragmentSchema
+        ),
       })
       .transform(({ commonGoodRecords }) => commonGoodRecords)
       .parse(queries.CommonGoodList),
@@ -22,11 +28,12 @@ export const serializeQueries = (queries: SubgraphQueries) => ({
     z
       .object({
         commonGoodRecord: commonGoodRecordFragmentSchema,
+        pledgeEventRecords: pledgeHistorySchema,
       })
-      .transform(({ commonGoodRecord }) => commonGoodRecord)
       .parse(queries.CommonGoodPage),
+  // this is not used:
   PledgesForAddress:
-    queries.PledgesForAddress &&
+    queries.getEoaRecord &&
     z
       .object({
         pledgeRecords: z.array(
@@ -56,7 +63,7 @@ export const serializeQueries = (queries: SubgraphQueries) => ({
           })
         ),
       })
-      .parse(queries.PledgesForAddress),
+      .parse(queries.RefundPledge),
   RefundPledge:
     queries.RefundPledge && z.object({}).parse(queries.RefundPledge),
 });

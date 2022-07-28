@@ -9,7 +9,7 @@ export interface THardhatAccounts {
   user4: SignerWithAddress;
   user5: SignerWithAddress;
   judge: SignerWithAddress;
-  operator: SignerWithAddress;
+  team: SignerWithAddress;
   governance: SignerWithAddress;
 }
 
@@ -25,7 +25,7 @@ export const getHardhatSigners = async (
     user4: await hre.ethers.getSigner(accounts.user4),
     user5: await hre.ethers.getSigner(accounts.user5),
     judge: await hre.ethers.getSigner(accounts.judge),
-    operator: await hre.ethers.getSigner(accounts.operator),
+    team: await hre.ethers.getSigner(accounts.team),
     governance: await hre.ethers.getSigner(accounts.governance),
   };
 };

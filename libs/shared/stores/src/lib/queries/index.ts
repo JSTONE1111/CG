@@ -1,5 +1,4 @@
 export * from './contract-queries';
-export * from './GetCommonGoodQueryTask';
+export * from './GetCommonGoodPageTask';
 export * from './CreateCommonGoodTask';
-export * from './GetPledgesForAddressTask';
-export * from './getSubgraphClient';
+export * from './GetEoaRecordTask';

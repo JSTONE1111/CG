@@ -1,4 +1,4 @@
-import { getAmountFormatter } from '@commongood/shared/utils';
+import { formatEth } from '@commongood/shared/utils';
 import { WithdrawPledgeQueryTask } from './queries';
 import { AccountStore } from './AccountStore';
 import { CommonGoodStore } from './CommonGoodStore';
@@ -23,7 +23,7 @@ export class RefundStore {
   }
 
   get pledge() {
-    return this.accountStore.userStore.pledges.find(
+    return this.accountStore.eoaStore.pledges.find(
       (pledge) =>
         pledge.commonGoodId.toLowerCase() ===
         this.commonGoodStore.commonGood.contractAddress.toLowerCase()
@@ -31,13 +31,10 @@ export class RefundStore {
   }
 
   get pledgeAmount() {
-    return (
-      (this.pledge?.balance &&
-        getAmountFormatter(this.commonGoodStore.commonGood.pledgeToken)(
-          this.pledge.balance
-        )) ||
-      ''
-    );
+    return formatEth(this.pledge?.balance || '0', {
+      precision: 4,
+      suffix: 'Ξ ',
+    });
   }
 
   withdraw() {

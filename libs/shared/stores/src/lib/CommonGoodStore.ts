@@ -1,16 +1,18 @@
-import { GetCommonGoodQueryTask } from './queries/GetCommonGoodQueryTask';
+import { GetCommonGoodPageTask } from './queries/GetCommonGoodPageTask';
 import { makeAutoObservable } from 'mobx';
 import {
   CommonGoodsStoreModel,
   createCommonGoodsStoreModel,
 } from '@commongood/shared/models';
-import { CommonGoodUpdate } from '@commongood/shared/schema';
 import { PledgeToCommonGoodStore } from './PledgeToCommonGoodStore';
 import { AccountStore } from './AccountStore';
 import { RefundStore } from './RefundStore';
-import { VerdictStore } from './VerdictStore';
-import { UserStore } from './UserStore';
-import { commonGoodRecordFragmentSchema } from '@commongood/shared/subgraph-client';
+import { EOAStore } from './EOAStore';
+import {
+  commonGoodRecordFragmentSchema,
+  PledgeHistory,
+} from '@commongood/shared/subgraph-client';
+import { ExitCommonGoodStore } from './ExitCommonGoodStore';
 
 declare global {
   interface Window {
@@ -20,28 +22,26 @@ declare global {
 
 interface Resolver {
   accountStore: AccountStore;
-  refetchTask: GetCommonGoodQueryTask;
+  refetchTask: GetCommonGoodPageTask;
   commonGood: CommonGoodsStoreModel;
+  pledgeHistory: PledgeHistory;
 }
 
 export class CommonGoodStore {
-  pledgeStore: PledgeToCommonGoodStore;
+  pledgeStore = new PledgeToCommonGoodStore(this);
+  exitStore = new ExitCommonGoodStore(this);
   resolver: Resolver;
 
   constructor(resolver: Resolver) {
     makeAutoObservable(this);
     this.resolver = resolver;
     this.resolver.refetchTask.onSuccess = async (data) => {
-      this.resolver.commonGood.updateWith(
-        createCommonGoodsStoreModel(commonGoodRecordFragmentSchema.parse(data))
-      );
+      // await this.resolver.commonGood.updateWith(
+      //   createCommonGoodsStoreModel(commonGoodRecordFragmentSchema.parse(data))
+      // );
     };
-    this.pledgeStore = new PledgeToCommonGoodStore(
-      this,
-      this.resolver.accountStore
-    );
     this.pledgeStore.task.onSuccess = async () => {
-      this.resolver.refetchTask.refetch();
+      await this.resolver.refetchTask.refetch();
     };
 
     if (typeof window !== 'undefined') {
@@ -49,19 +49,18 @@ export class CommonGoodStore {
     }
   }
 
-  get userPledges(): UserStore['pledges'] {
+  get userPledges(): EOAStore['pledges'] {
     const commonGoodId = this.commonGood.contractAddress;
     if (!commonGoodId) return [];
-    const pledges = this.accountStore.userStore.pledges;
+    const pledges = this.accountStore.eoaStore.pledges;
     if (!pledges || pledges.length === 0) return [];
     return (
       pledges.filter((pledge) => pledge.commonGoodId === commonGoodId) || []
     );
   }
 
-  get updates(): CommonGoodUpdate[] {
-    // TODO: get that out of the Page Query
-    return [];
+  get pledgeHistory() {
+    return this.resolver.pledgeHistory;
   }
 
   get commonGood() {
@@ -73,10 +72,12 @@ export class CommonGoodStore {
   get refundStore() {
     return new RefundStore(this, this.accountStore);
   }
-  get verdictStore() {
-    return new VerdictStore(this, this.accountStore);
-  }
   get contractAddress() {
     return this.commonGood.contractAddress;
+  }
+  get userPledge() {
+    return this.accountStore.eoaStore.pledges.find(
+      (pledge) => pledge.commonGoodId === this.contractAddress
+    );
   }
 }

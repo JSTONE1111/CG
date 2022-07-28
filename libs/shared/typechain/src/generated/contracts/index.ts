@@ -4,4 +4,3 @@
 export type { CommonGood } from "./CommonGood";
 export type { CommonGoodFactory } from "./CommonGoodFactory";
 export type { Migrations } from "./Migrations";
-export type { PledgeToken } from "./PledgeToken";

@@ -74,6 +74,7 @@ export type AnnouncementEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   CID?: InputMaybe<Scalars['Bytes']>;
   CID_not?: InputMaybe<Scalars['Bytes']>;
   CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -120,6 +121,7 @@ export type AnnouncementEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -197,6 +199,7 @@ export type CommonGoodCreatedEvent_filter = {
   factory_ends_with_nocase?: InputMaybe<Scalars['String']>;
   factory_not_ends_with?: InputMaybe<Scalars['String']>;
   factory_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  factory_?: InputMaybe<FactoryRecord_filter>;
   commonGood?: InputMaybe<Scalars['String']>;
   commonGood_not?: InputMaybe<Scalars['String']>;
   commonGood_gt?: InputMaybe<Scalars['String']>;
@@ -217,6 +220,7 @@ export type CommonGoodCreatedEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   CID?: InputMaybe<Scalars['Bytes']>;
   CID_not?: InputMaybe<Scalars['Bytes']>;
   CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -263,6 +267,7 @@ export type CommonGoodCreatedEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -285,9 +290,9 @@ export type CommonGoodEventRecord = {
   created?: Maybe<CommonGoodCreatedEvent>;
   pledged?: Maybe<PledgeEvent>;
   withdrew?: Maybe<PledgeWithdrawnEvent>;
-  verdict?: Maybe<VerdictEvent>;
-  fundRaisingTimedOut?: Maybe<FundRaisingTimedOutEvent>;
-  judgementTimedOut?: Maybe<JudgeEvaluationTimedOutEvent>;
+  next?: Maybe<NextMilestoneStartedEvent>;
+  succeeded?: Maybe<ProjectSucceededFundraisingEvent>;
+  failed?: Maybe<ProjectFailedFundraisingEvent>;
   claimed?: Maybe<FundsClaimedEvent>;
   announcement?: Maybe<AnnouncementEvent>;
   metadata?: Maybe<MetadataUpdatedEvent>;
@@ -322,6 +327,7 @@ export type CommonGoodEventRecord_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   txHash?: InputMaybe<Scalars['Bytes']>;
   txHash_not?: InputMaybe<Scalars['Bytes']>;
   txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -356,6 +362,7 @@ export type CommonGoodEventRecord_filter = {
   created_ends_with_nocase?: InputMaybe<Scalars['String']>;
   created_not_ends_with?: InputMaybe<Scalars['String']>;
   created_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  created_?: InputMaybe<CommonGoodCreatedEvent_filter>;
   pledged?: InputMaybe<Scalars['String']>;
   pledged_not?: InputMaybe<Scalars['String']>;
   pledged_gt?: InputMaybe<Scalars['String']>;
@@ -376,6 +383,7 @@ export type CommonGoodEventRecord_filter = {
   pledged_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledged_?: InputMaybe<PledgeEvent_filter>;
   withdrew?: InputMaybe<Scalars['String']>;
   withdrew_not?: InputMaybe<Scalars['String']>;
   withdrew_gt?: InputMaybe<Scalars['String']>;
@@ -396,66 +404,70 @@ export type CommonGoodEventRecord_filter = {
   withdrew_ends_with_nocase?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict?: InputMaybe<Scalars['String']>;
-  verdict_not?: InputMaybe<Scalars['String']>;
-  verdict_gt?: InputMaybe<Scalars['String']>;
-  verdict_lt?: InputMaybe<Scalars['String']>;
-  verdict_gte?: InputMaybe<Scalars['String']>;
-  verdict_lte?: InputMaybe<Scalars['String']>;
-  verdict_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_not_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_contains?: InputMaybe<Scalars['String']>;
-  verdict_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_contains?: InputMaybe<Scalars['String']>;
-  verdict_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_gt?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_lt?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_gte?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_lte?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_in?: InputMaybe<Array<Scalars['String']>>;
-  fundRaisingTimedOut_not_in?: InputMaybe<Array<Scalars['String']>>;
-  fundRaisingTimedOut_contains?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_contains_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_contains?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_starts_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_starts_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_ends_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_ends_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_gt?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_lt?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_gte?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_lte?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_in?: InputMaybe<Array<Scalars['String']>>;
-  judgementTimedOut_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judgementTimedOut_contains?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_contains?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_starts_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_starts_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_ends_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_ends_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  withdrew_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  next?: InputMaybe<Scalars['String']>;
+  next_not?: InputMaybe<Scalars['String']>;
+  next_gt?: InputMaybe<Scalars['String']>;
+  next_lt?: InputMaybe<Scalars['String']>;
+  next_gte?: InputMaybe<Scalars['String']>;
+  next_lte?: InputMaybe<Scalars['String']>;
+  next_in?: InputMaybe<Array<Scalars['String']>>;
+  next_not_in?: InputMaybe<Array<Scalars['String']>>;
+  next_contains?: InputMaybe<Scalars['String']>;
+  next_contains_nocase?: InputMaybe<Scalars['String']>;
+  next_not_contains?: InputMaybe<Scalars['String']>;
+  next_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  next_starts_with?: InputMaybe<Scalars['String']>;
+  next_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  next_not_starts_with?: InputMaybe<Scalars['String']>;
+  next_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  next_ends_with?: InputMaybe<Scalars['String']>;
+  next_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  next_not_ends_with?: InputMaybe<Scalars['String']>;
+  next_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  next_?: InputMaybe<NextMilestoneStartedEvent_filter>;
+  succeeded?: InputMaybe<Scalars['String']>;
+  succeeded_not?: InputMaybe<Scalars['String']>;
+  succeeded_gt?: InputMaybe<Scalars['String']>;
+  succeeded_lt?: InputMaybe<Scalars['String']>;
+  succeeded_gte?: InputMaybe<Scalars['String']>;
+  succeeded_lte?: InputMaybe<Scalars['String']>;
+  succeeded_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_not_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_contains?: InputMaybe<Scalars['String']>;
+  succeeded_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  failed?: InputMaybe<Scalars['String']>;
+  failed_not?: InputMaybe<Scalars['String']>;
+  failed_gt?: InputMaybe<Scalars['String']>;
+  failed_lt?: InputMaybe<Scalars['String']>;
+  failed_gte?: InputMaybe<Scalars['String']>;
+  failed_lte?: InputMaybe<Scalars['String']>;
+  failed_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_not_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_contains?: InputMaybe<Scalars['String']>;
+  failed_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_contains?: InputMaybe<Scalars['String']>;
+  failed_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_starts_with?: InputMaybe<Scalars['String']>;
+  failed_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_ends_with?: InputMaybe<Scalars['String']>;
+  failed_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   claimed?: InputMaybe<Scalars['String']>;
   claimed_not?: InputMaybe<Scalars['String']>;
   claimed_gt?: InputMaybe<Scalars['String']>;
@@ -476,6 +488,7 @@ export type CommonGoodEventRecord_filter = {
   claimed_ends_with_nocase?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  claimed_?: InputMaybe<FundsClaimedEvent_filter>;
   announcement?: InputMaybe<Scalars['String']>;
   announcement_not?: InputMaybe<Scalars['String']>;
   announcement_gt?: InputMaybe<Scalars['String']>;
@@ -496,6 +509,7 @@ export type CommonGoodEventRecord_filter = {
   announcement_ends_with_nocase?: InputMaybe<Scalars['String']>;
   announcement_not_ends_with?: InputMaybe<Scalars['String']>;
   announcement_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  announcement_?: InputMaybe<AnnouncementEvent_filter>;
   metadata?: InputMaybe<Scalars['String']>;
   metadata_not?: InputMaybe<Scalars['String']>;
   metadata_gt?: InputMaybe<Scalars['String']>;
@@ -516,6 +530,7 @@ export type CommonGoodEventRecord_filter = {
   metadata_ends_with_nocase?: InputMaybe<Scalars['String']>;
   metadata_not_ends_with?: InputMaybe<Scalars['String']>;
   metadata_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  metadata_?: InputMaybe<MetadataUpdatedEvent_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -528,9 +543,9 @@ export type CommonGoodEventRecord_orderBy =
   | 'created'
   | 'pledged'
   | 'withdrew'
-  | 'verdict'
-  | 'fundRaisingTimedOut'
-  | 'judgementTimedOut'
+  | 'next'
+  | 'succeeded'
+  | 'failed'
   | 'claimed'
   | 'announcement'
   | 'metadata';
@@ -539,33 +554,41 @@ export type CommonGoodRecord = {
   id: Scalars['ID'];
   contractAddress: Scalars['Bytes'];
   initializerAddress: Scalars['Bytes'];
-  operatorAddress: Scalars['Bytes'];
-  judge: EoaRecord;
+  adminAddresses: Array<Scalars['Bytes']>;
+  teamAddress: Scalars['Bytes'];
   metadataCID: Scalars['Bytes'];
   metadataContents: Scalars['String'];
-  minPledgeAmount: Scalars['BigInt'];
-  fundingDueAt: Scalars['BigInt'];
-  verdictDueAt: Scalars['BigInt'];
-  pledgeTokenAddress: Scalars['Bytes'];
   factory: FactoryRecord;
   createdAt: Scalars['BigInt'];
+  lastUpdateTime: Scalars['BigInt'];
   state: CommonGoodRecordState;
+  currentMilestoneStartDate: Scalars['BigInt'];
+  lastMilestoneEndDate: Scalars['BigInt'];
+  balance: Scalars['BigInt'];
   raisedAmount: Scalars['BigInt'];
   withdrawnAmount: Scalars['BigInt'];
-  balance: Scalars['BigInt'];
+  claimedAmount: Scalars['BigInt'];
+  milestones: Array<MilestoneRecord>;
   pledges: Array<PledgeRecord>;
   pledgerCount: Scalars['Int'];
   withdrawnPledgerCount: Scalars['Int'];
   createdEvent: CommonGoodCreatedEvent;
   pledgeWithdrawEvents: Array<PledgeWithdrawnEvent>;
   pledgeEvents: Array<PledgeEvent>;
-  verdictEvent?: Maybe<VerdictEvent>;
-  fundRaisingTimedOutEvent?: Maybe<FundRaisingTimedOutEvent>;
-  judgementTimedOutEvent?: Maybe<JudgeEvaluationTimedOutEvent>;
-  claimedEvent?: Maybe<FundsClaimedEvent>;
+  nextEvents: Array<NextMilestoneStartedEvent>;
+  succeeded?: Maybe<ProjectSucceededFundraisingEvent>;
+  failed?: Maybe<ProjectFailedFundraisingEvent>;
+  claimedEvents: Array<FundsClaimedEvent>;
   events: Array<CommonGoodEventRecord>;
-  winner?: Maybe<Scalars['Bytes']>;
-  lastUpdateTime: Scalars['BigInt'];
+};
+
+
+export type CommonGoodRecordmilestonesArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<MilestoneRecord_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<MilestoneRecord_filter>;
 };
 
 
@@ -596,6 +619,24 @@ export type CommonGoodRecordpledgeEventsArgs = {
 };
 
 
+export type CommonGoodRecordnextEventsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<NextMilestoneStartedEvent_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<NextMilestoneStartedEvent_filter>;
+};
+
+
+export type CommonGoodRecordclaimedEventsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<FundsClaimedEvent_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<FundsClaimedEvent_filter>;
+};
+
+
 export type CommonGoodRecordeventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
@@ -605,13 +646,9 @@ export type CommonGoodRecordeventsArgs = {
 };
 
 export type CommonGoodRecordState =
-  | 'FUND_RAISING'
-  | 'FUND_RAISING_TIMED_OUT'
-  | 'JUDGE_EVALUATION'
-  | 'JUDGE_EVALUATION_TIMED_OUT'
-  | 'JUDGE_DENIED'
-  | 'JUDGE_APPROVED'
-  | 'FUNDS_CLAIMED';
+  | 'ACTIVE'
+  | 'FAILED'
+  | 'SUCCEEDED';
 
 export type CommonGoodRecord_filter = {
   id?: InputMaybe<Scalars['ID']>;
@@ -634,32 +671,18 @@ export type CommonGoodRecord_filter = {
   initializerAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
   initializerAddress_contains?: InputMaybe<Scalars['Bytes']>;
   initializerAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress_not?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  operatorAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  operatorAddress_contains?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
-  judge?: InputMaybe<Scalars['String']>;
-  judge_not?: InputMaybe<Scalars['String']>;
-  judge_gt?: InputMaybe<Scalars['String']>;
-  judge_lt?: InputMaybe<Scalars['String']>;
-  judge_gte?: InputMaybe<Scalars['String']>;
-  judge_lte?: InputMaybe<Scalars['String']>;
-  judge_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_contains?: InputMaybe<Scalars['String']>;
-  judge_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_contains?: InputMaybe<Scalars['String']>;
-  judge_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_starts_with?: InputMaybe<Scalars['String']>;
-  judge_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_ends_with?: InputMaybe<Scalars['String']>;
-  judge_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  adminAddresses?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_not?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_contains?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_contains_nocase?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_not_contains?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_not_contains_nocase?: InputMaybe<Array<Scalars['Bytes']>>;
+  teamAddress?: InputMaybe<Scalars['Bytes']>;
+  teamAddress_not?: InputMaybe<Scalars['Bytes']>;
+  teamAddress_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  teamAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  teamAddress_contains?: InputMaybe<Scalars['Bytes']>;
+  teamAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
   metadataCID?: InputMaybe<Scalars['Bytes']>;
   metadataCID_not?: InputMaybe<Scalars['Bytes']>;
   metadataCID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -686,36 +709,6 @@ export type CommonGoodRecord_filter = {
   metadataContents_ends_with_nocase?: InputMaybe<Scalars['String']>;
   metadataContents_not_ends_with?: InputMaybe<Scalars['String']>;
   metadataContents_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  minPledgeAmount?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_not?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_gt?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_lt?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_gte?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_lte?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  minPledgeAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  fundingDueAt?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_not?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_gt?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_lt?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_gte?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_lte?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  fundingDueAt_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  verdictDueAt?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_not?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_gt?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_lt?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_gte?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_lte?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  verdictDueAt_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  pledgeTokenAddress?: InputMaybe<Scalars['Bytes']>;
-  pledgeTokenAddress_not?: InputMaybe<Scalars['Bytes']>;
-  pledgeTokenAddress_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  pledgeTokenAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  pledgeTokenAddress_contains?: InputMaybe<Scalars['Bytes']>;
-  pledgeTokenAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
   factory?: InputMaybe<Scalars['String']>;
   factory_not?: InputMaybe<Scalars['String']>;
   factory_gt?: InputMaybe<Scalars['String']>;
@@ -736,6 +729,7 @@ export type CommonGoodRecord_filter = {
   factory_ends_with_nocase?: InputMaybe<Scalars['String']>;
   factory_not_ends_with?: InputMaybe<Scalars['String']>;
   factory_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  factory_?: InputMaybe<FactoryRecord_filter>;
   createdAt?: InputMaybe<Scalars['BigInt']>;
   createdAt_not?: InputMaybe<Scalars['BigInt']>;
   createdAt_gt?: InputMaybe<Scalars['BigInt']>;
@@ -744,10 +738,42 @@ export type CommonGoodRecord_filter = {
   createdAt_lte?: InputMaybe<Scalars['BigInt']>;
   createdAt_in?: InputMaybe<Array<Scalars['BigInt']>>;
   createdAt_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastUpdateTime?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_not?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_gt?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_lt?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_gte?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_lte?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastUpdateTime_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
   state?: InputMaybe<CommonGoodRecordState>;
   state_not?: InputMaybe<CommonGoodRecordState>;
   state_in?: InputMaybe<Array<CommonGoodRecordState>>;
   state_not_in?: InputMaybe<Array<CommonGoodRecordState>>;
+  currentMilestoneStartDate?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_not?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_gt?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_lt?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_gte?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_lte?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  currentMilestoneStartDate_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastMilestoneEndDate?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_not?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_gt?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_lt?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_gte?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_lte?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastMilestoneEndDate_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  balance?: InputMaybe<Scalars['BigInt']>;
+  balance_not?: InputMaybe<Scalars['BigInt']>;
+  balance_gt?: InputMaybe<Scalars['BigInt']>;
+  balance_lt?: InputMaybe<Scalars['BigInt']>;
+  balance_gte?: InputMaybe<Scalars['BigInt']>;
+  balance_lte?: InputMaybe<Scalars['BigInt']>;
+  balance_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  balance_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
   raisedAmount?: InputMaybe<Scalars['BigInt']>;
   raisedAmount_not?: InputMaybe<Scalars['BigInt']>;
   raisedAmount_gt?: InputMaybe<Scalars['BigInt']>;
@@ -764,14 +790,16 @@ export type CommonGoodRecord_filter = {
   withdrawnAmount_lte?: InputMaybe<Scalars['BigInt']>;
   withdrawnAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
   withdrawnAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  balance?: InputMaybe<Scalars['BigInt']>;
-  balance_not?: InputMaybe<Scalars['BigInt']>;
-  balance_gt?: InputMaybe<Scalars['BigInt']>;
-  balance_lt?: InputMaybe<Scalars['BigInt']>;
-  balance_gte?: InputMaybe<Scalars['BigInt']>;
-  balance_lte?: InputMaybe<Scalars['BigInt']>;
-  balance_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  balance_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  claimedAmount?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_not?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_gt?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_lt?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_gte?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_lte?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  claimedAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  milestones_?: InputMaybe<MilestoneRecord_filter>;
+  pledges_?: InputMaybe<PledgeRecord_filter>;
   pledgerCount?: InputMaybe<Scalars['Int']>;
   pledgerCount_not?: InputMaybe<Scalars['Int']>;
   pledgerCount_gt?: InputMaybe<Scalars['Int']>;
@@ -788,20 +816,54 @@ export type CommonGoodRecord_filter = {
   withdrawnPledgerCount_lte?: InputMaybe<Scalars['Int']>;
   withdrawnPledgerCount_in?: InputMaybe<Array<Scalars['Int']>>;
   withdrawnPledgerCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  winner?: InputMaybe<Scalars['Bytes']>;
-  winner_not?: InputMaybe<Scalars['Bytes']>;
-  winner_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  winner_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  winner_contains?: InputMaybe<Scalars['Bytes']>;
-  winner_not_contains?: InputMaybe<Scalars['Bytes']>;
-  lastUpdateTime?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_not?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_gt?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_lt?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_gte?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_lte?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  lastUpdateTime_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  createdEvent_?: InputMaybe<CommonGoodCreatedEvent_filter>;
+  pledgeWithdrawEvents_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  pledgeEvents_?: InputMaybe<PledgeEvent_filter>;
+  nextEvents_?: InputMaybe<NextMilestoneStartedEvent_filter>;
+  succeeded?: InputMaybe<Scalars['String']>;
+  succeeded_not?: InputMaybe<Scalars['String']>;
+  succeeded_gt?: InputMaybe<Scalars['String']>;
+  succeeded_lt?: InputMaybe<Scalars['String']>;
+  succeeded_gte?: InputMaybe<Scalars['String']>;
+  succeeded_lte?: InputMaybe<Scalars['String']>;
+  succeeded_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_not_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_contains?: InputMaybe<Scalars['String']>;
+  succeeded_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  failed?: InputMaybe<Scalars['String']>;
+  failed_not?: InputMaybe<Scalars['String']>;
+  failed_gt?: InputMaybe<Scalars['String']>;
+  failed_lt?: InputMaybe<Scalars['String']>;
+  failed_gte?: InputMaybe<Scalars['String']>;
+  failed_lte?: InputMaybe<Scalars['String']>;
+  failed_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_not_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_contains?: InputMaybe<Scalars['String']>;
+  failed_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_contains?: InputMaybe<Scalars['String']>;
+  failed_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_starts_with?: InputMaybe<Scalars['String']>;
+  failed_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_ends_with?: InputMaybe<Scalars['String']>;
+  failed_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
+  claimedEvents_?: InputMaybe<FundsClaimedEvent_filter>;
+  events_?: InputMaybe<CommonGoodEventRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -810,33 +872,32 @@ export type CommonGoodRecord_orderBy =
   | 'id'
   | 'contractAddress'
   | 'initializerAddress'
-  | 'operatorAddress'
-  | 'judge'
+  | 'adminAddresses'
+  | 'teamAddress'
   | 'metadataCID'
   | 'metadataContents'
-  | 'minPledgeAmount'
-  | 'fundingDueAt'
-  | 'verdictDueAt'
-  | 'pledgeTokenAddress'
   | 'factory'
   | 'createdAt'
+  | 'lastUpdateTime'
   | 'state'
+  | 'currentMilestoneStartDate'
+  | 'lastMilestoneEndDate'
+  | 'balance'
   | 'raisedAmount'
   | 'withdrawnAmount'
-  | 'balance'
+  | 'claimedAmount'
+  | 'milestones'
   | 'pledges'
   | 'pledgerCount'
   | 'withdrawnPledgerCount'
   | 'createdEvent'
   | 'pledgeWithdrawEvents'
   | 'pledgeEvents'
-  | 'verdictEvent'
-  | 'fundRaisingTimedOutEvent'
-  | 'judgementTimedOutEvent'
-  | 'claimedEvent'
-  | 'events'
-  | 'winner'
-  | 'lastUpdateTime';
+  | 'nextEvents'
+  | 'succeeded'
+  | 'failed'
+  | 'claimedEvents'
+  | 'events';
 
 export type EoaEventRecord = {
   id: Scalars['ID'];
@@ -846,10 +907,9 @@ export type EoaEventRecord = {
   created?: Maybe<CommonGoodCreatedEvent>;
   pledged?: Maybe<PledgeEvent>;
   withdrew?: Maybe<PledgeWithdrawnEvent>;
-  verdict?: Maybe<VerdictEvent>;
   claimed?: Maybe<FundsClaimedEvent>;
-  judgeMissedVerdict?: Maybe<JudgeEvaluationTimedOutEvent>;
-  operatorMissedFundraising?: Maybe<FundRaisingTimedOutEvent>;
+  teamSucceededFundraising?: Maybe<ProjectSucceededFundraisingEvent>;
+  teamMissedFundraising?: Maybe<ProjectFailedFundraisingEvent>;
   updated?: Maybe<MetadataUpdatedEvent>;
   announced?: Maybe<AnnouncementEvent>;
 };
@@ -889,6 +949,7 @@ export type EoaEventRecord_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   timestamp?: InputMaybe<Scalars['BigInt']>;
   timestamp_not?: InputMaybe<Scalars['BigInt']>;
   timestamp_gt?: InputMaybe<Scalars['BigInt']>;
@@ -917,6 +978,7 @@ export type EoaEventRecord_filter = {
   created_ends_with_nocase?: InputMaybe<Scalars['String']>;
   created_not_ends_with?: InputMaybe<Scalars['String']>;
   created_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  created_?: InputMaybe<CommonGoodCreatedEvent_filter>;
   pledged?: InputMaybe<Scalars['String']>;
   pledged_not?: InputMaybe<Scalars['String']>;
   pledged_gt?: InputMaybe<Scalars['String']>;
@@ -937,6 +999,7 @@ export type EoaEventRecord_filter = {
   pledged_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledged_?: InputMaybe<PledgeEvent_filter>;
   withdrew?: InputMaybe<Scalars['String']>;
   withdrew_not?: InputMaybe<Scalars['String']>;
   withdrew_gt?: InputMaybe<Scalars['String']>;
@@ -957,26 +1020,7 @@ export type EoaEventRecord_filter = {
   withdrew_ends_with_nocase?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict?: InputMaybe<Scalars['String']>;
-  verdict_not?: InputMaybe<Scalars['String']>;
-  verdict_gt?: InputMaybe<Scalars['String']>;
-  verdict_lt?: InputMaybe<Scalars['String']>;
-  verdict_gte?: InputMaybe<Scalars['String']>;
-  verdict_lte?: InputMaybe<Scalars['String']>;
-  verdict_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_not_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_contains?: InputMaybe<Scalars['String']>;
-  verdict_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_contains?: InputMaybe<Scalars['String']>;
-  verdict_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  withdrew_?: InputMaybe<PledgeWithdrawnEvent_filter>;
   claimed?: InputMaybe<Scalars['String']>;
   claimed_not?: InputMaybe<Scalars['String']>;
   claimed_gt?: InputMaybe<Scalars['String']>;
@@ -997,46 +1041,49 @@ export type EoaEventRecord_filter = {
   claimed_ends_with_nocase?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_gt?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_lt?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_gte?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_lte?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_in?: InputMaybe<Array<Scalars['String']>>;
-  judgeMissedVerdict_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judgeMissedVerdict_contains?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_contains?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_starts_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_starts_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_ends_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_ends_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_gt?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_lt?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_gte?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_lte?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_in?: InputMaybe<Array<Scalars['String']>>;
-  operatorMissedFundraising_not_in?: InputMaybe<Array<Scalars['String']>>;
-  operatorMissedFundraising_contains?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_contains_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_contains?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_starts_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_starts_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_ends_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_ends_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  claimed_?: InputMaybe<FundsClaimedEvent_filter>;
+  teamSucceededFundraising?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_gt?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_lt?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_gte?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_lte?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_in?: InputMaybe<Array<Scalars['String']>>;
+  teamSucceededFundraising_not_in?: InputMaybe<Array<Scalars['String']>>;
+  teamSucceededFundraising_contains?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_contains?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_starts_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_starts_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_ends_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_ends_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  teamMissedFundraising?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_gt?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_lt?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_gte?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_lte?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_in?: InputMaybe<Array<Scalars['String']>>;
+  teamMissedFundraising_not_in?: InputMaybe<Array<Scalars['String']>>;
+  teamMissedFundraising_contains?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_contains?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_starts_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_starts_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_ends_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_ends_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   updated?: InputMaybe<Scalars['String']>;
   updated_not?: InputMaybe<Scalars['String']>;
   updated_gt?: InputMaybe<Scalars['String']>;
@@ -1057,6 +1104,7 @@ export type EoaEventRecord_filter = {
   updated_ends_with_nocase?: InputMaybe<Scalars['String']>;
   updated_not_ends_with?: InputMaybe<Scalars['String']>;
   updated_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  updated_?: InputMaybe<MetadataUpdatedEvent_filter>;
   announced?: InputMaybe<Scalars['String']>;
   announced_not?: InputMaybe<Scalars['String']>;
   announced_gt?: InputMaybe<Scalars['String']>;
@@ -1077,6 +1125,7 @@ export type EoaEventRecord_filter = {
   announced_ends_with_nocase?: InputMaybe<Scalars['String']>;
   announced_not_ends_with?: InputMaybe<Scalars['String']>;
   announced_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  announced_?: InputMaybe<AnnouncementEvent_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -1089,10 +1138,9 @@ export type EoaEventRecord_orderBy =
   | 'created'
   | 'pledged'
   | 'withdrew'
-  | 'verdict'
   | 'claimed'
-  | 'judgeMissedVerdict'
-  | 'operatorMissedFundraising'
+  | 'teamSucceededFundraising'
+  | 'teamMissedFundraising'
   | 'updated'
   | 'announced';
 
@@ -1108,20 +1156,18 @@ export type EoaRecord = {
   createdCount: Scalars['Int'];
   pledgedCount: Scalars['Int'];
   withdrewCount: Scalars['Int'];
-  verdictCount: Scalars['Int'];
   claimedCount: Scalars['Int'];
-  judgeMissedVerdictCount: Scalars['Int'];
-  operatorMissedFundraisingCount: Scalars['Int'];
+  teamFailedCount: Scalars['Int'];
+  teamSucceededCount: Scalars['Int'];
   updatesCount: Scalars['Int'];
   announcementCount: Scalars['Int'];
   pledges: Array<PledgeRecord>;
   createdEvents: Array<CommonGoodCreatedEvent>;
   pledgedEvents: Array<PledgeEvent>;
   withdrewEvents: Array<PledgeWithdrawnEvent>;
-  verdictEvents: Array<VerdictEvent>;
   claimedEvents: Array<FundsClaimedEvent>;
-  judgeMissedVerdictEvents: Array<JudgeEvaluationTimedOutEvent>;
-  operatorMissedFundraisingEvents: Array<FundRaisingTimedOutEvent>;
+  teamFailedEvents: Array<ProjectFailedFundraisingEvent>;
+  teamSucceededEvents: Array<ProjectSucceededFundraisingEvent>;
   updatesEvents: Array<MetadataUpdatedEvent>;
   announcementEvents?: Maybe<AnnouncementEvent>;
   events: Array<EoaEventRecord>;
@@ -1164,15 +1210,6 @@ export type EoaRecordwithdrewEventsArgs = {
 };
 
 
-export type EoaRecordverdictEventsArgs = {
-  skip?: InputMaybe<Scalars['Int']>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<VerdictEvent_orderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<VerdictEvent_filter>;
-};
-
-
 export type EoaRecordclaimedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
@@ -1182,21 +1219,21 @@ export type EoaRecordclaimedEventsArgs = {
 };
 
 
-export type EoaRecordjudgeMissedVerdictEventsArgs = {
+export type EoaRecordteamFailedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<JudgeEvaluationTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectFailedFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<JudgeEvaluationTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
 };
 
 
-export type EoaRecordoperatorMissedFundraisingEventsArgs = {
+export type EoaRecordteamSucceededEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<FundRaisingTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectSucceededFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<FundRaisingTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
 };
 
 
@@ -1306,14 +1343,6 @@ export type EoaRecord_filter = {
   withdrewCount_lte?: InputMaybe<Scalars['Int']>;
   withdrewCount_in?: InputMaybe<Array<Scalars['Int']>>;
   withdrewCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  verdictCount?: InputMaybe<Scalars['Int']>;
-  verdictCount_not?: InputMaybe<Scalars['Int']>;
-  verdictCount_gt?: InputMaybe<Scalars['Int']>;
-  verdictCount_lt?: InputMaybe<Scalars['Int']>;
-  verdictCount_gte?: InputMaybe<Scalars['Int']>;
-  verdictCount_lte?: InputMaybe<Scalars['Int']>;
-  verdictCount_in?: InputMaybe<Array<Scalars['Int']>>;
-  verdictCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
   claimedCount?: InputMaybe<Scalars['Int']>;
   claimedCount_not?: InputMaybe<Scalars['Int']>;
   claimedCount_gt?: InputMaybe<Scalars['Int']>;
@@ -1322,22 +1351,22 @@ export type EoaRecord_filter = {
   claimedCount_lte?: InputMaybe<Scalars['Int']>;
   claimedCount_in?: InputMaybe<Array<Scalars['Int']>>;
   claimedCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  judgeMissedVerdictCount?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_not?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_gt?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_lt?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_gte?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_lte?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_in?: InputMaybe<Array<Scalars['Int']>>;
-  judgeMissedVerdictCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  operatorMissedFundraisingCount?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_not?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_gt?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_lt?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_gte?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_lte?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_in?: InputMaybe<Array<Scalars['Int']>>;
-  operatorMissedFundraisingCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamFailedCount?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_not?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_gt?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_lt?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_gte?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_lte?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamFailedCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamSucceededCount?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_not?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_gt?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_lt?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_gte?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_lte?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamSucceededCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
   updatesCount?: InputMaybe<Scalars['Int']>;
   updatesCount_not?: InputMaybe<Scalars['Int']>;
   updatesCount_gt?: InputMaybe<Scalars['Int']>;
@@ -1354,6 +1383,16 @@ export type EoaRecord_filter = {
   announcementCount_lte?: InputMaybe<Scalars['Int']>;
   announcementCount_in?: InputMaybe<Array<Scalars['Int']>>;
   announcementCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  pledges_?: InputMaybe<PledgeRecord_filter>;
+  createdEvents_?: InputMaybe<CommonGoodCreatedEvent_filter>;
+  pledgedEvents_?: InputMaybe<PledgeEvent_filter>;
+  withdrewEvents_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  claimedEvents_?: InputMaybe<FundsClaimedEvent_filter>;
+  teamFailedEvents_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
+  teamSucceededEvents_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  updatesEvents_?: InputMaybe<MetadataUpdatedEvent_filter>;
+  announcementEvents_?: InputMaybe<AnnouncementEvent_filter>;
+  events_?: InputMaybe<EoaEventRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -1370,20 +1409,18 @@ export type EoaRecord_orderBy =
   | 'createdCount'
   | 'pledgedCount'
   | 'withdrewCount'
-  | 'verdictCount'
   | 'claimedCount'
-  | 'judgeMissedVerdictCount'
-  | 'operatorMissedFundraisingCount'
+  | 'teamFailedCount'
+  | 'teamSucceededCount'
   | 'updatesCount'
   | 'announcementCount'
   | 'pledges'
   | 'createdEvents'
   | 'pledgedEvents'
   | 'withdrewEvents'
-  | 'verdictEvents'
   | 'claimedEvents'
-  | 'judgeMissedVerdictEvents'
-  | 'operatorMissedFundraisingEvents'
+  | 'teamFailedEvents'
+  | 'teamSucceededEvents'
   | 'updatesEvents'
   | 'announcementEvents'
   | 'events';
@@ -1420,6 +1457,7 @@ export type FactoryRecord_filter = {
   count_lte?: InputMaybe<Scalars['BigInt']>;
   count_in?: InputMaybe<Array<Scalars['BigInt']>>;
   count_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGoods_?: InputMaybe<CommonGoodRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -1428,98 +1466,6 @@ export type FactoryRecord_orderBy =
   | 'id'
   | 'count'
   | 'commonGoods';
-
-export type FundRaisingTimedOutEvent = {
-  id: Scalars['ID'];
-  txHash: Scalars['Bytes'];
-  timestamp: Scalars['BigInt'];
-  commonGood: CommonGoodRecord;
-  fundsRaised: Scalars['BigInt'];
-  operator: EoaRecord;
-};
-
-export type FundRaisingTimedOutEvent_filter = {
-  id?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  txHash?: InputMaybe<Scalars['Bytes']>;
-  txHash_not?: InputMaybe<Scalars['Bytes']>;
-  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_contains?: InputMaybe<Scalars['Bytes']>;
-  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
-  timestamp?: InputMaybe<Scalars['BigInt']>;
-  timestamp_not?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  commonGood?: InputMaybe<Scalars['String']>;
-  commonGood_not?: InputMaybe<Scalars['String']>;
-  commonGood_gt?: InputMaybe<Scalars['String']>;
-  commonGood_lt?: InputMaybe<Scalars['String']>;
-  commonGood_gte?: InputMaybe<Scalars['String']>;
-  commonGood_lte?: InputMaybe<Scalars['String']>;
-  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_contains?: InputMaybe<Scalars['String']>;
-  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  fundsRaised?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_not?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_gt?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_lt?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_gte?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_lte?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  fundsRaised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  operator?: InputMaybe<Scalars['String']>;
-  operator_not?: InputMaybe<Scalars['String']>;
-  operator_gt?: InputMaybe<Scalars['String']>;
-  operator_lt?: InputMaybe<Scalars['String']>;
-  operator_gte?: InputMaybe<Scalars['String']>;
-  operator_lte?: InputMaybe<Scalars['String']>;
-  operator_in?: InputMaybe<Array<Scalars['String']>>;
-  operator_not_in?: InputMaybe<Array<Scalars['String']>>;
-  operator_contains?: InputMaybe<Scalars['String']>;
-  operator_contains_nocase?: InputMaybe<Scalars['String']>;
-  operator_not_contains?: InputMaybe<Scalars['String']>;
-  operator_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  operator_starts_with?: InputMaybe<Scalars['String']>;
-  operator_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operator_not_starts_with?: InputMaybe<Scalars['String']>;
-  operator_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operator_ends_with?: InputMaybe<Scalars['String']>;
-  operator_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  operator_not_ends_with?: InputMaybe<Scalars['String']>;
-  operator_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  /** Filter for the block changed event. */
-  _change_block?: InputMaybe<BlockChangedFilter>;
-};
-
-export type FundRaisingTimedOutEvent_orderBy =
-  | 'id'
-  | 'txHash'
-  | 'timestamp'
-  | 'commonGood'
-  | 'fundsRaised'
-  | 'operator';
 
 export type FundsClaimedEvent = {
   id: Scalars['ID'];
@@ -1573,6 +1519,7 @@ export type FundsClaimedEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   by?: InputMaybe<Scalars['String']>;
   by_not?: InputMaybe<Scalars['String']>;
   by_gt?: InputMaybe<Scalars['String']>;
@@ -1593,6 +1540,7 @@ export type FundsClaimedEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   amount?: InputMaybe<Scalars['BigInt']>;
   amount_not?: InputMaybe<Scalars['BigInt']>;
   amount_gt?: InputMaybe<Scalars['BigInt']>;
@@ -1612,88 +1560,6 @@ export type FundsClaimedEvent_orderBy =
   | 'commonGood'
   | 'by'
   | 'amount';
-
-export type JudgeEvaluationTimedOutEvent = {
-  id: Scalars['ID'];
-  txHash: Scalars['Bytes'];
-  timestamp: Scalars['BigInt'];
-  commonGood: CommonGoodRecord;
-  judge: EoaRecord;
-};
-
-export type JudgeEvaluationTimedOutEvent_filter = {
-  id?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  txHash?: InputMaybe<Scalars['Bytes']>;
-  txHash_not?: InputMaybe<Scalars['Bytes']>;
-  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_contains?: InputMaybe<Scalars['Bytes']>;
-  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
-  timestamp?: InputMaybe<Scalars['BigInt']>;
-  timestamp_not?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  commonGood?: InputMaybe<Scalars['String']>;
-  commonGood_not?: InputMaybe<Scalars['String']>;
-  commonGood_gt?: InputMaybe<Scalars['String']>;
-  commonGood_lt?: InputMaybe<Scalars['String']>;
-  commonGood_gte?: InputMaybe<Scalars['String']>;
-  commonGood_lte?: InputMaybe<Scalars['String']>;
-  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_contains?: InputMaybe<Scalars['String']>;
-  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judge?: InputMaybe<Scalars['String']>;
-  judge_not?: InputMaybe<Scalars['String']>;
-  judge_gt?: InputMaybe<Scalars['String']>;
-  judge_lt?: InputMaybe<Scalars['String']>;
-  judge_gte?: InputMaybe<Scalars['String']>;
-  judge_lte?: InputMaybe<Scalars['String']>;
-  judge_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_contains?: InputMaybe<Scalars['String']>;
-  judge_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_contains?: InputMaybe<Scalars['String']>;
-  judge_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_starts_with?: InputMaybe<Scalars['String']>;
-  judge_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_ends_with?: InputMaybe<Scalars['String']>;
-  judge_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  /** Filter for the block changed event. */
-  _change_block?: InputMaybe<BlockChangedFilter>;
-};
-
-export type JudgeEvaluationTimedOutEvent_orderBy =
-  | 'id'
-  | 'txHash'
-  | 'timestamp'
-  | 'commonGood'
-  | 'judge';
 
 export type MetadataUpdatedEvent = {
   id: Scalars['ID'];
@@ -1748,6 +1614,7 @@ export type MetadataUpdatedEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   CID?: InputMaybe<Scalars['Bytes']>;
   CID_not?: InputMaybe<Scalars['Bytes']>;
   CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -1794,6 +1661,7 @@ export type MetadataUpdatedEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -1807,6 +1675,203 @@ export type MetadataUpdatedEvent_orderBy =
   | 'contents'
   | 'by';
 
+export type MilestoneRecord = {
+  id: Scalars['ID'];
+  index: Scalars['Int'];
+  startDate: Scalars['BigInt'];
+  duration: Scalars['BigInt'];
+  minRaisedAmount: Scalars['BigInt'];
+  fundReleaseAmount: Scalars['BigInt'];
+  CID: Scalars['Bytes'];
+  commonGood: CommonGoodRecord;
+  status: MilestoneRecordStatus;
+};
+
+export type MilestoneRecordStatus =
+  | 'UPCOMING'
+  | 'ACTIVE'
+  | 'FAILED'
+  | 'SUCCEEDED';
+
+export type MilestoneRecord_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  index?: InputMaybe<Scalars['Int']>;
+  index_not?: InputMaybe<Scalars['Int']>;
+  index_gt?: InputMaybe<Scalars['Int']>;
+  index_lt?: InputMaybe<Scalars['Int']>;
+  index_gte?: InputMaybe<Scalars['Int']>;
+  index_lte?: InputMaybe<Scalars['Int']>;
+  index_in?: InputMaybe<Array<Scalars['Int']>>;
+  index_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  startDate?: InputMaybe<Scalars['BigInt']>;
+  startDate_not?: InputMaybe<Scalars['BigInt']>;
+  startDate_gt?: InputMaybe<Scalars['BigInt']>;
+  startDate_lt?: InputMaybe<Scalars['BigInt']>;
+  startDate_gte?: InputMaybe<Scalars['BigInt']>;
+  startDate_lte?: InputMaybe<Scalars['BigInt']>;
+  startDate_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  startDate_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  duration?: InputMaybe<Scalars['BigInt']>;
+  duration_not?: InputMaybe<Scalars['BigInt']>;
+  duration_gt?: InputMaybe<Scalars['BigInt']>;
+  duration_lt?: InputMaybe<Scalars['BigInt']>;
+  duration_gte?: InputMaybe<Scalars['BigInt']>;
+  duration_lte?: InputMaybe<Scalars['BigInt']>;
+  duration_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  duration_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  minRaisedAmount?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_not?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_gt?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_lt?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_gte?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_lte?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  minRaisedAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundReleaseAmount?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_not?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_gt?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_lt?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_gte?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_lte?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundReleaseAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  CID?: InputMaybe<Scalars['Bytes']>;
+  CID_not?: InputMaybe<Scalars['Bytes']>;
+  CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  CID_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  CID_contains?: InputMaybe<Scalars['Bytes']>;
+  CID_not_contains?: InputMaybe<Scalars['Bytes']>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  status?: InputMaybe<MilestoneRecordStatus>;
+  status_not?: InputMaybe<MilestoneRecordStatus>;
+  status_in?: InputMaybe<Array<MilestoneRecordStatus>>;
+  status_not_in?: InputMaybe<Array<MilestoneRecordStatus>>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type MilestoneRecord_orderBy =
+  | 'id'
+  | 'index'
+  | 'startDate'
+  | 'duration'
+  | 'minRaisedAmount'
+  | 'fundReleaseAmount'
+  | 'CID'
+  | 'commonGood'
+  | 'status';
+
+export type NextMilestoneStartedEvent = {
+  id: Scalars['ID'];
+  txHash: Scalars['Bytes'];
+  timestamp: Scalars['BigInt'];
+  current: MilestoneRecord;
+  commonGood: CommonGoodRecord;
+};
+
+export type NextMilestoneStartedEvent_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  txHash?: InputMaybe<Scalars['Bytes']>;
+  txHash_not?: InputMaybe<Scalars['Bytes']>;
+  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_contains?: InputMaybe<Scalars['Bytes']>;
+  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
+  timestamp?: InputMaybe<Scalars['BigInt']>;
+  timestamp_not?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  current?: InputMaybe<Scalars['String']>;
+  current_not?: InputMaybe<Scalars['String']>;
+  current_gt?: InputMaybe<Scalars['String']>;
+  current_lt?: InputMaybe<Scalars['String']>;
+  current_gte?: InputMaybe<Scalars['String']>;
+  current_lte?: InputMaybe<Scalars['String']>;
+  current_in?: InputMaybe<Array<Scalars['String']>>;
+  current_not_in?: InputMaybe<Array<Scalars['String']>>;
+  current_contains?: InputMaybe<Scalars['String']>;
+  current_contains_nocase?: InputMaybe<Scalars['String']>;
+  current_not_contains?: InputMaybe<Scalars['String']>;
+  current_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  current_starts_with?: InputMaybe<Scalars['String']>;
+  current_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  current_not_starts_with?: InputMaybe<Scalars['String']>;
+  current_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  current_ends_with?: InputMaybe<Scalars['String']>;
+  current_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  current_not_ends_with?: InputMaybe<Scalars['String']>;
+  current_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  current_?: InputMaybe<MilestoneRecord_filter>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type NextMilestoneStartedEvent_orderBy =
+  | 'id'
+  | 'txHash'
+  | 'timestamp'
+  | 'current'
+  | 'commonGood';
+
 /** Defines the order direction, either ascending or descending */
 export type OrderDirection =
   | 'asc'
@@ -1818,7 +1883,7 @@ export type PledgeEvent = {
   timestamp: Scalars['BigInt'];
   commonGood: CommonGoodRecord;
   pledge: PledgeRecord;
-  comment?: Maybe<Scalars['String']>;
+  comment: Scalars['String'];
   amount: Scalars['BigInt'];
   by: EoaRecord;
   pledgeBalance: Scalars['BigInt'];
@@ -1837,6 +1902,7 @@ export type PledgeEventRecord = {
   txHash: Scalars['Bytes'];
   pledge: PledgeRecord;
   timestamp: Scalars['BigInt'];
+  commonGood: CommonGoodRecord;
   pledged?: Maybe<PledgeEvent>;
   withdrew?: Maybe<PledgeWithdrawnEvent>;
 };
@@ -1876,6 +1942,7 @@ export type PledgeEventRecord_filter = {
   pledge_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledge_?: InputMaybe<PledgeRecord_filter>;
   timestamp?: InputMaybe<Scalars['BigInt']>;
   timestamp_not?: InputMaybe<Scalars['BigInt']>;
   timestamp_gt?: InputMaybe<Scalars['BigInt']>;
@@ -1884,6 +1951,27 @@ export type PledgeEventRecord_filter = {
   timestamp_lte?: InputMaybe<Scalars['BigInt']>;
   timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
   timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   pledged?: InputMaybe<Scalars['String']>;
   pledged_not?: InputMaybe<Scalars['String']>;
   pledged_gt?: InputMaybe<Scalars['String']>;
@@ -1904,6 +1992,7 @@ export type PledgeEventRecord_filter = {
   pledged_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledged_?: InputMaybe<PledgeEvent_filter>;
   withdrew?: InputMaybe<Scalars['String']>;
   withdrew_not?: InputMaybe<Scalars['String']>;
   withdrew_gt?: InputMaybe<Scalars['String']>;
@@ -1924,6 +2013,7 @@ export type PledgeEventRecord_filter = {
   withdrew_ends_with_nocase?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  withdrew_?: InputMaybe<PledgeWithdrawnEvent_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -1933,6 +2023,7 @@ export type PledgeEventRecord_orderBy =
   | 'txHash'
   | 'pledge'
   | 'timestamp'
+  | 'commonGood'
   | 'pledged'
   | 'withdrew';
 
@@ -1979,6 +2070,7 @@ export type PledgeEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   pledge?: InputMaybe<Scalars['String']>;
   pledge_not?: InputMaybe<Scalars['String']>;
   pledge_gt?: InputMaybe<Scalars['String']>;
@@ -1999,6 +2091,7 @@ export type PledgeEvent_filter = {
   pledge_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledge_?: InputMaybe<PledgeRecord_filter>;
   comment?: InputMaybe<Scalars['String']>;
   comment_not?: InputMaybe<Scalars['String']>;
   comment_gt?: InputMaybe<Scalars['String']>;
@@ -2047,6 +2140,7 @@ export type PledgeEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   pledgeBalance?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_not?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_gt?: InputMaybe<Scalars['BigInt']>;
@@ -2213,6 +2307,7 @@ export type PledgeRecord_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   commonGood?: InputMaybe<Scalars['String']>;
   commonGood_not?: InputMaybe<Scalars['String']>;
   commonGood_gt?: InputMaybe<Scalars['String']>;
@@ -2233,6 +2328,7 @@ export type PledgeRecord_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   balance?: InputMaybe<Scalars['BigInt']>;
   balance_not?: InputMaybe<Scalars['BigInt']>;
   balance_gt?: InputMaybe<Scalars['BigInt']>;
@@ -2277,6 +2373,9 @@ export type PledgeRecord_filter = {
   withdrawn_not?: InputMaybe<Scalars['Boolean']>;
   withdrawn_in?: InputMaybe<Array<Scalars['Boolean']>>;
   withdrawn_not_in?: InputMaybe<Array<Scalars['Boolean']>>;
+  pledgeEvents_?: InputMaybe<PledgeEvent_filter>;
+  withdrawEvent_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  events_?: InputMaybe<PledgeEventRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -2301,7 +2400,7 @@ export type PledgeWithdrawnEvent = {
   timestamp: Scalars['BigInt'];
   commonGood: CommonGoodRecord;
   pledge: PledgeRecord;
-  comment?: Maybe<Scalars['String']>;
+  comment: Scalars['String'];
   amountWithdrawn: Scalars['BigInt'];
   by: EoaRecord;
   pledgeBalance: Scalars['BigInt'];
@@ -2358,6 +2457,7 @@ export type PledgeWithdrawnEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   pledge?: InputMaybe<Scalars['String']>;
   pledge_not?: InputMaybe<Scalars['String']>;
   pledge_gt?: InputMaybe<Scalars['String']>;
@@ -2378,6 +2478,7 @@ export type PledgeWithdrawnEvent_filter = {
   pledge_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledge_?: InputMaybe<PledgeRecord_filter>;
   comment?: InputMaybe<Scalars['String']>;
   comment_not?: InputMaybe<Scalars['String']>;
   comment_gt?: InputMaybe<Scalars['String']>;
@@ -2426,6 +2527,7 @@ export type PledgeWithdrawnEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   pledgeBalance?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_not?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_gt?: InputMaybe<Scalars['BigInt']>;
@@ -2521,6 +2623,240 @@ export type PledgeWithdrawnEvent_orderBy =
   | 'commonGoodWithdrawnAmount'
   | 'commonGoodPledgerCount';
 
+export type ProjectFailedFundraisingEvent = {
+  id: Scalars['ID'];
+  txHash: Scalars['Bytes'];
+  timestamp: Scalars['BigInt'];
+  commonGood: CommonGoodRecord;
+  fundsRaised: Scalars['BigInt'];
+  team: EoaRecord;
+  milestone: MilestoneRecord;
+};
+
+export type ProjectFailedFundraisingEvent_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  txHash?: InputMaybe<Scalars['Bytes']>;
+  txHash_not?: InputMaybe<Scalars['Bytes']>;
+  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_contains?: InputMaybe<Scalars['Bytes']>;
+  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
+  timestamp?: InputMaybe<Scalars['BigInt']>;
+  timestamp_not?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  fundsRaised?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_not?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundsRaised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  team?: InputMaybe<Scalars['String']>;
+  team_not?: InputMaybe<Scalars['String']>;
+  team_gt?: InputMaybe<Scalars['String']>;
+  team_lt?: InputMaybe<Scalars['String']>;
+  team_gte?: InputMaybe<Scalars['String']>;
+  team_lte?: InputMaybe<Scalars['String']>;
+  team_in?: InputMaybe<Array<Scalars['String']>>;
+  team_not_in?: InputMaybe<Array<Scalars['String']>>;
+  team_contains?: InputMaybe<Scalars['String']>;
+  team_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_not_contains?: InputMaybe<Scalars['String']>;
+  team_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_starts_with?: InputMaybe<Scalars['String']>;
+  team_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_starts_with?: InputMaybe<Scalars['String']>;
+  team_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_ends_with?: InputMaybe<Scalars['String']>;
+  team_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_ends_with?: InputMaybe<Scalars['String']>;
+  team_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_?: InputMaybe<EoaRecord_filter>;
+  milestone?: InputMaybe<Scalars['String']>;
+  milestone_not?: InputMaybe<Scalars['String']>;
+  milestone_gt?: InputMaybe<Scalars['String']>;
+  milestone_lt?: InputMaybe<Scalars['String']>;
+  milestone_gte?: InputMaybe<Scalars['String']>;
+  milestone_lte?: InputMaybe<Scalars['String']>;
+  milestone_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_not_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_contains?: InputMaybe<Scalars['String']>;
+  milestone_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_contains?: InputMaybe<Scalars['String']>;
+  milestone_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_?: InputMaybe<MilestoneRecord_filter>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type ProjectFailedFundraisingEvent_orderBy =
+  | 'id'
+  | 'txHash'
+  | 'timestamp'
+  | 'commonGood'
+  | 'fundsRaised'
+  | 'team'
+  | 'milestone';
+
+export type ProjectSucceededFundraisingEvent = {
+  id: Scalars['ID'];
+  txHash: Scalars['Bytes'];
+  timestamp: Scalars['BigInt'];
+  commonGood: CommonGoodRecord;
+  fundsRaised: Scalars['BigInt'];
+  team: EoaRecord;
+  milestone: MilestoneRecord;
+};
+
+export type ProjectSucceededFundraisingEvent_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  txHash?: InputMaybe<Scalars['Bytes']>;
+  txHash_not?: InputMaybe<Scalars['Bytes']>;
+  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_contains?: InputMaybe<Scalars['Bytes']>;
+  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
+  timestamp?: InputMaybe<Scalars['BigInt']>;
+  timestamp_not?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  fundsRaised?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_not?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundsRaised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  team?: InputMaybe<Scalars['String']>;
+  team_not?: InputMaybe<Scalars['String']>;
+  team_gt?: InputMaybe<Scalars['String']>;
+  team_lt?: InputMaybe<Scalars['String']>;
+  team_gte?: InputMaybe<Scalars['String']>;
+  team_lte?: InputMaybe<Scalars['String']>;
+  team_in?: InputMaybe<Array<Scalars['String']>>;
+  team_not_in?: InputMaybe<Array<Scalars['String']>>;
+  team_contains?: InputMaybe<Scalars['String']>;
+  team_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_not_contains?: InputMaybe<Scalars['String']>;
+  team_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_starts_with?: InputMaybe<Scalars['String']>;
+  team_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_starts_with?: InputMaybe<Scalars['String']>;
+  team_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_ends_with?: InputMaybe<Scalars['String']>;
+  team_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_ends_with?: InputMaybe<Scalars['String']>;
+  team_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_?: InputMaybe<EoaRecord_filter>;
+  milestone?: InputMaybe<Scalars['String']>;
+  milestone_not?: InputMaybe<Scalars['String']>;
+  milestone_gt?: InputMaybe<Scalars['String']>;
+  milestone_lt?: InputMaybe<Scalars['String']>;
+  milestone_gte?: InputMaybe<Scalars['String']>;
+  milestone_lte?: InputMaybe<Scalars['String']>;
+  milestone_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_not_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_contains?: InputMaybe<Scalars['String']>;
+  milestone_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_contains?: InputMaybe<Scalars['String']>;
+  milestone_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_?: InputMaybe<MilestoneRecord_filter>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type ProjectSucceededFundraisingEvent_orderBy =
+  | 'id'
+  | 'txHash'
+  | 'timestamp'
+  | 'commonGood'
+  | 'fundsRaised'
+  | 'team'
+  | 'milestone';
+
 export type Query = {
   factoryRecord?: Maybe<FactoryRecord>;
   factoryRecords: Array<FactoryRecord>;
@@ -2534,16 +2870,18 @@ export type Query = {
   metadataUpdatedEvents: Array<MetadataUpdatedEvent>;
   announcementEvent?: Maybe<AnnouncementEvent>;
   announcementEvents: Array<AnnouncementEvent>;
-  verdictEvent?: Maybe<VerdictEvent>;
-  verdictEvents: Array<VerdictEvent>;
-  fundRaisingTimedOutEvent?: Maybe<FundRaisingTimedOutEvent>;
-  fundRaisingTimedOutEvents: Array<FundRaisingTimedOutEvent>;
-  judgeEvaluationTimedOutEvent?: Maybe<JudgeEvaluationTimedOutEvent>;
-  judgeEvaluationTimedOutEvents: Array<JudgeEvaluationTimedOutEvent>;
+  nextMilestoneStartedEvent?: Maybe<NextMilestoneStartedEvent>;
+  nextMilestoneStartedEvents: Array<NextMilestoneStartedEvent>;
+  projectSucceededFundraisingEvent?: Maybe<ProjectSucceededFundraisingEvent>;
+  projectSucceededFundraisingEvents: Array<ProjectSucceededFundraisingEvent>;
+  projectFailedFundraisingEvent?: Maybe<ProjectFailedFundraisingEvent>;
+  projectFailedFundraisingEvents: Array<ProjectFailedFundraisingEvent>;
   fundsClaimedEvent?: Maybe<FundsClaimedEvent>;
   fundsClaimedEvents: Array<FundsClaimedEvent>;
   commonGoodEventRecord?: Maybe<CommonGoodEventRecord>;
   commonGoodEventRecords: Array<CommonGoodEventRecord>;
+  milestoneRecord?: Maybe<MilestoneRecord>;
+  milestoneRecords: Array<MilestoneRecord>;
   commonGoodRecord?: Maybe<CommonGoodRecord>;
   commonGoodRecords: Array<CommonGoodRecord>;
   pledgeEventRecord?: Maybe<PledgeEventRecord>;
@@ -2667,55 +3005,55 @@ export type QueryannouncementEventsArgs = {
 };
 
 
-export type QueryverdictEventArgs = {
+export type QuerynextMilestoneStartedEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryverdictEventsArgs = {
+export type QuerynextMilestoneStartedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<VerdictEvent_orderBy>;
+  orderBy?: InputMaybe<NextMilestoneStartedEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<VerdictEvent_filter>;
+  where?: InputMaybe<NextMilestoneStartedEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryfundRaisingTimedOutEventArgs = {
+export type QueryprojectSucceededFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryfundRaisingTimedOutEventsArgs = {
+export type QueryprojectSucceededFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<FundRaisingTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectSucceededFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<FundRaisingTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryjudgeEvaluationTimedOutEventArgs = {
+export type QueryprojectFailedFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryjudgeEvaluationTimedOutEventsArgs = {
+export type QueryprojectFailedFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<JudgeEvaluationTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectFailedFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<JudgeEvaluationTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -2752,6 +3090,24 @@ export type QuerycommonGoodEventRecordsArgs = {
   orderBy?: InputMaybe<CommonGoodEventRecord_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
   where?: InputMaybe<CommonGoodEventRecord_filter>;
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QuerymilestoneRecordArgs = {
+  id: Scalars['ID'];
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QuerymilestoneRecordsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<MilestoneRecord_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<MilestoneRecord_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -2864,16 +3220,18 @@ export type Subscription = {
   metadataUpdatedEvents: Array<MetadataUpdatedEvent>;
   announcementEvent?: Maybe<AnnouncementEvent>;
   announcementEvents: Array<AnnouncementEvent>;
-  verdictEvent?: Maybe<VerdictEvent>;
-  verdictEvents: Array<VerdictEvent>;
-  fundRaisingTimedOutEvent?: Maybe<FundRaisingTimedOutEvent>;
-  fundRaisingTimedOutEvents: Array<FundRaisingTimedOutEvent>;
-  judgeEvaluationTimedOutEvent?: Maybe<JudgeEvaluationTimedOutEvent>;
-  judgeEvaluationTimedOutEvents: Array<JudgeEvaluationTimedOutEvent>;
+  nextMilestoneStartedEvent?: Maybe<NextMilestoneStartedEvent>;
+  nextMilestoneStartedEvents: Array<NextMilestoneStartedEvent>;
+  projectSucceededFundraisingEvent?: Maybe<ProjectSucceededFundraisingEvent>;
+  projectSucceededFundraisingEvents: Array<ProjectSucceededFundraisingEvent>;
+  projectFailedFundraisingEvent?: Maybe<ProjectFailedFundraisingEvent>;
+  projectFailedFundraisingEvents: Array<ProjectFailedFundraisingEvent>;
   fundsClaimedEvent?: Maybe<FundsClaimedEvent>;
   fundsClaimedEvents: Array<FundsClaimedEvent>;
   commonGoodEventRecord?: Maybe<CommonGoodEventRecord>;
   commonGoodEventRecords: Array<CommonGoodEventRecord>;
+  milestoneRecord?: Maybe<MilestoneRecord>;
+  milestoneRecords: Array<MilestoneRecord>;
   commonGoodRecord?: Maybe<CommonGoodRecord>;
   commonGoodRecords: Array<CommonGoodRecord>;
   pledgeEventRecord?: Maybe<PledgeEventRecord>;
@@ -2997,55 +3355,55 @@ export type SubscriptionannouncementEventsArgs = {
 };
 
 
-export type SubscriptionverdictEventArgs = {
+export type SubscriptionnextMilestoneStartedEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionverdictEventsArgs = {
+export type SubscriptionnextMilestoneStartedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<VerdictEvent_orderBy>;
+  orderBy?: InputMaybe<NextMilestoneStartedEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<VerdictEvent_filter>;
+  where?: InputMaybe<NextMilestoneStartedEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionfundRaisingTimedOutEventArgs = {
+export type SubscriptionprojectSucceededFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionfundRaisingTimedOutEventsArgs = {
+export type SubscriptionprojectSucceededFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<FundRaisingTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectSucceededFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<FundRaisingTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionjudgeEvaluationTimedOutEventArgs = {
+export type SubscriptionprojectFailedFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionjudgeEvaluationTimedOutEventsArgs = {
+export type SubscriptionprojectFailedFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<JudgeEvaluationTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectFailedFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<JudgeEvaluationTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -3082,6 +3440,24 @@ export type SubscriptioncommonGoodEventRecordsArgs = {
   orderBy?: InputMaybe<CommonGoodEventRecord_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
   where?: InputMaybe<CommonGoodEventRecord_filter>;
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionmilestoneRecordArgs = {
+  id: Scalars['ID'];
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionmilestoneRecordsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<MilestoneRecord_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<MilestoneRecord_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -3180,148 +3556,6 @@ export type SubscriptioneoaRecordsArgs = {
 export type Subscription_metaArgs = {
   block?: InputMaybe<Block_height>;
 };
-
-export type VerdictEvent = {
-  id: Scalars['ID'];
-  txHash: Scalars['Bytes'];
-  timestamp: Scalars['BigInt'];
-  commonGood: CommonGoodRecord;
-  winner: EoaRecord;
-  comment?: Maybe<Scalars['String']>;
-  raised: Scalars['BigInt'];
-  by: EoaRecord;
-  success?: Maybe<Scalars['Boolean']>;
-};
-
-export type VerdictEvent_filter = {
-  id?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  txHash?: InputMaybe<Scalars['Bytes']>;
-  txHash_not?: InputMaybe<Scalars['Bytes']>;
-  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_contains?: InputMaybe<Scalars['Bytes']>;
-  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
-  timestamp?: InputMaybe<Scalars['BigInt']>;
-  timestamp_not?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  commonGood?: InputMaybe<Scalars['String']>;
-  commonGood_not?: InputMaybe<Scalars['String']>;
-  commonGood_gt?: InputMaybe<Scalars['String']>;
-  commonGood_lt?: InputMaybe<Scalars['String']>;
-  commonGood_gte?: InputMaybe<Scalars['String']>;
-  commonGood_lte?: InputMaybe<Scalars['String']>;
-  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_contains?: InputMaybe<Scalars['String']>;
-  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  winner?: InputMaybe<Scalars['String']>;
-  winner_not?: InputMaybe<Scalars['String']>;
-  winner_gt?: InputMaybe<Scalars['String']>;
-  winner_lt?: InputMaybe<Scalars['String']>;
-  winner_gte?: InputMaybe<Scalars['String']>;
-  winner_lte?: InputMaybe<Scalars['String']>;
-  winner_in?: InputMaybe<Array<Scalars['String']>>;
-  winner_not_in?: InputMaybe<Array<Scalars['String']>>;
-  winner_contains?: InputMaybe<Scalars['String']>;
-  winner_contains_nocase?: InputMaybe<Scalars['String']>;
-  winner_not_contains?: InputMaybe<Scalars['String']>;
-  winner_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  winner_starts_with?: InputMaybe<Scalars['String']>;
-  winner_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  winner_not_starts_with?: InputMaybe<Scalars['String']>;
-  winner_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  winner_ends_with?: InputMaybe<Scalars['String']>;
-  winner_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  winner_not_ends_with?: InputMaybe<Scalars['String']>;
-  winner_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  comment?: InputMaybe<Scalars['String']>;
-  comment_not?: InputMaybe<Scalars['String']>;
-  comment_gt?: InputMaybe<Scalars['String']>;
-  comment_lt?: InputMaybe<Scalars['String']>;
-  comment_gte?: InputMaybe<Scalars['String']>;
-  comment_lte?: InputMaybe<Scalars['String']>;
-  comment_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_not_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_contains?: InputMaybe<Scalars['String']>;
-  comment_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_contains?: InputMaybe<Scalars['String']>;
-  comment_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_starts_with?: InputMaybe<Scalars['String']>;
-  comment_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_ends_with?: InputMaybe<Scalars['String']>;
-  comment_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  raised?: InputMaybe<Scalars['BigInt']>;
-  raised_not?: InputMaybe<Scalars['BigInt']>;
-  raised_gt?: InputMaybe<Scalars['BigInt']>;
-  raised_lt?: InputMaybe<Scalars['BigInt']>;
-  raised_gte?: InputMaybe<Scalars['BigInt']>;
-  raised_lte?: InputMaybe<Scalars['BigInt']>;
-  raised_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  raised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  by?: InputMaybe<Scalars['String']>;
-  by_not?: InputMaybe<Scalars['String']>;
-  by_gt?: InputMaybe<Scalars['String']>;
-  by_lt?: InputMaybe<Scalars['String']>;
-  by_gte?: InputMaybe<Scalars['String']>;
-  by_lte?: InputMaybe<Scalars['String']>;
-  by_in?: InputMaybe<Array<Scalars['String']>>;
-  by_not_in?: InputMaybe<Array<Scalars['String']>>;
-  by_contains?: InputMaybe<Scalars['String']>;
-  by_contains_nocase?: InputMaybe<Scalars['String']>;
-  by_not_contains?: InputMaybe<Scalars['String']>;
-  by_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  by_starts_with?: InputMaybe<Scalars['String']>;
-  by_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  by_not_starts_with?: InputMaybe<Scalars['String']>;
-  by_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  by_ends_with?: InputMaybe<Scalars['String']>;
-  by_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  by_not_ends_with?: InputMaybe<Scalars['String']>;
-  by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  success?: InputMaybe<Scalars['Boolean']>;
-  success_not?: InputMaybe<Scalars['Boolean']>;
-  success_in?: InputMaybe<Array<Scalars['Boolean']>>;
-  success_not_in?: InputMaybe<Array<Scalars['Boolean']>>;
-  /** Filter for the block changed event. */
-  _change_block?: InputMaybe<BlockChangedFilter>;
-};
-
-export type VerdictEvent_orderBy =
-  | 'id'
-  | 'txHash'
-  | 'timestamp'
-  | 'commonGood'
-  | 'winner'
-  | 'comment'
-  | 'raised'
-  | 'by'
-  | 'success';
 
 export type _Block_ = {
   /** The hash of the block */
@@ -3452,18 +3686,19 @@ export type ResolversTypes = ResolversObject<{
   FactoryRecord: ResolverTypeWrapper<FactoryRecord>;
   FactoryRecord_filter: FactoryRecord_filter;
   FactoryRecord_orderBy: FactoryRecord_orderBy;
-  FundRaisingTimedOutEvent: ResolverTypeWrapper<FundRaisingTimedOutEvent>;
-  FundRaisingTimedOutEvent_filter: FundRaisingTimedOutEvent_filter;
-  FundRaisingTimedOutEvent_orderBy: FundRaisingTimedOutEvent_orderBy;
   FundsClaimedEvent: ResolverTypeWrapper<FundsClaimedEvent>;
   FundsClaimedEvent_filter: FundsClaimedEvent_filter;
   FundsClaimedEvent_orderBy: FundsClaimedEvent_orderBy;
-  JudgeEvaluationTimedOutEvent: ResolverTypeWrapper<JudgeEvaluationTimedOutEvent>;
-  JudgeEvaluationTimedOutEvent_filter: JudgeEvaluationTimedOutEvent_filter;
-  JudgeEvaluationTimedOutEvent_orderBy: JudgeEvaluationTimedOutEvent_orderBy;
   MetadataUpdatedEvent: ResolverTypeWrapper<MetadataUpdatedEvent>;
   MetadataUpdatedEvent_filter: MetadataUpdatedEvent_filter;
   MetadataUpdatedEvent_orderBy: MetadataUpdatedEvent_orderBy;
+  MilestoneRecord: ResolverTypeWrapper<MilestoneRecord>;
+  MilestoneRecordStatus: MilestoneRecordStatus;
+  MilestoneRecord_filter: MilestoneRecord_filter;
+  MilestoneRecord_orderBy: MilestoneRecord_orderBy;
+  NextMilestoneStartedEvent: ResolverTypeWrapper<NextMilestoneStartedEvent>;
+  NextMilestoneStartedEvent_filter: NextMilestoneStartedEvent_filter;
+  NextMilestoneStartedEvent_orderBy: NextMilestoneStartedEvent_orderBy;
   OrderDirection: OrderDirection;
   PledgeEvent: ResolverTypeWrapper<PledgeEvent>;
   PledgeEventRecord: ResolverTypeWrapper<PledgeEventRecord>;
@@ -3478,11 +3713,14 @@ export type ResolversTypes = ResolversObject<{
   PledgeWithdrawnEvent: ResolverTypeWrapper<PledgeWithdrawnEvent>;
   PledgeWithdrawnEvent_filter: PledgeWithdrawnEvent_filter;
   PledgeWithdrawnEvent_orderBy: PledgeWithdrawnEvent_orderBy;
+  ProjectFailedFundraisingEvent: ResolverTypeWrapper<ProjectFailedFundraisingEvent>;
+  ProjectFailedFundraisingEvent_filter: ProjectFailedFundraisingEvent_filter;
+  ProjectFailedFundraisingEvent_orderBy: ProjectFailedFundraisingEvent_orderBy;
+  ProjectSucceededFundraisingEvent: ResolverTypeWrapper<ProjectSucceededFundraisingEvent>;
+  ProjectSucceededFundraisingEvent_filter: ProjectSucceededFundraisingEvent_filter;
+  ProjectSucceededFundraisingEvent_orderBy: ProjectSucceededFundraisingEvent_orderBy;
   Query: ResolverTypeWrapper<{}>;
   Subscription: ResolverTypeWrapper<{}>;
-  VerdictEvent: ResolverTypeWrapper<VerdictEvent>;
-  VerdictEvent_filter: VerdictEvent_filter;
-  VerdictEvent_orderBy: VerdictEvent_orderBy;
   _Block_: ResolverTypeWrapper<_Block_>;
   _Meta_: ResolverTypeWrapper<_Meta_>;
   _SubgraphErrorPolicy_: _SubgraphErrorPolicy_;
@@ -3512,14 +3750,14 @@ export type ResolversParentTypes = ResolversObject<{
   EoaRecord_filter: EoaRecord_filter;
   FactoryRecord: FactoryRecord;
   FactoryRecord_filter: FactoryRecord_filter;
-  FundRaisingTimedOutEvent: FundRaisingTimedOutEvent;
-  FundRaisingTimedOutEvent_filter: FundRaisingTimedOutEvent_filter;
   FundsClaimedEvent: FundsClaimedEvent;
   FundsClaimedEvent_filter: FundsClaimedEvent_filter;
-  JudgeEvaluationTimedOutEvent: JudgeEvaluationTimedOutEvent;
-  JudgeEvaluationTimedOutEvent_filter: JudgeEvaluationTimedOutEvent_filter;
   MetadataUpdatedEvent: MetadataUpdatedEvent;
   MetadataUpdatedEvent_filter: MetadataUpdatedEvent_filter;
+  MilestoneRecord: MilestoneRecord;
+  MilestoneRecord_filter: MilestoneRecord_filter;
+  NextMilestoneStartedEvent: NextMilestoneStartedEvent;
+  NextMilestoneStartedEvent_filter: NextMilestoneStartedEvent_filter;
   PledgeEvent: PledgeEvent;
   PledgeEventRecord: PledgeEventRecord;
   PledgeEventRecord_filter: PledgeEventRecord_filter;
@@ -3529,10 +3767,12 @@ export type ResolversParentTypes = ResolversObject<{
   PledgeRecord_filter: PledgeRecord_filter;
   PledgeWithdrawnEvent: PledgeWithdrawnEvent;
   PledgeWithdrawnEvent_filter: PledgeWithdrawnEvent_filter;
+  ProjectFailedFundraisingEvent: ProjectFailedFundraisingEvent;
+  ProjectFailedFundraisingEvent_filter: ProjectFailedFundraisingEvent_filter;
+  ProjectSucceededFundraisingEvent: ProjectSucceededFundraisingEvent;
+  ProjectSucceededFundraisingEvent_filter: ProjectSucceededFundraisingEvent_filter;
   Query: {};
   Subscription: {};
-  VerdictEvent: VerdictEvent;
-  VerdictEvent_filter: VerdictEvent_filter;
   _Block_: _Block_;
   _Meta_: _Meta_;
 }>;
@@ -3596,9 +3836,9 @@ export type CommonGoodEventRecordResolvers<ContextType = MeshContext, ParentType
   created?: Resolver<Maybe<ResolversTypes['CommonGoodCreatedEvent']>, ParentType, ContextType>;
   pledged?: Resolver<Maybe<ResolversTypes['PledgeEvent']>, ParentType, ContextType>;
   withdrew?: Resolver<Maybe<ResolversTypes['PledgeWithdrawnEvent']>, ParentType, ContextType>;
-  verdict?: Resolver<Maybe<ResolversTypes['VerdictEvent']>, ParentType, ContextType>;
-  fundRaisingTimedOut?: Resolver<Maybe<ResolversTypes['FundRaisingTimedOutEvent']>, ParentType, ContextType>;
-  judgementTimedOut?: Resolver<Maybe<ResolversTypes['JudgeEvaluationTimedOutEvent']>, ParentType, ContextType>;
+  next?: Resolver<Maybe<ResolversTypes['NextMilestoneStartedEvent']>, ParentType, ContextType>;
+  succeeded?: Resolver<Maybe<ResolversTypes['ProjectSucceededFundraisingEvent']>, ParentType, ContextType>;
+  failed?: Resolver<Maybe<ResolversTypes['ProjectFailedFundraisingEvent']>, ParentType, ContextType>;
   claimed?: Resolver<Maybe<ResolversTypes['FundsClaimedEvent']>, ParentType, ContextType>;
   announcement?: Resolver<Maybe<ResolversTypes['AnnouncementEvent']>, ParentType, ContextType>;
   metadata?: Resolver<Maybe<ResolversTypes['MetadataUpdatedEvent']>, ParentType, ContextType>;
@@ -3609,33 +3849,32 @@ export type CommonGoodRecordResolvers<ContextType = MeshContext, ParentType exte
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   contractAddress?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
   initializerAddress?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
-  operatorAddress?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
-  judge?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
+  adminAddresses?: Resolver<Array<ResolversTypes['Bytes']>, ParentType, ContextType>;
+  teamAddress?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
   metadataCID?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
   metadataContents?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  minPledgeAmount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  fundingDueAt?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  verdictDueAt?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  pledgeTokenAddress?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
   factory?: Resolver<ResolversTypes['FactoryRecord'], ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  lastUpdateTime?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   state?: Resolver<ResolversTypes['CommonGoodRecordState'], ParentType, ContextType>;
+  currentMilestoneStartDate?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  lastMilestoneEndDate?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  balance?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   raisedAmount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   withdrawnAmount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  balance?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  claimedAmount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  milestones?: Resolver<Array<ResolversTypes['MilestoneRecord']>, ParentType, ContextType, RequireFields<CommonGoodRecordmilestonesArgs, 'skip' | 'first'>>;
   pledges?: Resolver<Array<ResolversTypes['PledgeRecord']>, ParentType, ContextType, RequireFields<CommonGoodRecordpledgesArgs, 'skip' | 'first'>>;
   pledgerCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   withdrawnPledgerCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   createdEvent?: Resolver<ResolversTypes['CommonGoodCreatedEvent'], ParentType, ContextType>;
   pledgeWithdrawEvents?: Resolver<Array<ResolversTypes['PledgeWithdrawnEvent']>, ParentType, ContextType, RequireFields<CommonGoodRecordpledgeWithdrawEventsArgs, 'skip' | 'first'>>;
   pledgeEvents?: Resolver<Array<ResolversTypes['PledgeEvent']>, ParentType, ContextType, RequireFields<CommonGoodRecordpledgeEventsArgs, 'skip' | 'first'>>;
-  verdictEvent?: Resolver<Maybe<ResolversTypes['VerdictEvent']>, ParentType, ContextType>;
-  fundRaisingTimedOutEvent?: Resolver<Maybe<ResolversTypes['FundRaisingTimedOutEvent']>, ParentType, ContextType>;
-  judgementTimedOutEvent?: Resolver<Maybe<ResolversTypes['JudgeEvaluationTimedOutEvent']>, ParentType, ContextType>;
-  claimedEvent?: Resolver<Maybe<ResolversTypes['FundsClaimedEvent']>, ParentType, ContextType>;
+  nextEvents?: Resolver<Array<ResolversTypes['NextMilestoneStartedEvent']>, ParentType, ContextType, RequireFields<CommonGoodRecordnextEventsArgs, 'skip' | 'first'>>;
+  succeeded?: Resolver<Maybe<ResolversTypes['ProjectSucceededFundraisingEvent']>, ParentType, ContextType>;
+  failed?: Resolver<Maybe<ResolversTypes['ProjectFailedFundraisingEvent']>, ParentType, ContextType>;
+  claimedEvents?: Resolver<Array<ResolversTypes['FundsClaimedEvent']>, ParentType, ContextType, RequireFields<CommonGoodRecordclaimedEventsArgs, 'skip' | 'first'>>;
   events?: Resolver<Array<ResolversTypes['CommonGoodEventRecord']>, ParentType, ContextType, RequireFields<CommonGoodRecordeventsArgs, 'skip' | 'first'>>;
-  winner?: Resolver<Maybe<ResolversTypes['Bytes']>, ParentType, ContextType>;
-  lastUpdateTime?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
@@ -3647,10 +3886,9 @@ export type EoaEventRecordResolvers<ContextType = MeshContext, ParentType extend
   created?: Resolver<Maybe<ResolversTypes['CommonGoodCreatedEvent']>, ParentType, ContextType>;
   pledged?: Resolver<Maybe<ResolversTypes['PledgeEvent']>, ParentType, ContextType>;
   withdrew?: Resolver<Maybe<ResolversTypes['PledgeWithdrawnEvent']>, ParentType, ContextType>;
-  verdict?: Resolver<Maybe<ResolversTypes['VerdictEvent']>, ParentType, ContextType>;
   claimed?: Resolver<Maybe<ResolversTypes['FundsClaimedEvent']>, ParentType, ContextType>;
-  judgeMissedVerdict?: Resolver<Maybe<ResolversTypes['JudgeEvaluationTimedOutEvent']>, ParentType, ContextType>;
-  operatorMissedFundraising?: Resolver<Maybe<ResolversTypes['FundRaisingTimedOutEvent']>, ParentType, ContextType>;
+  teamSucceededFundraising?: Resolver<Maybe<ResolversTypes['ProjectSucceededFundraisingEvent']>, ParentType, ContextType>;
+  teamMissedFundraising?: Resolver<Maybe<ResolversTypes['ProjectFailedFundraisingEvent']>, ParentType, ContextType>;
   updated?: Resolver<Maybe<ResolversTypes['MetadataUpdatedEvent']>, ParentType, ContextType>;
   announced?: Resolver<Maybe<ResolversTypes['AnnouncementEvent']>, ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
@@ -3668,20 +3906,18 @@ export type EoaRecordResolvers<ContextType = MeshContext, ParentType extends Res
   createdCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   pledgedCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   withdrewCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
-  verdictCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   claimedCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
-  judgeMissedVerdictCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
-  operatorMissedFundraisingCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  teamFailedCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  teamSucceededCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   updatesCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   announcementCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   pledges?: Resolver<Array<ResolversTypes['PledgeRecord']>, ParentType, ContextType, RequireFields<EoaRecordpledgesArgs, 'skip' | 'first'>>;
   createdEvents?: Resolver<Array<ResolversTypes['CommonGoodCreatedEvent']>, ParentType, ContextType, RequireFields<EoaRecordcreatedEventsArgs, 'skip' | 'first'>>;
   pledgedEvents?: Resolver<Array<ResolversTypes['PledgeEvent']>, ParentType, ContextType, RequireFields<EoaRecordpledgedEventsArgs, 'skip' | 'first'>>;
   withdrewEvents?: Resolver<Array<ResolversTypes['PledgeWithdrawnEvent']>, ParentType, ContextType, RequireFields<EoaRecordwithdrewEventsArgs, 'skip' | 'first'>>;
-  verdictEvents?: Resolver<Array<ResolversTypes['VerdictEvent']>, ParentType, ContextType, RequireFields<EoaRecordverdictEventsArgs, 'skip' | 'first'>>;
   claimedEvents?: Resolver<Array<ResolversTypes['FundsClaimedEvent']>, ParentType, ContextType, RequireFields<EoaRecordclaimedEventsArgs, 'skip' | 'first'>>;
-  judgeMissedVerdictEvents?: Resolver<Array<ResolversTypes['JudgeEvaluationTimedOutEvent']>, ParentType, ContextType, RequireFields<EoaRecordjudgeMissedVerdictEventsArgs, 'skip' | 'first'>>;
-  operatorMissedFundraisingEvents?: Resolver<Array<ResolversTypes['FundRaisingTimedOutEvent']>, ParentType, ContextType, RequireFields<EoaRecordoperatorMissedFundraisingEventsArgs, 'skip' | 'first'>>;
+  teamFailedEvents?: Resolver<Array<ResolversTypes['ProjectFailedFundraisingEvent']>, ParentType, ContextType, RequireFields<EoaRecordteamFailedEventsArgs, 'skip' | 'first'>>;
+  teamSucceededEvents?: Resolver<Array<ResolversTypes['ProjectSucceededFundraisingEvent']>, ParentType, ContextType, RequireFields<EoaRecordteamSucceededEventsArgs, 'skip' | 'first'>>;
   updatesEvents?: Resolver<Array<ResolversTypes['MetadataUpdatedEvent']>, ParentType, ContextType, RequireFields<EoaRecordupdatesEventsArgs, 'skip' | 'first'>>;
   announcementEvents?: Resolver<Maybe<ResolversTypes['AnnouncementEvent']>, ParentType, ContextType>;
   events?: Resolver<Array<ResolversTypes['EoaEventRecord']>, ParentType, ContextType, RequireFields<EoaRecordeventsArgs, 'skip' | 'first'>>;
@@ -3695,16 +3931,6 @@ export type FactoryRecordResolvers<ContextType = MeshContext, ParentType extends
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
-export type FundRaisingTimedOutEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['FundRaisingTimedOutEvent'] = ResolversParentTypes['FundRaisingTimedOutEvent']> = ResolversObject<{
-  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
-  timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
-  fundsRaised?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  operator?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
-  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
-}>;
-
 export type FundsClaimedEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['FundsClaimedEvent'] = ResolversParentTypes['FundsClaimedEvent']> = ResolversObject<{
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
@@ -3712,15 +3938,6 @@ export type FundsClaimedEventResolvers<ContextType = MeshContext, ParentType ext
   commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
   by?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
   amount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
-}>;
-
-export type JudgeEvaluationTimedOutEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['JudgeEvaluationTimedOutEvent'] = ResolversParentTypes['JudgeEvaluationTimedOutEvent']> = ResolversObject<{
-  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
-  timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
-  judge?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
@@ -3735,13 +3952,35 @@ export type MetadataUpdatedEventResolvers<ContextType = MeshContext, ParentType 
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
+export type MilestoneRecordResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['MilestoneRecord'] = ResolversParentTypes['MilestoneRecord']> = ResolversObject<{
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  index?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  startDate?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  duration?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  minRaisedAmount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  fundReleaseAmount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  CID?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
+  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
+  status?: Resolver<ResolversTypes['MilestoneRecordStatus'], ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+}>;
+
+export type NextMilestoneStartedEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['NextMilestoneStartedEvent'] = ResolversParentTypes['NextMilestoneStartedEvent']> = ResolversObject<{
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
+  timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  current?: Resolver<ResolversTypes['MilestoneRecord'], ParentType, ContextType>;
+  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+}>;
+
 export type PledgeEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['PledgeEvent'] = ResolversParentTypes['PledgeEvent']> = ResolversObject<{
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
   timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
   pledge?: Resolver<ResolversTypes['PledgeRecord'], ParentType, ContextType>;
-  comment?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  comment?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   amount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   by?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
   pledgeBalance?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
@@ -3761,6 +4000,7 @@ export type PledgeEventRecordResolvers<ContextType = MeshContext, ParentType ext
   txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
   pledge?: Resolver<ResolversTypes['PledgeRecord'], ParentType, ContextType>;
   timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
   pledged?: Resolver<Maybe<ResolversTypes['PledgeEvent']>, ParentType, ContextType>;
   withdrew?: Resolver<Maybe<ResolversTypes['PledgeWithdrawnEvent']>, ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
@@ -3788,7 +4028,7 @@ export type PledgeWithdrawnEventResolvers<ContextType = MeshContext, ParentType 
   timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
   pledge?: Resolver<ResolversTypes['PledgeRecord'], ParentType, ContextType>;
-  comment?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  comment?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   amountWithdrawn?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   by?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
   pledgeBalance?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
@@ -3800,6 +4040,28 @@ export type PledgeWithdrawnEventResolvers<ContextType = MeshContext, ParentType 
   commonGoodBalance?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   commonGoodWithdrawnAmount?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   commonGoodPledgerCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+}>;
+
+export type ProjectFailedFundraisingEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['ProjectFailedFundraisingEvent'] = ResolversParentTypes['ProjectFailedFundraisingEvent']> = ResolversObject<{
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
+  timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
+  fundsRaised?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  team?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
+  milestone?: Resolver<ResolversTypes['MilestoneRecord'], ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+}>;
+
+export type ProjectSucceededFundraisingEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['ProjectSucceededFundraisingEvent'] = ResolversParentTypes['ProjectSucceededFundraisingEvent']> = ResolversObject<{
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
+  timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
+  fundsRaised?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
+  team?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
+  milestone?: Resolver<ResolversTypes['MilestoneRecord'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
@@ -3816,16 +4078,18 @@ export type QueryResolvers<ContextType = MeshContext, ParentType extends Resolve
   metadataUpdatedEvents?: Resolver<Array<ResolversTypes['MetadataUpdatedEvent']>, ParentType, ContextType, RequireFields<QuerymetadataUpdatedEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
   announcementEvent?: Resolver<Maybe<ResolversTypes['AnnouncementEvent']>, ParentType, ContextType, RequireFields<QueryannouncementEventArgs, 'id' | 'subgraphError'>>;
   announcementEvents?: Resolver<Array<ResolversTypes['AnnouncementEvent']>, ParentType, ContextType, RequireFields<QueryannouncementEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
-  verdictEvent?: Resolver<Maybe<ResolversTypes['VerdictEvent']>, ParentType, ContextType, RequireFields<QueryverdictEventArgs, 'id' | 'subgraphError'>>;
-  verdictEvents?: Resolver<Array<ResolversTypes['VerdictEvent']>, ParentType, ContextType, RequireFields<QueryverdictEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
-  fundRaisingTimedOutEvent?: Resolver<Maybe<ResolversTypes['FundRaisingTimedOutEvent']>, ParentType, ContextType, RequireFields<QueryfundRaisingTimedOutEventArgs, 'id' | 'subgraphError'>>;
-  fundRaisingTimedOutEvents?: Resolver<Array<ResolversTypes['FundRaisingTimedOutEvent']>, ParentType, ContextType, RequireFields<QueryfundRaisingTimedOutEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
-  judgeEvaluationTimedOutEvent?: Resolver<Maybe<ResolversTypes['JudgeEvaluationTimedOutEvent']>, ParentType, ContextType, RequireFields<QueryjudgeEvaluationTimedOutEventArgs, 'id' | 'subgraphError'>>;
-  judgeEvaluationTimedOutEvents?: Resolver<Array<ResolversTypes['JudgeEvaluationTimedOutEvent']>, ParentType, ContextType, RequireFields<QueryjudgeEvaluationTimedOutEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  nextMilestoneStartedEvent?: Resolver<Maybe<ResolversTypes['NextMilestoneStartedEvent']>, ParentType, ContextType, RequireFields<QuerynextMilestoneStartedEventArgs, 'id' | 'subgraphError'>>;
+  nextMilestoneStartedEvents?: Resolver<Array<ResolversTypes['NextMilestoneStartedEvent']>, ParentType, ContextType, RequireFields<QuerynextMilestoneStartedEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  projectSucceededFundraisingEvent?: Resolver<Maybe<ResolversTypes['ProjectSucceededFundraisingEvent']>, ParentType, ContextType, RequireFields<QueryprojectSucceededFundraisingEventArgs, 'id' | 'subgraphError'>>;
+  projectSucceededFundraisingEvents?: Resolver<Array<ResolversTypes['ProjectSucceededFundraisingEvent']>, ParentType, ContextType, RequireFields<QueryprojectSucceededFundraisingEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  projectFailedFundraisingEvent?: Resolver<Maybe<ResolversTypes['ProjectFailedFundraisingEvent']>, ParentType, ContextType, RequireFields<QueryprojectFailedFundraisingEventArgs, 'id' | 'subgraphError'>>;
+  projectFailedFundraisingEvents?: Resolver<Array<ResolversTypes['ProjectFailedFundraisingEvent']>, ParentType, ContextType, RequireFields<QueryprojectFailedFundraisingEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
   fundsClaimedEvent?: Resolver<Maybe<ResolversTypes['FundsClaimedEvent']>, ParentType, ContextType, RequireFields<QueryfundsClaimedEventArgs, 'id' | 'subgraphError'>>;
   fundsClaimedEvents?: Resolver<Array<ResolversTypes['FundsClaimedEvent']>, ParentType, ContextType, RequireFields<QueryfundsClaimedEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
   commonGoodEventRecord?: Resolver<Maybe<ResolversTypes['CommonGoodEventRecord']>, ParentType, ContextType, RequireFields<QuerycommonGoodEventRecordArgs, 'id' | 'subgraphError'>>;
   commonGoodEventRecords?: Resolver<Array<ResolversTypes['CommonGoodEventRecord']>, ParentType, ContextType, RequireFields<QuerycommonGoodEventRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  milestoneRecord?: Resolver<Maybe<ResolversTypes['MilestoneRecord']>, ParentType, ContextType, RequireFields<QuerymilestoneRecordArgs, 'id' | 'subgraphError'>>;
+  milestoneRecords?: Resolver<Array<ResolversTypes['MilestoneRecord']>, ParentType, ContextType, RequireFields<QuerymilestoneRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
   commonGoodRecord?: Resolver<Maybe<ResolversTypes['CommonGoodRecord']>, ParentType, ContextType, RequireFields<QuerycommonGoodRecordArgs, 'id' | 'subgraphError'>>;
   commonGoodRecords?: Resolver<Array<ResolversTypes['CommonGoodRecord']>, ParentType, ContextType, RequireFields<QuerycommonGoodRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
   pledgeEventRecord?: Resolver<Maybe<ResolversTypes['PledgeEventRecord']>, ParentType, ContextType, RequireFields<QuerypledgeEventRecordArgs, 'id' | 'subgraphError'>>;
@@ -3852,16 +4116,18 @@ export type SubscriptionResolvers<ContextType = MeshContext, ParentType extends 
   metadataUpdatedEvents?: SubscriptionResolver<Array<ResolversTypes['MetadataUpdatedEvent']>, "metadataUpdatedEvents", ParentType, ContextType, RequireFields<SubscriptionmetadataUpdatedEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
   announcementEvent?: SubscriptionResolver<Maybe<ResolversTypes['AnnouncementEvent']>, "announcementEvent", ParentType, ContextType, RequireFields<SubscriptionannouncementEventArgs, 'id' | 'subgraphError'>>;
   announcementEvents?: SubscriptionResolver<Array<ResolversTypes['AnnouncementEvent']>, "announcementEvents", ParentType, ContextType, RequireFields<SubscriptionannouncementEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
-  verdictEvent?: SubscriptionResolver<Maybe<ResolversTypes['VerdictEvent']>, "verdictEvent", ParentType, ContextType, RequireFields<SubscriptionverdictEventArgs, 'id' | 'subgraphError'>>;
-  verdictEvents?: SubscriptionResolver<Array<ResolversTypes['VerdictEvent']>, "verdictEvents", ParentType, ContextType, RequireFields<SubscriptionverdictEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
-  fundRaisingTimedOutEvent?: SubscriptionResolver<Maybe<ResolversTypes['FundRaisingTimedOutEvent']>, "fundRaisingTimedOutEvent", ParentType, ContextType, RequireFields<SubscriptionfundRaisingTimedOutEventArgs, 'id' | 'subgraphError'>>;
-  fundRaisingTimedOutEvents?: SubscriptionResolver<Array<ResolversTypes['FundRaisingTimedOutEvent']>, "fundRaisingTimedOutEvents", ParentType, ContextType, RequireFields<SubscriptionfundRaisingTimedOutEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
-  judgeEvaluationTimedOutEvent?: SubscriptionResolver<Maybe<ResolversTypes['JudgeEvaluationTimedOutEvent']>, "judgeEvaluationTimedOutEvent", ParentType, ContextType, RequireFields<SubscriptionjudgeEvaluationTimedOutEventArgs, 'id' | 'subgraphError'>>;
-  judgeEvaluationTimedOutEvents?: SubscriptionResolver<Array<ResolversTypes['JudgeEvaluationTimedOutEvent']>, "judgeEvaluationTimedOutEvents", ParentType, ContextType, RequireFields<SubscriptionjudgeEvaluationTimedOutEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  nextMilestoneStartedEvent?: SubscriptionResolver<Maybe<ResolversTypes['NextMilestoneStartedEvent']>, "nextMilestoneStartedEvent", ParentType, ContextType, RequireFields<SubscriptionnextMilestoneStartedEventArgs, 'id' | 'subgraphError'>>;
+  nextMilestoneStartedEvents?: SubscriptionResolver<Array<ResolversTypes['NextMilestoneStartedEvent']>, "nextMilestoneStartedEvents", ParentType, ContextType, RequireFields<SubscriptionnextMilestoneStartedEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  projectSucceededFundraisingEvent?: SubscriptionResolver<Maybe<ResolversTypes['ProjectSucceededFundraisingEvent']>, "projectSucceededFundraisingEvent", ParentType, ContextType, RequireFields<SubscriptionprojectSucceededFundraisingEventArgs, 'id' | 'subgraphError'>>;
+  projectSucceededFundraisingEvents?: SubscriptionResolver<Array<ResolversTypes['ProjectSucceededFundraisingEvent']>, "projectSucceededFundraisingEvents", ParentType, ContextType, RequireFields<SubscriptionprojectSucceededFundraisingEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  projectFailedFundraisingEvent?: SubscriptionResolver<Maybe<ResolversTypes['ProjectFailedFundraisingEvent']>, "projectFailedFundraisingEvent", ParentType, ContextType, RequireFields<SubscriptionprojectFailedFundraisingEventArgs, 'id' | 'subgraphError'>>;
+  projectFailedFundraisingEvents?: SubscriptionResolver<Array<ResolversTypes['ProjectFailedFundraisingEvent']>, "projectFailedFundraisingEvents", ParentType, ContextType, RequireFields<SubscriptionprojectFailedFundraisingEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
   fundsClaimedEvent?: SubscriptionResolver<Maybe<ResolversTypes['FundsClaimedEvent']>, "fundsClaimedEvent", ParentType, ContextType, RequireFields<SubscriptionfundsClaimedEventArgs, 'id' | 'subgraphError'>>;
   fundsClaimedEvents?: SubscriptionResolver<Array<ResolversTypes['FundsClaimedEvent']>, "fundsClaimedEvents", ParentType, ContextType, RequireFields<SubscriptionfundsClaimedEventsArgs, 'skip' | 'first' | 'subgraphError'>>;
   commonGoodEventRecord?: SubscriptionResolver<Maybe<ResolversTypes['CommonGoodEventRecord']>, "commonGoodEventRecord", ParentType, ContextType, RequireFields<SubscriptioncommonGoodEventRecordArgs, 'id' | 'subgraphError'>>;
   commonGoodEventRecords?: SubscriptionResolver<Array<ResolversTypes['CommonGoodEventRecord']>, "commonGoodEventRecords", ParentType, ContextType, RequireFields<SubscriptioncommonGoodEventRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  milestoneRecord?: SubscriptionResolver<Maybe<ResolversTypes['MilestoneRecord']>, "milestoneRecord", ParentType, ContextType, RequireFields<SubscriptionmilestoneRecordArgs, 'id' | 'subgraphError'>>;
+  milestoneRecords?: SubscriptionResolver<Array<ResolversTypes['MilestoneRecord']>, "milestoneRecords", ParentType, ContextType, RequireFields<SubscriptionmilestoneRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
   commonGoodRecord?: SubscriptionResolver<Maybe<ResolversTypes['CommonGoodRecord']>, "commonGoodRecord", ParentType, ContextType, RequireFields<SubscriptioncommonGoodRecordArgs, 'id' | 'subgraphError'>>;
   commonGoodRecords?: SubscriptionResolver<Array<ResolversTypes['CommonGoodRecord']>, "commonGoodRecords", ParentType, ContextType, RequireFields<SubscriptioncommonGoodRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
   pledgeEventRecord?: SubscriptionResolver<Maybe<ResolversTypes['PledgeEventRecord']>, "pledgeEventRecord", ParentType, ContextType, RequireFields<SubscriptionpledgeEventRecordArgs, 'id' | 'subgraphError'>>;
@@ -3873,19 +4139,6 @@ export type SubscriptionResolvers<ContextType = MeshContext, ParentType extends 
   eoaRecord?: SubscriptionResolver<Maybe<ResolversTypes['EoaRecord']>, "eoaRecord", ParentType, ContextType, RequireFields<SubscriptioneoaRecordArgs, 'id' | 'subgraphError'>>;
   eoaRecords?: SubscriptionResolver<Array<ResolversTypes['EoaRecord']>, "eoaRecords", ParentType, ContextType, RequireFields<SubscriptioneoaRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
   _meta?: SubscriptionResolver<Maybe<ResolversTypes['_Meta_']>, "_meta", ParentType, ContextType, Partial<Subscription_metaArgs>>;
-}>;
-
-export type VerdictEventResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['VerdictEvent'] = ResolversParentTypes['VerdictEvent']> = ResolversObject<{
-  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  txHash?: Resolver<ResolversTypes['Bytes'], ParentType, ContextType>;
-  timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
-  winner?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
-  comment?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
-  raised?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
-  by?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
-  success?: Resolver<Maybe<ResolversTypes['Boolean']>, ParentType, ContextType>;
-  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
 export type _Block_Resolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['_Block_'] = ResolversParentTypes['_Block_']> = ResolversObject<{
@@ -3912,17 +4165,18 @@ export type Resolvers<ContextType = MeshContext> = ResolversObject<{
   EoaEventRecord?: EoaEventRecordResolvers<ContextType>;
   EoaRecord?: EoaRecordResolvers<ContextType>;
   FactoryRecord?: FactoryRecordResolvers<ContextType>;
-  FundRaisingTimedOutEvent?: FundRaisingTimedOutEventResolvers<ContextType>;
   FundsClaimedEvent?: FundsClaimedEventResolvers<ContextType>;
-  JudgeEvaluationTimedOutEvent?: JudgeEvaluationTimedOutEventResolvers<ContextType>;
   MetadataUpdatedEvent?: MetadataUpdatedEventResolvers<ContextType>;
+  MilestoneRecord?: MilestoneRecordResolvers<ContextType>;
+  NextMilestoneStartedEvent?: NextMilestoneStartedEventResolvers<ContextType>;
   PledgeEvent?: PledgeEventResolvers<ContextType>;
   PledgeEventRecord?: PledgeEventRecordResolvers<ContextType>;
   PledgeRecord?: PledgeRecordResolvers<ContextType>;
   PledgeWithdrawnEvent?: PledgeWithdrawnEventResolvers<ContextType>;
+  ProjectFailedFundraisingEvent?: ProjectFailedFundraisingEventResolvers<ContextType>;
+  ProjectSucceededFundraisingEvent?: ProjectSucceededFundraisingEventResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
   Subscription?: SubscriptionResolvers<ContextType>;
-  VerdictEvent?: VerdictEventResolvers<ContextType>;
   _Block_?: _Block_Resolvers<ContextType>;
   _Meta_?: _Meta_Resolvers<ContextType>;
 }>;
@@ -4009,6 +4263,7 @@ export type AnnouncementEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   CID?: InputMaybe<Scalars['Bytes']>;
   CID_not?: InputMaybe<Scalars['Bytes']>;
   CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -4055,6 +4310,7 @@ export type AnnouncementEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -4132,6 +4388,7 @@ export type CommonGoodCreatedEvent_filter = {
   factory_ends_with_nocase?: InputMaybe<Scalars['String']>;
   factory_not_ends_with?: InputMaybe<Scalars['String']>;
   factory_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  factory_?: InputMaybe<FactoryRecord_filter>;
   commonGood?: InputMaybe<Scalars['String']>;
   commonGood_not?: InputMaybe<Scalars['String']>;
   commonGood_gt?: InputMaybe<Scalars['String']>;
@@ -4152,6 +4409,7 @@ export type CommonGoodCreatedEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   CID?: InputMaybe<Scalars['Bytes']>;
   CID_not?: InputMaybe<Scalars['Bytes']>;
   CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -4198,6 +4456,7 @@ export type CommonGoodCreatedEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -4220,9 +4479,9 @@ export type CommonGoodEventRecord = {
   created?: Maybe<CommonGoodCreatedEvent>;
   pledged?: Maybe<PledgeEvent>;
   withdrew?: Maybe<PledgeWithdrawnEvent>;
-  verdict?: Maybe<VerdictEvent>;
-  fundRaisingTimedOut?: Maybe<FundRaisingTimedOutEvent>;
-  judgementTimedOut?: Maybe<JudgeEvaluationTimedOutEvent>;
+  next?: Maybe<NextMilestoneStartedEvent>;
+  succeeded?: Maybe<ProjectSucceededFundraisingEvent>;
+  failed?: Maybe<ProjectFailedFundraisingEvent>;
   claimed?: Maybe<FundsClaimedEvent>;
   announcement?: Maybe<AnnouncementEvent>;
   metadata?: Maybe<MetadataUpdatedEvent>;
@@ -4257,6 +4516,7 @@ export type CommonGoodEventRecord_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   txHash?: InputMaybe<Scalars['Bytes']>;
   txHash_not?: InputMaybe<Scalars['Bytes']>;
   txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -4291,6 +4551,7 @@ export type CommonGoodEventRecord_filter = {
   created_ends_with_nocase?: InputMaybe<Scalars['String']>;
   created_not_ends_with?: InputMaybe<Scalars['String']>;
   created_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  created_?: InputMaybe<CommonGoodCreatedEvent_filter>;
   pledged?: InputMaybe<Scalars['String']>;
   pledged_not?: InputMaybe<Scalars['String']>;
   pledged_gt?: InputMaybe<Scalars['String']>;
@@ -4311,6 +4572,7 @@ export type CommonGoodEventRecord_filter = {
   pledged_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledged_?: InputMaybe<PledgeEvent_filter>;
   withdrew?: InputMaybe<Scalars['String']>;
   withdrew_not?: InputMaybe<Scalars['String']>;
   withdrew_gt?: InputMaybe<Scalars['String']>;
@@ -4331,66 +4593,70 @@ export type CommonGoodEventRecord_filter = {
   withdrew_ends_with_nocase?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict?: InputMaybe<Scalars['String']>;
-  verdict_not?: InputMaybe<Scalars['String']>;
-  verdict_gt?: InputMaybe<Scalars['String']>;
-  verdict_lt?: InputMaybe<Scalars['String']>;
-  verdict_gte?: InputMaybe<Scalars['String']>;
-  verdict_lte?: InputMaybe<Scalars['String']>;
-  verdict_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_not_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_contains?: InputMaybe<Scalars['String']>;
-  verdict_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_contains?: InputMaybe<Scalars['String']>;
-  verdict_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_gt?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_lt?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_gte?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_lte?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_in?: InputMaybe<Array<Scalars['String']>>;
-  fundRaisingTimedOut_not_in?: InputMaybe<Array<Scalars['String']>>;
-  fundRaisingTimedOut_contains?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_contains_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_contains?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_starts_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_starts_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_ends_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_ends_with?: InputMaybe<Scalars['String']>;
-  fundRaisingTimedOut_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_gt?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_lt?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_gte?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_lte?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_in?: InputMaybe<Array<Scalars['String']>>;
-  judgementTimedOut_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judgementTimedOut_contains?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_contains?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_starts_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_starts_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_ends_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_ends_with?: InputMaybe<Scalars['String']>;
-  judgementTimedOut_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  withdrew_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  next?: InputMaybe<Scalars['String']>;
+  next_not?: InputMaybe<Scalars['String']>;
+  next_gt?: InputMaybe<Scalars['String']>;
+  next_lt?: InputMaybe<Scalars['String']>;
+  next_gte?: InputMaybe<Scalars['String']>;
+  next_lte?: InputMaybe<Scalars['String']>;
+  next_in?: InputMaybe<Array<Scalars['String']>>;
+  next_not_in?: InputMaybe<Array<Scalars['String']>>;
+  next_contains?: InputMaybe<Scalars['String']>;
+  next_contains_nocase?: InputMaybe<Scalars['String']>;
+  next_not_contains?: InputMaybe<Scalars['String']>;
+  next_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  next_starts_with?: InputMaybe<Scalars['String']>;
+  next_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  next_not_starts_with?: InputMaybe<Scalars['String']>;
+  next_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  next_ends_with?: InputMaybe<Scalars['String']>;
+  next_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  next_not_ends_with?: InputMaybe<Scalars['String']>;
+  next_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  next_?: InputMaybe<NextMilestoneStartedEvent_filter>;
+  succeeded?: InputMaybe<Scalars['String']>;
+  succeeded_not?: InputMaybe<Scalars['String']>;
+  succeeded_gt?: InputMaybe<Scalars['String']>;
+  succeeded_lt?: InputMaybe<Scalars['String']>;
+  succeeded_gte?: InputMaybe<Scalars['String']>;
+  succeeded_lte?: InputMaybe<Scalars['String']>;
+  succeeded_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_not_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_contains?: InputMaybe<Scalars['String']>;
+  succeeded_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  failed?: InputMaybe<Scalars['String']>;
+  failed_not?: InputMaybe<Scalars['String']>;
+  failed_gt?: InputMaybe<Scalars['String']>;
+  failed_lt?: InputMaybe<Scalars['String']>;
+  failed_gte?: InputMaybe<Scalars['String']>;
+  failed_lte?: InputMaybe<Scalars['String']>;
+  failed_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_not_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_contains?: InputMaybe<Scalars['String']>;
+  failed_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_contains?: InputMaybe<Scalars['String']>;
+  failed_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_starts_with?: InputMaybe<Scalars['String']>;
+  failed_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_ends_with?: InputMaybe<Scalars['String']>;
+  failed_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   claimed?: InputMaybe<Scalars['String']>;
   claimed_not?: InputMaybe<Scalars['String']>;
   claimed_gt?: InputMaybe<Scalars['String']>;
@@ -4411,6 +4677,7 @@ export type CommonGoodEventRecord_filter = {
   claimed_ends_with_nocase?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  claimed_?: InputMaybe<FundsClaimedEvent_filter>;
   announcement?: InputMaybe<Scalars['String']>;
   announcement_not?: InputMaybe<Scalars['String']>;
   announcement_gt?: InputMaybe<Scalars['String']>;
@@ -4431,6 +4698,7 @@ export type CommonGoodEventRecord_filter = {
   announcement_ends_with_nocase?: InputMaybe<Scalars['String']>;
   announcement_not_ends_with?: InputMaybe<Scalars['String']>;
   announcement_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  announcement_?: InputMaybe<AnnouncementEvent_filter>;
   metadata?: InputMaybe<Scalars['String']>;
   metadata_not?: InputMaybe<Scalars['String']>;
   metadata_gt?: InputMaybe<Scalars['String']>;
@@ -4451,6 +4719,7 @@ export type CommonGoodEventRecord_filter = {
   metadata_ends_with_nocase?: InputMaybe<Scalars['String']>;
   metadata_not_ends_with?: InputMaybe<Scalars['String']>;
   metadata_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  metadata_?: InputMaybe<MetadataUpdatedEvent_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -4463,9 +4732,9 @@ export type CommonGoodEventRecord_orderBy =
   | 'created'
   | 'pledged'
   | 'withdrew'
-  | 'verdict'
-  | 'fundRaisingTimedOut'
-  | 'judgementTimedOut'
+  | 'next'
+  | 'succeeded'
+  | 'failed'
   | 'claimed'
   | 'announcement'
   | 'metadata';
@@ -4474,33 +4743,41 @@ export type CommonGoodRecord = {
   id: Scalars['ID'];
   contractAddress: Scalars['Bytes'];
   initializerAddress: Scalars['Bytes'];
-  operatorAddress: Scalars['Bytes'];
-  judge: EoaRecord;
+  adminAddresses: Array<Scalars['Bytes']>;
+  teamAddress: Scalars['Bytes'];
   metadataCID: Scalars['Bytes'];
   metadataContents: Scalars['String'];
-  minPledgeAmount: Scalars['BigInt'];
-  fundingDueAt: Scalars['BigInt'];
-  verdictDueAt: Scalars['BigInt'];
-  pledgeTokenAddress: Scalars['Bytes'];
   factory: FactoryRecord;
   createdAt: Scalars['BigInt'];
+  lastUpdateTime: Scalars['BigInt'];
   state: CommonGoodRecordState;
+  currentMilestoneStartDate: Scalars['BigInt'];
+  lastMilestoneEndDate: Scalars['BigInt'];
+  balance: Scalars['BigInt'];
   raisedAmount: Scalars['BigInt'];
   withdrawnAmount: Scalars['BigInt'];
-  balance: Scalars['BigInt'];
+  claimedAmount: Scalars['BigInt'];
+  milestones: Array<MilestoneRecord>;
   pledges: Array<PledgeRecord>;
   pledgerCount: Scalars['Int'];
   withdrawnPledgerCount: Scalars['Int'];
   createdEvent: CommonGoodCreatedEvent;
   pledgeWithdrawEvents: Array<PledgeWithdrawnEvent>;
   pledgeEvents: Array<PledgeEvent>;
-  verdictEvent?: Maybe<VerdictEvent>;
-  fundRaisingTimedOutEvent?: Maybe<FundRaisingTimedOutEvent>;
-  judgementTimedOutEvent?: Maybe<JudgeEvaluationTimedOutEvent>;
-  claimedEvent?: Maybe<FundsClaimedEvent>;
+  nextEvents: Array<NextMilestoneStartedEvent>;
+  succeeded?: Maybe<ProjectSucceededFundraisingEvent>;
+  failed?: Maybe<ProjectFailedFundraisingEvent>;
+  claimedEvents: Array<FundsClaimedEvent>;
   events: Array<CommonGoodEventRecord>;
-  winner?: Maybe<Scalars['Bytes']>;
-  lastUpdateTime: Scalars['BigInt'];
+};
+
+
+export type CommonGoodRecordmilestonesArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<MilestoneRecord_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<MilestoneRecord_filter>;
 };
 
 
@@ -4531,6 +4808,24 @@ export type CommonGoodRecordpledgeEventsArgs = {
 };
 
 
+export type CommonGoodRecordnextEventsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<NextMilestoneStartedEvent_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<NextMilestoneStartedEvent_filter>;
+};
+
+
+export type CommonGoodRecordclaimedEventsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<FundsClaimedEvent_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<FundsClaimedEvent_filter>;
+};
+
+
 export type CommonGoodRecordeventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
@@ -4540,13 +4835,9 @@ export type CommonGoodRecordeventsArgs = {
 };
 
 export type CommonGoodRecordState =
-  | 'FUND_RAISING'
-  | 'FUND_RAISING_TIMED_OUT'
-  | 'JUDGE_EVALUATION'
-  | 'JUDGE_EVALUATION_TIMED_OUT'
-  | 'JUDGE_DENIED'
-  | 'JUDGE_APPROVED'
-  | 'FUNDS_CLAIMED';
+  | 'ACTIVE'
+  | 'FAILED'
+  | 'SUCCEEDED';
 
 export type CommonGoodRecord_filter = {
   id?: InputMaybe<Scalars['ID']>;
@@ -4569,32 +4860,18 @@ export type CommonGoodRecord_filter = {
   initializerAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
   initializerAddress_contains?: InputMaybe<Scalars['Bytes']>;
   initializerAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress_not?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  operatorAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  operatorAddress_contains?: InputMaybe<Scalars['Bytes']>;
-  operatorAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
-  judge?: InputMaybe<Scalars['String']>;
-  judge_not?: InputMaybe<Scalars['String']>;
-  judge_gt?: InputMaybe<Scalars['String']>;
-  judge_lt?: InputMaybe<Scalars['String']>;
-  judge_gte?: InputMaybe<Scalars['String']>;
-  judge_lte?: InputMaybe<Scalars['String']>;
-  judge_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_contains?: InputMaybe<Scalars['String']>;
-  judge_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_contains?: InputMaybe<Scalars['String']>;
-  judge_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_starts_with?: InputMaybe<Scalars['String']>;
-  judge_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_ends_with?: InputMaybe<Scalars['String']>;
-  judge_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  adminAddresses?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_not?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_contains?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_contains_nocase?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_not_contains?: InputMaybe<Array<Scalars['Bytes']>>;
+  adminAddresses_not_contains_nocase?: InputMaybe<Array<Scalars['Bytes']>>;
+  teamAddress?: InputMaybe<Scalars['Bytes']>;
+  teamAddress_not?: InputMaybe<Scalars['Bytes']>;
+  teamAddress_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  teamAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  teamAddress_contains?: InputMaybe<Scalars['Bytes']>;
+  teamAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
   metadataCID?: InputMaybe<Scalars['Bytes']>;
   metadataCID_not?: InputMaybe<Scalars['Bytes']>;
   metadataCID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -4621,36 +4898,6 @@ export type CommonGoodRecord_filter = {
   metadataContents_ends_with_nocase?: InputMaybe<Scalars['String']>;
   metadataContents_not_ends_with?: InputMaybe<Scalars['String']>;
   metadataContents_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  minPledgeAmount?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_not?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_gt?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_lt?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_gte?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_lte?: InputMaybe<Scalars['BigInt']>;
-  minPledgeAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  minPledgeAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  fundingDueAt?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_not?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_gt?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_lt?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_gte?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_lte?: InputMaybe<Scalars['BigInt']>;
-  fundingDueAt_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  fundingDueAt_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  verdictDueAt?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_not?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_gt?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_lt?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_gte?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_lte?: InputMaybe<Scalars['BigInt']>;
-  verdictDueAt_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  verdictDueAt_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  pledgeTokenAddress?: InputMaybe<Scalars['Bytes']>;
-  pledgeTokenAddress_not?: InputMaybe<Scalars['Bytes']>;
-  pledgeTokenAddress_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  pledgeTokenAddress_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  pledgeTokenAddress_contains?: InputMaybe<Scalars['Bytes']>;
-  pledgeTokenAddress_not_contains?: InputMaybe<Scalars['Bytes']>;
   factory?: InputMaybe<Scalars['String']>;
   factory_not?: InputMaybe<Scalars['String']>;
   factory_gt?: InputMaybe<Scalars['String']>;
@@ -4671,6 +4918,7 @@ export type CommonGoodRecord_filter = {
   factory_ends_with_nocase?: InputMaybe<Scalars['String']>;
   factory_not_ends_with?: InputMaybe<Scalars['String']>;
   factory_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  factory_?: InputMaybe<FactoryRecord_filter>;
   createdAt?: InputMaybe<Scalars['BigInt']>;
   createdAt_not?: InputMaybe<Scalars['BigInt']>;
   createdAt_gt?: InputMaybe<Scalars['BigInt']>;
@@ -4679,10 +4927,42 @@ export type CommonGoodRecord_filter = {
   createdAt_lte?: InputMaybe<Scalars['BigInt']>;
   createdAt_in?: InputMaybe<Array<Scalars['BigInt']>>;
   createdAt_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastUpdateTime?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_not?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_gt?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_lt?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_gte?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_lte?: InputMaybe<Scalars['BigInt']>;
+  lastUpdateTime_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastUpdateTime_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
   state?: InputMaybe<CommonGoodRecordState>;
   state_not?: InputMaybe<CommonGoodRecordState>;
   state_in?: InputMaybe<Array<CommonGoodRecordState>>;
   state_not_in?: InputMaybe<Array<CommonGoodRecordState>>;
+  currentMilestoneStartDate?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_not?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_gt?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_lt?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_gte?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_lte?: InputMaybe<Scalars['BigInt']>;
+  currentMilestoneStartDate_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  currentMilestoneStartDate_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastMilestoneEndDate?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_not?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_gt?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_lt?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_gte?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_lte?: InputMaybe<Scalars['BigInt']>;
+  lastMilestoneEndDate_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  lastMilestoneEndDate_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  balance?: InputMaybe<Scalars['BigInt']>;
+  balance_not?: InputMaybe<Scalars['BigInt']>;
+  balance_gt?: InputMaybe<Scalars['BigInt']>;
+  balance_lt?: InputMaybe<Scalars['BigInt']>;
+  balance_gte?: InputMaybe<Scalars['BigInt']>;
+  balance_lte?: InputMaybe<Scalars['BigInt']>;
+  balance_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  balance_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
   raisedAmount?: InputMaybe<Scalars['BigInt']>;
   raisedAmount_not?: InputMaybe<Scalars['BigInt']>;
   raisedAmount_gt?: InputMaybe<Scalars['BigInt']>;
@@ -4699,14 +4979,16 @@ export type CommonGoodRecord_filter = {
   withdrawnAmount_lte?: InputMaybe<Scalars['BigInt']>;
   withdrawnAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
   withdrawnAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  balance?: InputMaybe<Scalars['BigInt']>;
-  balance_not?: InputMaybe<Scalars['BigInt']>;
-  balance_gt?: InputMaybe<Scalars['BigInt']>;
-  balance_lt?: InputMaybe<Scalars['BigInt']>;
-  balance_gte?: InputMaybe<Scalars['BigInt']>;
-  balance_lte?: InputMaybe<Scalars['BigInt']>;
-  balance_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  balance_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  claimedAmount?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_not?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_gt?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_lt?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_gte?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_lte?: InputMaybe<Scalars['BigInt']>;
+  claimedAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  claimedAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  milestones_?: InputMaybe<MilestoneRecord_filter>;
+  pledges_?: InputMaybe<PledgeRecord_filter>;
   pledgerCount?: InputMaybe<Scalars['Int']>;
   pledgerCount_not?: InputMaybe<Scalars['Int']>;
   pledgerCount_gt?: InputMaybe<Scalars['Int']>;
@@ -4723,20 +5005,54 @@ export type CommonGoodRecord_filter = {
   withdrawnPledgerCount_lte?: InputMaybe<Scalars['Int']>;
   withdrawnPledgerCount_in?: InputMaybe<Array<Scalars['Int']>>;
   withdrawnPledgerCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  winner?: InputMaybe<Scalars['Bytes']>;
-  winner_not?: InputMaybe<Scalars['Bytes']>;
-  winner_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  winner_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  winner_contains?: InputMaybe<Scalars['Bytes']>;
-  winner_not_contains?: InputMaybe<Scalars['Bytes']>;
-  lastUpdateTime?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_not?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_gt?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_lt?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_gte?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_lte?: InputMaybe<Scalars['BigInt']>;
-  lastUpdateTime_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  lastUpdateTime_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  createdEvent_?: InputMaybe<CommonGoodCreatedEvent_filter>;
+  pledgeWithdrawEvents_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  pledgeEvents_?: InputMaybe<PledgeEvent_filter>;
+  nextEvents_?: InputMaybe<NextMilestoneStartedEvent_filter>;
+  succeeded?: InputMaybe<Scalars['String']>;
+  succeeded_not?: InputMaybe<Scalars['String']>;
+  succeeded_gt?: InputMaybe<Scalars['String']>;
+  succeeded_lt?: InputMaybe<Scalars['String']>;
+  succeeded_gte?: InputMaybe<Scalars['String']>;
+  succeeded_lte?: InputMaybe<Scalars['String']>;
+  succeeded_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_not_in?: InputMaybe<Array<Scalars['String']>>;
+  succeeded_contains?: InputMaybe<Scalars['String']>;
+  succeeded_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains?: InputMaybe<Scalars['String']>;
+  succeeded_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with?: InputMaybe<Scalars['String']>;
+  succeeded_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  succeeded_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  failed?: InputMaybe<Scalars['String']>;
+  failed_not?: InputMaybe<Scalars['String']>;
+  failed_gt?: InputMaybe<Scalars['String']>;
+  failed_lt?: InputMaybe<Scalars['String']>;
+  failed_gte?: InputMaybe<Scalars['String']>;
+  failed_lte?: InputMaybe<Scalars['String']>;
+  failed_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_not_in?: InputMaybe<Array<Scalars['String']>>;
+  failed_contains?: InputMaybe<Scalars['String']>;
+  failed_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_contains?: InputMaybe<Scalars['String']>;
+  failed_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  failed_starts_with?: InputMaybe<Scalars['String']>;
+  failed_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with?: InputMaybe<Scalars['String']>;
+  failed_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_ends_with?: InputMaybe<Scalars['String']>;
+  failed_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with?: InputMaybe<Scalars['String']>;
+  failed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  failed_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
+  claimedEvents_?: InputMaybe<FundsClaimedEvent_filter>;
+  events_?: InputMaybe<CommonGoodEventRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -4745,33 +5061,32 @@ export type CommonGoodRecord_orderBy =
   | 'id'
   | 'contractAddress'
   | 'initializerAddress'
-  | 'operatorAddress'
-  | 'judge'
+  | 'adminAddresses'
+  | 'teamAddress'
   | 'metadataCID'
   | 'metadataContents'
-  | 'minPledgeAmount'
-  | 'fundingDueAt'
-  | 'verdictDueAt'
-  | 'pledgeTokenAddress'
   | 'factory'
   | 'createdAt'
+  | 'lastUpdateTime'
   | 'state'
+  | 'currentMilestoneStartDate'
+  | 'lastMilestoneEndDate'
+  | 'balance'
   | 'raisedAmount'
   | 'withdrawnAmount'
-  | 'balance'
+  | 'claimedAmount'
+  | 'milestones'
   | 'pledges'
   | 'pledgerCount'
   | 'withdrawnPledgerCount'
   | 'createdEvent'
   | 'pledgeWithdrawEvents'
   | 'pledgeEvents'
-  | 'verdictEvent'
-  | 'fundRaisingTimedOutEvent'
-  | 'judgementTimedOutEvent'
-  | 'claimedEvent'
-  | 'events'
-  | 'winner'
-  | 'lastUpdateTime';
+  | 'nextEvents'
+  | 'succeeded'
+  | 'failed'
+  | 'claimedEvents'
+  | 'events';
 
 export type EoaEventRecord = {
   id: Scalars['ID'];
@@ -4781,10 +5096,9 @@ export type EoaEventRecord = {
   created?: Maybe<CommonGoodCreatedEvent>;
   pledged?: Maybe<PledgeEvent>;
   withdrew?: Maybe<PledgeWithdrawnEvent>;
-  verdict?: Maybe<VerdictEvent>;
   claimed?: Maybe<FundsClaimedEvent>;
-  judgeMissedVerdict?: Maybe<JudgeEvaluationTimedOutEvent>;
-  operatorMissedFundraising?: Maybe<FundRaisingTimedOutEvent>;
+  teamSucceededFundraising?: Maybe<ProjectSucceededFundraisingEvent>;
+  teamMissedFundraising?: Maybe<ProjectFailedFundraisingEvent>;
   updated?: Maybe<MetadataUpdatedEvent>;
   announced?: Maybe<AnnouncementEvent>;
 };
@@ -4824,6 +5138,7 @@ export type EoaEventRecord_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   timestamp?: InputMaybe<Scalars['BigInt']>;
   timestamp_not?: InputMaybe<Scalars['BigInt']>;
   timestamp_gt?: InputMaybe<Scalars['BigInt']>;
@@ -4852,6 +5167,7 @@ export type EoaEventRecord_filter = {
   created_ends_with_nocase?: InputMaybe<Scalars['String']>;
   created_not_ends_with?: InputMaybe<Scalars['String']>;
   created_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  created_?: InputMaybe<CommonGoodCreatedEvent_filter>;
   pledged?: InputMaybe<Scalars['String']>;
   pledged_not?: InputMaybe<Scalars['String']>;
   pledged_gt?: InputMaybe<Scalars['String']>;
@@ -4872,6 +5188,7 @@ export type EoaEventRecord_filter = {
   pledged_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledged_?: InputMaybe<PledgeEvent_filter>;
   withdrew?: InputMaybe<Scalars['String']>;
   withdrew_not?: InputMaybe<Scalars['String']>;
   withdrew_gt?: InputMaybe<Scalars['String']>;
@@ -4892,26 +5209,7 @@ export type EoaEventRecord_filter = {
   withdrew_ends_with_nocase?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict?: InputMaybe<Scalars['String']>;
-  verdict_not?: InputMaybe<Scalars['String']>;
-  verdict_gt?: InputMaybe<Scalars['String']>;
-  verdict_lt?: InputMaybe<Scalars['String']>;
-  verdict_gte?: InputMaybe<Scalars['String']>;
-  verdict_lte?: InputMaybe<Scalars['String']>;
-  verdict_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_not_in?: InputMaybe<Array<Scalars['String']>>;
-  verdict_contains?: InputMaybe<Scalars['String']>;
-  verdict_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_contains?: InputMaybe<Scalars['String']>;
-  verdict_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  verdict_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with?: InputMaybe<Scalars['String']>;
-  verdict_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with?: InputMaybe<Scalars['String']>;
-  verdict_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  withdrew_?: InputMaybe<PledgeWithdrawnEvent_filter>;
   claimed?: InputMaybe<Scalars['String']>;
   claimed_not?: InputMaybe<Scalars['String']>;
   claimed_gt?: InputMaybe<Scalars['String']>;
@@ -4932,46 +5230,49 @@ export type EoaEventRecord_filter = {
   claimed_ends_with_nocase?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with?: InputMaybe<Scalars['String']>;
   claimed_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_gt?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_lt?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_gte?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_lte?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_in?: InputMaybe<Array<Scalars['String']>>;
-  judgeMissedVerdict_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judgeMissedVerdict_contains?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_contains?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_starts_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_starts_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_ends_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_ends_with?: InputMaybe<Scalars['String']>;
-  judgeMissedVerdict_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_gt?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_lt?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_gte?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_lte?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_in?: InputMaybe<Array<Scalars['String']>>;
-  operatorMissedFundraising_not_in?: InputMaybe<Array<Scalars['String']>>;
-  operatorMissedFundraising_contains?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_contains_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_contains?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_starts_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_starts_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_ends_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_ends_with?: InputMaybe<Scalars['String']>;
-  operatorMissedFundraising_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  claimed_?: InputMaybe<FundsClaimedEvent_filter>;
+  teamSucceededFundraising?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_gt?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_lt?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_gte?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_lte?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_in?: InputMaybe<Array<Scalars['String']>>;
+  teamSucceededFundraising_not_in?: InputMaybe<Array<Scalars['String']>>;
+  teamSucceededFundraising_contains?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_contains?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_starts_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_starts_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_ends_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_ends_with?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamSucceededFundraising_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  teamMissedFundraising?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_gt?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_lt?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_gte?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_lte?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_in?: InputMaybe<Array<Scalars['String']>>;
+  teamMissedFundraising_not_in?: InputMaybe<Array<Scalars['String']>>;
+  teamMissedFundraising_contains?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_contains?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_starts_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_starts_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_ends_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_ends_with?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  teamMissedFundraising_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   updated?: InputMaybe<Scalars['String']>;
   updated_not?: InputMaybe<Scalars['String']>;
   updated_gt?: InputMaybe<Scalars['String']>;
@@ -4992,6 +5293,7 @@ export type EoaEventRecord_filter = {
   updated_ends_with_nocase?: InputMaybe<Scalars['String']>;
   updated_not_ends_with?: InputMaybe<Scalars['String']>;
   updated_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  updated_?: InputMaybe<MetadataUpdatedEvent_filter>;
   announced?: InputMaybe<Scalars['String']>;
   announced_not?: InputMaybe<Scalars['String']>;
   announced_gt?: InputMaybe<Scalars['String']>;
@@ -5012,6 +5314,7 @@ export type EoaEventRecord_filter = {
   announced_ends_with_nocase?: InputMaybe<Scalars['String']>;
   announced_not_ends_with?: InputMaybe<Scalars['String']>;
   announced_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  announced_?: InputMaybe<AnnouncementEvent_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -5024,10 +5327,9 @@ export type EoaEventRecord_orderBy =
   | 'created'
   | 'pledged'
   | 'withdrew'
-  | 'verdict'
   | 'claimed'
-  | 'judgeMissedVerdict'
-  | 'operatorMissedFundraising'
+  | 'teamSucceededFundraising'
+  | 'teamMissedFundraising'
   | 'updated'
   | 'announced';
 
@@ -5043,20 +5345,18 @@ export type EoaRecord = {
   createdCount: Scalars['Int'];
   pledgedCount: Scalars['Int'];
   withdrewCount: Scalars['Int'];
-  verdictCount: Scalars['Int'];
   claimedCount: Scalars['Int'];
-  judgeMissedVerdictCount: Scalars['Int'];
-  operatorMissedFundraisingCount: Scalars['Int'];
+  teamFailedCount: Scalars['Int'];
+  teamSucceededCount: Scalars['Int'];
   updatesCount: Scalars['Int'];
   announcementCount: Scalars['Int'];
   pledges: Array<PledgeRecord>;
   createdEvents: Array<CommonGoodCreatedEvent>;
   pledgedEvents: Array<PledgeEvent>;
   withdrewEvents: Array<PledgeWithdrawnEvent>;
-  verdictEvents: Array<VerdictEvent>;
   claimedEvents: Array<FundsClaimedEvent>;
-  judgeMissedVerdictEvents: Array<JudgeEvaluationTimedOutEvent>;
-  operatorMissedFundraisingEvents: Array<FundRaisingTimedOutEvent>;
+  teamFailedEvents: Array<ProjectFailedFundraisingEvent>;
+  teamSucceededEvents: Array<ProjectSucceededFundraisingEvent>;
   updatesEvents: Array<MetadataUpdatedEvent>;
   announcementEvents?: Maybe<AnnouncementEvent>;
   events: Array<EoaEventRecord>;
@@ -5099,15 +5399,6 @@ export type EoaRecordwithdrewEventsArgs = {
 };
 
 
-export type EoaRecordverdictEventsArgs = {
-  skip?: InputMaybe<Scalars['Int']>;
-  first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<VerdictEvent_orderBy>;
-  orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<VerdictEvent_filter>;
-};
-
-
 export type EoaRecordclaimedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
@@ -5117,21 +5408,21 @@ export type EoaRecordclaimedEventsArgs = {
 };
 
 
-export type EoaRecordjudgeMissedVerdictEventsArgs = {
+export type EoaRecordteamFailedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<JudgeEvaluationTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectFailedFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<JudgeEvaluationTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
 };
 
 
-export type EoaRecordoperatorMissedFundraisingEventsArgs = {
+export type EoaRecordteamSucceededEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<FundRaisingTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectSucceededFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<FundRaisingTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
 };
 
 
@@ -5241,14 +5532,6 @@ export type EoaRecord_filter = {
   withdrewCount_lte?: InputMaybe<Scalars['Int']>;
   withdrewCount_in?: InputMaybe<Array<Scalars['Int']>>;
   withdrewCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  verdictCount?: InputMaybe<Scalars['Int']>;
-  verdictCount_not?: InputMaybe<Scalars['Int']>;
-  verdictCount_gt?: InputMaybe<Scalars['Int']>;
-  verdictCount_lt?: InputMaybe<Scalars['Int']>;
-  verdictCount_gte?: InputMaybe<Scalars['Int']>;
-  verdictCount_lte?: InputMaybe<Scalars['Int']>;
-  verdictCount_in?: InputMaybe<Array<Scalars['Int']>>;
-  verdictCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
   claimedCount?: InputMaybe<Scalars['Int']>;
   claimedCount_not?: InputMaybe<Scalars['Int']>;
   claimedCount_gt?: InputMaybe<Scalars['Int']>;
@@ -5257,22 +5540,22 @@ export type EoaRecord_filter = {
   claimedCount_lte?: InputMaybe<Scalars['Int']>;
   claimedCount_in?: InputMaybe<Array<Scalars['Int']>>;
   claimedCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  judgeMissedVerdictCount?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_not?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_gt?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_lt?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_gte?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_lte?: InputMaybe<Scalars['Int']>;
-  judgeMissedVerdictCount_in?: InputMaybe<Array<Scalars['Int']>>;
-  judgeMissedVerdictCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
-  operatorMissedFundraisingCount?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_not?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_gt?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_lt?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_gte?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_lte?: InputMaybe<Scalars['Int']>;
-  operatorMissedFundraisingCount_in?: InputMaybe<Array<Scalars['Int']>>;
-  operatorMissedFundraisingCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamFailedCount?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_not?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_gt?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_lt?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_gte?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_lte?: InputMaybe<Scalars['Int']>;
+  teamFailedCount_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamFailedCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamSucceededCount?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_not?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_gt?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_lt?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_gte?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_lte?: InputMaybe<Scalars['Int']>;
+  teamSucceededCount_in?: InputMaybe<Array<Scalars['Int']>>;
+  teamSucceededCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
   updatesCount?: InputMaybe<Scalars['Int']>;
   updatesCount_not?: InputMaybe<Scalars['Int']>;
   updatesCount_gt?: InputMaybe<Scalars['Int']>;
@@ -5289,6 +5572,16 @@ export type EoaRecord_filter = {
   announcementCount_lte?: InputMaybe<Scalars['Int']>;
   announcementCount_in?: InputMaybe<Array<Scalars['Int']>>;
   announcementCount_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  pledges_?: InputMaybe<PledgeRecord_filter>;
+  createdEvents_?: InputMaybe<CommonGoodCreatedEvent_filter>;
+  pledgedEvents_?: InputMaybe<PledgeEvent_filter>;
+  withdrewEvents_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  claimedEvents_?: InputMaybe<FundsClaimedEvent_filter>;
+  teamFailedEvents_?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
+  teamSucceededEvents_?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
+  updatesEvents_?: InputMaybe<MetadataUpdatedEvent_filter>;
+  announcementEvents_?: InputMaybe<AnnouncementEvent_filter>;
+  events_?: InputMaybe<EoaEventRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -5305,20 +5598,18 @@ export type EoaRecord_orderBy =
   | 'createdCount'
   | 'pledgedCount'
   | 'withdrewCount'
-  | 'verdictCount'
   | 'claimedCount'
-  | 'judgeMissedVerdictCount'
-  | 'operatorMissedFundraisingCount'
+  | 'teamFailedCount'
+  | 'teamSucceededCount'
   | 'updatesCount'
   | 'announcementCount'
   | 'pledges'
   | 'createdEvents'
   | 'pledgedEvents'
   | 'withdrewEvents'
-  | 'verdictEvents'
   | 'claimedEvents'
-  | 'judgeMissedVerdictEvents'
-  | 'operatorMissedFundraisingEvents'
+  | 'teamFailedEvents'
+  | 'teamSucceededEvents'
   | 'updatesEvents'
   | 'announcementEvents'
   | 'events';
@@ -5355,6 +5646,7 @@ export type FactoryRecord_filter = {
   count_lte?: InputMaybe<Scalars['BigInt']>;
   count_in?: InputMaybe<Array<Scalars['BigInt']>>;
   count_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGoods_?: InputMaybe<CommonGoodRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -5363,98 +5655,6 @@ export type FactoryRecord_orderBy =
   | 'id'
   | 'count'
   | 'commonGoods';
-
-export type FundRaisingTimedOutEvent = {
-  id: Scalars['ID'];
-  txHash: Scalars['Bytes'];
-  timestamp: Scalars['BigInt'];
-  commonGood: CommonGoodRecord;
-  fundsRaised: Scalars['BigInt'];
-  operator: EoaRecord;
-};
-
-export type FundRaisingTimedOutEvent_filter = {
-  id?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  txHash?: InputMaybe<Scalars['Bytes']>;
-  txHash_not?: InputMaybe<Scalars['Bytes']>;
-  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_contains?: InputMaybe<Scalars['Bytes']>;
-  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
-  timestamp?: InputMaybe<Scalars['BigInt']>;
-  timestamp_not?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  commonGood?: InputMaybe<Scalars['String']>;
-  commonGood_not?: InputMaybe<Scalars['String']>;
-  commonGood_gt?: InputMaybe<Scalars['String']>;
-  commonGood_lt?: InputMaybe<Scalars['String']>;
-  commonGood_gte?: InputMaybe<Scalars['String']>;
-  commonGood_lte?: InputMaybe<Scalars['String']>;
-  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_contains?: InputMaybe<Scalars['String']>;
-  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  fundsRaised?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_not?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_gt?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_lt?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_gte?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_lte?: InputMaybe<Scalars['BigInt']>;
-  fundsRaised_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  fundsRaised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  operator?: InputMaybe<Scalars['String']>;
-  operator_not?: InputMaybe<Scalars['String']>;
-  operator_gt?: InputMaybe<Scalars['String']>;
-  operator_lt?: InputMaybe<Scalars['String']>;
-  operator_gte?: InputMaybe<Scalars['String']>;
-  operator_lte?: InputMaybe<Scalars['String']>;
-  operator_in?: InputMaybe<Array<Scalars['String']>>;
-  operator_not_in?: InputMaybe<Array<Scalars['String']>>;
-  operator_contains?: InputMaybe<Scalars['String']>;
-  operator_contains_nocase?: InputMaybe<Scalars['String']>;
-  operator_not_contains?: InputMaybe<Scalars['String']>;
-  operator_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  operator_starts_with?: InputMaybe<Scalars['String']>;
-  operator_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operator_not_starts_with?: InputMaybe<Scalars['String']>;
-  operator_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  operator_ends_with?: InputMaybe<Scalars['String']>;
-  operator_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  operator_not_ends_with?: InputMaybe<Scalars['String']>;
-  operator_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  /** Filter for the block changed event. */
-  _change_block?: InputMaybe<BlockChangedFilter>;
-};
-
-export type FundRaisingTimedOutEvent_orderBy =
-  | 'id'
-  | 'txHash'
-  | 'timestamp'
-  | 'commonGood'
-  | 'fundsRaised'
-  | 'operator';
 
 export type FundsClaimedEvent = {
   id: Scalars['ID'];
@@ -5508,6 +5708,7 @@ export type FundsClaimedEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   by?: InputMaybe<Scalars['String']>;
   by_not?: InputMaybe<Scalars['String']>;
   by_gt?: InputMaybe<Scalars['String']>;
@@ -5528,6 +5729,7 @@ export type FundsClaimedEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   amount?: InputMaybe<Scalars['BigInt']>;
   amount_not?: InputMaybe<Scalars['BigInt']>;
   amount_gt?: InputMaybe<Scalars['BigInt']>;
@@ -5547,88 +5749,6 @@ export type FundsClaimedEvent_orderBy =
   | 'commonGood'
   | 'by'
   | 'amount';
-
-export type JudgeEvaluationTimedOutEvent = {
-  id: Scalars['ID'];
-  txHash: Scalars['Bytes'];
-  timestamp: Scalars['BigInt'];
-  commonGood: CommonGoodRecord;
-  judge: EoaRecord;
-};
-
-export type JudgeEvaluationTimedOutEvent_filter = {
-  id?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  txHash?: InputMaybe<Scalars['Bytes']>;
-  txHash_not?: InputMaybe<Scalars['Bytes']>;
-  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_contains?: InputMaybe<Scalars['Bytes']>;
-  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
-  timestamp?: InputMaybe<Scalars['BigInt']>;
-  timestamp_not?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  commonGood?: InputMaybe<Scalars['String']>;
-  commonGood_not?: InputMaybe<Scalars['String']>;
-  commonGood_gt?: InputMaybe<Scalars['String']>;
-  commonGood_lt?: InputMaybe<Scalars['String']>;
-  commonGood_gte?: InputMaybe<Scalars['String']>;
-  commonGood_lte?: InputMaybe<Scalars['String']>;
-  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_contains?: InputMaybe<Scalars['String']>;
-  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judge?: InputMaybe<Scalars['String']>;
-  judge_not?: InputMaybe<Scalars['String']>;
-  judge_gt?: InputMaybe<Scalars['String']>;
-  judge_lt?: InputMaybe<Scalars['String']>;
-  judge_gte?: InputMaybe<Scalars['String']>;
-  judge_lte?: InputMaybe<Scalars['String']>;
-  judge_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_not_in?: InputMaybe<Array<Scalars['String']>>;
-  judge_contains?: InputMaybe<Scalars['String']>;
-  judge_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_contains?: InputMaybe<Scalars['String']>;
-  judge_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  judge_starts_with?: InputMaybe<Scalars['String']>;
-  judge_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with?: InputMaybe<Scalars['String']>;
-  judge_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_ends_with?: InputMaybe<Scalars['String']>;
-  judge_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with?: InputMaybe<Scalars['String']>;
-  judge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  /** Filter for the block changed event. */
-  _change_block?: InputMaybe<BlockChangedFilter>;
-};
-
-export type JudgeEvaluationTimedOutEvent_orderBy =
-  | 'id'
-  | 'txHash'
-  | 'timestamp'
-  | 'commonGood'
-  | 'judge';
 
 export type MetadataUpdatedEvent = {
   id: Scalars['ID'];
@@ -5683,6 +5803,7 @@ export type MetadataUpdatedEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   CID?: InputMaybe<Scalars['Bytes']>;
   CID_not?: InputMaybe<Scalars['Bytes']>;
   CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
@@ -5729,6 +5850,7 @@ export type MetadataUpdatedEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -5742,6 +5864,203 @@ export type MetadataUpdatedEvent_orderBy =
   | 'contents'
   | 'by';
 
+export type MilestoneRecord = {
+  id: Scalars['ID'];
+  index: Scalars['Int'];
+  startDate: Scalars['BigInt'];
+  duration: Scalars['BigInt'];
+  minRaisedAmount: Scalars['BigInt'];
+  fundReleaseAmount: Scalars['BigInt'];
+  CID: Scalars['Bytes'];
+  commonGood: CommonGoodRecord;
+  status: MilestoneRecordStatus;
+};
+
+export type MilestoneRecordStatus =
+  | 'UPCOMING'
+  | 'ACTIVE'
+  | 'FAILED'
+  | 'SUCCEEDED';
+
+export type MilestoneRecord_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  index?: InputMaybe<Scalars['Int']>;
+  index_not?: InputMaybe<Scalars['Int']>;
+  index_gt?: InputMaybe<Scalars['Int']>;
+  index_lt?: InputMaybe<Scalars['Int']>;
+  index_gte?: InputMaybe<Scalars['Int']>;
+  index_lte?: InputMaybe<Scalars['Int']>;
+  index_in?: InputMaybe<Array<Scalars['Int']>>;
+  index_not_in?: InputMaybe<Array<Scalars['Int']>>;
+  startDate?: InputMaybe<Scalars['BigInt']>;
+  startDate_not?: InputMaybe<Scalars['BigInt']>;
+  startDate_gt?: InputMaybe<Scalars['BigInt']>;
+  startDate_lt?: InputMaybe<Scalars['BigInt']>;
+  startDate_gte?: InputMaybe<Scalars['BigInt']>;
+  startDate_lte?: InputMaybe<Scalars['BigInt']>;
+  startDate_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  startDate_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  duration?: InputMaybe<Scalars['BigInt']>;
+  duration_not?: InputMaybe<Scalars['BigInt']>;
+  duration_gt?: InputMaybe<Scalars['BigInt']>;
+  duration_lt?: InputMaybe<Scalars['BigInt']>;
+  duration_gte?: InputMaybe<Scalars['BigInt']>;
+  duration_lte?: InputMaybe<Scalars['BigInt']>;
+  duration_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  duration_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  minRaisedAmount?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_not?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_gt?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_lt?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_gte?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_lte?: InputMaybe<Scalars['BigInt']>;
+  minRaisedAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  minRaisedAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundReleaseAmount?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_not?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_gt?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_lt?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_gte?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_lte?: InputMaybe<Scalars['BigInt']>;
+  fundReleaseAmount_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundReleaseAmount_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  CID?: InputMaybe<Scalars['Bytes']>;
+  CID_not?: InputMaybe<Scalars['Bytes']>;
+  CID_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  CID_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  CID_contains?: InputMaybe<Scalars['Bytes']>;
+  CID_not_contains?: InputMaybe<Scalars['Bytes']>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  status?: InputMaybe<MilestoneRecordStatus>;
+  status_not?: InputMaybe<MilestoneRecordStatus>;
+  status_in?: InputMaybe<Array<MilestoneRecordStatus>>;
+  status_not_in?: InputMaybe<Array<MilestoneRecordStatus>>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type MilestoneRecord_orderBy =
+  | 'id'
+  | 'index'
+  | 'startDate'
+  | 'duration'
+  | 'minRaisedAmount'
+  | 'fundReleaseAmount'
+  | 'CID'
+  | 'commonGood'
+  | 'status';
+
+export type NextMilestoneStartedEvent = {
+  id: Scalars['ID'];
+  txHash: Scalars['Bytes'];
+  timestamp: Scalars['BigInt'];
+  current: MilestoneRecord;
+  commonGood: CommonGoodRecord;
+};
+
+export type NextMilestoneStartedEvent_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  txHash?: InputMaybe<Scalars['Bytes']>;
+  txHash_not?: InputMaybe<Scalars['Bytes']>;
+  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_contains?: InputMaybe<Scalars['Bytes']>;
+  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
+  timestamp?: InputMaybe<Scalars['BigInt']>;
+  timestamp_not?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  current?: InputMaybe<Scalars['String']>;
+  current_not?: InputMaybe<Scalars['String']>;
+  current_gt?: InputMaybe<Scalars['String']>;
+  current_lt?: InputMaybe<Scalars['String']>;
+  current_gte?: InputMaybe<Scalars['String']>;
+  current_lte?: InputMaybe<Scalars['String']>;
+  current_in?: InputMaybe<Array<Scalars['String']>>;
+  current_not_in?: InputMaybe<Array<Scalars['String']>>;
+  current_contains?: InputMaybe<Scalars['String']>;
+  current_contains_nocase?: InputMaybe<Scalars['String']>;
+  current_not_contains?: InputMaybe<Scalars['String']>;
+  current_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  current_starts_with?: InputMaybe<Scalars['String']>;
+  current_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  current_not_starts_with?: InputMaybe<Scalars['String']>;
+  current_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  current_ends_with?: InputMaybe<Scalars['String']>;
+  current_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  current_not_ends_with?: InputMaybe<Scalars['String']>;
+  current_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  current_?: InputMaybe<MilestoneRecord_filter>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type NextMilestoneStartedEvent_orderBy =
+  | 'id'
+  | 'txHash'
+  | 'timestamp'
+  | 'current'
+  | 'commonGood';
+
 /** Defines the order direction, either ascending or descending */
 export type OrderDirection =
   | 'asc'
@@ -5753,7 +6072,7 @@ export type PledgeEvent = {
   timestamp: Scalars['BigInt'];
   commonGood: CommonGoodRecord;
   pledge: PledgeRecord;
-  comment?: Maybe<Scalars['String']>;
+  comment: Scalars['String'];
   amount: Scalars['BigInt'];
   by: EoaRecord;
   pledgeBalance: Scalars['BigInt'];
@@ -5772,6 +6091,7 @@ export type PledgeEventRecord = {
   txHash: Scalars['Bytes'];
   pledge: PledgeRecord;
   timestamp: Scalars['BigInt'];
+  commonGood: CommonGoodRecord;
   pledged?: Maybe<PledgeEvent>;
   withdrew?: Maybe<PledgeWithdrawnEvent>;
 };
@@ -5811,6 +6131,7 @@ export type PledgeEventRecord_filter = {
   pledge_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledge_?: InputMaybe<PledgeRecord_filter>;
   timestamp?: InputMaybe<Scalars['BigInt']>;
   timestamp_not?: InputMaybe<Scalars['BigInt']>;
   timestamp_gt?: InputMaybe<Scalars['BigInt']>;
@@ -5819,6 +6140,27 @@ export type PledgeEventRecord_filter = {
   timestamp_lte?: InputMaybe<Scalars['BigInt']>;
   timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
   timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   pledged?: InputMaybe<Scalars['String']>;
   pledged_not?: InputMaybe<Scalars['String']>;
   pledged_gt?: InputMaybe<Scalars['String']>;
@@ -5839,6 +6181,7 @@ export type PledgeEventRecord_filter = {
   pledged_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with?: InputMaybe<Scalars['String']>;
   pledged_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledged_?: InputMaybe<PledgeEvent_filter>;
   withdrew?: InputMaybe<Scalars['String']>;
   withdrew_not?: InputMaybe<Scalars['String']>;
   withdrew_gt?: InputMaybe<Scalars['String']>;
@@ -5859,6 +6202,7 @@ export type PledgeEventRecord_filter = {
   withdrew_ends_with_nocase?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with?: InputMaybe<Scalars['String']>;
   withdrew_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  withdrew_?: InputMaybe<PledgeWithdrawnEvent_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -5868,6 +6212,7 @@ export type PledgeEventRecord_orderBy =
   | 'txHash'
   | 'pledge'
   | 'timestamp'
+  | 'commonGood'
   | 'pledged'
   | 'withdrew';
 
@@ -5914,6 +6259,7 @@ export type PledgeEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   pledge?: InputMaybe<Scalars['String']>;
   pledge_not?: InputMaybe<Scalars['String']>;
   pledge_gt?: InputMaybe<Scalars['String']>;
@@ -5934,6 +6280,7 @@ export type PledgeEvent_filter = {
   pledge_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledge_?: InputMaybe<PledgeRecord_filter>;
   comment?: InputMaybe<Scalars['String']>;
   comment_not?: InputMaybe<Scalars['String']>;
   comment_gt?: InputMaybe<Scalars['String']>;
@@ -5982,6 +6329,7 @@ export type PledgeEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   pledgeBalance?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_not?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_gt?: InputMaybe<Scalars['BigInt']>;
@@ -6148,6 +6496,7 @@ export type PledgeRecord_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   commonGood?: InputMaybe<Scalars['String']>;
   commonGood_not?: InputMaybe<Scalars['String']>;
   commonGood_gt?: InputMaybe<Scalars['String']>;
@@ -6168,6 +6517,7 @@ export type PledgeRecord_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   balance?: InputMaybe<Scalars['BigInt']>;
   balance_not?: InputMaybe<Scalars['BigInt']>;
   balance_gt?: InputMaybe<Scalars['BigInt']>;
@@ -6212,6 +6562,9 @@ export type PledgeRecord_filter = {
   withdrawn_not?: InputMaybe<Scalars['Boolean']>;
   withdrawn_in?: InputMaybe<Array<Scalars['Boolean']>>;
   withdrawn_not_in?: InputMaybe<Array<Scalars['Boolean']>>;
+  pledgeEvents_?: InputMaybe<PledgeEvent_filter>;
+  withdrawEvent_?: InputMaybe<PledgeWithdrawnEvent_filter>;
+  events_?: InputMaybe<PledgeEventRecord_filter>;
   /** Filter for the block changed event. */
   _change_block?: InputMaybe<BlockChangedFilter>;
 };
@@ -6236,7 +6589,7 @@ export type PledgeWithdrawnEvent = {
   timestamp: Scalars['BigInt'];
   commonGood: CommonGoodRecord;
   pledge: PledgeRecord;
-  comment?: Maybe<Scalars['String']>;
+  comment: Scalars['String'];
   amountWithdrawn: Scalars['BigInt'];
   by: EoaRecord;
   pledgeBalance: Scalars['BigInt'];
@@ -6293,6 +6646,7 @@ export type PledgeWithdrawnEvent_filter = {
   commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
   commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
   pledge?: InputMaybe<Scalars['String']>;
   pledge_not?: InputMaybe<Scalars['String']>;
   pledge_gt?: InputMaybe<Scalars['String']>;
@@ -6313,6 +6667,7 @@ export type PledgeWithdrawnEvent_filter = {
   pledge_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  pledge_?: InputMaybe<PledgeRecord_filter>;
   comment?: InputMaybe<Scalars['String']>;
   comment_not?: InputMaybe<Scalars['String']>;
   comment_gt?: InputMaybe<Scalars['String']>;
@@ -6361,6 +6716,7 @@ export type PledgeWithdrawnEvent_filter = {
   by_ends_with_nocase?: InputMaybe<Scalars['String']>;
   by_not_ends_with?: InputMaybe<Scalars['String']>;
   by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  by_?: InputMaybe<EoaRecord_filter>;
   pledgeBalance?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_not?: InputMaybe<Scalars['BigInt']>;
   pledgeBalance_gt?: InputMaybe<Scalars['BigInt']>;
@@ -6456,6 +6812,240 @@ export type PledgeWithdrawnEvent_orderBy =
   | 'commonGoodWithdrawnAmount'
   | 'commonGoodPledgerCount';
 
+export type ProjectFailedFundraisingEvent = {
+  id: Scalars['ID'];
+  txHash: Scalars['Bytes'];
+  timestamp: Scalars['BigInt'];
+  commonGood: CommonGoodRecord;
+  fundsRaised: Scalars['BigInt'];
+  team: EoaRecord;
+  milestone: MilestoneRecord;
+};
+
+export type ProjectFailedFundraisingEvent_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  txHash?: InputMaybe<Scalars['Bytes']>;
+  txHash_not?: InputMaybe<Scalars['Bytes']>;
+  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_contains?: InputMaybe<Scalars['Bytes']>;
+  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
+  timestamp?: InputMaybe<Scalars['BigInt']>;
+  timestamp_not?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  fundsRaised?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_not?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundsRaised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  team?: InputMaybe<Scalars['String']>;
+  team_not?: InputMaybe<Scalars['String']>;
+  team_gt?: InputMaybe<Scalars['String']>;
+  team_lt?: InputMaybe<Scalars['String']>;
+  team_gte?: InputMaybe<Scalars['String']>;
+  team_lte?: InputMaybe<Scalars['String']>;
+  team_in?: InputMaybe<Array<Scalars['String']>>;
+  team_not_in?: InputMaybe<Array<Scalars['String']>>;
+  team_contains?: InputMaybe<Scalars['String']>;
+  team_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_not_contains?: InputMaybe<Scalars['String']>;
+  team_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_starts_with?: InputMaybe<Scalars['String']>;
+  team_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_starts_with?: InputMaybe<Scalars['String']>;
+  team_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_ends_with?: InputMaybe<Scalars['String']>;
+  team_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_ends_with?: InputMaybe<Scalars['String']>;
+  team_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_?: InputMaybe<EoaRecord_filter>;
+  milestone?: InputMaybe<Scalars['String']>;
+  milestone_not?: InputMaybe<Scalars['String']>;
+  milestone_gt?: InputMaybe<Scalars['String']>;
+  milestone_lt?: InputMaybe<Scalars['String']>;
+  milestone_gte?: InputMaybe<Scalars['String']>;
+  milestone_lte?: InputMaybe<Scalars['String']>;
+  milestone_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_not_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_contains?: InputMaybe<Scalars['String']>;
+  milestone_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_contains?: InputMaybe<Scalars['String']>;
+  milestone_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_?: InputMaybe<MilestoneRecord_filter>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type ProjectFailedFundraisingEvent_orderBy =
+  | 'id'
+  | 'txHash'
+  | 'timestamp'
+  | 'commonGood'
+  | 'fundsRaised'
+  | 'team'
+  | 'milestone';
+
+export type ProjectSucceededFundraisingEvent = {
+  id: Scalars['ID'];
+  txHash: Scalars['Bytes'];
+  timestamp: Scalars['BigInt'];
+  commonGood: CommonGoodRecord;
+  fundsRaised: Scalars['BigInt'];
+  team: EoaRecord;
+  milestone: MilestoneRecord;
+};
+
+export type ProjectSucceededFundraisingEvent_filter = {
+  id?: InputMaybe<Scalars['ID']>;
+  id_not?: InputMaybe<Scalars['ID']>;
+  id_gt?: InputMaybe<Scalars['ID']>;
+  id_lt?: InputMaybe<Scalars['ID']>;
+  id_gte?: InputMaybe<Scalars['ID']>;
+  id_lte?: InputMaybe<Scalars['ID']>;
+  id_in?: InputMaybe<Array<Scalars['ID']>>;
+  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
+  txHash?: InputMaybe<Scalars['Bytes']>;
+  txHash_not?: InputMaybe<Scalars['Bytes']>;
+  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
+  txHash_contains?: InputMaybe<Scalars['Bytes']>;
+  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
+  timestamp?: InputMaybe<Scalars['BigInt']>;
+  timestamp_not?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
+  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
+  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  commonGood?: InputMaybe<Scalars['String']>;
+  commonGood_not?: InputMaybe<Scalars['String']>;
+  commonGood_gt?: InputMaybe<Scalars['String']>;
+  commonGood_lt?: InputMaybe<Scalars['String']>;
+  commonGood_gte?: InputMaybe<Scalars['String']>;
+  commonGood_lte?: InputMaybe<Scalars['String']>;
+  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
+  commonGood_contains?: InputMaybe<Scalars['String']>;
+  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains?: InputMaybe<Scalars['String']>;
+  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
+  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  commonGood_?: InputMaybe<CommonGoodRecord_filter>;
+  fundsRaised?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_not?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lt?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_gte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_lte?: InputMaybe<Scalars['BigInt']>;
+  fundsRaised_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  fundsRaised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
+  team?: InputMaybe<Scalars['String']>;
+  team_not?: InputMaybe<Scalars['String']>;
+  team_gt?: InputMaybe<Scalars['String']>;
+  team_lt?: InputMaybe<Scalars['String']>;
+  team_gte?: InputMaybe<Scalars['String']>;
+  team_lte?: InputMaybe<Scalars['String']>;
+  team_in?: InputMaybe<Array<Scalars['String']>>;
+  team_not_in?: InputMaybe<Array<Scalars['String']>>;
+  team_contains?: InputMaybe<Scalars['String']>;
+  team_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_not_contains?: InputMaybe<Scalars['String']>;
+  team_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  team_starts_with?: InputMaybe<Scalars['String']>;
+  team_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_starts_with?: InputMaybe<Scalars['String']>;
+  team_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  team_ends_with?: InputMaybe<Scalars['String']>;
+  team_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_not_ends_with?: InputMaybe<Scalars['String']>;
+  team_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  team_?: InputMaybe<EoaRecord_filter>;
+  milestone?: InputMaybe<Scalars['String']>;
+  milestone_not?: InputMaybe<Scalars['String']>;
+  milestone_gt?: InputMaybe<Scalars['String']>;
+  milestone_lt?: InputMaybe<Scalars['String']>;
+  milestone_gte?: InputMaybe<Scalars['String']>;
+  milestone_lte?: InputMaybe<Scalars['String']>;
+  milestone_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_not_in?: InputMaybe<Array<Scalars['String']>>;
+  milestone_contains?: InputMaybe<Scalars['String']>;
+  milestone_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_contains?: InputMaybe<Scalars['String']>;
+  milestone_not_contains_nocase?: InputMaybe<Scalars['String']>;
+  milestone_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with?: InputMaybe<Scalars['String']>;
+  milestone_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with?: InputMaybe<Scalars['String']>;
+  milestone_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
+  milestone_?: InputMaybe<MilestoneRecord_filter>;
+  /** Filter for the block changed event. */
+  _change_block?: InputMaybe<BlockChangedFilter>;
+};
+
+export type ProjectSucceededFundraisingEvent_orderBy =
+  | 'id'
+  | 'txHash'
+  | 'timestamp'
+  | 'commonGood'
+  | 'fundsRaised'
+  | 'team'
+  | 'milestone';
+
 export type Query = {
   factoryRecord?: Maybe<FactoryRecord>;
   factoryRecords: Array<FactoryRecord>;
@@ -6469,16 +7059,18 @@ export type Query = {
   metadataUpdatedEvents: Array<MetadataUpdatedEvent>;
   announcementEvent?: Maybe<AnnouncementEvent>;
   announcementEvents: Array<AnnouncementEvent>;
-  verdictEvent?: Maybe<VerdictEvent>;
-  verdictEvents: Array<VerdictEvent>;
-  fundRaisingTimedOutEvent?: Maybe<FundRaisingTimedOutEvent>;
-  fundRaisingTimedOutEvents: Array<FundRaisingTimedOutEvent>;
-  judgeEvaluationTimedOutEvent?: Maybe<JudgeEvaluationTimedOutEvent>;
-  judgeEvaluationTimedOutEvents: Array<JudgeEvaluationTimedOutEvent>;
+  nextMilestoneStartedEvent?: Maybe<NextMilestoneStartedEvent>;
+  nextMilestoneStartedEvents: Array<NextMilestoneStartedEvent>;
+  projectSucceededFundraisingEvent?: Maybe<ProjectSucceededFundraisingEvent>;
+  projectSucceededFundraisingEvents: Array<ProjectSucceededFundraisingEvent>;
+  projectFailedFundraisingEvent?: Maybe<ProjectFailedFundraisingEvent>;
+  projectFailedFundraisingEvents: Array<ProjectFailedFundraisingEvent>;
   fundsClaimedEvent?: Maybe<FundsClaimedEvent>;
   fundsClaimedEvents: Array<FundsClaimedEvent>;
   commonGoodEventRecord?: Maybe<CommonGoodEventRecord>;
   commonGoodEventRecords: Array<CommonGoodEventRecord>;
+  milestoneRecord?: Maybe<MilestoneRecord>;
+  milestoneRecords: Array<MilestoneRecord>;
   commonGoodRecord?: Maybe<CommonGoodRecord>;
   commonGoodRecords: Array<CommonGoodRecord>;
   pledgeEventRecord?: Maybe<PledgeEventRecord>;
@@ -6602,55 +7194,55 @@ export type QueryannouncementEventsArgs = {
 };
 
 
-export type QueryverdictEventArgs = {
+export type QuerynextMilestoneStartedEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryverdictEventsArgs = {
+export type QuerynextMilestoneStartedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<VerdictEvent_orderBy>;
+  orderBy?: InputMaybe<NextMilestoneStartedEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<VerdictEvent_filter>;
+  where?: InputMaybe<NextMilestoneStartedEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryfundRaisingTimedOutEventArgs = {
+export type QueryprojectSucceededFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryfundRaisingTimedOutEventsArgs = {
+export type QueryprojectSucceededFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<FundRaisingTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectSucceededFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<FundRaisingTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryjudgeEvaluationTimedOutEventArgs = {
+export type QueryprojectFailedFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type QueryjudgeEvaluationTimedOutEventsArgs = {
+export type QueryprojectFailedFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<JudgeEvaluationTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectFailedFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<JudgeEvaluationTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -6687,6 +7279,24 @@ export type QuerycommonGoodEventRecordsArgs = {
   orderBy?: InputMaybe<CommonGoodEventRecord_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
   where?: InputMaybe<CommonGoodEventRecord_filter>;
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QuerymilestoneRecordArgs = {
+  id: Scalars['ID'];
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type QuerymilestoneRecordsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<MilestoneRecord_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<MilestoneRecord_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -6799,16 +7409,18 @@ export type Subscription = {
   metadataUpdatedEvents: Array<MetadataUpdatedEvent>;
   announcementEvent?: Maybe<AnnouncementEvent>;
   announcementEvents: Array<AnnouncementEvent>;
-  verdictEvent?: Maybe<VerdictEvent>;
-  verdictEvents: Array<VerdictEvent>;
-  fundRaisingTimedOutEvent?: Maybe<FundRaisingTimedOutEvent>;
-  fundRaisingTimedOutEvents: Array<FundRaisingTimedOutEvent>;
-  judgeEvaluationTimedOutEvent?: Maybe<JudgeEvaluationTimedOutEvent>;
-  judgeEvaluationTimedOutEvents: Array<JudgeEvaluationTimedOutEvent>;
+  nextMilestoneStartedEvent?: Maybe<NextMilestoneStartedEvent>;
+  nextMilestoneStartedEvents: Array<NextMilestoneStartedEvent>;
+  projectSucceededFundraisingEvent?: Maybe<ProjectSucceededFundraisingEvent>;
+  projectSucceededFundraisingEvents: Array<ProjectSucceededFundraisingEvent>;
+  projectFailedFundraisingEvent?: Maybe<ProjectFailedFundraisingEvent>;
+  projectFailedFundraisingEvents: Array<ProjectFailedFundraisingEvent>;
   fundsClaimedEvent?: Maybe<FundsClaimedEvent>;
   fundsClaimedEvents: Array<FundsClaimedEvent>;
   commonGoodEventRecord?: Maybe<CommonGoodEventRecord>;
   commonGoodEventRecords: Array<CommonGoodEventRecord>;
+  milestoneRecord?: Maybe<MilestoneRecord>;
+  milestoneRecords: Array<MilestoneRecord>;
   commonGoodRecord?: Maybe<CommonGoodRecord>;
   commonGoodRecords: Array<CommonGoodRecord>;
   pledgeEventRecord?: Maybe<PledgeEventRecord>;
@@ -6932,55 +7544,55 @@ export type SubscriptionannouncementEventsArgs = {
 };
 
 
-export type SubscriptionverdictEventArgs = {
+export type SubscriptionnextMilestoneStartedEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionverdictEventsArgs = {
+export type SubscriptionnextMilestoneStartedEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<VerdictEvent_orderBy>;
+  orderBy?: InputMaybe<NextMilestoneStartedEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<VerdictEvent_filter>;
+  where?: InputMaybe<NextMilestoneStartedEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionfundRaisingTimedOutEventArgs = {
+export type SubscriptionprojectSucceededFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionfundRaisingTimedOutEventsArgs = {
+export type SubscriptionprojectSucceededFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<FundRaisingTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectSucceededFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<FundRaisingTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectSucceededFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionjudgeEvaluationTimedOutEventArgs = {
+export type SubscriptionprojectFailedFundraisingEventArgs = {
   id: Scalars['ID'];
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
 
 
-export type SubscriptionjudgeEvaluationTimedOutEventsArgs = {
+export type SubscriptionprojectFailedFundraisingEventsArgs = {
   skip?: InputMaybe<Scalars['Int']>;
   first?: InputMaybe<Scalars['Int']>;
-  orderBy?: InputMaybe<JudgeEvaluationTimedOutEvent_orderBy>;
+  orderBy?: InputMaybe<ProjectFailedFundraisingEvent_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
-  where?: InputMaybe<JudgeEvaluationTimedOutEvent_filter>;
+  where?: InputMaybe<ProjectFailedFundraisingEvent_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -7017,6 +7629,24 @@ export type SubscriptioncommonGoodEventRecordsArgs = {
   orderBy?: InputMaybe<CommonGoodEventRecord_orderBy>;
   orderDirection?: InputMaybe<OrderDirection>;
   where?: InputMaybe<CommonGoodEventRecord_filter>;
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionmilestoneRecordArgs = {
+  id: Scalars['ID'];
+  block?: InputMaybe<Block_height>;
+  subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type SubscriptionmilestoneRecordsArgs = {
+  skip?: InputMaybe<Scalars['Int']>;
+  first?: InputMaybe<Scalars['Int']>;
+  orderBy?: InputMaybe<MilestoneRecord_orderBy>;
+  orderDirection?: InputMaybe<OrderDirection>;
+  where?: InputMaybe<MilestoneRecord_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
 };
@@ -7116,148 +7746,6 @@ export type Subscription_metaArgs = {
   block?: InputMaybe<Block_height>;
 };
 
-export type VerdictEvent = {
-  id: Scalars['ID'];
-  txHash: Scalars['Bytes'];
-  timestamp: Scalars['BigInt'];
-  commonGood: CommonGoodRecord;
-  winner: EoaRecord;
-  comment?: Maybe<Scalars['String']>;
-  raised: Scalars['BigInt'];
-  by: EoaRecord;
-  success?: Maybe<Scalars['Boolean']>;
-};
-
-export type VerdictEvent_filter = {
-  id?: InputMaybe<Scalars['ID']>;
-  id_not?: InputMaybe<Scalars['ID']>;
-  id_gt?: InputMaybe<Scalars['ID']>;
-  id_lt?: InputMaybe<Scalars['ID']>;
-  id_gte?: InputMaybe<Scalars['ID']>;
-  id_lte?: InputMaybe<Scalars['ID']>;
-  id_in?: InputMaybe<Array<Scalars['ID']>>;
-  id_not_in?: InputMaybe<Array<Scalars['ID']>>;
-  txHash?: InputMaybe<Scalars['Bytes']>;
-  txHash_not?: InputMaybe<Scalars['Bytes']>;
-  txHash_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_not_in?: InputMaybe<Array<Scalars['Bytes']>>;
-  txHash_contains?: InputMaybe<Scalars['Bytes']>;
-  txHash_not_contains?: InputMaybe<Scalars['Bytes']>;
-  timestamp?: InputMaybe<Scalars['BigInt']>;
-  timestamp_not?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lt?: InputMaybe<Scalars['BigInt']>;
-  timestamp_gte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_lte?: InputMaybe<Scalars['BigInt']>;
-  timestamp_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  timestamp_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  commonGood?: InputMaybe<Scalars['String']>;
-  commonGood_not?: InputMaybe<Scalars['String']>;
-  commonGood_gt?: InputMaybe<Scalars['String']>;
-  commonGood_lt?: InputMaybe<Scalars['String']>;
-  commonGood_gte?: InputMaybe<Scalars['String']>;
-  commonGood_lte?: InputMaybe<Scalars['String']>;
-  commonGood_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_not_in?: InputMaybe<Array<Scalars['String']>>;
-  commonGood_contains?: InputMaybe<Scalars['String']>;
-  commonGood_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains?: InputMaybe<Scalars['String']>;
-  commonGood_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with?: InputMaybe<Scalars['String']>;
-  commonGood_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  winner?: InputMaybe<Scalars['String']>;
-  winner_not?: InputMaybe<Scalars['String']>;
-  winner_gt?: InputMaybe<Scalars['String']>;
-  winner_lt?: InputMaybe<Scalars['String']>;
-  winner_gte?: InputMaybe<Scalars['String']>;
-  winner_lte?: InputMaybe<Scalars['String']>;
-  winner_in?: InputMaybe<Array<Scalars['String']>>;
-  winner_not_in?: InputMaybe<Array<Scalars['String']>>;
-  winner_contains?: InputMaybe<Scalars['String']>;
-  winner_contains_nocase?: InputMaybe<Scalars['String']>;
-  winner_not_contains?: InputMaybe<Scalars['String']>;
-  winner_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  winner_starts_with?: InputMaybe<Scalars['String']>;
-  winner_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  winner_not_starts_with?: InputMaybe<Scalars['String']>;
-  winner_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  winner_ends_with?: InputMaybe<Scalars['String']>;
-  winner_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  winner_not_ends_with?: InputMaybe<Scalars['String']>;
-  winner_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  comment?: InputMaybe<Scalars['String']>;
-  comment_not?: InputMaybe<Scalars['String']>;
-  comment_gt?: InputMaybe<Scalars['String']>;
-  comment_lt?: InputMaybe<Scalars['String']>;
-  comment_gte?: InputMaybe<Scalars['String']>;
-  comment_lte?: InputMaybe<Scalars['String']>;
-  comment_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_not_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_contains?: InputMaybe<Scalars['String']>;
-  comment_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_contains?: InputMaybe<Scalars['String']>;
-  comment_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_starts_with?: InputMaybe<Scalars['String']>;
-  comment_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_ends_with?: InputMaybe<Scalars['String']>;
-  comment_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  raised?: InputMaybe<Scalars['BigInt']>;
-  raised_not?: InputMaybe<Scalars['BigInt']>;
-  raised_gt?: InputMaybe<Scalars['BigInt']>;
-  raised_lt?: InputMaybe<Scalars['BigInt']>;
-  raised_gte?: InputMaybe<Scalars['BigInt']>;
-  raised_lte?: InputMaybe<Scalars['BigInt']>;
-  raised_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  raised_not_in?: InputMaybe<Array<Scalars['BigInt']>>;
-  by?: InputMaybe<Scalars['String']>;
-  by_not?: InputMaybe<Scalars['String']>;
-  by_gt?: InputMaybe<Scalars['String']>;
-  by_lt?: InputMaybe<Scalars['String']>;
-  by_gte?: InputMaybe<Scalars['String']>;
-  by_lte?: InputMaybe<Scalars['String']>;
-  by_in?: InputMaybe<Array<Scalars['String']>>;
-  by_not_in?: InputMaybe<Array<Scalars['String']>>;
-  by_contains?: InputMaybe<Scalars['String']>;
-  by_contains_nocase?: InputMaybe<Scalars['String']>;
-  by_not_contains?: InputMaybe<Scalars['String']>;
-  by_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  by_starts_with?: InputMaybe<Scalars['String']>;
-  by_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  by_not_starts_with?: InputMaybe<Scalars['String']>;
-  by_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  by_ends_with?: InputMaybe<Scalars['String']>;
-  by_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  by_not_ends_with?: InputMaybe<Scalars['String']>;
-  by_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  success?: InputMaybe<Scalars['Boolean']>;
-  success_not?: InputMaybe<Scalars['Boolean']>;
-  success_in?: InputMaybe<Array<Scalars['Boolean']>>;
-  success_not_in?: InputMaybe<Array<Scalars['Boolean']>>;
-  /** Filter for the block changed event. */
-  _change_block?: InputMaybe<BlockChangedFilter>;
-};
-
-export type VerdictEvent_orderBy =
-  | 'id'
-  | 'txHash'
-  | 'timestamp'
-  | 'commonGood'
-  | 'winner'
-  | 'comment'
-  | 'raised'
-  | 'by'
-  | 'success';
-
 export type _Block_ = {
   /** The hash of the block */
   hash?: Maybe<Scalars['Bytes']>;
@@ -7314,17 +7802,17 @@ export type _SubgraphErrorPolicy_ =
   /** null **/
   announcementEvents: InContextSdkMethod<CommonGoodTypes.Query['announcementEvents'], CommonGoodTypes.QueryannouncementEventsArgs, MeshContext>,
   /** null **/
-  verdictEvent: InContextSdkMethod<CommonGoodTypes.Query['verdictEvent'], CommonGoodTypes.QueryverdictEventArgs, MeshContext>,
+  nextMilestoneStartedEvent: InContextSdkMethod<CommonGoodTypes.Query['nextMilestoneStartedEvent'], CommonGoodTypes.QuerynextMilestoneStartedEventArgs, MeshContext>,
   /** null **/
-  verdictEvents: InContextSdkMethod<CommonGoodTypes.Query['verdictEvents'], CommonGoodTypes.QueryverdictEventsArgs, MeshContext>,
+  nextMilestoneStartedEvents: InContextSdkMethod<CommonGoodTypes.Query['nextMilestoneStartedEvents'], CommonGoodTypes.QuerynextMilestoneStartedEventsArgs, MeshContext>,
   /** null **/
-  fundRaisingTimedOutEvent: InContextSdkMethod<CommonGoodTypes.Query['fundRaisingTimedOutEvent'], CommonGoodTypes.QueryfundRaisingTimedOutEventArgs, MeshContext>,
+  projectSucceededFundraisingEvent: InContextSdkMethod<CommonGoodTypes.Query['projectSucceededFundraisingEvent'], CommonGoodTypes.QueryprojectSucceededFundraisingEventArgs, MeshContext>,
   /** null **/
-  fundRaisingTimedOutEvents: InContextSdkMethod<CommonGoodTypes.Query['fundRaisingTimedOutEvents'], CommonGoodTypes.QueryfundRaisingTimedOutEventsArgs, MeshContext>,
+  projectSucceededFundraisingEvents: InContextSdkMethod<CommonGoodTypes.Query['projectSucceededFundraisingEvents'], CommonGoodTypes.QueryprojectSucceededFundraisingEventsArgs, MeshContext>,
   /** null **/
-  judgeEvaluationTimedOutEvent: InContextSdkMethod<CommonGoodTypes.Query['judgeEvaluationTimedOutEvent'], CommonGoodTypes.QueryjudgeEvaluationTimedOutEventArgs, MeshContext>,
+  projectFailedFundraisingEvent: InContextSdkMethod<CommonGoodTypes.Query['projectFailedFundraisingEvent'], CommonGoodTypes.QueryprojectFailedFundraisingEventArgs, MeshContext>,
   /** null **/
-  judgeEvaluationTimedOutEvents: InContextSdkMethod<CommonGoodTypes.Query['judgeEvaluationTimedOutEvents'], CommonGoodTypes.QueryjudgeEvaluationTimedOutEventsArgs, MeshContext>,
+  projectFailedFundraisingEvents: InContextSdkMethod<CommonGoodTypes.Query['projectFailedFundraisingEvents'], CommonGoodTypes.QueryprojectFailedFundraisingEventsArgs, MeshContext>,
   /** null **/
   fundsClaimedEvent: InContextSdkMethod<CommonGoodTypes.Query['fundsClaimedEvent'], CommonGoodTypes.QueryfundsClaimedEventArgs, MeshContext>,
   /** null **/
@@ -7333,6 +7821,10 @@ export type _SubgraphErrorPolicy_ =
   commonGoodEventRecord: InContextSdkMethod<CommonGoodTypes.Query['commonGoodEventRecord'], CommonGoodTypes.QuerycommonGoodEventRecordArgs, MeshContext>,
   /** null **/
   commonGoodEventRecords: InContextSdkMethod<CommonGoodTypes.Query['commonGoodEventRecords'], CommonGoodTypes.QuerycommonGoodEventRecordsArgs, MeshContext>,
+  /** null **/
+  milestoneRecord: InContextSdkMethod<CommonGoodTypes.Query['milestoneRecord'], CommonGoodTypes.QuerymilestoneRecordArgs, MeshContext>,
+  /** null **/
+  milestoneRecords: InContextSdkMethod<CommonGoodTypes.Query['milestoneRecords'], CommonGoodTypes.QuerymilestoneRecordsArgs, MeshContext>,
   /** null **/
   commonGoodRecord: InContextSdkMethod<CommonGoodTypes.Query['commonGoodRecord'], CommonGoodTypes.QuerycommonGoodRecordArgs, MeshContext>,
   /** null **/
@@ -7387,17 +7879,17 @@ export type SubscriptionCommonGoodSdk = {
   /** null **/
   announcementEvents: InContextSdkMethod<CommonGoodTypes.Subscription['announcementEvents'], CommonGoodTypes.SubscriptionannouncementEventsArgs, MeshContext>,
   /** null **/
-  verdictEvent: InContextSdkMethod<CommonGoodTypes.Subscription['verdictEvent'], CommonGoodTypes.SubscriptionverdictEventArgs, MeshContext>,
+  nextMilestoneStartedEvent: InContextSdkMethod<CommonGoodTypes.Subscription['nextMilestoneStartedEvent'], CommonGoodTypes.SubscriptionnextMilestoneStartedEventArgs, MeshContext>,
   /** null **/
-  verdictEvents: InContextSdkMethod<CommonGoodTypes.Subscription['verdictEvents'], CommonGoodTypes.SubscriptionverdictEventsArgs, MeshContext>,
+  nextMilestoneStartedEvents: InContextSdkMethod<CommonGoodTypes.Subscription['nextMilestoneStartedEvents'], CommonGoodTypes.SubscriptionnextMilestoneStartedEventsArgs, MeshContext>,
   /** null **/
-  fundRaisingTimedOutEvent: InContextSdkMethod<CommonGoodTypes.Subscription['fundRaisingTimedOutEvent'], CommonGoodTypes.SubscriptionfundRaisingTimedOutEventArgs, MeshContext>,
+  projectSucceededFundraisingEvent: InContextSdkMethod<CommonGoodTypes.Subscription['projectSucceededFundraisingEvent'], CommonGoodTypes.SubscriptionprojectSucceededFundraisingEventArgs, MeshContext>,
   /** null **/
-  fundRaisingTimedOutEvents: InContextSdkMethod<CommonGoodTypes.Subscription['fundRaisingTimedOutEvents'], CommonGoodTypes.SubscriptionfundRaisingTimedOutEventsArgs, MeshContext>,
+  projectSucceededFundraisingEvents: InContextSdkMethod<CommonGoodTypes.Subscription['projectSucceededFundraisingEvents'], CommonGoodTypes.SubscriptionprojectSucceededFundraisingEventsArgs, MeshContext>,
   /** null **/
-  judgeEvaluationTimedOutEvent: InContextSdkMethod<CommonGoodTypes.Subscription['judgeEvaluationTimedOutEvent'], CommonGoodTypes.SubscriptionjudgeEvaluationTimedOutEventArgs, MeshContext>,
+  projectFailedFundraisingEvent: InContextSdkMethod<CommonGoodTypes.Subscription['projectFailedFundraisingEvent'], CommonGoodTypes.SubscriptionprojectFailedFundraisingEventArgs, MeshContext>,
   /** null **/
-  judgeEvaluationTimedOutEvents: InContextSdkMethod<CommonGoodTypes.Subscription['judgeEvaluationTimedOutEvents'], CommonGoodTypes.SubscriptionjudgeEvaluationTimedOutEventsArgs, MeshContext>,
+  projectFailedFundraisingEvents: InContextSdkMethod<CommonGoodTypes.Subscription['projectFailedFundraisingEvents'], CommonGoodTypes.SubscriptionprojectFailedFundraisingEventsArgs, MeshContext>,
   /** null **/
   fundsClaimedEvent: InContextSdkMethod<CommonGoodTypes.Subscription['fundsClaimedEvent'], CommonGoodTypes.SubscriptionfundsClaimedEventArgs, MeshContext>,
   /** null **/
@@ -7406,6 +7898,10 @@ export type SubscriptionCommonGoodSdk = {
   commonGoodEventRecord: InContextSdkMethod<CommonGoodTypes.Subscription['commonGoodEventRecord'], CommonGoodTypes.SubscriptioncommonGoodEventRecordArgs, MeshContext>,
   /** null **/
   commonGoodEventRecords: InContextSdkMethod<CommonGoodTypes.Subscription['commonGoodEventRecords'], CommonGoodTypes.SubscriptioncommonGoodEventRecordsArgs, MeshContext>,
+  /** null **/
+  milestoneRecord: InContextSdkMethod<CommonGoodTypes.Subscription['milestoneRecord'], CommonGoodTypes.SubscriptionmilestoneRecordArgs, MeshContext>,
+  /** null **/
+  milestoneRecords: InContextSdkMethod<CommonGoodTypes.Subscription['milestoneRecords'], CommonGoodTypes.SubscriptionmilestoneRecordsArgs, MeshContext>,
   /** null **/
   commonGoodRecord: InContextSdkMethod<CommonGoodTypes.Subscription['commonGoodRecord'], CommonGoodTypes.SubscriptioncommonGoodRecordArgs, MeshContext>,
   /** null **/
@@ -7493,7 +7989,7 @@ const commonGoodTransforms = [];
 const additionalTypeDefs = [] as any[];
 const commonGoodHandler = new GraphqlHandler({
               name: "common-good",
-              config: {"endpoint":"https://api.thegraph.com/subgraphs/name/amosel/daostack-common-good"},
+              config: {"endpoint":"https://api.studio.thegraph.com/query/23484/amos-common-good/0.051"},
               baseDir,
               cache,
               pubsub,
@@ -7540,11 +8036,11 @@ const additionalResolvers = [] as any[]
         },
         location: 'CommonGoodPageDocument.graphql'
       },{
-        document: PledgesForAddressDocument,
+        document: GetEoaRecordDocument,
         get rawSDL() {
-          return printWithCache(PledgesForAddressDocument);
+          return printWithCache(GetEoaRecordDocument);
         },
-        location: 'PledgesForAddressDocument.graphql'
+        location: 'GetEoaRecordDocument.graphql'
       },{
         document: RefundPledgeDocument,
         get rawSDL() {
@@ -7583,11 +8079,11 @@ export type CommonGoodListQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type CommonGoodListQuery = { commonGoodRecords: Array<(
-    Pick<CommonGoodRecord, 'id' | 'contractAddress' | 'operatorAddress' | 'initializerAddress' | 'metadataCID' | 'metadataContents' | 'minPledgeAmount' | 'fundingDueAt' | 'verdictDueAt' | 'pledgeTokenAddress' | 'state' | 'winner' | 'withdrawnPledgerCount' | 'lastUpdateTime' | 'raisedAmount' | 'withdrawnAmount' | 'balance' | 'pledgerCount' | 'createdAt'>
-    & { judge: (
-      Pick<EoaRecord, 'id' | 'verdictCount'>
-      & { verdictEvents: Array<{ commonGood: Pick<CommonGoodRecord, 'id'> }> }
-    ) }
+    Pick<CommonGoodRecord, 'id' | 'contractAddress' | 'claimedAmount' | 'currentMilestoneStartDate' | 'lastMilestoneEndDate' | 'teamAddress' | 'adminAddresses' | 'initializerAddress' | 'metadataCID' | 'metadataContents' | 'state' | 'withdrawnPledgerCount' | 'lastUpdateTime' | 'raisedAmount' | 'withdrawnAmount' | 'balance' | 'pledgerCount' | 'createdAt'>
+    & { nextEvents: Array<(
+      Pick<NextMilestoneStartedEvent, 'id' | 'txHash'>
+      & { current: Pick<MilestoneRecord, 'index'> }
+    )>, createdEvent: { by: Pick<EoaRecord, 'createdCount' | 'id'> }, milestones: Array<Pick<MilestoneRecord, 'id' | 'index' | 'startDate' | 'duration' | 'minRaisedAmount' | 'fundReleaseAmount' | 'CID' | 'status'>> }
   )> };
 
 export type CommonGoodPageQueryVariables = Exact<{
@@ -7597,50 +8093,35 @@ export type CommonGoodPageQueryVariables = Exact<{
 
 
 export type CommonGoodPageQuery = { commonGoodRecord?: Maybe<(
-    Pick<CommonGoodRecord, 'id' | 'contractAddress' | 'operatorAddress' | 'initializerAddress' | 'metadataCID' | 'metadataContents' | 'minPledgeAmount' | 'fundingDueAt' | 'verdictDueAt' | 'pledgeTokenAddress' | 'state' | 'winner' | 'withdrawnPledgerCount' | 'lastUpdateTime' | 'raisedAmount' | 'withdrawnAmount' | 'balance' | 'pledgerCount' | 'createdAt'>
-    & { judge: (
-      Pick<EoaRecord, 'id' | 'verdictCount'>
-      & { verdictEvents: Array<{ commonGood: Pick<CommonGoodRecord, 'id'> }> }
-    ), createdEvent: { by: Pick<EoaRecord, 'createdCount' | 'id'> }, verdictEvent?: Maybe<(
-      Pick<VerdictEvent, 'success' | 'comment'>
-      & { winner: Pick<EoaRecord, 'id'> }
-    )> }
-  )>, metadataUpdatedEvents: Array<Pick<MetadataUpdatedEvent, 'contents' | 'CID'>>, commonGoodEventRecords: Array<(
-    Pick<CommonGoodEventRecord, 'txHash' | 'timestamp'>
-    & { created?: Maybe<(
-      Pick<CommonGoodCreatedEvent, 'CID'>
-      & { by: Pick<EoaRecord, 'createdCount'>, factory: Pick<FactoryRecord, 'id'> }
-    )>, pledged?: Maybe<(
-      Pick<PledgeEvent, 'amount'>
-      & { pledge: Pick<PledgeRecord, 'raised' | 'withdrawnAmount' | 'withdrawn'> }
+    Pick<CommonGoodRecord, 'id' | 'contractAddress' | 'claimedAmount' | 'currentMilestoneStartDate' | 'lastMilestoneEndDate' | 'teamAddress' | 'adminAddresses' | 'initializerAddress' | 'metadataCID' | 'metadataContents' | 'state' | 'withdrawnPledgerCount' | 'lastUpdateTime' | 'raisedAmount' | 'withdrawnAmount' | 'balance' | 'pledgerCount' | 'createdAt'>
+    & { nextEvents: Array<(
+      Pick<NextMilestoneStartedEvent, 'id' | 'txHash'>
+      & { current: Pick<MilestoneRecord, 'index'> }
+    )>, createdEvent: { by: Pick<EoaRecord, 'createdCount' | 'id'> }, milestones: Array<Pick<MilestoneRecord, 'id' | 'index' | 'startDate' | 'duration' | 'minRaisedAmount' | 'fundReleaseAmount' | 'CID' | 'status'>> }
+  )>, pledgeEventRecords: Array<(
+    Pick<PledgeEventRecord, 'id' | 'timestamp'>
+    & { pledged?: Maybe<(
+      Pick<PledgeEvent, 'amount' | 'comment'>
+      & { pledge: Pick<PledgeRecord, 'raised' | 'withdrawnAmount' | 'withdrawn'>, by: Pick<EoaRecord, 'id'> }
     )>, withdrew?: Maybe<(
-      Pick<PledgeWithdrawnEvent, 'amountWithdrawn'>
-      & { pledge: Pick<PledgeRecord, 'raised' | 'withdrawnAmount' | 'withdrawn'> }
-    )>, verdict?: Maybe<(
-      Pick<VerdictEvent, 'success'>
-      & { winner: Pick<EoaRecord, 'id'> }
-    )>, fundRaisingTimedOut?: Maybe<{ operator: Pick<EoaRecord, 'pledgeCount' | 'claimedCount' | 'updatedAt' | 'operatorMissedFundraisingCount'> }>, judgementTimedOut?: Maybe<{ judge: Pick<EoaRecord, 'judgeMissedVerdictCount'> }>, claimed?: Maybe<(
-      Pick<FundsClaimedEvent, 'amount'>
-      & { by: Pick<EoaRecord, 'claimedCount' | 'claimedTotal'> }
-    )>, announcement?: Maybe<(
-      Pick<AnnouncementEvent, 'message'>
-      & { by: Pick<EoaRecord, 'announcementCount'> }
-    )>, metadata?: Maybe<(
-      Pick<MetadataUpdatedEvent, 'CID' | 'contents'>
-      & { by: Pick<EoaRecord, 'updatesCount'> }
+      Pick<PledgeWithdrawnEvent, 'amountWithdrawn' | 'comment'>
+      & { pledge: Pick<PledgeRecord, 'raised' | 'withdrawnAmount' | 'withdrawn'>, by: Pick<EoaRecord, 'id'> }
     )> }
-  )>, pledgeRecords: Array<{ by: Pick<EoaRecord, 'id'> }> };
+  )> };
 
-export type PledgesForAddressQueryVariables = Exact<{
-  address: Scalars['String'];
+export type getEoaRecordQueryVariables = Exact<{
+  id: Scalars['ID'];
 }>;
 
 
-export type PledgesForAddressQuery = { pledgeRecords: Array<(
-    Pick<PledgeRecord, 'id' | 'raised' | 'balance' | 'withdrawnAmount' | 'withdrawCount'>
-    & { commonGood: Pick<CommonGoodRecord, 'id'>, events: Array<(
-      Pick<PledgeEventRecord, 'timestamp'>
-      & { pledged?: Maybe<Pick<PledgeEvent, 'amount'>>, withdrew?: Maybe<Pick<PledgeWithdrawnEvent, 'amountWithdrawn'>> }
+export type getEoaRecordQuery = { eoaRecord?: Maybe<(
+    Pick<EoaRecord, 'withdrewCount' | 'claimedCount' | 'teamFailedCount' | 'teamSucceededCount' | 'updatesCount' | 'createdAt'>
+    & { pledges: Array<(
+      Pick<PledgeRecord, 'id' | 'raised' | 'balance' | 'withdrawnAmount' | 'withdrawCount'>
+      & { commonGood: Pick<CommonGoodRecord, 'id'>, events: Array<(
+        Pick<PledgeEventRecord, 'timestamp'>
+        & { pledged?: Maybe<Pick<PledgeEvent, 'amount' | 'comment'>>, withdrew?: Maybe<Pick<PledgeWithdrawnEvent, 'amountWithdrawn' | 'comment'>> }
+      )> }
     )> }
   )> };
 
@@ -7660,25 +8141,15 @@ export const CommonGoodListDocument = gql`
   commonGoodRecords(orderBy: lastUpdateTime, orderDirection: desc) {
     id
     contractAddress
-    judge {
-      id
-      verdictCount
-      verdictEvents {
-        commonGood {
-          id
-        }
-      }
-    }
-    operatorAddress
+    claimedAmount
+    currentMilestoneStartDate
+    lastMilestoneEndDate
+    teamAddress
+    adminAddresses
     initializerAddress
     metadataCID
     metadataContents
-    minPledgeAmount
-    fundingDueAt
-    verdictDueAt
-    pledgeTokenAddress
     state
-    winner
     withdrawnPledgerCount
     lastUpdateTime
     raisedAmount
@@ -7686,6 +8157,29 @@ export const CommonGoodListDocument = gql`
     balance
     pledgerCount
     createdAt
+    nextEvents {
+      id
+      txHash
+      current {
+        index
+      }
+    }
+    createdEvent {
+      by {
+        createdCount
+        id
+      }
+    }
+    milestones(orderBy: index, orderDirection: desc) {
+      id
+      index
+      startDate
+      duration
+      minRaisedAmount
+      fundReleaseAmount
+      CID
+      status
+    }
   }
 }
     ` as unknown as DocumentNode<CommonGoodListQuery, CommonGoodListQueryVariables>;
@@ -7694,25 +8188,15 @@ export const CommonGoodPageDocument = gql`
   commonGoodRecord(id: $id) {
     id
     contractAddress
-    judge {
-      id
-      verdictCount
-      verdictEvents {
-        commonGood {
-          id
-        }
-      }
-    }
-    operatorAddress
+    claimedAmount
+    currentMilestoneStartDate
+    lastMilestoneEndDate
+    teamAddress
+    adminAddresses
     initializerAddress
     metadataCID
     metadataContents
-    minPledgeAmount
-    fundingDueAt
-    verdictDueAt
-    pledgeTokenAddress
     state
-    winner
     withdrawnPledgerCount
     lastUpdateTime
     raisedAmount
@@ -7720,138 +8204,97 @@ export const CommonGoodPageDocument = gql`
     balance
     pledgerCount
     createdAt
+    nextEvents {
+      id
+      txHash
+      current {
+        index
+      }
+    }
     createdEvent {
       by {
         createdCount
         id
       }
     }
-    verdictEvent {
-      success
-      comment
-      winner {
-        id
-      }
-    }
-  }
-  metadataUpdatedEvents(
-    where: {commonGood: $commonGoodId}
-    orderBy: timestamp
-    orderDirection: desc
-    first: 1
-  ) {
-    contents
-    CID
-  }
-  commonGoodEventRecords(
-    where: {commonGood: $commonGoodId}
-    orderBy: timestamp
-    orderDirection: desc
-    first: 100
-  ) {
-    txHash
-    timestamp
-    created {
-      by {
-        createdCount
-      }
-      factory {
-        id
-      }
+    milestones(orderBy: index, orderDirection: desc) {
+      id
+      index
+      startDate
+      duration
+      minRaisedAmount
+      fundReleaseAmount
       CID
+      status
     }
+  }
+  pledgeEventRecords(
+    where: {commonGood: $commonGoodId}
+    orderBy: timestamp
+    orderDirection: desc
+  ) {
+    id
+    timestamp
     pledged {
       amount
+      comment
       pledge {
         raised
         withdrawnAmount
         withdrawn
+      }
+      by {
+        id
       }
     }
     withdrew {
       amountWithdrawn
+      comment
       pledge {
         raised
         withdrawnAmount
         withdrawn
       }
-    }
-    verdict {
-      winner {
+      by {
         id
       }
-      success
-    }
-    fundRaisingTimedOut {
-      operator {
-        pledgeCount
-        claimedCount
-        updatedAt
-        operatorMissedFundraisingCount
-        operatorMissedFundraisingCount
-      }
-    }
-    judgementTimedOut {
-      judge {
-        judgeMissedVerdictCount
-      }
-    }
-    claimed {
-      amount
-      by {
-        claimedCount
-        claimedTotal
-      }
-    }
-    announcement {
-      by {
-        announcementCount
-      }
-      message
-    }
-    metadata {
-      CID
-      contents
-      by {
-        updatesCount
-      }
-    }
-  }
-  pledgeRecords(
-    where: {commonGood: $commonGoodId}
-    orderBy: balance
-    orderDirection: desc
-    first: 10
-  ) {
-    by {
-      id
     }
   }
 }
     ` as unknown as DocumentNode<CommonGoodPageQuery, CommonGoodPageQueryVariables>;
-export const PledgesForAddressDocument = gql`
-    query PledgesForAddress($address: String!) {
-  pledgeRecords(where: {by_not_contains_nocase: $address}) {
-    id
-    raised
-    balance
-    withdrawnAmount
-    withdrawCount
-    commonGood {
+export const getEoaRecordDocument = gql`
+    query getEoaRecord($id: ID!) {
+  eoaRecord(id: $id) {
+    withdrewCount
+    claimedCount
+    teamFailedCount
+    teamSucceededCount
+    updatesCount
+    createdAt
+    pledges {
       id
-    }
-    events {
-      timestamp
-      pledged {
-        amount
+      raised
+      balance
+      withdrawnAmount
+      withdrawCount
+      commonGood {
+        id
       }
-      withdrew {
-        amountWithdrawn
+      events {
+        timestamp
+        pledged {
+          amount
+          comment
+        }
+        withdrew {
+          amountWithdrawn
+          comment
+        }
       }
     }
   }
 }
-    ` as unknown as DocumentNode<PledgesForAddressQuery, PledgesForAddressQueryVariables>;
+    ` as unknown as DocumentNode<getEoaRecordQuery, getEoaRecordQueryVariables>;
 export const RefundPledgeDocument = gql`
     query RefundPledge($id: ID!) {
   pledgeRecord(id: $id) {
@@ -7876,8 +8319,8 @@ export function getSdk<C>(requester: Requester<C>) {
     CommonGoodPage(variables: CommonGoodPageQueryVariables, options?: C): Promise<CommonGoodPageQuery> {
       return requester<CommonGoodPageQuery, CommonGoodPageQueryVariables>(CommonGoodPageDocument, variables, options);
     },
-    PledgesForAddress(variables: PledgesForAddressQueryVariables, options?: C): Promise<PledgesForAddressQuery> {
-      return requester<PledgesForAddressQuery, PledgesForAddressQueryVariables>(PledgesForAddressDocument, variables, options);
+    getEoaRecord(variables: getEoaRecordQueryVariables, options?: C): Promise<getEoaRecordQuery> {
+      return requester<getEoaRecordQuery, getEoaRecordQueryVariables>(getEoaRecordDocument, variables, options);
     },
     RefundPledge(variables: RefundPledgeQueryVariables, options?: C): Promise<RefundPledgeQuery> {
       return requester<RefundPledgeQuery, RefundPledgeQueryVariables>(RefundPledgeDocument, variables, options);

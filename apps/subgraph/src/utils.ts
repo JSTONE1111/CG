@@ -1,8 +1,14 @@
 import { CommonGoodCreated } from './../generated/CommonGoodFactory/CommonGoodFactory';
-import { Address } from '@graphprotocol/graph-ts';
-import { JudgeVerdict } from './../generated/templates/CommonGood/CommonGood';
+import { Address, BigInt } from '@graphprotocol/graph-ts';
 import { CommonGoodRecord, PledgeRecord } from '../generated/schema';
 import { ethereum } from '@graphprotocol/graph-ts';
+
+export function idForMilestoneRecord(
+  commonGood: CommonGoodRecord,
+  atIndex: number
+): string {
+  return `${commonGood.id}-${atIndex}`;
+}
 
 export function idForCommonGoodEventRecord(
   commonGood: CommonGoodRecord,
@@ -51,10 +57,6 @@ export function idForTx(event: ethereum.Event): string {
     .concat(event.transaction.hash.toHexString())
     .concat('-')
     .concat(event.logIndex.toString());
-}
-
-export function isSuccessFull(verdictEvent: JudgeVerdict): boolean {
-  return verdictEvent.params.winner.toString() === Address.zero().toString();
 }
 
 export function idForPledgeRecord(

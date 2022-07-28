@@ -23,12 +23,16 @@ export class Announcement__Params {
     this._event = event;
   }
 
+  get by(): Address {
+    return this._event.parameters[0].value.toAddress();
+  }
+
   get cid(): Bytes {
-    return this._event.parameters[0].value.toBytes();
+    return this._event.parameters[1].value.toBytes();
   }
 
   get message(): string {
-    return this._event.parameters[1].value.toString();
+    return this._event.parameters[2].value.toString();
   }
 }
 
@@ -45,48 +49,12 @@ export class Claimed__Params {
     this._event = event;
   }
 
-  get by(): Address {
-    return this._event.parameters[0].value.toAddress();
-  }
-
   get amount(): BigInt {
-    return this._event.parameters[1].value.toBigInt();
-  }
-}
-
-export class FundRaisingCompleted extends ethereum.Event {
-  get params(): FundRaisingCompleted__Params {
-    return new FundRaisingCompleted__Params(this);
-  }
-}
-
-export class FundRaisingCompleted__Params {
-  _event: FundRaisingCompleted;
-
-  constructor(event: FundRaisingCompleted) {
-    this._event = event;
-  }
-
-  get totalPledge(): BigInt {
     return this._event.parameters[0].value.toBigInt();
   }
-}
 
-export class FundRaisingTimedOut extends ethereum.Event {
-  get params(): FundRaisingTimedOut__Params {
-    return new FundRaisingTimedOut__Params(this);
-  }
-}
-
-export class FundRaisingTimedOut__Params {
-  _event: FundRaisingTimedOut;
-
-  constructor(event: FundRaisingTimedOut) {
-    this._event = event;
-  }
-
-  get totalPledge(): BigInt {
-    return this._event.parameters[0].value.toBigInt();
+  get by(): Address {
+    return this._event.parameters[1].value.toAddress();
   }
 }
 
@@ -108,42 +76,6 @@ export class Initialized__Params {
   }
 }
 
-export class JudgeEvaluationTimedOut extends ethereum.Event {
-  get params(): JudgeEvaluationTimedOut__Params {
-    return new JudgeEvaluationTimedOut__Params(this);
-  }
-}
-
-export class JudgeEvaluationTimedOut__Params {
-  _event: JudgeEvaluationTimedOut;
-
-  constructor(event: JudgeEvaluationTimedOut) {
-    this._event = event;
-  }
-}
-
-export class JudgeVerdict extends ethereum.Event {
-  get params(): JudgeVerdict__Params {
-    return new JudgeVerdict__Params(this);
-  }
-}
-
-export class JudgeVerdict__Params {
-  _event: JudgeVerdict;
-
-  constructor(event: JudgeVerdict) {
-    this._event = event;
-  }
-
-  get winner(): Address {
-    return this._event.parameters[0].value.toAddress();
-  }
-
-  get comment(): string {
-    return this._event.parameters[1].value.toString();
-  }
-}
-
 export class MetadataUpdated extends ethereum.Event {
   get params(): MetadataUpdated__Params {
     return new MetadataUpdated__Params(this);
@@ -157,12 +89,86 @@ export class MetadataUpdated__Params {
     this._event = event;
   }
 
+  get by(): Address {
+    return this._event.parameters[0].value.toAddress();
+  }
+
   get cid(): Bytes {
-    return this._event.parameters[0].value.toBytes();
+    return this._event.parameters[1].value.toBytes();
   }
 
   get contents(): string {
-    return this._event.parameters[1].value.toString();
+    return this._event.parameters[2].value.toString();
+  }
+}
+
+export class NextMilestoneStarted extends ethereum.Event {
+  get params(): NextMilestoneStarted__Params {
+    return new NextMilestoneStarted__Params(this);
+  }
+}
+
+export class NextMilestoneStarted__Params {
+  _event: NextMilestoneStarted;
+
+  constructor(event: NextMilestoneStarted) {
+    this._event = event;
+  }
+
+  get previous(): NextMilestoneStartedPreviousStruct {
+    return changetype<NextMilestoneStartedPreviousStruct>(
+      this._event.parameters[0].value.toTuple()
+    );
+  }
+
+  get current(): NextMilestoneStartedCurrentStruct {
+    return changetype<NextMilestoneStartedCurrentStruct>(
+      this._event.parameters[1].value.toTuple()
+    );
+  }
+}
+
+export class NextMilestoneStartedPreviousStruct extends ethereum.Tuple {
+  get index(): BigInt {
+    return this[0].toBigInt();
+  }
+
+  get duration(): BigInt {
+    return this[1].toBigInt();
+  }
+
+  get minRaisedAmount(): BigInt {
+    return this[2].toBigInt();
+  }
+
+  get fundReleaseAmount(): BigInt {
+    return this[3].toBigInt();
+  }
+
+  get CID(): Bytes {
+    return this[4].toBytes();
+  }
+}
+
+export class NextMilestoneStartedCurrentStruct extends ethereum.Tuple {
+  get index(): BigInt {
+    return this[0].toBigInt();
+  }
+
+  get duration(): BigInt {
+    return this[1].toBigInt();
+  }
+
+  get minRaisedAmount(): BigInt {
+    return this[2].toBigInt();
+  }
+
+  get fundReleaseAmount(): BigInt {
+    return this[3].toBigInt();
+  }
+
+  get CID(): Bytes {
+    return this[4].toBytes();
   }
 }
 
@@ -192,6 +198,98 @@ export class Pledge__Params {
   }
 }
 
+export class ProjectFailedFundraising extends ethereum.Event {
+  get params(): ProjectFailedFundraising__Params {
+    return new ProjectFailedFundraising__Params(this);
+  }
+}
+
+export class ProjectFailedFundraising__Params {
+  _event: ProjectFailedFundraising;
+
+  constructor(event: ProjectFailedFundraising) {
+    this._event = event;
+  }
+
+  get currentMilestone(): ProjectFailedFundraisingCurrentMilestoneStruct {
+    return changetype<ProjectFailedFundraisingCurrentMilestoneStruct>(
+      this._event.parameters[0].value.toTuple()
+    );
+  }
+
+  get totalRaisedAmount(): BigInt {
+    return this._event.parameters[1].value.toBigInt();
+  }
+}
+
+export class ProjectFailedFundraisingCurrentMilestoneStruct extends ethereum.Tuple {
+  get index(): BigInt {
+    return this[0].toBigInt();
+  }
+
+  get duration(): BigInt {
+    return this[1].toBigInt();
+  }
+
+  get minRaisedAmount(): BigInt {
+    return this[2].toBigInt();
+  }
+
+  get fundReleaseAmount(): BigInt {
+    return this[3].toBigInt();
+  }
+
+  get CID(): Bytes {
+    return this[4].toBytes();
+  }
+}
+
+export class ProjectSucceededFundraising extends ethereum.Event {
+  get params(): ProjectSucceededFundraising__Params {
+    return new ProjectSucceededFundraising__Params(this);
+  }
+}
+
+export class ProjectSucceededFundraising__Params {
+  _event: ProjectSucceededFundraising;
+
+  constructor(event: ProjectSucceededFundraising) {
+    this._event = event;
+  }
+
+  get milestone(): ProjectSucceededFundraisingMilestoneStruct {
+    return changetype<ProjectSucceededFundraisingMilestoneStruct>(
+      this._event.parameters[0].value.toTuple()
+    );
+  }
+
+  get raised(): BigInt {
+    return this._event.parameters[1].value.toBigInt();
+  }
+}
+
+export class ProjectSucceededFundraisingMilestoneStruct extends ethereum.Tuple {
+  get index(): BigInt {
+    return this[0].toBigInt();
+  }
+
+  get duration(): BigInt {
+    return this[1].toBigInt();
+  }
+
+  get minRaisedAmount(): BigInt {
+    return this[2].toBigInt();
+  }
+
+  get fundReleaseAmount(): BigInt {
+    return this[3].toBigInt();
+  }
+
+  get CID(): Bytes {
+    return this[4].toBytes();
+  }
+}
+
 export class WithdrawPledge extends ethereum.Event {
   get params(): WithdrawPledge__Params {
     return new WithdrawPledge__Params(this);
@@ -214,49 +312,101 @@ export class WithdrawPledge__Params {
   }
 }
 
+export class CommonGood__getCurrentMilestoneResultCurrentMilestoneStruct extends ethereum.Tuple {
+  get index(): BigInt {
+    return this[0].toBigInt();
+  }
+
+  get duration(): BigInt {
+    return this[1].toBigInt();
+  }
+
+  get minRaisedAmount(): BigInt {
+    return this[2].toBigInt();
+  }
+
+  get fundReleaseAmount(): BigInt {
+    return this[3].toBigInt();
+  }
+
+  get CID(): Bytes {
+    return this[4].toBytes();
+  }
+}
+
+export class CommonGood__milestonesResult {
+  value0: BigInt;
+  value1: BigInt;
+  value2: BigInt;
+  value3: BigInt;
+  value4: Bytes;
+
+  constructor(
+    value0: BigInt,
+    value1: BigInt,
+    value2: BigInt,
+    value3: BigInt,
+    value4: Bytes
+  ) {
+    this.value0 = value0;
+    this.value1 = value1;
+    this.value2 = value2;
+    this.value3 = value3;
+    this.value4 = value4;
+  }
+
+  toMap(): TypedMap<string, ethereum.Value> {
+    let map = new TypedMap<string, ethereum.Value>();
+    map.set("value0", ethereum.Value.fromUnsignedBigInt(this.value0));
+    map.set("value1", ethereum.Value.fromUnsignedBigInt(this.value1));
+    map.set("value2", ethereum.Value.fromUnsignedBigInt(this.value2));
+    map.set("value3", ethereum.Value.fromUnsignedBigInt(this.value3));
+    map.set("value4", ethereum.Value.fromFixedBytes(this.value4));
+    return map;
+  }
+
+  getIndex(): BigInt {
+    return this.value0;
+  }
+
+  getDuration(): BigInt {
+    return this.value1;
+  }
+
+  getMinRaisedAmount(): BigInt {
+    return this.value2;
+  }
+
+  getFundReleaseAmount(): BigInt {
+    return this.value3;
+  }
+
+  getCID(): Bytes {
+    return this.value4;
+  }
+}
+
 export class CommonGood extends ethereum.SmartContract {
   static bind(address: Address): CommonGood {
     return new CommonGood("CommonGood", address);
   }
 
-  claiming(): boolean {
-    let result = super.call("claiming", "claiming():(bool)", []);
-
-    return result[0].toBoolean();
-  }
-
-  try_claiming(): ethereum.CallResult<boolean> {
-    let result = super.tryCall("claiming", "claiming():(bool)", []);
-    if (result.reverted) {
-      return new ethereum.CallResult();
-    }
-    let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBoolean());
-  }
-
-  fundingDueAt(): BigInt {
-    let result = super.call("fundingDueAt", "fundingDueAt():(uint256)", []);
-
-    return result[0].toBigInt();
-  }
-
-  try_fundingDueAt(): ethereum.CallResult<BigInt> {
-    let result = super.tryCall("fundingDueAt", "fundingDueAt():(uint256)", []);
-    if (result.reverted) {
-      return new ethereum.CallResult();
-    }
-    let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBigInt());
-  }
-
-  judgeAddress(): Address {
-    let result = super.call("judgeAddress", "judgeAddress():(address)", []);
+  adminAddresses(param0: BigInt): Address {
+    let result = super.call(
+      "adminAddresses",
+      "adminAddresses(uint256):(address)",
+      [ethereum.Value.fromUnsignedBigInt(param0)]
+    );
 
     return result[0].toAddress();
   }
 
-  try_judgeAddress(): ethereum.CallResult<Address> {
-    let result = super.tryCall("judgeAddress", "judgeAddress():(address)", []);
+  try_adminAddresses(param0: BigInt): ethereum.CallResult<Address> {
+    let result = super.tryCall(
+      "adminAddresses",
+      "adminAddresses(uint256):(address)",
+      [ethereum.Value.fromUnsignedBigInt(param0)]
+    );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
@@ -264,20 +414,35 @@ export class CommonGood extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(value[0].toAddress());
   }
 
-  minPledgeAmount(): BigInt {
+  balance(): BigInt {
+    let result = super.call("balance", "balance():(uint256)", []);
+
+    return result[0].toBigInt();
+  }
+
+  try_balance(): ethereum.CallResult<BigInt> {
+    let result = super.tryCall("balance", "balance():(uint256)", []);
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
+  }
+
+  claimableAmount(): BigInt {
     let result = super.call(
-      "minPledgeAmount",
-      "minPledgeAmount():(uint256)",
+      "claimableAmount",
+      "claimableAmount():(uint256)",
       []
     );
 
     return result[0].toBigInt();
   }
 
-  try_minPledgeAmount(): ethereum.CallResult<BigInt> {
+  try_claimableAmount(): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
-      "minPledgeAmount",
-      "minPledgeAmount():(uint256)",
+      "claimableAmount",
+      "claimableAmount():(uint256)",
       []
     );
     if (result.reverted) {
@@ -287,42 +452,181 @@ export class CommonGood extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(value[0].toBigInt());
   }
 
-  operatorAddress(): Address {
+  claimed(): BigInt {
+    let result = super.call("claimed", "claimed():(uint256)", []);
+
+    return result[0].toBigInt();
+  }
+
+  try_claimed(): ethereum.CallResult<BigInt> {
+    let result = super.tryCall("claimed", "claimed():(uint256)", []);
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
+  }
+
+  currentMilestoneStartDate(): BigInt {
     let result = super.call(
-      "operatorAddress",
-      "operatorAddress():(address)",
+      "currentMilestoneStartDate",
+      "currentMilestoneStartDate():(uint256)",
       []
     );
 
-    return result[0].toAddress();
+    return result[0].toBigInt();
   }
 
-  try_operatorAddress(): ethereum.CallResult<Address> {
+  try_currentMilestoneStartDate(): ethereum.CallResult<BigInt> {
     let result = super.tryCall(
-      "operatorAddress",
-      "operatorAddress():(address)",
+      "currentMilestoneStartDate",
+      "currentMilestoneStartDate():(uint256)",
       []
     );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toAddress());
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
   }
 
-  pledgeToken(): Address {
-    let result = super.call("pledgeToken", "pledgeToken():(address)", []);
+  getCurrentMilestone(): CommonGood__getCurrentMilestoneResultCurrentMilestoneStruct {
+    let result = super.call(
+      "getCurrentMilestone",
+      "getCurrentMilestone():((uint256,uint256,uint256,uint256,bytes32))",
+      []
+    );
 
-    return result[0].toAddress();
+    return changetype<
+      CommonGood__getCurrentMilestoneResultCurrentMilestoneStruct
+    >(result[0].toTuple());
   }
 
-  try_pledgeToken(): ethereum.CallResult<Address> {
-    let result = super.tryCall("pledgeToken", "pledgeToken():(address)", []);
+  try_getCurrentMilestone(): ethereum.CallResult<
+    CommonGood__getCurrentMilestoneResultCurrentMilestoneStruct
+  > {
+    let result = super.tryCall(
+      "getCurrentMilestone",
+      "getCurrentMilestone():((uint256,uint256,uint256,uint256,bytes32))",
+      []
+    );
     if (result.reverted) {
       return new ethereum.CallResult();
     }
     let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toAddress());
+    return ethereum.CallResult.fromValue(
+      changetype<CommonGood__getCurrentMilestoneResultCurrentMilestoneStruct>(
+        value[0].toTuple()
+      )
+    );
+  }
+
+  getMilestoneIndex(): BigInt {
+    let result = super.call(
+      "getMilestoneIndex",
+      "getMilestoneIndex():(uint256)",
+      []
+    );
+
+    return result[0].toBigInt();
+  }
+
+  try_getMilestoneIndex(): ethereum.CallResult<BigInt> {
+    let result = super.tryCall(
+      "getMilestoneIndex",
+      "getMilestoneIndex():(uint256)",
+      []
+    );
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
+  }
+
+  getTotalRaisedAmount(): BigInt {
+    let result = super.call(
+      "getTotalRaisedAmount",
+      "getTotalRaisedAmount():(uint256)",
+      []
+    );
+
+    return result[0].toBigInt();
+  }
+
+  try_getTotalRaisedAmount(): ethereum.CallResult<BigInt> {
+    let result = super.tryCall(
+      "getTotalRaisedAmount",
+      "getTotalRaisedAmount():(uint256)",
+      []
+    );
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
+  }
+
+  lastMilestoneEndDate(): BigInt {
+    let result = super.call(
+      "lastMilestoneEndDate",
+      "lastMilestoneEndDate():(uint256)",
+      []
+    );
+
+    return result[0].toBigInt();
+  }
+
+  try_lastMilestoneEndDate(): ethereum.CallResult<BigInt> {
+    let result = super.tryCall(
+      "lastMilestoneEndDate",
+      "lastMilestoneEndDate():(uint256)",
+      []
+    );
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(value[0].toBigInt());
+  }
+
+  milestones(param0: BigInt): CommonGood__milestonesResult {
+    let result = super.call(
+      "milestones",
+      "milestones(uint256):(uint256,uint256,uint256,uint256,bytes32)",
+      [ethereum.Value.fromUnsignedBigInt(param0)]
+    );
+
+    return new CommonGood__milestonesResult(
+      result[0].toBigInt(),
+      result[1].toBigInt(),
+      result[2].toBigInt(),
+      result[3].toBigInt(),
+      result[4].toBytes()
+    );
+  }
+
+  try_milestones(
+    param0: BigInt
+  ): ethereum.CallResult<CommonGood__milestonesResult> {
+    let result = super.tryCall(
+      "milestones",
+      "milestones(uint256):(uint256,uint256,uint256,uint256,bytes32)",
+      [ethereum.Value.fromUnsignedBigInt(param0)]
+    );
+    if (result.reverted) {
+      return new ethereum.CallResult();
+    }
+    let value = result.value;
+    return ethereum.CallResult.fromValue(
+      new CommonGood__milestonesResult(
+        value[0].toBigInt(),
+        value[1].toBigInt(),
+        value[2].toBigInt(),
+        value[3].toBigInt(),
+        value[4].toBytes()
+      )
+    );
   }
 
   pledges(param0: Address): BigInt {
@@ -359,44 +663,14 @@ export class CommonGood extends ethereum.SmartContract {
     return ethereum.CallResult.fromValue(value[0].toI32());
   }
 
-  totalPledge(): BigInt {
-    let result = super.call("totalPledge", "totalPledge():(uint256)", []);
-
-    return result[0].toBigInt();
-  }
-
-  try_totalPledge(): ethereum.CallResult<BigInt> {
-    let result = super.tryCall("totalPledge", "totalPledge():(uint256)", []);
-    if (result.reverted) {
-      return new ethereum.CallResult();
-    }
-    let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBigInt());
-  }
-
-  verdictDueAt(): BigInt {
-    let result = super.call("verdictDueAt", "verdictDueAt():(uint256)", []);
-
-    return result[0].toBigInt();
-  }
-
-  try_verdictDueAt(): ethereum.CallResult<BigInt> {
-    let result = super.tryCall("verdictDueAt", "verdictDueAt():(uint256)", []);
-    if (result.reverted) {
-      return new ethereum.CallResult();
-    }
-    let value = result.value;
-    return ethereum.CallResult.fromValue(value[0].toBigInt());
-  }
-
-  winner(): Address {
-    let result = super.call("winner", "winner():(address)", []);
+  teamAddress(): Address {
+    let result = super.call("teamAddress", "teamAddress():(address)", []);
 
     return result[0].toAddress();
   }
 
-  try_winner(): ethereum.CallResult<Address> {
-    let result = super.tryCall("winner", "winner():(address)", []);
+  try_teamAddress(): ethereum.CallResult<Address> {
+    let result = super.tryCall("teamAddress", "teamAddress():(address)", []);
     if (result.reverted) {
       return new ethereum.CallResult();
     }
@@ -465,6 +739,60 @@ export class ClaimCall__Outputs {
   }
 }
 
+export class GetCurrentMilestoneCall extends ethereum.Call {
+  get inputs(): GetCurrentMilestoneCall__Inputs {
+    return new GetCurrentMilestoneCall__Inputs(this);
+  }
+
+  get outputs(): GetCurrentMilestoneCall__Outputs {
+    return new GetCurrentMilestoneCall__Outputs(this);
+  }
+}
+
+export class GetCurrentMilestoneCall__Inputs {
+  _call: GetCurrentMilestoneCall;
+
+  constructor(call: GetCurrentMilestoneCall) {
+    this._call = call;
+  }
+}
+
+export class GetCurrentMilestoneCall__Outputs {
+  _call: GetCurrentMilestoneCall;
+
+  constructor(call: GetCurrentMilestoneCall) {
+    this._call = call;
+  }
+
+  get currentMilestone(): GetCurrentMilestoneCallCurrentMilestoneStruct {
+    return changetype<GetCurrentMilestoneCallCurrentMilestoneStruct>(
+      this._call.outputValues[0].value.toTuple()
+    );
+  }
+}
+
+export class GetCurrentMilestoneCallCurrentMilestoneStruct extends ethereum.Tuple {
+  get index(): BigInt {
+    return this[0].toBigInt();
+  }
+
+  get duration(): BigInt {
+    return this[1].toBigInt();
+  }
+
+  get minRaisedAmount(): BigInt {
+    return this[2].toBigInt();
+  }
+
+  get fundReleaseAmount(): BigInt {
+    return this[3].toBigInt();
+  }
+
+  get CID(): Bytes {
+    return this[4].toBytes();
+  }
+}
+
 export class InitializeCall extends ethereum.Call {
   get inputs(): InitializeCall__Inputs {
     return new InitializeCall__Inputs(this);
@@ -482,28 +810,26 @@ export class InitializeCall__Inputs {
     this._call = call;
   }
 
-  get _judgeAddress(): Address {
-    return this._call.inputValues[0].value.toAddress();
+  get _adminAddresses(): Array<Address> {
+    return this._call.inputValues[0].value.toAddressArray();
   }
 
-  get _operatorAddress(): Address {
+  get _teamAddress(): Address {
     return this._call.inputValues[1].value.toAddress();
   }
 
-  get _minPledgeAmount(): BigInt {
+  get _startDate(): BigInt {
     return this._call.inputValues[2].value.toBigInt();
   }
 
-  get _fundingDueAt(): BigInt {
+  get _lastMilestoneEndDate(): BigInt {
     return this._call.inputValues[3].value.toBigInt();
   }
 
-  get _verdictDueAt(): BigInt {
-    return this._call.inputValues[4].value.toBigInt();
-  }
-
-  get _pledgeTokenAddress(): Address {
-    return this._call.inputValues[5].value.toAddress();
+  get _milestones(): Array<InitializeCall_milestonesStruct> {
+    return this._call.inputValues[4].value.toTupleArray<
+      InitializeCall_milestonesStruct
+    >();
   }
 }
 
@@ -515,37 +841,25 @@ export class InitializeCall__Outputs {
   }
 }
 
-export class JudgeVerdictCall extends ethereum.Call {
-  get inputs(): JudgeVerdictCall__Inputs {
-    return new JudgeVerdictCall__Inputs(this);
+export class InitializeCall_milestonesStruct extends ethereum.Tuple {
+  get index(): BigInt {
+    return this[0].toBigInt();
   }
 
-  get outputs(): JudgeVerdictCall__Outputs {
-    return new JudgeVerdictCall__Outputs(this);
-  }
-}
-
-export class JudgeVerdictCall__Inputs {
-  _call: JudgeVerdictCall;
-
-  constructor(call: JudgeVerdictCall) {
-    this._call = call;
+  get duration(): BigInt {
+    return this[1].toBigInt();
   }
 
-  get winnerAddress(): Address {
-    return this._call.inputValues[0].value.toAddress();
+  get minRaisedAmount(): BigInt {
+    return this[2].toBigInt();
   }
 
-  get comment(): string {
-    return this._call.inputValues[1].value.toString();
+  get fundReleaseAmount(): BigInt {
+    return this[3].toBigInt();
   }
-}
 
-export class JudgeVerdictCall__Outputs {
-  _call: JudgeVerdictCall;
-
-  constructor(call: JudgeVerdictCall) {
-    this._call = call;
+  get CID(): Bytes {
+    return this[4].toBytes();
   }
 }
 
@@ -566,12 +880,8 @@ export class PledgeCall__Inputs {
     this._call = call;
   }
 
-  get amount(): BigInt {
-    return this._call.inputValues[0].value.toBigInt();
-  }
-
   get comment(): string {
-    return this._call.inputValues[1].value.toString();
+    return this._call.inputValues[0].value.toString();
   }
 }
 

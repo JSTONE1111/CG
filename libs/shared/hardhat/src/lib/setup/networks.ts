@@ -1,12 +1,20 @@
 import { TNetworkInfo } from './network-info';
 import { NetworkName } from './network-names';
 
-const INFURA_ID = process.env.VITE_RPC_MAINNET_INFURA;
+const INFURA_ID = process.env.INFURA_ID;
+
+if (
+  !INFURA_ID ||
+  typeof INFURA_ID !== 'string' ||
+  (INFURA_ID as string).length < 0
+) {
+  throw new Error('missing infura id');
+}
 
 let hostname = 'localhost';
-// @ts-ignore
+// @ts-ignore window stuff
 if (typeof window !== 'undefined') {
-  // @ts-ignore
+  // @ts-ignore window stuff
   hostname = window?.location?.hostname ?? 'localhost';
 }
 

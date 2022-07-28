@@ -1,217 +1,310 @@
-// SPDX-License-Identifier: MIT
+//// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.15;
 
-import "../@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import "../@openzeppelin/contracts/proxy/utils/Initializable.sol";
+import '../@openzeppelin/contracts/proxy/utils/Initializable.sol';
+import '../@openzeppelin/contracts/security/ReentrancyGuard.sol';
+import '../@openzeppelin/contracts/utils/Address.sol';
+import './structs/CommonGoodStructs.sol';
 
-/// @notice Common Good process
-contract CommonGood is Initializable {
-  enum Status {
-    FUND_RAISING,
-      FUND_RAISING_TIMED_OUT,
-    JUDGE_EVALUATION,
-      JUDGE_EVALUATION_TIMED_OUT,
-      JUDGE_FAILED_PROJECT,
-    JUDGE_APPROVED,
-      FUNDS_CLAIMED
-  }
+import './libraries/PRBMath.sol';
 
+enum Status {
+  ACTIVE,
+  FAILED,
+  SUCCEEDED
+}
+
+contract CommonGood is Initializable, ReentrancyGuard {
+  uint256 public currentMilestoneStartDate;
+  uint256 public lastMilestoneEndDate;
   Status public status;
-  address public judgeAddress;
-  address public operatorAddress;
-  address public winner;
-  uint256 public verdictDueAt;
-  uint256 public minPledgeAmount;
-  uint256 public fundingDueAt;
+
+  // modification: tbd timelock controller
+  // uint256 modificationExitDuration;
+  // uint256 lastModified;
+  // event MilestoneUpdated(uint indexed index, Milestone current, Milestone previous);
+  // event MilestoneMetadataUpdated(uint indexed index, Metadata metadata);
+
+  // access: tbd access controller
+  // address public judgeAddress;
+  address[] public adminAddresses;
+  address public teamAddress;
+
+  mapping(uint256 => Milestone) public milestones;
+  uint256 public balance;
+  uint256 public claimableAmount;
+  uint256 public claimed;
   mapping(address => uint256) public pledges;
-  IERC20 public pledgeToken;
-  uint256 public totalPledge;
-  bool public claiming;
 
   event Pledge(address indexed from, uint256 amount, string comment);
   event WithdrawPledge(address indexed supporter, uint256 amount);
-  event JudgeVerdict(address indexed winner, string comment);
+  event NextMilestoneStarted(Milestone previous, Milestone current);
+  event ProjectSucceededFundraising(Milestone milestone, uint256 raised);
+  event ProjectFailedFundraising(
+    Milestone currentMilestone,
+    uint256 totalRaisedAmount
+  );
+  // event ProjectFailedByJudge(
+  //   Milestone milestone,
+  //   uint256 totalRaisedAmount,
+  //   string comment
+  // );
+  event Claimed(uint256 amount, address indexed by);
+  event MetadataUpdated(
+    address indexed by,
+    bytes32 indexed cid,
+    string contents
+  );
+  event Announcement(address indexed by, bytes32 indexed cid, string message);
 
-  event JudgeEvaluationTimedOut();
-  event FundRaisingTimedOut(uint256 totalPledge);
-  event FundRaisingCompleted(uint256 totalPledge);
-  event Claimed(address indexed by, uint256 amount);
-  event MetadataUpdated(bytes32 indexed cid, string contents);
-  event Announcement(bytes32 indexed cid, string message);
-
-  error WithdrawNotAllowedCurrently();
-  error FundRaising();
-  error FundRaisingFailed();
-  error FundsClaimedAlready();
-  error JudgeEvaluating();
-  error JudgeEvaluatingTimedOut();
-  error JudgeFailedProject();
-  error JudgeApprovedProject();
-  error OnlyOneClaimAtATime();
-  error OnlyWinnerCanClaimFunds();
-  error OnlyJudge();
-  error OnlyPledgers();
-  error OnlyOperator();
-
-  /*
-    * @param _judgeAddress The judge in the process
-    * @param _minPledgeAmount Minimal pledge required to reach within a predefined time. If not reached the process is considered
-        as failed and pledgers can withdraw their pledge
-    * @param _fundingDueAt predefined time for the minimal pledge to be reached
-    * @param _verdictDueAt Final time of the process. If this time is reached with no suceess of the executor,
-        the process is considered as failed and pledgers can withdraw their pledge
-    * @param _pledgeTokenAddress The pledge token in the process
-    */
+  error MilestoneNotFound(uint256 index);
+  error MilestonesEnded(uint256 raisedAmount);
+  error MilestoneUpdateTypeMismatch();
+  error InitializationStartDate(uint256 proposedDate);
+  error NotAdmin();
+  error NotTeam();
+  // error NotJudge();
+  error NotPledger();
+  error OnlyActiveProject();
+  error OnlyFailedProject();
+  error NoNextMilestone(uint256 nextStartDate);
+  error ProjectInactive();
+  error NotAcceptingZeroPledgeAmounts();
+  error InsufficientBalance();
+  error FailedPledgeTransfer();
 
   function initialize(
-    address _judgeAddress,
-    address _operatorAddress,
-    uint256 _minPledgeAmount,
-    uint256 _fundingDueAt,
-    uint256 _verdictDueAt,
-    address _pledgeTokenAddress
+    address[] memory _adminAddresses,
+    // address _judgeAddress,
+    address _teamAddress,
+    uint256 _startDate,
+    uint256 _lastMilestoneEndDate,
+    Milestone[] calldata _milestones
   ) public initializer {
-    judgeAddress = _judgeAddress;
-    operatorAddress = _operatorAddress;
-    minPledgeAmount = _minPledgeAmount;
-    fundingDueAt = _fundingDueAt;
-    verdictDueAt = _verdictDueAt;
-    pledgeToken = IERC20(_pledgeTokenAddress);
-    status = Status.FUND_RAISING;
-    claiming = false;
-  }
+    // modificationExitDuration = data.modificationExitDuration;
+    // lastModified = 0;
 
-  /**
-   * @notice Called by the judge to decide that an executor succeeded. Allowed only after minimal pledge time and amount have
-   *  been reached and before process timeout.
-   */
-  function judgeVerdict(address winnerAddress, string calldata comment) public {
-    updateStatus();
-    if (status == Status.FUND_RAISING) revert FundRaising();
-    if (status == Status.FUND_RAISING_TIMED_OUT) revert FundRaisingFailed();
-    if (status == Status.FUNDS_CLAIMED) revert FundsClaimedAlready();
-    if(msg.sender == judgeAddress) revert OnlyJudge();
-    winner = winnerAddress;
-    if (winner == address(0)) {
-      status = Status.JUDGE_FAILED_PROJECT;
-    } else {
-      status = Status.JUDGE_APPROVED;
+    status = Status.ACTIVE;
+
+    adminAddresses = _adminAddresses;
+    // judgeAddress = _judgeAddress;
+    teamAddress = _teamAddress;
+    currentMilestoneStartDate = _startDate;
+    lastMilestoneEndDate = _lastMilestoneEndDate;
+    for (uint256 i = 0; i < _milestones.length; i++) {
+      milestones[_startDate] = _milestones[i];
+      _startDate += _milestones[i].duration;
     }
-    emit JudgeVerdict(winner,comment);
   }
 
-  function claim() public payable {
-    updateStatus();
-    if(status == Status.JUDGE_APPROVED) {
-      if (status == Status.FUND_RAISING) revert FundRaising();
-      if (status == Status.FUND_RAISING_TIMED_OUT) revert FundRaisingFailed();
-      if (status == Status.JUDGE_FAILED_PROJECT) revert JudgeFailedProject();
-      if (status == Status.FUNDS_CLAIMED) revert FundsClaimedAlready();
+  modifier isAdmin() {
+    bool found = false;
+    for (uint256 i = 0; i < adminAddresses.length; i++) {
+      found = adminAddresses[i] == msg.sender;
+      if (found) {
+        break;
+      }
     }
-    if(msg.sender != winner) revert OnlyWinnerCanClaimFunds();
-    if(claiming) revert OnlyOneClaimAtATime();
-    claiming = true;
-    uint256 totalPledgeTemp = totalPledge;
-    totalPledge = 0;
-    pledgeToken.transfer(winner, totalPledgeTemp);
-    claiming = false;
-    status = Status.FUNDS_CLAIMED;
-    emit Claimed(winner, totalPledgeTemp);
+    if (!found) revert NotAdmin();
+    _;
   }
 
-  /**
-   * @notice Contribute a pledge for the process. Allowed while the process has not timed out or has been finalized by the judgeAddress
-   * @param amount The amount of tokens to pledge
-   * @dev An approve of the ERC20 token is required before calling this function
-   */
-  function pledge(uint256 amount, string calldata comment) public payable {
-    updateStatus();
-    if (status != Status.FUND_RAISING) {
-      if (status == Status.FUND_RAISING_TIMED_OUT) revert FundRaisingFailed();
-      if (status == Status.JUDGE_EVALUATION) revert JudgeEvaluating();
-      if (status == Status.JUDGE_FAILED_PROJECT) revert JudgeFailedProject();
-      if (status == Status.JUDGE_EVALUATION_TIMED_OUT) revert JudgeEvaluatingTimedOut();
-      if (status == Status.JUDGE_APPROVED) revert JudgeApprovedProject();
-      if (status == Status.FUNDS_CLAIMED) revert FundsClaimedAlready();
+  modifier isTeam() {
+    if (msg.sender != teamAddress) revert NotTeam();
+    _;
+  }
+
+  // modifier isJudge() {
+  //   if (msg.sender != judgeAddress) revert NotJudge();
+  //   _;
+  // }
+
+  modifier isActive() {
+    Milestone memory milestone = getCurrentMilestone();
+    if (status != Status.ACTIVE) {
+      revert OnlyActiveProject();
     }
-    pledgeToken.transferFrom(msg.sender, address(this), amount);
-    totalPledge += amount;
-    pledges[msg.sender] += amount;
-    emit Pledge(msg.sender, amount, comment);
+    _;
+  }
+  modifier projectFailed() {
+    Milestone memory milestone = getCurrentMilestone();
+    if (status != Status.FAILED) {
+      revert OnlyFailedProject();
+    }
+    _;
   }
 
-  /**
-   * @notice Withdraw pledge in case the process has failed
-   */
-  function withdrawPledge() public {
-    updateStatus();
-    if (status == Status.JUDGE_EVALUATION) revert JudgeEvaluating();
-    if (status == Status.JUDGE_APPROVED) revert JudgeApprovedProject();
-    if (status == Status.FUNDS_CLAIMED) revert FundsClaimedAlready();
-    uint256 pledgeAmount = pledges[msg.sender];
-    if(pledgeAmount == 0) revert OnlyPledgers();
+  modifier pledgableAmount(uint256 amount) {
+    if (amount == 0) revert NotAcceptingZeroPledgeAmounts();
+    _;
+  }
+
+  modifier isPledger() {
+    if (pledges[msg.sender] == 0) {
+      revert NotPledger();
+    }
+    _;
+  }
+
+  modifier sufficientBalance(uint256 amount) {
+    if (address(msg.sender).balance < amount) revert InsufficientBalance();
+    _;
+  }
+
+  // modifier validMilestoneUpdate(uint _index, Milestone memory _milestone) {
+  //   if(_index >= milestones.length) revert MilestoneNotFound(_index);
+  //   Milestone storage current = milestones[_index];
+  //   // not allow change of type of milestone:
+  //   if (current.amount == 0) {
+  //       if(_milestone.amount != 0) revert MilestoneUpdateTypeMismatch();
+  //   } else {
+  //       if(_milestone.amount == 0) revert MilestoneUpdateTypeMismatch();
+  //   }
+  //   _;
+  // }
+
+  function getCurrentMilestone()
+    public
+    returns (Milestone memory currentMilestone)
+  {
+    currentMilestone = milestones[currentMilestoneStartDate];
+
+    if (block.timestamp < lastMilestoneEndDate || status == Status.ACTIVE) {
+      Milestone memory previousMilestone = currentMilestone;
+      // needs to ff to current milestone:
+      uint256 totalRaisedAmount = getTotalRaisedAmount();
+      while (
+        block.timestamp >
+        currentMilestoneStartDate + currentMilestone.duration &&
+        status == Status.ACTIVE
+      ) {
+        if (totalRaisedAmount >= currentMilestone.minRaisedAmount) {
+          if (
+            lastMilestoneEndDate ==
+            currentMilestoneStartDate + currentMilestone.duration
+          ) {
+            status = Status.SUCCEEDED;
+            claimableAmount += balance;
+            balance = 0;
+            emit ProjectSucceededFundraising(
+              currentMilestone,
+              totalRaisedAmount
+            );
+          } else {
+            currentMilestoneStartDate += currentMilestone.duration;
+            currentMilestone = milestones[currentMilestoneStartDate];
+            claimableAmount += previousMilestone.fundReleaseAmount;
+            balance -= previousMilestone.fundReleaseAmount;
+            if (block.timestamp >= currentMilestoneStartDate) {
+              emit NextMilestoneStarted(previousMilestone, currentMilestone);
+            }
+          }
+        } else {
+          status = Status.FAILED;
+          emit ProjectFailedFundraising(currentMilestone, totalRaisedAmount);
+        }
+      }
+    }
+    return currentMilestone;
+  }
+
+  function getMilestoneIndex() public view returns (uint256 milestoneIndex) {
+    milestoneIndex = milestones[currentMilestoneStartDate].index;
+  }
+
+  function getTotalRaisedAmount()
+    public
+    view
+    returns (uint256 totalRaisedAmount)
+  {
+    totalRaisedAmount = balance + claimed + claimableAmount;
+  }
+
+  // function judgeReject(string calldata comment) public isJudge isActive {
+  //   status = Status.FAILED;
+  //   uint256 totalRaisedAmount = getTotalRaisedAmount();
+  //   emit ProjectFailedByJudge(getCurrentMilestone(), totalRaisedAmount, comment);
+  // }
+
+  function pledge(string calldata comment)
+    external
+    payable
+    isActive
+    pledgableAmount(msg.value)
+    nonReentrant
+  {
+    // (bool success, ) = address(this).call{value: amount}('');
+    // if (!success) revert FailedPledgeTransfer();
+    if (msg.value > 0) {
+      balance += msg.value;
+      pledges[msg.sender] += msg.value;
+      emit Pledge(msg.sender, msg.value, comment);
+    }
+  }
+
+  function withdrawPledge()
+    external
+    payable
+    projectFailed
+    isPledger
+    nonReentrant
+  {
+    uint256 amount = pledges[msg.sender];
+    if (claimed != 0 || claimableAmount != 0) {
+      uint256 totalRaisedAmount = getTotalRaisedAmount();
+      amount = PRBMath.mulDiv(amount, balance, totalRaisedAmount);
+    }
     pledges[msg.sender] = 0;
-    totalPledge -= pledgeAmount;
-    pledgeToken.transfer(msg.sender, pledgeAmount);
-    emit WithdrawPledge(msg.sender, pledgeAmount);
+    balance -= amount;
+    (bool success, ) = address(msg.sender).call{value: amount}('');
+    if (!success) {
+      balance += amount;
+      pledges[msg.sender] = amount;
+    } else {
+      emit WithdrawPledge(msg.sender, amount);
+    }
+  }
+
+  function claim() external payable isTeam nonReentrant {
+    uint256 amount = claimableAmount;
+    claimableAmount = 0;
+    (bool success, ) = address(msg.sender).call{value: amount}('');
+    if (!success) {
+      claimableAmount = amount;
+    } else {
+      claimed += amount;
+      emit Claimed(amount, teamAddress);
+    }
   }
 
   /**
     @notice
-    Allows a project operator to declare the project's metadata content id.
+    Allows a project admin to declare the project's metadata content id.
 
     @dev
-    Only a project's owner or operator can set its metadata.
+    Only a project's admin can set its metadata.
 
     @param _cid The bytes32 encoeded IPFS address for new metadata of the proejct.
     @param _contents The String of the new JSON file.
   */
-  function setMetadata(bytes32 _cid, string calldata _contents) external {
-    if(msg.sender != operatorAddress) revert OnlyOperator();
-    emit MetadataUpdated(_cid, _contents);
+  function setMetadata(bytes32 _cid, string calldata _contents)
+    external
+    isAdmin
+  {
+    emit MetadataUpdated(msg.sender, _cid, _contents);
   }
 
- /**
+  /**
     @notice
-    Allows a project operator to broadcast announcements.
+    Allows a project admin to broadcast announcements.
 
     @dev
-    Only a project's owner or operator can set its metadata.
+    Only a project's admin can set its metadata.
 
     @param _cid The bytes32 encoeded IPFS address for new metadata of the proejct.
     @param _message The String of the new message.
   */
-  function announce(bytes32 _cid, string calldata _message) external {
-    if(msg.sender != operatorAddress) revert OnlyOperator();
-    emit Announcement(_cid, _message);
-  }
-
-
-  function updateStatus() internal {
-    if (status == Status.FUND_RAISING) {
-      if (fundingDueAt > block.timestamp) {
-        return;
-      }
-      if (totalPledge < minPledgeAmount) {
-        status = Status.FUND_RAISING_TIMED_OUT;
-        emit FundRaisingTimedOut(totalPledge);
-        return;
-      }
-      if (verdictDueAt > block.timestamp) {
-        status = Status.JUDGE_EVALUATION;
-        emit FundRaisingCompleted(totalPledge);
-        return;
-      }
-      status = Status.JUDGE_EVALUATION_TIMED_OUT;
-      return;
-    }
-    if (status == Status.JUDGE_EVALUATION) {
-      if(verdictDueAt < block.timestamp) {
-        return;
-      }
-      status = Status.JUDGE_EVALUATION_TIMED_OUT;
-      emit JudgeEvaluationTimedOut();
-      return;
-    }
+  function announce(bytes32 _cid, string calldata _message) external isAdmin {
+    emit Announcement(msg.sender, _cid, _message);
   }
 }

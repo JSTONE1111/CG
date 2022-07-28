@@ -1,0 +1,31 @@
+query getEoaRecord($id: ID!) {
+  eoaRecord(id: $id) {
+    withdrewCount
+    claimedCount
+    teamFailedCount
+    teamSucceededCount
+    updatesCount
+    createdAt
+    pledges {
+      id
+      raised
+      balance
+      withdrawnAmount
+      withdrawCount
+      commonGood {
+        id
+      }
+      events {
+        timestamp
+        pledged {
+          amount
+          comment
+        }
+        withdrew {
+          amountWithdrawn
+          comment
+        }
+      }
+    }
+  }
+}

@@ -2,24 +2,17 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/interface/page-commongood/src",
   "projectType": "library",
-  "tags": ["scope:interface"],
   "targets": {
+    "tsc": {
+      "executor": "./tools/executors/tsc:tsc"
+    },
     "lint": {
       "executor": "@nrwl/linter:eslint",
       "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": [
-          "libs/interface/page-commongood/**/*.{ts,tsx,js,jsx}"
-        ]
-      }
-    },
-    "test": {
-      "executor": "@nrwl/jest:jest",
-      "outputs": ["coverage/libs/interface/page-commongood"],
-      "options": {
-        "jestConfig": "libs/interface/page-commongood/jest.config.ts",
-        "passWithNoTests": true
+        "lintFilePatterns": ["libs/interface/page-commongood/**/*.ts"]
       }
     }
-  }
+  },
+  "tags": ["scope:interface"]
 }

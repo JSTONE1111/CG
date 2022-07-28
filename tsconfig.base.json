@@ -15,6 +15,7 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
+    "allowSyntheticDefaultImports": true,
     "paths": {
       "@commongood/contracts": ["libs/shared/contracts/src/index.ts"],
       "@commongood/interface/assets": ["libs/interface/ui-assets/src/index.ts"],
@@ -23,7 +24,7 @@
       ],
       "@commongood/interface/create": ["libs/interface/create/src/index.ts"],
       "@commongood/interface/data-stores": [
-        "libs/interface/data-acccess-stores/src/index.ts"
+        "libs/interface/data-access-stores/src/index.ts"
       ],
       "@commongood/interface/env": ["libs/interface/util-env/src/index.ts"],
       "@commongood/interface/layouts": [
@@ -36,12 +37,6 @@
         "libs/interface/data-access-schemas/src/index.ts"
       ],
       "@commongood/interface/theme": ["libs/interface/ui-theme/src/index.ts"],
-      "@commongood/shared/data-access-subgraph": [
-        "libs/shared/data-access-subgraph/src/index.ts"
-      ],
-      "@commongood/shared/data-access-subgraph/apollo": [
-        "libs/shared/data-access-subgraph/src/apollo/index.ts"
-      ],
       "@commongood/shared/hardhat": ["libs/shared/hardhat/src/index.ts"],
       "@commongood/shared/ipfs": ["libs/shared/ipfs/src/index.ts"],
       "@commongood/shared/models": ["libs/shared/models/src/index.ts"],

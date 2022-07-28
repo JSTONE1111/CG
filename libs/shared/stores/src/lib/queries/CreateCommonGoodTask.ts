@@ -1,10 +1,12 @@
-import { CommonGoodMetadata } from '@commongood/shared/schema';
+import {
+  CommonGoodCreatePayload,
+  commonGoodMetadataSchema,
+} from '@commongood/shared/schema';
 import { Signer, ethers } from 'ethers';
 import moment from 'moment';
 import { QueryTask } from '../QueryTask';
-import { CreateCommonGoodFormSubmit } from '@commongood/shared/schema';
-// eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
 import { deployCommonGoodContract } from '@commongood/contracts';
+import { MilestoneStruct } from '@commongood/shared/typechain';
 import {
   Pinata,
   PinataClientParams,
@@ -13,63 +15,69 @@ import {
 import { FormValidationError } from '../FormValidation';
 
 export const submitCreateCommonGoodForm = async ({
-  verdictDueAt,
-  fundingDueAt,
-  minPledgeAmount,
-  pledgeToken,
-  title,
-  description,
-  objectives,
-  judge,
-  operator,
-  initiator,
-  projectChannel,
-  suggestedPledgeAmounts,
+  payload,
   clientParams,
   commonGoodFactoryAddress,
   signer,
-}: CreateCommonGoodFormSubmit & {
+}: {
+  payload: CommonGoodCreatePayload;
   signer: Signer;
   commonGoodFactoryAddress: string;
   clientParams: PinataClientParams;
 }) => {
-  const contents: CommonGoodMetadata = {
-    title,
-    description,
-    objectives,
-    initiator,
-    judge,
-    operator,
-    pledgeToken,
-    projectChannel,
-    suggestedPledgeAmounts: suggestedPledgeAmounts.map((amount, index) => {
-      try {
-        return ethers.utils.parseUnits(amount, pledgeToken.decimals).toString();
-      } catch (err) {
-        //input amount metadata.suggestedPledgeAmounts.${}
-        throw new FormValidationError(
-          `metadata.suggestedPledgeAmounts.${index}`,
-          'Failed to parse'
-        );
-      }
-    }),
-  };
-  const cid = await Pinata.pinJSON(contents, clientParams);
+  const metadata = commonGoodMetadataSchema.parse({
+    ...payload,
+    milestones: payload.milestones.map((milestone) => ({
+      title: milestone.title,
+    })),
+    photos: new Map(),
+  });
+  await Promise.all(
+    Array.from(payload.photos.entries()).map(async ([kind, photo]) => {
+      const mainPhotoHash = await Pinata.pinFile(photo.file, clientParams);
+      metadata.photos.set(kind, {
+        index: 0,
+        ipfsHash: mainPhotoHash,
+      });
+    })
+  );
+  const cid = await Pinata.pinJSON(metadata, clientParams);
+
+  const CID = getBytes32FromIpfsHash(cid);
+  const contents = JSON.stringify(metadata);
+  const startDate = ethers.BigNumber.from(moment(payload.startDate).unix());
+  let lastMilestoneStartDate = startDate;
+  const milestones: MilestoneStruct[] = payload.milestones.map(
+    (milestone, index) => {
+      const { fundReleaseAmount, minRaisedAmount, dueDate } = milestone;
+      const duration = ethers.BigNumber.from(moment(dueDate).unix()).sub(
+        lastMilestoneStartDate
+      );
+      lastMilestoneStartDate = startDate.add(duration);
+      return {
+        duration,
+        fundReleaseAmount,
+        minRaisedAmount,
+        index,
+        CID,
+      };
+    }
+  );
+  // TODO: this is a hot fix, adminAddresses should be present in the next release:
+  const adminAddresses = payload.admins?.map((admin) => admin.address) || [
+    payload.team.address,
+  ];
 
   return await deployCommonGoodContract(signer, commonGoodFactoryAddress, [
-    // _judge: string,
-    judge.address,
-    operator.address,
-    ethers.utils.parseUnits(
-      minPledgeAmount.toString(),
-      pledgeToken.decimals.toString()
-    ),
-    ethers.BigNumber.from(moment(verdictDueAt).unix()),
-    ethers.BigNumber.from(moment(fundingDueAt).unix()),
-    pledgeToken.address,
     {
-      CID: getBytes32FromIpfsHash(cid),
-      contents: JSON.stringify(contents),
+      adminAddresses,
+      teamAddress: payload.team.address,
+      milestones,
+      startDate,
+    },
+    {
+      CID,
+      contents,
     },
   ]);
 };
@@ -77,7 +85,7 @@ export const submitCreateCommonGoodForm = async ({
 export class CreateCommonGoodTask extends QueryTask<
   Awaited<ReturnType<typeof submitCreateCommonGoodForm>>,
   Parameters<typeof submitCreateCommonGoodForm>[0],
-  FormValidationError<keyof CreateCommonGoodFormSubmit>
+  FormValidationError<keyof CommonGoodCreatePayload>
 > {
   queryFn = submitCreateCommonGoodForm;
 }

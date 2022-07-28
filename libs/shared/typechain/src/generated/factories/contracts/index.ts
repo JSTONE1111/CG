@@ -4,4 +4,3 @@
 export { CommonGood__factory } from "./CommonGood__factory";
 export { CommonGoodFactory__factory } from "./CommonGoodFactory__factory";
 export { Migrations__factory } from "./Migrations__factory";
-export { PledgeToken__factory } from "./PledgeToken__factory";

@@ -1,11 +1,12 @@
-import { flow, makeAutoObservable, toJS } from 'mobx';
+import { flow, makeAutoObservable, toJS, reaction } from 'mobx';
 import {
   AccountConnection,
   isUserRejectedRequestError,
+  TNetworkInfo,
 } from '@commongood/shared/web3';
 import { parseChainIdInt } from '@commongood/shared/web3';
-import { DisconnectError, MetamaskEthereum } from './metamask';
-import { UserStore } from './UserStore';
+import { DisconnectError, MetamaskEthereum } from '@commongood/shared/web3';
+import { EOAStore } from './EOAStore';
 
 export enum AccountConnectionWarning {
   notOnSameChainId = 'notOnSameChainId',
@@ -44,30 +45,36 @@ export type CreateConnectionParams = {
   onProviderCreated?: (provider: MetamaskEthereum) => Promise<void>;
 };
 
-interface AccountStoreResolver {
-  supportedChainId: number;
-}
-
 export interface AccountConnectionAdapter {
   connectEager?: boolean;
   connect: (
     params: CreateConnectionParams
   ) => Promise<AccountConnection | null>;
+  onDisconnected: () => void;
+  requestChangeNetwork?: () => void;
+  supportedChainId: number;
+  supportedChain: TNetworkInfo;
 }
 export class AccountStore {
-  connection?: AccountConnection;
+  private _connection?: AccountConnection;
   requestingAccess = false;
   error?: unknown;
   initial = true;
   events: Event[] = [];
-  resolver: AccountStoreResolver;
   connectionAdapter: AccountConnectionAdapter;
+  eoaStore = new EOAStore(this);
 
   disconnect = () => {
-    this.connection = undefined;
+    this._connection = undefined;
   };
 
   connect = () => this._connect();
+
+  requestChangeNetwork = () => {
+    if (this.connectionAdapter.requestChangeNetwork) {
+      this.connectionAdapter.requestChangeNetwork();
+    }
+  };
 
   maybeNotify = () => {
     console.log(
@@ -90,6 +97,10 @@ export class AccountStore {
       type: 'accountsChanged',
       payload: [accounts],
     });
+    if (accounts.length === 0) {
+      this.connectionAdapter.onDisconnected();
+    }
+
     this.maybeNotify();
     this.connect();
   };
@@ -114,6 +125,7 @@ export class AccountStore {
   };
 
   private _connect = flow(function* (this: AccountStore) {
+    console.log('connect', this.notOnNetwork ? 'notOnNetwork' : 'on network');
     if (this.notOnNetwork) {
       this.disconnect();
       this.initial = false;
@@ -128,7 +140,7 @@ export class AccountStore {
     this.requestingAccess = true;
     this.error = undefined;
     try {
-      this.connection = yield this.connectionAdapter.connect({
+      this._connection = yield this.connectionAdapter.connect({
         onProviderCreated: async (provider) => {
           if (this._unsubscribeProvider) {
             this._unsubscribeProvider();
@@ -148,17 +160,21 @@ export class AccountStore {
       });
     } catch (error) {
       this.error = error;
-      this.connection = undefined;
+      this._connection = undefined;
     }
     this.requestingAccess = false;
     this.initial = false;
   });
 
   private _unsubscribeProvider?: () => void;
+  private _unsubscribeAddressUpdates?: () => void;
 
   dispose() {
     if (this._unsubscribeProvider) {
       this._unsubscribeProvider();
+    }
+    if (this._unsubscribeAddressUpdates) {
+      this._unsubscribeAddressUpdates();
     }
   }
 
@@ -178,16 +194,20 @@ export class AccountStore {
     };
   }
 
-  constructor(
-    resolver: AccountStoreResolver,
-    connectionAdapter: AccountConnectionAdapter
-  ) {
+  constructor(connectionAdapter: AccountConnectionAdapter) {
     makeAutoObservable(this);
-    this.resolver = resolver;
     this.connectionAdapter = connectionAdapter;
     if (this.connectionAdapter.connectEager) {
       this.connect();
     }
+    this._unsubscribeAddressUpdates = reaction(
+      () => this.address,
+      (current, previous) => {
+        if (current && current !== previous) {
+          this.eoaStore.fetch();
+        }
+      }
+    );
   }
 
   async signMessage(
@@ -212,6 +232,9 @@ export class AccountStore {
     }
   }
 
+  get connection() {
+    return !this.notOnNetwork ? this._connection : undefined;
+  }
   get address() {
     return this.connection?.account;
   }
@@ -292,8 +315,12 @@ export class AccountStore {
   get notOnNetwork() {
     return Boolean(
       this.currentChainId &&
-        this.currentChainId !== this.resolver.supportedChainId
+        this.currentChainId !== this.connectionAdapter.supportedChainId
     );
+  }
+
+  get supportedNetwork() {
+    return this.connectionAdapter.supportedChain;
   }
 
   get state() {
@@ -313,9 +340,5 @@ export class AccountStore {
 
   get userRejectedRequest() {
     return isUserRejectedRequestError(this.error);
-  }
-
-  get userStore() {
-    return new UserStore(this);
   }
 }

@@ -2,25 +2,15 @@ query CommonGoodList {
   commonGoodRecords(orderBy: lastUpdateTime, orderDirection: desc) {
     id
     contractAddress
-    judge {
-      id
-      verdictCount
-      verdictEvents {
-        commonGood {
-          id
-        }
-      }
-    }
-    operatorAddress
+    claimedAmount
+    currentMilestoneStartDate
+    lastMilestoneEndDate
+    teamAddress
+    adminAddresses
     initializerAddress
     metadataCID
     metadataContents
-    minPledgeAmount
-    fundingDueAt
-    verdictDueAt
-    pledgeTokenAddress
     state
-    winner
     withdrawnPledgerCount
     lastUpdateTime
     raisedAmount
@@ -28,5 +18,28 @@ query CommonGoodList {
     balance
     pledgerCount
     createdAt
+    nextEvents {
+      id
+      txHash
+      current {
+        index
+      }
+    }
+    createdEvent {
+      by {
+        createdCount
+        id
+      }
+    }
+    milestones(orderBy: index, orderDirection: desc) {
+      id
+      index
+      startDate
+      duration
+      minRaisedAmount
+      fundReleaseAmount
+      CID
+      status
+    }
   }
 }

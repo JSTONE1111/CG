@@ -1,46 +1,57 @@
+import { BigNumber } from 'ethers';
 import { makeAutoObservable } from 'mobx';
 import { CommonGoodContractCalls } from '@commongood/contracts';
 import { AccountStore } from './AccountStore';
-import { CommonGoodStore } from './CommonGoodStore';
 import { QueryTask } from './QueryTask';
+import { CommonGoodsStoreModel } from '@commongood/shared/models';
 
-export class PledgeQueryTask extends QueryTask<
+export class PledgeToCommonGoodTask extends QueryTask<
   Awaited<ReturnType<typeof CommonGoodContractCalls.pledge>>,
   Parameters<typeof CommonGoodContractCalls.pledge>[0]
 > {
   queryFn = CommonGoodContractCalls.pledge;
 }
 
-export class PledgeToCommonGoodStore {
-  commonGoodStore: CommonGoodStore;
+interface Resolver {
   accountStore: AccountStore;
-  task = new PledgeQueryTask();
+  commonGood: CommonGoodsStoreModel;
+}
 
-  constructor(commonGoodStore: CommonGoodStore, accountStore: AccountStore) {
+export class PledgeToCommonGoodStore {
+  resolver: Resolver;
+  task = new PledgeToCommonGoodTask();
+  get status() {
+    return 'Loading...';
+  }
+  constructor(resolver: Resolver) {
     makeAutoObservable(this);
-    this.commonGoodStore = commonGoodStore;
-    this.accountStore = accountStore;
+    this.resolver = resolver;
   }
 
-  pledge = (amount: string, comment: string) => {
-    if (!this.commonGoodStore.commonGood.isRaising) return;
-    const accountConnection = this.accountStore.connection;
-    const commonGood = this.commonGoodStore.commonGood;
-    if (commonGood && accountConnection && !this.task.isLoading) {
+  pledge = ({ amount, comment }: { amount: BigNumber; comment: string }) => {
+    if (
+      this.commonGood.isFundRaising &&
+      this.accountStore.connection &&
+      !this.task.isLoading
+    ) {
       this.task.fetch({
-        contractAddress: commonGood.contractAddress,
-        accountConnection,
-        token: commonGood.pledgeToken,
+        contractAddress: this.commonGood.contractAddress,
+        accountConnection: this.accountStore.connection,
         amount,
         comment,
       });
     }
   };
 
+  get commonGood() {
+    return this.resolver.commonGood;
+  }
+  get accountStore() {
+    return this.resolver.accountStore;
+  }
+
   get userCanPledge() {
-    return (
-      this.accountStore.connected && this.commonGoodStore.commonGood.isRaising
-    );
+    return this.accountStore.connected && this.commonGood.isFundRaising;
   }
   reset() {
     this.task.reset();

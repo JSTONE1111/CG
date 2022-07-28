@@ -2,13 +2,6 @@ import { QueryTask } from '../QueryTask';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
 import { CommonGoodContractCalls } from '@commongood/contracts';
 
-export class PassVerdictsQueryTask extends QueryTask<
-  Awaited<ReturnType<typeof CommonGoodContractCalls.judgeVerdict>>,
-  Parameters<typeof CommonGoodContractCalls.judgeVerdict>[0]
-> {
-  queryFn = CommonGoodContractCalls.judgeVerdict;
-}
-
 export class WithdrawPledgeQueryTask extends QueryTask<
   Awaited<ReturnType<typeof CommonGoodContractCalls.withdrawPledge>>,
   Parameters<typeof CommonGoodContractCalls.withdrawPledge>[0]

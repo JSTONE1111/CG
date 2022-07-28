@@ -36,11 +36,4 @@ export class IPFS {
 
     return result.cid;
   };
-
-  static getPinnedCommonGoodMetadata = async <T>(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    cid: string
-  ): Promise<T> => {
-    throw new Error('getPinnedCommonGoodMetadata is not implemented yet');
-  };
 }

@@ -1,15 +1,19 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
+import { observable } from 'mobx';
 import { makeAutoObservable } from 'mobx';
 import { now as mobxNow } from 'mobx-utils';
 import {
-  FUND_RAISING,
-  FUND_RAISING_TIMED_OUT,
-  JUDGE_EVALUATION_TIMED_OUT,
-  JUDGE_FAILED_PROJECT,
-  // JUDGE_APPROVED,
-  // FUNDS_CLAIMED,
-} from '@commongood/shared/schema';
-import { CommonGoodRecordFragment } from '@commongood/shared/subgraph-client';
+  MILESTONE_STATUS_ACTIVE,
+  MILESTONE_STATUS_FAILED,
+  MILESTONE_STATUS_SUCCEEDED,
+  MILESTONE_STATUS_UPCOMING,
+  COMMONGOOD_STATUS_ACTIVE,
+  COMMONGOOD_STATS_FAILED,
+  COMMONGOOD_STATS_SUCCEEDED,
+} from '@commongood/shared/subgraph-utils';
+import {
+  CommonGoodRecordFragment,
+  MilestoneStatus,
+} from '@commongood/shared/subgraph-client';
 
 const getKeys = <O extends object>(obj: O) =>
   Object.keys(obj) as unknown as (keyof O)[];
@@ -18,6 +22,71 @@ export type CommonGoodsStoreModel = ReturnType<
   typeof createCommonGoodsStoreModel
 >;
 
+export const createMilestone = (
+  milestoneIndex: number,
+  record: CommonGoodRecordFragment
+) => {
+  const milestone = record.milestones[milestoneIndex];
+  const dueDate = new Date(milestone.startDate.getTime() + milestone.duration);
+  return makeAutoObservable({
+    ...milestone,
+    dueDate,
+    get status(): MilestoneStatus {
+      switch (milestone.status) {
+        case MILESTONE_STATUS_ACTIVE:
+        case MILESTONE_STATUS_UPCOMING: {
+          if (mobxNow(1000) >= dueDate.getTime()) {
+            return milestone.minRaisedAmount.gte(record.raisedAmount)
+              ? MILESTONE_STATUS_FAILED
+              : MILESTONE_STATUS_SUCCEEDED;
+          }
+          break;
+        }
+      }
+      return milestone.status;
+    },
+    get isUpcoming() {
+      if (this.status === MILESTONE_STATUS_UPCOMING) {
+        return true;
+      }
+      return false;
+    },
+    get isPassed() {
+      switch (this.status) {
+        case MILESTONE_STATUS_ACTIVE:
+        case MILESTONE_STATUS_UPCOMING: {
+          return false;
+        }
+      }
+      return true;
+    },
+
+    get isActive() {
+      if (this.status === MILESTONE_STATUS_ACTIVE) {
+        return true;
+      }
+      return false;
+    },
+    get succeeded() {
+      if (this.status === MILESTONE_STATUS_SUCCEEDED) {
+        return true;
+      }
+      return false;
+    },
+    get failed() {
+      if (this.status === MILESTONE_STATUS_FAILED) {
+        return true;
+      }
+      return false;
+    },
+    get isLast() {
+      return milestone.index === record.milestones.length - 1;
+    },
+  });
+};
+
+export type ObservableMilestone = ReturnType<typeof createMilestone>;
+
 export const createCommonGoodsStoreModel = (
   record: CommonGoodRecordFragment
 ) => {
@@ -25,7 +94,14 @@ export const createCommonGoodsStoreModel = (
     ...record,
   });
 
-  const updateWith = (payload: Partial<Readonly<CommonGoodRecordFragment>>) => {
+  const milestones = observable.array(
+    record.milestones
+      .slice()
+      .sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
+      .map((item) => createMilestone(item.index, record))
+  );
+
+  const updateWith = (payload: Partial<Readonly<typeof observableRecord>>) => {
     const _update = <K extends keyof CommonGoodRecordFragment>(
       key: K,
       value: CommonGoodRecordFragment[K]
@@ -42,74 +118,65 @@ export const createCommonGoodsStoreModel = (
 
   return makeAutoObservable({
     ...observableRecord,
-    get isInFundRaisingWindow() {
-      return observableRecord.fundingDueAt.getTime() > mobxNow(1000);
+    milestones,
+    get passedLastMilestoneEndDate() {
+      return mobxNow(1000) >= observableRecord.lastMilestoneEndDate.getTime();
+    },
+    get currentMilestone() {
+      const n = mobxNow(1000);
+      if (!this.passedLastMilestoneEndDate) {
+        return milestones.find(
+          (milestone) =>
+            n > milestone.startDate.getTime() && n < milestone.dueDate.getTime()
+        );
+      }
+      return;
     },
 
-    get isPastFundRaisingWindow() {
-      return observableRecord.fundingDueAt.getTime() < mobxNow(1000);
-    },
-
-    get isRaising() {
-      return mobxNow(1000) < observableRecord.fundingDueAt.getTime();
-    },
-
-    get failedRaising() {
-      return (
-        mobxNow(1000) > observableRecord.fundingDueAt.getTime() &&
-        observableRecord.state === FUND_RAISING_TIMED_OUT
-      );
-    },
-
-    get isWaitingForJudgment() {
-      return (
-        mobxNow(1000) > observableRecord.fundingDueAt.getTime() &&
-        mobxNow(1000) < observableRecord.verdictDueAt.getTime() &&
-        observableRecord.state === FUND_RAISING
-      );
-    },
-
-    get failedByJudge() {
-      return observableRecord.state === JUDGE_FAILED_PROJECT;
-    },
-
-    get lastUpdateTime() {
-      return observableRecord.lastUpdateTime;
-    },
-
-    get pledgerCount() {
-      return observableRecord.pledgerCount;
-    },
-
-    /**
-     * Determining the stage and state of a contract needs to be calculated each time.
-     * We should not rely on the contract to get its state because the state is only calculated on contract calls.
-     * A new state needs to be calculated continuously by the model.
-     */
     get state() {
-      if (this.isRaising || this.isWaitingForJudgment) {
-        return FUND_RAISING;
-      } else if (observableRecord.state === FUND_RAISING) {
-        if (observableRecord.fundingDueAt.getTime() >= mobxNow(1000)) {
-          return FUND_RAISING_TIMED_OUT;
-        } else {
-          return JUDGE_EVALUATION_TIMED_OUT;
+      if (
+        observableRecord.state === COMMONGOOD_STATUS_ACTIVE &&
+        this.passedLastMilestoneEndDate
+      ) {
+        if (this.currentMilestone?.succeeded) {
+          return COMMONGOOD_STATS_SUCCEEDED;
         }
-      } else {
-        return observableRecord.state;
+        return COMMONGOOD_STATS_FAILED;
       }
+      return observableRecord.state;
     },
 
-    get canWithdraw() {
-      switch (observableRecord.state) {
-        case JUDGE_FAILED_PROJECT:
-        case FUND_RAISING_TIMED_OUT:
-        case JUDGE_EVALUATION_TIMED_OUT: {
-          return true;
-        }
-        default:
-          return false;
+    get isFundRaising() {
+      if (this.currentMilestone?.isActive) {
+        return true;
       }
+      return false;
+    },
+    get failed() {
+      if (this.currentMilestone?.failed) {
+        return true;
+      }
+      return false;
+    },
+    get succeeded() {
+      if (this.currentMilestone?.succeeded && this.currentMilestone.isLast) {
+        return true;
+      }
+      return false;
+    },
+
+    get mainPhotoUrl(): string | undefined {
+      if (this.photos.has('main')) {
+        const mainPhoto = this.photos.get('main')!;
+        return `https://gateway.pinata.cloud/ipfs/${mainPhoto.ipfsHash}`;
+      }
+      return;
+    },
+    get canWithdraw() {
+      if (this.currentMilestone?.failed) {
+        return true;
+      }
+      return false;
     },
     updateWith,
   });

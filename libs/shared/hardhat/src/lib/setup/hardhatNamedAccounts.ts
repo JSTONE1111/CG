@@ -9,7 +9,7 @@ type TAccountName =
   | 'user4'
   | 'user5'
   | 'judge'
-  | 'operator'
+  | 'team'
   | 'governance';
 
 /**åœ
@@ -53,7 +53,7 @@ export const hardhatNamedAccounts: {
   judge: {
     default: 6,
   },
-  operator: {
+  team: {
     default: 7,
   },
   governance: {

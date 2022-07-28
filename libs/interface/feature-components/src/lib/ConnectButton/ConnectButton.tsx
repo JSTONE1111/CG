@@ -1,7 +1,14 @@
-import { Button, Text } from '@chakra-ui/react';
+import { Button, chakra, Text } from '@chakra-ui/react';
 import { observer } from 'mobx-react-lite';
 import { useId } from 'react';
 import { useRootStore } from '../RootStoreProvider';
+
+const BaseButton = chakra(Button, {
+  baseStyle: {
+    borderRadius: '2.5rem',
+    border: '1px solid #EDEDED',
+  },
+});
 
 export interface ConnectButtonProps {
   onClick?: () => void;
@@ -9,18 +16,19 @@ export interface ConnectButtonProps {
 export const ConnectButton = observer<ConnectButtonProps>(({ onClick }) => {
   const { accountStore } = useRootStore();
   const address = accountStore.connection?.account;
+  console.log('connected', accountStore.connected);
 
   if (!accountStore.connected || !address) {
     if (accountStore.notOnNetwork) {
       return (
-        <Button
+        <BaseButton
           px="4"
           py="2"
-          color="white"
           fontWeight="normal"
-          bg="red.alert"
-          _hover={{
-            bg: 'red.alert',
+          colorScheme="red"
+          onClick={() => {
+            if (onClick) onClick();
+            accountStore.connect();
           }}
         >
           <Text ml="2" pl="2" color="white" fontWeight="500">
@@ -40,26 +48,22 @@ export const ConnectButton = observer<ConnectButtonProps>(({ onClick }) => {
               fill="white"
             />
           </svg>
-        </Button>
+        </BaseButton>
       );
     }
+
     return (
-      <Button
+      <BaseButton
         px="4"
         py="2"
-        color="blue.dark"
         fontWeight="normal"
-        bg="white"
-        _hover={{
-          bg: 'white',
-        }}
         onClick={() => {
           if (onClick) onClick();
           accountStore.connect();
         }}
       >
-        Connect your wallet
-      </Button>
+        Connect
+      </BaseButton>
     );
   }
 
@@ -69,7 +73,7 @@ export const ConnectButton = observer<ConnectButtonProps>(({ onClick }) => {
   )}`;
 
   return (
-    <Button
+    <BaseButton
       px="4"
       py="2"
       bg="white"
@@ -81,7 +85,7 @@ export const ConnectButton = observer<ConnectButtonProps>(({ onClick }) => {
       <Text ml="2" color="#2f80ed" fontWeight="500">
         {shortAddress}
       </Text>
-    </Button>
+    </BaseButton>
   );
 });
 

@@ -2,6 +2,6 @@ sources:
   - name: common-good
     handler:
       graphql:
-        endpoint: https://api.thegraph.com/subgraphs/name/amosel/daostack-common-good
+        endpoint: https://api.studio.thegraph.com/query/23484/amos-common-good/0.051
 documents:
   - './graphql/**/*.graphql'

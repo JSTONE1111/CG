@@ -1,12 +1,11 @@
 import { makeAutoObservable } from 'mobx';
 // eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
-import { PinataClientParams } from '@commongood/shared/ipfs';
-// eslint-disable-next-line @nrwl/nx/enforce-module-boundaries
 import {
-  CreateCommonGoodFormSubmit,
-  CreateCommonGoodFormSubmitSchema,
+  commonGoodCreatePayloadSchema,
+  CommonGoodCreatePayload,
 } from '@commongood/shared/schema';
 import { CreateCommonGoodTask } from './queries';
+import { PinataClientParams } from '@commongood/shared/ipfs';
 import { AccountStore } from './AccountStore';
 
 export class CreateCommonGoodStore {
@@ -26,21 +25,24 @@ export class CreateCommonGoodStore {
     this.commonGoodFactoryAddress = commonGoodFactoryAddress;
   }
 
-  submit = (form: CreateCommonGoodFormSubmit) => {
+  submit = (metadata: Omit<CommonGoodCreatePayload, 'initiator'>) => {
     if (!this.accountStore.connection) return;
-    const { signer, account: from } = this.accountStore.connection;
+    const { signer, account: address } = this.accountStore.connection;
     this.task.fetch({
-      ...CreateCommonGoodFormSubmitSchema.parse({
-        ...form,
+      payload: commonGoodCreatePayloadSchema.parse({
+        ...metadata,
         initiator: {
-          ...form.initiator,
-          address: from,
+          address,
         },
-        ...((form.projectChannel &&
-          form.projectChannel.length > 0 && {
-            projectChannel: form.projectChannel,
-          }) ||
-          null),
+        ...(!metadata.admins || metadata.admins.length === 0
+          ? {
+              admins: [
+                {
+                  address,
+                },
+              ],
+            }
+          : null),
       }),
       signer,
       clientParams: this.pinataClientParams,
@@ -49,7 +51,7 @@ export class CreateCommonGoodStore {
   };
 
   get address() {
-    return this.task.data && this.task.data;
+    return this.task.data && this.task.data.address;
   }
 
   get connected() {
@@ -57,10 +59,15 @@ export class CreateCommonGoodStore {
   }
 
   get result() {
-    if (this.task.isSuccess) {
-      return `New CG deployed in address ${this.address}`;
+    if (this.task.data) {
+      return {
+        receipt: this.task.data,
+        event: this.task.data.args,
+      };
     } else if (this.task.error) {
-      return `${this.task.error}`;
+      return {
+        failedMessage: `${this.task.error}`,
+      };
       // if (typeof this.task.error === 'object' && 'message' in this.task.error) {
       //   return this.task.error['message'] as unknown as string;
       // }

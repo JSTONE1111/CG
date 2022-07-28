@@ -1,48 +1,45 @@
-import { Box, ChakraProvider, Container, Stack } from '@chakra-ui/react';
-import { Heading } from '@chakra-ui/react';
+import { ChakraProvider, Container, SimpleGrid } from '@chakra-ui/react';
 import { GetServerSideProps } from 'next/types';
-import {
-  getBuiltGraphSDK,
-  SubgraphQueries,
-} from '@commongood/shared/subgraph-client';
+import { SubgraphQueries, sdk } from '@commongood/shared/subgraph-client';
 import { Navbar } from '@commongood/interface/layouts';
-import { theme } from '@commongood/interface/theme';
+import { themeV2 } from '@commongood/interface/theme';
 import Link from 'next/link';
 import { useRootStore } from '@commongood/interface/components';
+import { Hero } from './_components/Hero';
+import { CgCard } from './_components/CgCard';
 
-const sdk = getBuiltGraphSDK();
 export type HomePageProps = SubgraphQueries;
 
 export default function HomeScreen() {
   const rootStore = useRootStore();
   return (
-    <ChakraProvider theme={theme}>
-      <Box bg="blue.dark">
-        <Container variant="primary">
-          <Navbar />
-        </Container>
-      </Box>
+    <ChakraProvider theme={themeV2}>
+      <Navbar />
+      <Hero />
       <Container variant="primary">
-        <Heading my="12" size="2xl">
-          Recent CommonGoods
-        </Heading>
-        <Stack marginY="12" spacing="6">
+        <SimpleGrid
+          maxW="1000px"
+          mx="auto"
+          columns={{ lg: 3, md: 2 }}
+          spacing="6"
+        >
           {rootStore.commonGoodsStore.stores
             .map((store) => store.commonGood)
             .map((commonGood) => {
               return (
                 <Link key={commonGood.id} href={`/cg/${commonGood.id}`}>
                   <a>
-                    <Box p="6" shadow="md" rounded="md">
-                      <p>{`Title: ${commonGood.title}`}</p>
-                      <p>{`Address: ${commonGood.id}`}</p>
-                      <p>{`Total: ${commonGood.raisedAmount}`}</p>
-                    </Box>
+                    <CgCard
+                      image={commonGood.mainPhotoUrl}
+                      title={commonGood.title}
+                      raisedAmount={commonGood.raisedAmount}
+                      pledgers={commonGood.pledgerCount}
+                    />
                   </a>
                 </Link>
               );
             })}
-        </Stack>
+        </SimpleGrid>
       </Container>
     </ChakraProvider>
   );

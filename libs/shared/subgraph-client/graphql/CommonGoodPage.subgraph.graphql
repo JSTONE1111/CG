@@ -2,25 +2,15 @@ query CommonGoodPage($id: ID!, $commonGoodId: String!) {
   commonGoodRecord(id: $id) {
     id
     contractAddress
-    judge {
-      id
-      verdictCount
-      verdictEvents {
-        commonGood {
-          id
-        }
-      }
-    }
-    operatorAddress
+    claimedAmount
+    currentMilestoneStartDate
+    lastMilestoneEndDate
+    teamAddress
+    adminAddresses
     initializerAddress
     metadataCID
     metadataContents
-    minPledgeAmount
-    fundingDueAt
-    verdictDueAt
-    pledgeTokenAddress
     state
-    winner
     withdrawnPledgerCount
     lastUpdateTime
     raisedAmount
@@ -28,108 +18,56 @@ query CommonGoodPage($id: ID!, $commonGoodId: String!) {
     balance
     pledgerCount
     createdAt
+    nextEvents {
+      id
+      txHash
+      current {
+        index
+      }
+    }
     createdEvent {
       by {
         createdCount
         id
       }
     }
-    verdictEvent {
-      success
-      comment
-      winner {
-        id
-      }
-    }
-  }
-  metadataUpdatedEvents(where: { commonGood:$commonGoodId}, orderBy: timestamp orderDirection: desc first: 1 ) {
-    contents
-    CID
-  }
-  commonGoodEventRecords(
-    where: { commonGood: $commonGoodId }
-    orderBy: timestamp
-    orderDirection: desc
-    first: 100
-  ) {
-    txHash,
-    timestamp,
-    created {
-      by {
-        createdCount
-      }
-      factory {
-        id
-      }
+    milestones(orderBy: index, orderDirection: desc) {
+      id
+      index
+      startDate
+      duration
+      minRaisedAmount
+      fundReleaseAmount
       CID
+      status
     }
+  }
+  pledgeEventRecords(where: { commonGood: $commonGoodId }, orderBy: timestamp, orderDirection: desc) {
+    id
+    timestamp
     pledged {
       amount
+      comment
       pledge {
         raised
         withdrawnAmount
         withdrawn
+      }
+      by {
+        id
       }
     }
     withdrew {
       amountWithdrawn
+      comment
       pledge {
         raised
         withdrawnAmount
         withdrawn
       }
-    }
-    verdict{
-      winner {
+      by {
         id
       }
-      success
-    }
-
-    fundRaisingTimedOut {
-      operator {
-        pledgeCount
-        claimedCount
-        updatedAt
-        operatorMissedFundraisingCount
-        operatorMissedFundraisingCount
-      }
-    }
-    judgementTimedOut{
-      judge {
-        judgeMissedVerdictCount
-      }
-    }
-    claimed {
-      amount
-      by {
-        claimedCount
-        claimedTotal
-      }
-    }
-    announcement{
-      by {
-        announcementCount
-      }
-      message
-    }
-    metadata{
-      CID
-      contents
-      by {
-        updatesCount
-      }
-    }
-
-  }
-  pledgeRecords(
-    where: { commonGood: $commonGoodId}
-    orderBy: balance
-    orderDirection: desc
-    first: 10
-) {
-    by {
-      id
     }
   }
 }

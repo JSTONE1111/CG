@@ -4,8 +4,8 @@ export enum CommonGoodEventKey {
   pledgeWithdrawnEvent,
   metadataUpdatedEvent,
   announcementEvent,
-  verdictEvent,
-  fundRaisingTimedOutEvent,
-  judgementTimedOutEvent,
+  projectSucceededEvent,
+  projectFailedEvent,
+  nextMilestoneEvent,
   fundsClaimedEvent,
 }

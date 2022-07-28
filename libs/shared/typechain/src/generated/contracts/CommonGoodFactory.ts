@@ -26,31 +26,64 @@ import type {
   OnEvent,
 } from "../common";
 
-export type MetadataPayloadStruct = { CID: BytesLike; contents: string };
+export type MetadataStruct = { contents: string; CID: BytesLike };
 
-export type MetadataPayloadStructOutput = [string, string] & {
-  CID: string;
+export type MetadataStructOutput = [string, string] & {
   contents: string;
+  CID: string;
+};
+
+export type MilestoneStruct = {
+  index: BigNumberish;
+  duration: BigNumberish;
+  minRaisedAmount: BigNumberish;
+  fundReleaseAmount: BigNumberish;
+  CID: BytesLike;
+};
+
+export type MilestoneStructOutput = [
+  BigNumber,
+  BigNumber,
+  BigNumber,
+  BigNumber,
+  string
+] & {
+  index: BigNumber;
+  duration: BigNumber;
+  minRaisedAmount: BigNumber;
+  fundReleaseAmount: BigNumber;
+  CID: string;
+};
+
+export type CommonGoodInitializationStruct = {
+  adminAddresses: string[];
+  teamAddress: string;
+  startDate: BigNumberish;
+  milestones: MilestoneStruct[];
+};
+
+export type CommonGoodInitializationStructOutput = [
+  string[],
+  string,
+  BigNumber,
+  MilestoneStructOutput[]
+] & {
+  adminAddresses: string[];
+  teamAddress: string;
+  startDate: BigNumber;
+  milestones: MilestoneStructOutput[];
 };
 
 export interface CommonGoodFactoryInterface extends utils.Interface {
   functions: {
-    "createCommonGood(address,address,uint256,uint256,uint256,address,(bytes32,string))": FunctionFragment;
+    "createCommonGood((address[],address,uint256,(uint256,uint256,uint256,uint256,bytes32)[]),(string,bytes32))": FunctionFragment;
   };
 
   getFunction(nameOrSignatureOrTopic: "createCommonGood"): FunctionFragment;
 
   encodeFunctionData(
     functionFragment: "createCommonGood",
-    values: [
-      string,
-      string,
-      BigNumberish,
-      BigNumberish,
-      BigNumberish,
-      string,
-      MetadataPayloadStruct
-    ]
+    values: [CommonGoodInitializationStruct, MetadataStruct]
   ): string;
 
   decodeFunctionResult(
@@ -59,7 +92,7 @@ export interface CommonGoodFactoryInterface extends utils.Interface {
   ): Result;
 
   events: {
-    "CommonGoodCreated(address,address,tuple)": EventFragment;
+    "CommonGoodCreated(address,address,tuple,tuple)": EventFragment;
   };
 
   getEvent(nameOrSignatureOrTopic: "CommonGoodCreated"): EventFragment;
@@ -68,10 +101,11 @@ export interface CommonGoodFactoryInterface extends utils.Interface {
 export interface CommonGoodCreatedEventObject {
   initializer: string;
   newCommonGood: string;
-  created: MetadataPayloadStructOutput;
+  metadata: MetadataStructOutput;
+  init: CommonGoodInitializationStructOutput;
 }
 export type CommonGoodCreatedEvent = TypedEvent<
-  [string, string, MetadataPayloadStructOutput],
+  [string, string, MetadataStructOutput, CommonGoodInitializationStructOutput],
   CommonGoodCreatedEventObject
 >;
 
@@ -106,76 +140,53 @@ export interface CommonGoodFactory extends BaseContract {
 
   functions: {
     createCommonGood(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
-      _created: MetadataPayloadStruct,
+      initialization: CommonGoodInitializationStruct,
+      _created: MetadataStruct,
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<ContractTransaction>;
   };
 
   createCommonGood(
-    _judgeAddress: string,
-    _operatorAddress: string,
-    _minPledgeAmount: BigNumberish,
-    _fundingDueAt: BigNumberish,
-    _verdictDueAt: BigNumberish,
-    _pledgeTokenAddress: string,
-    _created: MetadataPayloadStruct,
+    initialization: CommonGoodInitializationStruct,
+    _created: MetadataStruct,
     overrides?: Overrides & { from?: string | Promise<string> }
   ): Promise<ContractTransaction>;
 
   callStatic: {
     createCommonGood(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
-      _created: MetadataPayloadStruct,
+      initialization: CommonGoodInitializationStruct,
+      _created: MetadataStruct,
       overrides?: CallOverrides
     ): Promise<void>;
   };
 
   filters: {
-    "CommonGoodCreated(address,address,tuple)"(
+    "CommonGoodCreated(address,address,tuple,tuple)"(
       initializer?: string | null,
       newCommonGood?: string | null,
-      created?: null
+      metadata?: null,
+      init?: null
     ): CommonGoodCreatedEventFilter;
     CommonGoodCreated(
       initializer?: string | null,
       newCommonGood?: string | null,
-      created?: null
+      metadata?: null,
+      init?: null
     ): CommonGoodCreatedEventFilter;
   };
 
   estimateGas: {
     createCommonGood(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
-      _created: MetadataPayloadStruct,
+      initialization: CommonGoodInitializationStruct,
+      _created: MetadataStruct,
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<BigNumber>;
   };
 
   populateTransaction: {
     createCommonGood(
-      _judgeAddress: string,
-      _operatorAddress: string,
-      _minPledgeAmount: BigNumberish,
-      _fundingDueAt: BigNumberish,
-      _verdictDueAt: BigNumberish,
-      _pledgeTokenAddress: string,
-      _created: MetadataPayloadStruct,
+      initialization: CommonGoodInitializationStruct,
+      _created: MetadataStruct,
       overrides?: Overrides & { from?: string | Promise<string> }
     ): Promise<PopulatedTransaction>;
   };

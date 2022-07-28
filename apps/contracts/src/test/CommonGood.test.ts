@@ -1,190 +1,345 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 import { expect } from 'chai';
-// import { ethers } from 'hardhat';
-import { CommonGoodContractStatus } from '@commongood/shared/schema';
+import { ethers } from 'hardhat';
+// import { CommonGoodContractStatus } from '@commongood/shared/schema';
 import { CommonGoodTestHelper } from './CommonGoodTestHelper';
+import { ONE_ETH } from './../constants';
+import { CommonGoodContractStatus } from './types';
 // const SECONDS_IN_DAY = 86400;
 
-const verdictComment = 'test comment';
 const pledgeComment = 'test comment';
 
 describe('CommonGood', () => {
   let helper: CommonGoodTestHelper;
 
   beforeEach(async () => {
-    helper = await CommonGoodTestHelper.initialize();
+    helper = await CommonGoodTestHelper.initialize([{ count: 10 }]);
+  });
+
+  describe('Statuses', () => {
+    it('is initially ACTIVE', async () => {
+      await expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.ACTIVE
+      );
+    });
+    it('turns to FAILED after a milestone min raised amount is not reached at due date ', async () => {
+      await helper.timeMachine('endDate');
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'ProjectFailedFundraising'
+      );
+      expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.FAILED
+      );
+    });
+    it('turns to SUCCEEDED after a milestone min raised amount is reached at due date', async () => {
+      await helper.pledge(
+        'user1',
+        ethers.BigNumber.from(helper.lastMilestone.minRaisedAmount).add(
+          ONE_ETH
+        ),
+        pledgeComment
+      );
+      await helper.timeMachine('endDate');
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'ProjectSucceededFundraising'
+      );
+      expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.SUCCEEDED
+      );
+    });
+  });
+  describe('Milestones', () => {
+    it('successfully move to the next milestone', async () => {
+      expect(helper.milestones.length).eq(10);
+      let milestoneIndex = 0;
+      let pledgeAmount = ethers.BigNumber.from(
+        helper.milestones[milestoneIndex].minRaisedAmount
+      ).add(ONE_ETH);
+      await helper.pledge('user1', pledgeAmount, pledgeComment);
+      let amountPledged = pledgeAmount;
+
+      await helper.timeMachine({
+        milestoneIndex,
+        type: 'EndDate',
+      });
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'NextMilestoneStarted'
+      );
+      expect(await helper.commonGood.claimableAmount()).to.eq(
+        helper.milestones[milestoneIndex].fundReleaseAmount
+      );
+      expect(await helper.commonGood.balance()).to.eq(
+        amountPledged.sub(helper.milestones[milestoneIndex].fundReleaseAmount)
+      );
+      expect(await helper.commonGood.currentMilestoneStartDate()).to.eq(
+        helper.milestoneStartDate(milestoneIndex + 1)
+      );
+      await expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.ACTIVE
+      );
+      // next milestone:
+      milestoneIndex += 1;
+      pledgeAmount = ethers.BigNumber.from(
+        helper.milestones[milestoneIndex].minRaisedAmount
+      )
+        .sub(pledgeAmount)
+        .add(ONE_ETH);
+
+      await helper.pledge('user1', pledgeAmount, pledgeComment);
+      amountPledged = amountPledged.add(pledgeAmount);
+
+      await helper.timeMachine({
+        milestoneIndex,
+        type: 'EndDate',
+      });
+
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'NextMilestoneStarted'
+      );
+      expect(await helper.commonGood.claimableAmount()).to.eq(
+        helper.claimableAmountAtMilestone(milestoneIndex)
+      );
+      // expect(await helper.commonGood.balance()).to.eq(
+      //   amountPledged.sub(helper.milestones[milestoneIndex].fundReleaseAmount)
+      // );
+
+      expect(await helper.commonGood.currentMilestoneStartDate()).to.eq(
+        helper.milestoneStartDate(milestoneIndex + 1)
+      );
+      await expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.ACTIVE
+      );
+
+      // last milestone:
+      milestoneIndex = helper.milestones.length - 1;
+      pledgeAmount = ethers.BigNumber.from(
+        helper.milestones[milestoneIndex].minRaisedAmount
+      )
+        .sub(pledgeAmount)
+        .add(ONE_ETH);
+      await helper.pledge('user1', pledgeAmount, pledgeComment);
+      amountPledged = amountPledged.add(pledgeAmount);
+
+      await helper.timeMachine({
+        milestoneIndex,
+        type: 'EndDate',
+      });
+
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'ProjectSucceededFundraising'
+      );
+
+      expect(await helper.commonGood.balance()).to.eq(ethers.BigNumber.from(0));
+      expect(await helper.commonGood.claimableAmount()).to.eq(amountPledged);
+      expect(await helper.commonGood.currentMilestoneStartDate()).to.eq(
+        helper.milestoneStartDate(milestoneIndex)
+      );
+      await expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.SUCCEEDED
+      );
+    });
+
+    it('fast forwards milestones if a milestones was skipped.', async () => {
+      expect(helper.milestones.length).eq(10);
+      // one milestone before last:
+      let milestoneIndex = helper.milestones.length - 1 - 1;
+      let pledgeAmount = ethers.BigNumber.from(
+        helper.milestones[milestoneIndex].minRaisedAmount
+      ).add(ONE_ETH);
+
+      await helper.pledge('user1', pledgeAmount, pledgeComment);
+      await helper.timeMachine({
+        milestoneIndex,
+        type: 'EndDate',
+      });
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'NextMilestoneStarted'
+      );
+      await expect(await helper.commonGood.currentMilestoneStartDate()).to.eq(
+        helper.milestoneStartDate(milestoneIndex + 1)
+      );
+      await expect(await helper.commonGood.getMilestoneIndex()).to.eq(
+        milestoneIndex + 1
+      );
+      await expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.ACTIVE
+      );
+
+      // last milestone:
+      milestoneIndex = helper.milestones.length - 1;
+      pledgeAmount = ethers.BigNumber.from(
+        helper.milestones[milestoneIndex].minRaisedAmount
+      )
+        .sub(pledgeAmount)
+        .add(ONE_ETH);
+      await helper.pledge('user1', pledgeAmount, pledgeComment);
+      await helper.timeMachine({
+        milestoneIndex,
+        type: 'EndDate',
+      });
+
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'ProjectSucceededFundraising'
+      );
+    });
+
+    it('fails the project when a milestones min amount is not achieved', async () => {
+      const milestoneIndex = 0;
+      const pledgeAmount = ethers.BigNumber.from(
+        helper.milestones[milestoneIndex].minRaisedAmount
+      ).div(ethers.BigNumber.from(100));
+      await helper.pledge('user1', pledgeAmount, pledgeComment);
+      await helper.timeMachine({
+        milestoneIndex,
+        type: 'EndDate',
+      });
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'ProjectFailedFundraising'
+      );
+      await expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.FAILED
+      );
+    });
   });
 
   describe('Pledge', () => {
-    it('Pledge Token transfers to addresses', async () => {
-      // transfer supporters pledge tokens
-      await helper.transferMany([
-        ['user1', '1000000'],
-        ['user2', '2000000'],
-      ]);
+    it('Processes pledges', async () => {
       const [user1Balance, user2Balance] = await helper.balanceOfMany([
         'user1',
         'user2',
       ]);
-      expect(user1Balance.toString()).to.eq('1000000');
-      expect(user2Balance.toString()).to.eq('2000000');
+      const user1PledgeAmount = ONE_ETH;
+      const tx1 = await helper.pledge(
+        'user1',
+        user1PledgeAmount,
+        pledgeComment
+      );
+
+      await expect(tx1)
+        .to.emit(helper.commonGood, 'Pledge')
+        .withArgs(
+          helper.accounts.user1.address,
+          user1PledgeAmount,
+          pledgeComment
+        );
+
+      const user2PledgeAmount = ONE_ETH.mul(2);
+      const tx2 = await helper.pledge('user2', ONE_ETH.mul(2), pledgeComment);
+      await expect(tx2)
+        .to.emit(helper.commonGood, 'Pledge')
+        .withArgs(
+          helper.accounts.user2.address,
+          user2PledgeAmount,
+          pledgeComment
+        );
+
+      expect(await helper.getPledges('user1')).to.eq(ONE_ETH);
+      expect(await helper.getPledges('user2')).to.eq(ONE_ETH.mul(2));
+      expect(await helper.getContractBalance()).to.eq(
+        user1PledgeAmount.add(user2PledgeAmount)
+      );
+      expect(await helper.balanceOf('user1')).to.not.eq(user1Balance);
+      expect(await helper.balanceOf('user2')).to.not.eq(user2Balance);
     });
-
-    it('Common Good Contract Processes pledge', async () => {
-      await helper.transferMany([
-        ['user1', '2000000'],
-        ['user2', '4000000'],
-      ]);
-
-      await expect(helper.pledge('user1', '1000000', pledgeComment)).to.emit(
-        helper.commonGood,
-        'Pledge'
-      );
-      await expect(helper.pledge('user2', '3000000', pledgeComment)).to.emit(
-        helper.commonGood,
-        'Pledge'
-      );
-
-      expect(await helper.getPledges('user1')).to.eq('1000000');
-      expect(await helper.getPledges('user2')).to.eq('3000000');
-      expect(await helper.getContractTotal()).to.eq('4000000');
+    it('reverts if amount is 0', async () => {
+      await expect(
+        helper.pledge('user1', ethers.BigNumber.from('0'), pledgeComment)
+      ).to.revertedWith('NotAcceptingZeroPledgeAmounts');
     });
   });
   describe('WithdrawPledge', () => {
-    it('Processes withdraw during fund raising', async () => {
-      await helper.transfer('user1', '2000000');
-      await expect(helper.pledge('user1', '1000000', pledgeComment)).to.emit(
-        helper.commonGood,
-        'Pledge'
+    it('Does Not processes withdraw during fund raising', async () => {
+      await helper.pledge('user1', ONE_ETH, pledgeComment);
+      await expect(helper.withdrawPledge('user1')).to.revertedWith(
+        'OnlyFailedProject'
       );
-      expect(await helper.getPledges('user1')).to.eq('1000000');
-
-      // const tx = await helper.withdrawPledge('user1');
-      await expect(helper.withdrawPledge('user1')).to.emit(
+    });
+    it('Withdraw if Project failed', async () => {
+      const [user1Balance] = await helper.balanceOfMany(['user1', 'user2']);
+      const user1PledgeAmount = ONE_ETH;
+      await helper.pledge('user1', user1PledgeAmount, pledgeComment);
+      await helper.timeMachine('endDate');
+      await expect(await helper.commonGood.status()).to.eq(
+        CommonGoodContractStatus.ACTIVE
+      );
+      await expect(await helper.commonGood.getCurrentMilestone()).to.emit(
+        helper.commonGood,
+        'ProjectFailedFundraising'
+      );
+      await expect(await helper.withdrawPledge('user1')).to.emit(
         helper.commonGood,
         'WithdrawPledge'
       );
-      expect(await helper.balanceOf('user1')).to.eq('2000000');
-      expect(await helper.getPledges('user1')).to.eq('0');
-      expect(await helper.getContractTotal()).to.eq('0');
-    });
-    it('Allow withdraw on project failed', async () => {
-      const initialTransferAmount = helper.minPledge.add('1000000');
-      await helper.transfer('user1', initialTransferAmount);
-      const pledgeAmount = helper.minPledge.sub('10000')
-      await expect(helper.pledge('user1', pledgeAmount, pledgeComment)).to.emit(
-        helper.commonGood,
-        'Pledge'
+      await expect(await helper.balanceOf('user1')).to.gt(
+        user1Balance.sub(user1PledgeAmount)
       );
 
-      expect(await helper.getPledges('user1')).to.eq(pledgeAmount);
-      expect(await helper.commonGood.status()).to.eq(CommonGoodContractStatus.FUND_RAISING);
+      // .to.emit(helper.commonGood, 'WithdrawPledge')
+      // .withArgs(helper.accounts.user1.address, user1PledgeAmount);
 
-      await helper.timeMachine('fundingDueAt');
-
-
-      expect(await helper.commonGood.status()).to.eq(CommonGoodContractStatus.FUND_RAISING);
-
-      await expect(helper.withdrawPledge('user1')).to.emit(
-        helper.commonGood,
-        'WithdrawPledge'
-      );
-      expect(await helper.commonGood.status()).to.eq(CommonGoodContractStatus.FUND_RAISING_TIMED_OUT);
-      expect(await helper.balanceOf('user1')).to.eq(initialTransferAmount.toString());
-      expect(await helper.getPledges('user1')).to.eq('0');
-      expect(await helper.getContractTotal()).to.eq('0');
+      // expect(await helper.balanceOf('user1')).to.eq('2000000');
+      // expect(await helper.getPledges('user1')).to.eq('0');
+      // expect(await helper.getContractBalance()).to.eq('0');
     });
+    //   it.skip('Allow withdraw on project failed', async () => {
+    //     const initialFundsAmount = await helper.balanceOf('user1');
+    //     const pledgeAmount = initialFundsAmount.sub('10000');
+    //     await expect(helper.pledge('user1', pledgeAmount, pledgeComment)).to.emit(
+    //       helper.commonGood,
+    //       'Pledge'
+    //     ).withArgs([helper.accounts.user1.address, pledgeAmount]);
+
+    //     expect(await helper.getPledges('user1')).to.eq(pledgeAmount);
+    //     expect(await helper.commonGood.status()).to.eq(CommonGoodContractStatus.ACTIVE);
+
+    //     await expect(
+    //       helper.commonGood.judgeReject('just reject')
+    //     ).to.emit(helper.commonGood, 'ProjectFailedByJudge');
+
+    //     expect(await helper.commonGood.status()).to.eq(CommonGoodContractStatus.FAILED);
+
+    //     await expect(helper.withdrawPledge('user1')).to.emit(
+    //       helper.commonGood,
+    //       'WithdrawPledge'
+    //     );
+    //     expect(await helper.balanceOf('user1')).to.eq(initialFundsAmount.toString());
+    //     expect(await helper.getPledges('user1')).to.eq('0');
+    //     expect(await helper.getContractBalance()).to.eq('0');
+    //   });
   });
 
-  describe('Claiming', () => {
+  // describe('Claim', () => {
 
-    it('Claiming changes state, Emit Events and transfer balance to winner', async () => {
+  //   it('Claiming changes state, Emit Events and transfer balance to team', async () => {
 
-      await helper.transfer('user1', helper.minPledge.add('100000'));
-      const totalPledge = helper.minPledge.add('10000')
-      await helper.pledge('user1', totalPledge, pledgeComment);
-      await helper.timeMachine('fundingDueAt');
-      await expect(helper.judgeVerdict('user3', verdictComment)).to.emit(
-        helper.commonGood,
-        'JudgeVerdict'
-      );
-      expect(await await helper.commonGood.status()).to.eq(CommonGoodContractStatus.JUDGE_APPROVED);
-      await expect(helper.claim('user3')).to.emit(
-        helper.commonGood,
-        'Claimed'
-      );
-      expect(await await helper.commonGood.status()).to.eq(CommonGoodContractStatus.FUNDS_CLAIMED);
-      expect(await helper.balanceOf('user3')).to.eq(totalPledge.toString());
-      expect(await helper.commonGood.totalPledge()).to.eq('0');
-    });
+  //     const totalPledge = helper.totalRaisedAmount.add('10000');
 
-  });
-  describe('judgeVerdict', () => {
-    it('fails verdict before verdict is due', async () => {
-      await expect(helper.judgeVerdict('user3',  verdictComment)).to.revertedWith('FundRaising');
-    });
-    it('fails verdict past fundingDueAt when pledge not reached', async () => {
-      await helper.timeMachine('fundingDueAt');
-      await expect(helper.judgeVerdict('user3', verdictComment)).to.revertedWith(
-        'FundRaisingFailed'
-      );
-    });
-    it('Calling judgeVerdict past fundingDueAt when pledge reached emit event and changes status', async () => {
-      await helper.transfer('user1', helper.minPledge.add('100000'));
-      const totalPledge = helper.minPledge.add('10000')
-      await helper.pledge('user1', totalPledge, pledgeComment);
-      await helper.timeMachine('fundingDueAt');
-      await expect(helper.judgeVerdict('user3', verdictComment)).to.emit(
-        helper.commonGood,
-        'JudgeVerdict'
-      );
-      expect(await await helper.commonGood.status()).to.eq(CommonGoodContractStatus.JUDGE_APPROVED);
-    });
-    it('Allows subsequent verdicts past fundingDueAt when min pledge reached & funds were not claimed', async () => {
-      await helper.transfer('user1', helper.minPledge.add('100000'));
-      await helper.pledge('user1', helper.minPledge.add('10000'), pledgeComment);
-      await helper.timeMachine('fundingDueAt');
-      await expect(helper.judgeVerdict('user3', verdictComment)).to.emit(
-        helper.commonGood,
-        'JudgeVerdict'
-      );
-      await expect(helper.judgeVerdict('user3', verdictComment)).to.emit(
-        helper.commonGood,
-        'JudgeVerdict'
-      );
-      expect(await await helper.commonGood.status()).to.eq(CommonGoodContractStatus.JUDGE_APPROVED);
-    });
-    it('Deny subsequent verdicts past fundingDueAt when min pledge was reached, if funds were claimed', async () => {
-      await helper.transfer('user1', helper.minPledge.add('100000'));
-      await helper.pledge('user1', helper.minPledge.add('10000'), pledgeComment);
-      await helper.timeMachine('fundingDueAt');
-      await expect(helper.judgeVerdict('user3', verdictComment)).to.emit(
-        helper.commonGood,
-        'JudgeVerdict'
-      );
-      await expect(helper.claim('user3')).to.emit(
-        helper.commonGood,
-        'Claimed'
-      );
-      await expect(helper.judgeVerdict('user3', verdictComment)).to.revertedWith('FundsClaimedAlready')
-    });
+  //     await helper.pledge('user1', totalPledge, pledgeComment);
+  //     await helper.timeMachine('fundingDueAt');
+  //     await expect(helper.judgeReject(verdictComment)).to.emit(
+  //       helper.commonGood,
+  //       'ProjectFailedByJudge'
+  //     );
+  //     expect(await await helper.commonGood.status()).to.eq(CommonGoodContractStatus.FAILED);
 
-    // });
+  //     await expect(helper.claim('team')).to.emit(
+  //       helper.commonGood,
+  //       'Claimed'
+  //     );
+  //     expect(await await helper.commonGood.status()).to.eq(CommonGoodContractStatus.FUNDS_CLAIMED);
+  //     expect(await helper.balanceOf('team')).to.eq(totalPledge.toString());
+  //     expect(await helper.commonGood.balance()).to.eq('0');
+  //   });
 
-    // User can not withdraw funds if common good is still raising.
-    // User can withdraw funds if common good fails.
-    // it('allowing withdrawing pledges for pledgers only', async () => {
-    //   expect(helper.withdrawPledge('user2')).to.Throw('Only pledgers');
-    // });
-
-    // it('fails withdrawing pledges before reaching minPledgeDueTime', async () => {
-    //   await helper.transfer('user1', '10000');
-    //   await helper.pledge('user1', '1000');
-    //   await helper.timeMachine('minPledgeDueTime', -10 * SECONDS_IN_DAY);
-    //   expect(helper.withdrawPledge('user1')).to.Throw(
-    //     'withdraw not allowed currently'
-    //   );
-  });
+  // });
 
   // it('allow withdraws pledges after teaching mindPledgeDueTime', async () => {
   //   await helper.transfer('user1', '10000');

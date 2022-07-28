@@ -1,25 +1,25 @@
-import { MetadataUpdated } from './../generated/templates/CommonGood/CommonGood';
 import {
-  JudgeEvaluationTimedOutEvent,
-  FundRaisingTimedOutEvent,
   PledgeEvent,
   PledgeEventRecord,
   PledgeWithdrawnEvent,
-  VerdictEvent,
   FundsClaimedEvent,
   MetadataUpdatedEvent,
   AnnouncementEvent,
   EoaEventRecord,
+  ProjectSucceededFundraisingEvent,
+  ProjectFailedFundraisingEvent,
+  NextMilestoneStartedEvent,
 } from './../generated/schema';
 import { Address, ethereum } from '@graphprotocol/graph-ts';
 import {
   Pledge,
   WithdrawPledge,
-  JudgeVerdict,
   Claimed,
   Announcement,
-  FundRaisingTimedOut,
-  JudgeEvaluationTimedOut,
+  ProjectSucceededFundraising,
+  ProjectFailedFundraising,
+  MetadataUpdated,
+  NextMilestoneStarted,
 } from '../generated/templates/CommonGood/CommonGood';
 import { CommonGoodCreated } from '../generated/CommonGoodFactory/CommonGoodFactory';
 import {
@@ -35,7 +35,7 @@ import {
   idForTx,
   idForEoaEventRecord,
   idForEoaRecord,
-  isSuccessFull,
+  idForMilestoneRecord,
 } from './utils';
 
 export const addCommonGoodCreatedEvent = (
@@ -47,8 +47,8 @@ export const addCommonGoodCreatedEvent = (
     record.txHash = event.transaction.hash;
     record.timestamp = event.block.timestamp;
     record.factory = commonGood.factory;
-    record.CID = event.params.created.CID;
-    record.contents = event.params.created.contents;
+    record.CID = event.params.metadata.CID;
+    record.contents = event.params.metadata.contents;
     record.by = idForEoaRecord(event.params.initializer);
     record.commonGood = commonGood.id;
     addEventContainerToCommonGoodRecord(
@@ -160,86 +160,88 @@ export const addWithdrawPledgeEvent = (
   }
 };
 
-export const addFundRaisingTimedOutEvent = (
-  event: FundRaisingTimedOut,
+export const addNextMilestoneStartedEvent = (
+  event: NextMilestoneStarted,
   commonGood: CommonGoodRecord
 ): void => {
-  const record = new FundRaisingTimedOutEvent(idForTx(event));
+  const record = new NextMilestoneStartedEvent(idForTx(event));
   if (record) {
     record.txHash = event.transaction.hash;
     record.timestamp = event.block.timestamp;
     record.commonGood = commonGood.id;
-    record.fundsRaised = commonGood.balance;
-    record.operator = idForEoaRecord(
-      Address.fromBytes(commonGood.operatorAddress)
+    record.current = idForMilestoneRecord(
+      commonGood,
+      event.params.current.index.toU32()
     );
+
     addEventContainerToCommonGoodRecord(
       commonGood,
       event,
       record.id,
-      CommonGoodEventKey.fundRaisingTimedOutEvent
+      CommonGoodEventKey.nextMilestoneEvent
     );
-    addEventsContainerToEoaRecord(
-      Address.fromBytes(commonGood.operatorAddress),
+    record.save();
+  }
+};
+export const addProjectFailedEvent = (
+  event: ProjectFailedFundraising,
+  commonGood: CommonGoodRecord
+): void => {
+  const record = new ProjectFailedFundraisingEvent(idForTx(event));
+  if (record) {
+    record.txHash = event.transaction.hash;
+    record.timestamp = event.block.timestamp;
+    record.commonGood = commonGood.id;
+    record.fundsRaised = event.params.totalRaisedAmount;
+    record.milestone = idForMilestoneRecord(
+      commonGood,
+      event.params.currentMilestone.index.toU32()
+    );
+    record.team = idForEoaRecord(Address.fromBytes(commonGood.teamAddress));
+
+    addEventContainerToCommonGoodRecord(
+      commonGood,
       event,
       record.id,
-      CommonGoodEventKey.fundRaisingTimedOutEvent
+      CommonGoodEventKey.projectFailedEvent
+    );
+    addEventsContainerToEoaRecord(
+      Address.fromBytes(commonGood.teamAddress),
+      event,
+      record.id,
+      CommonGoodEventKey.projectFailedEvent
     );
     record.save();
   }
 };
 
-export const addJudgeEvaluationTimedOutEvent = (
-  event: JudgeEvaluationTimedOut,
+export const addProjectSucceededEvent = (
+  event: ProjectSucceededFundraising,
   commonGood: CommonGoodRecord
 ): void => {
-  const record = new JudgeEvaluationTimedOutEvent(idForTx(event));
+  const record = new ProjectSucceededFundraisingEvent(idForTx(event));
   if (record) {
     record.txHash = event.transaction.hash;
     record.timestamp = event.block.timestamp;
     record.commonGood = commonGood.id;
-    record.judge = commonGood.judge;
-    addEventContainerToCommonGoodRecord(
+    record.fundsRaised = event.params.raised;
+    record.milestone = idForMilestoneRecord(
       commonGood,
-      event,
-      record.id,
-      CommonGoodEventKey.judgementTimedOutEvent
+      event.params.milestone.index.toU32()
     );
-    addEventsContainerToEoaRecord(
-      Address.fromString(commonGood.judge),
-      event,
-      record.id,
-      CommonGoodEventKey.judgementTimedOutEvent
-    );
-    record.save();
-  }
-};
+    record.team = idForEoaRecord(Address.fromBytes(commonGood.teamAddress));
 
-export const addJudgeVerdictEvent = (
-  event: JudgeVerdict,
-  commonGood: CommonGoodRecord
-): void => {
-  const record = new VerdictEvent(idForTx(event));
-  if (record) {
-    record.txHash = event.transaction.hash;
-    record.timestamp = event.block.timestamp;
-    record.commonGood = commonGood.id;
-    record.winner = event.params.winner.toHex();
-    record.success = isSuccessFull(event);
-    record.comment = event.params.comment;
-    record.raised = commonGood.balance;
-    record.by = commonGood.judge;
     addEventContainerToCommonGoodRecord(
       commonGood,
       event,
       record.id,
-      CommonGoodEventKey.verdictEvent
+      CommonGoodEventKey.projectSucceededEvent
     );
     addEventsContainerToEoaRecord(
-      Address.fromString(commonGood.judge),
+      Address.fromBytes(commonGood.teamAddress),
       event,
       record.id,
-      CommonGoodEventKey.verdictEvent
+      CommonGoodEventKey.projectSucceededEvent
     );
     record.save();
   }
@@ -281,7 +283,7 @@ export const addMetadataUpdateEvent = (
     record.txHash = event.transaction.hash;
     record.timestamp = event.block.timestamp;
     record.commonGood = commonGood.id;
-    record.by = idForEoaRecord(Address.fromBytes(commonGood.operatorAddress));
+    record.by = idForEoaRecord(Address.fromBytes(commonGood.teamAddress));
     record.CID = event.params.cid;
     record.contents = event.params.contents;
     addEventContainerToCommonGoodRecord(
@@ -291,7 +293,7 @@ export const addMetadataUpdateEvent = (
       CommonGoodEventKey.metadataUpdatedEvent
     );
     addEventsContainerToEoaRecord(
-      Address.fromBytes(commonGood.operatorAddress),
+      Address.fromBytes(commonGood.teamAddress),
       event,
       record.id,
       CommonGoodEventKey.metadataUpdatedEvent
@@ -308,7 +310,7 @@ export const addAnnouncementEvent = (
     record.txHash = event.transaction.hash;
     record.timestamp = event.block.timestamp;
     record.commonGood = commonGood.id;
-    record.by = idForEoaRecord(Address.fromBytes(commonGood.operatorAddress));
+    record.by = idForEoaRecord(Address.fromBytes(commonGood.teamAddress));
     record.CID = event.params.cid;
     record.message = event.params.message;
     addEventContainerToCommonGoodRecord(
@@ -318,7 +320,7 @@ export const addAnnouncementEvent = (
       CommonGoodEventKey.announcementEvent
     );
     addEventsContainerToEoaRecord(
-      Address.fromBytes(commonGood.operatorAddress),
+      Address.fromBytes(commonGood.teamAddress),
       event,
       record.id,
       CommonGoodEventKey.announcementEvent
@@ -331,7 +333,7 @@ export const addAnnouncementEvent = (
  * This allows to have the events: [!]! in each EOARecord populated by event 'container'
  * @param address the address of the Ethereum Owned Address
  * @param event the ethereum.Event for transaction details.
- * @param id the id of the event (JudgeEvaluationTimedOutEvent, FundRaisingTimedOutEvent, PledgeEvent, PledgeEventRecord, PledgeWithdrawnEvent, VerdictEvent, FundsClaimedEvent, MetadataUpdatedEvent, AnnouncementEvent, EoaEventRecord)
+ * @param id the id of the event
  * @param key
  * @returns
  */
@@ -357,10 +359,6 @@ export function addEventsContainerToEoaRecord(
       containerRecord.withdrew = id;
       break;
     }
-    case CommonGoodEventKey.verdictEvent: {
-      containerRecord.verdict = id;
-      break;
-    }
     case CommonGoodEventKey.fundsClaimedEvent: {
       containerRecord.claimed = id;
       break;
@@ -369,12 +367,12 @@ export function addEventsContainerToEoaRecord(
       containerRecord.created = id;
       break;
     }
-    case CommonGoodEventKey.judgementTimedOutEvent: {
-      containerRecord.judgeMissedVerdict = id;
+    case CommonGoodEventKey.projectFailedEvent: {
+      containerRecord.teamMissedFundraising = id;
       break;
     }
-    case CommonGoodEventKey.fundRaisingTimedOutEvent: {
-      containerRecord.operatorMissedFundraising = id;
+    case CommonGoodEventKey.projectSucceededEvent: {
+      containerRecord.teamSucceededFundraising = id;
       break;
     }
     case CommonGoodEventKey.metadataUpdatedEvent: {
@@ -392,7 +390,7 @@ export function addEventsContainerToEoaRecord(
  * This allows to have the events: [!]! in each PledgeRecord populated by event 'container'
  * @param pledge the PledgeRecord of the Ethereum Owned Address
  * @param event the ethereum.Event for transaction details.
- * @param id the id of the event (JudgeEvaluationTimedOutEvent, FundRaisingTimedOutEvent, PledgeEvent, PledgeEventRecord, PledgeWithdrawnEvent, VerdictEvent, FundsClaimedEvent, MetadataUpdatedEvent, AnnouncementEvent, EoaEventRecord)
+ * @param id the id of the event (JudgeEvaluationTimedOutEvent, FundRaisingTimedOutEvent, PledgeEvent, PledgeEventRecord, PledgeWithdrawnEvent, FundsClaimedEvent, MetadataUpdatedEvent, AnnouncementEvent, EoaEventRecord)
  * @param key
  * @returns
  */
@@ -409,6 +407,7 @@ export function addEventContainerToPledgeRecord(
   containerRecord.pledge = pledge.id;
   containerRecord.timestamp = event.block.timestamp;
   containerRecord.txHash = event.transaction.hash;
+  containerRecord.commonGood = pledge.commonGood;
 
   switch (key) {
     case CommonGoodEventKey.pledgeEvent: {
@@ -427,7 +426,7 @@ export function addEventContainerToPledgeRecord(
  * This allows to have the events: [!]! in each CommonGoodRecord populated by event 'container'
  * @param commonGood
  * @param event
- * @param id the id of the event (JudgeEvaluationTimedOutEvent, FundRaisingTimedOutEvent, PledgeEvent, PledgeEventRecord, PledgeWithdrawnEvent, VerdictEvent, FundsClaimedEvent, MetadataUpdatedEvent, AnnouncementEvent, EoaEventRecord)
+ * @param id the id of the event
  * @param key
  * @returns
  */
@@ -466,21 +465,20 @@ export function addEventContainerToCommonGoodRecord(
       containerRecord.announcement = id;
       break;
     }
-    case CommonGoodEventKey.verdictEvent: {
-      containerRecord.verdict = id;
+    case CommonGoodEventKey.projectFailedEvent: {
+      containerRecord.failed = id;
       break;
     }
-    case CommonGoodEventKey.fundRaisingTimedOutEvent: {
-      containerRecord.fundRaisingTimedOut = id;
-      break;
-    }
-    case CommonGoodEventKey.judgementTimedOutEvent: {
-      containerRecord.judgementTimedOut = id;
+    case CommonGoodEventKey.projectSucceededEvent: {
+      containerRecord.succeeded = id;
       break;
     }
     case CommonGoodEventKey.fundsClaimedEvent: {
       containerRecord.claimed = id;
       break;
+    }
+    case CommonGoodEventKey.nextMilestoneEvent: {
+      containerRecord.next = id;
     }
   }
   containerRecord.save();

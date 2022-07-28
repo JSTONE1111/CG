@@ -1,4 +1,3 @@
-import { MetadataUpdated } from './../generated/templates/CommonGood/CommonGood';
 import { Address, BigInt, ethereum } from '@graphprotocol/graph-ts';
 import { CommonGoodCreated } from '../generated/CommonGoodFactory/CommonGoodFactory';
 import { CommonGood as CommonGoodTemplate } from '../generated/templates';
@@ -7,42 +6,38 @@ import { PledgeRecord, CommonGoodRecord } from '../generated/schema';
 import {
   addPledgeEvent,
   addWithdrawPledgeEvent,
-  addFundRaisingTimedOutEvent,
-  addJudgeEvaluationTimedOutEvent,
-  addJudgeVerdictEvent,
+  addNextMilestoneStartedEvent,
+  addProjectFailedEvent,
+  addProjectSucceededEvent,
   addCommonGoodCreatedEvent,
   addClaimedEvent,
   addMetadataUpdateEvent,
   addAnnouncementEvent,
 } from './events';
+import { MilestoneHandler } from './milestones';
 import {
   idForCommonGood,
   idForCommonGoodRecordFromAnyCommonGoodContractEvent,
   idForEoaRecord,
   idForFactoryRecord,
   idForPledgeRecord,
-  isSuccessFull,
 } from './utils';
 import {
-  FundRaisingTimedOut,
-  JudgeEvaluationTimedOut,
-  JudgeVerdict,
   Pledge,
   WithdrawPledge,
   Claimed,
-  FundRaisingCompleted,
   Announcement,
+  ProjectFailedFundraising,
+  ProjectSucceededFundraising,
+  NextMilestoneStarted,
+  MetadataUpdated,
 } from '../generated/templates/CommonGood/CommonGood';
 import { EOAHandler } from './eoa';
-
-// THIS NEED TO IDENTICAL TO THE VALUES IN libs/shared/subgraph-utils/src/lib/status.ts:
-export const FUND_RAISING = 'FUND_RAISING';
-export const FUND_RAISING_TIMED_OUT = 'FUND_RAISING_TIMED_OUT';
-export const JUDGE_EVALUATION = 'JUDGE_EVALUATION';
-export const JUDGE_EVALUATION_TIMED_OUT = 'JUDGE_EVALUATION_TIMED_OUT';
-export const JUDGE_FAILED_PROJECT = 'JUDGE_FAILED_PROJECT';
-export const JUDGE_APPROVED = 'JUDGE_APPROVED';
-export const FUNDS_CLAIMED = 'FUNDS_CLAIMED';
+import {
+  COMMONGOOD_STATS_FAILED,
+  COMMONGOOD_STATS_SUCCEEDED,
+  COMMONGOOD_STATUS_ACTIVE,
+} from './globals';
 
 /**
  *
@@ -69,40 +64,38 @@ export function createCommonGood(event: CommonGoodCreated): CommonGoodRecord {
   const cg = new CommonGoodRecord(cgId);
   cg.contractAddress = event.params.newCommonGood;
   cg.initializerAddress = event.params.initializer;
-  cg.winner = null;
-  cg.metadataCID = event.params.created.CID;
-  cg.metadataContents = event.params.created.contents;
+  cg.metadataCID = event.params.metadata.CID;
+  cg.metadataContents = event.params.metadata.contents;
   cg.factory = idForFactoryRecord(event);
   cg.raisedAmount = BigInt.fromI32(0);
   cg.withdrawnAmount = BigInt.fromI32(0);
   cg.balance = BigInt.fromI32(0);
-  cg.state = FUND_RAISING;
+  cg.claimedAmount = BigInt.fromI32(0);
+  cg.state = COMMONGOOD_STATUS_ACTIVE;
   cg.pledgerCount = 0;
   cg.withdrawnPledgerCount = 0;
   cg.lastUpdateTime = event.block.timestamp;
   cg.createdAt = event.block.timestamp;
 
   const cgContract = CommonGoodContract.bind(event.params.newCommonGood);
-  cg.judge = idForEoaRecord(cgContract.judgeAddress());
-  cg.operatorAddress = cgContract.operatorAddress();
-  cg.pledgeTokenAddress = cgContract.pledgeToken();
-  cg.minPledgeAmount = cgContract.minPledgeAmount();
-  cg.fundingDueAt = cgContract.fundingDueAt();
-  cg.verdictDueAt = cgContract.verdictDueAt();
-  cg.pledgeTokenAddress = cgContract.pledgeToken();
+  cg.adminAddresses = [];
+  for (let index = 0; index < cgContract.adminAddresses.length; index++) {
+    cg.adminAddresses.push(cgContract.adminAddresses(BigInt.fromI32(index)));
+  }
+  cg.teamAddress = cgContract.teamAddress();
+  cg.currentMilestoneStartDate = cgContract.currentMilestoneStartDate();
+  cg.lastMilestoneEndDate = cgContract.lastMilestoneEndDate();
 
   return cg;
 }
 
 export function handleCommonGoodCreated(
   event: CommonGoodCreated,
-  commonGood: CommonGoodRecord
+  cg: CommonGoodRecord
 ): void {
-  addCommonGoodCreatedEvent(event, commonGood);
-  EOAHandler.handleCreated(
-    event,
-    Address.fromBytes(commonGood.initializerAddress)
-  );
+  addCommonGoodCreatedEvent(event, cg);
+  MilestoneHandler.handleCommonGoodCreated(event, cg);
+  EOAHandler.handleCreated(event, Address.fromBytes(cg.initializerAddress));
   // TODO: add EOA event for funding a common good
 }
 
@@ -175,46 +168,39 @@ export function handleWithdrawPledge(
   }
 }
 
-export function handleJudgeVerdict(
-  event: JudgeVerdict,
+export function handleProjectSucceededFundraising(
+  event: ProjectSucceededFundraising,
   cg: CommonGoodRecord
 ): void {
   cg.lastUpdateTime = event.block.timestamp;
-  cg.winner = event.params.winner;
-  cg.state = isSuccessFull(event) ? JUDGE_FAILED_PROJECT : JUDGE_APPROVED;
-  addJudgeVerdictEvent(event, cg);
+  cg.state = COMMONGOOD_STATS_SUCCEEDED;
+  addProjectSucceededEvent(event, cg);
 }
 
-export function handleJudgeEvaluationTimedOut(
-  event: JudgeEvaluationTimedOut,
+export function handleProjectFailedFundraising(
+  event: ProjectFailedFundraising,
   cg: CommonGoodRecord
 ): void {
   cg.lastUpdateTime = event.block.timestamp;
-  cg.state = JUDGE_EVALUATION_TIMED_OUT;
-  addJudgeEvaluationTimedOutEvent(event, cg);
+  cg.state = COMMONGOOD_STATS_FAILED;
+  MilestoneHandler.handleProjectFailedFundraising(event, cg);
+  addProjectFailedEvent(event, cg);
 }
 
-export function handleFundRaisingTimedOut(
-  event: FundRaisingTimedOut,
+export function handleNextMilestoneStarted(
+  event: NextMilestoneStarted,
   cg: CommonGoodRecord
 ): void {
   cg.lastUpdateTime = event.block.timestamp;
-  cg.state = FUND_RAISING_TIMED_OUT;
-  addFundRaisingTimedOutEvent(event, cg);
-}
-
-export function handleFundRaisingCompleted(
-  event: FundRaisingCompleted,
-  cg: CommonGoodRecord
-): void {
-  // this is just for updating the state and the last update time.
-  cg.lastUpdateTime = event.block.timestamp;
-  cg.state = JUDGE_EVALUATION;
+  addNextMilestoneStartedEvent(event, cg);
+  MilestoneHandler.handleNextMilestoneStarted(event, cg);
 }
 
 export function handleClaimed(event: Claimed, cg: CommonGoodRecord): void {
   cg.lastUpdateTime = event.block.timestamp;
-  cg.state = FUNDS_CLAIMED;
+  cg.balance = cg.balance.minus(event.params.amount);
+  cg.claimedAmount = cg.balance.plus(event.params.amount);
+  EOAHandler.handleClaimed(event, event.params.by);
   addClaimedEvent(event, cg);
 }
 
@@ -223,9 +209,9 @@ export function handleMetadataUpdated(
   cg: CommonGoodRecord
 ): void {
   cg.lastUpdateTime = event.block.timestamp;
-  cg.state = FUNDS_CLAIMED;
   cg.metadataCID = event.params.cid;
   cg.metadataContents = event.params.contents;
+  EOAHandler.handleMetadataUpdate(event, event.params.by);
   addMetadataUpdateEvent(event, cg);
 }
 
@@ -234,5 +220,6 @@ export function handleAnnouncement(
   cg: CommonGoodRecord
 ): void {
   cg.lastUpdateTime = event.block.timestamp;
+  EOAHandler.handleAnnounced(event, event.params.by);
   addAnnouncementEvent(event, cg);
 }

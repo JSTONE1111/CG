@@ -24,7 +24,7 @@ type PledgeEvent @entity {
   timestamp: BigInt!
   commonGood: CommonGoodRecord!
   pledge: PledgeRecord!
-  comment: String
+  comment: String!
   amount: BigInt!
   by: EoaRecord!
 
@@ -48,7 +48,7 @@ type PledgeWithdrawnEvent @entity {
   timestamp: BigInt!
   commonGood: CommonGoodRecord!
   pledge: PledgeRecord!
-  comment: String
+  comment: String!
   amountWithdrawn: BigInt!
   by: EoaRecord!
 
@@ -87,33 +87,30 @@ type AnnouncementEvent @entity {
   by: EoaRecord!
 }
 
-type VerdictEvent @entity {
+type NextMilestoneStartedEvent @entity {
   id: ID!
   txHash: Bytes!
   timestamp: BigInt!
+  current: MilestoneRecord!
   commonGood: CommonGoodRecord!
-  winner: EoaRecord!
-  comment: String
-  raised: BigInt!
-  by: EoaRecord!
-  success: Boolean
-  # no need for common good state because the only change from here on out is when funds are claimed
 }
-type FundRaisingTimedOutEvent @entity {
+type ProjectSucceededFundraisingEvent @entity {
   id: ID!
   txHash: Bytes!
   timestamp: BigInt!
   commonGood: CommonGoodRecord!
   fundsRaised: BigInt!
-  operator: EoaRecord!
+  team: EoaRecord!
+  milestone: MilestoneRecord!
 }
-
-type JudgeEvaluationTimedOutEvent @entity {
-    id: ID!
-    txHash: Bytes!
-    timestamp: BigInt!
-    commonGood: CommonGoodRecord!
-    judge: EoaRecord!
+type ProjectFailedFundraisingEvent @entity {
+  id: ID!
+  txHash: Bytes!
+  timestamp: BigInt!
+  commonGood: CommonGoodRecord!
+  fundsRaised: BigInt!
+  team: EoaRecord!
+  milestone: MilestoneRecord!
 }
 type FundsClaimedEvent @entity {
     id: ID!
@@ -135,45 +132,68 @@ type CommonGoodEventRecord @entity {
   created: CommonGoodCreatedEvent
   pledged: PledgeEvent
   withdrew: PledgeWithdrawnEvent
-  verdict: VerdictEvent
-  fundRaisingTimedOut: FundRaisingTimedOutEvent
-  judgementTimedOut: JudgeEvaluationTimedOutEvent
+  next: NextMilestoneStartedEvent
+  succeeded: ProjectSucceededFundraisingEvent
+  failed: ProjectFailedFundraisingEvent
   claimed: FundsClaimedEvent
   announcement: AnnouncementEvent
   metadata: MetadataUpdatedEvent
  }
 
-enum CommonGoodRecordState {
-  FUND_RAISING
-    FUND_RAISING_TIMED_OUT
-  JUDGE_EVALUATION
-    JUDGE_EVALUATION_TIMED_OUT
-    JUDGE_DENIED
-  JUDGE_APPROVED
-    FUNDS_CLAIMED
+enum MilestoneRecordStatus {
+  UPCOMING
+  ACTIVE
+  FAILED
+  SUCCEEDED
 }
+
+type MilestoneRecord @entity {
+  id: ID! # index+commonGoodId;
+  index: Int!
+  startDate: BigInt!
+  duration: BigInt! # will become immutable
+  minRaisedAmount: BigInt! # will become immutable
+  fundReleaseAmount: BigInt! # will become immutable
+  CID: Bytes! # will become immutable
+  # title: String! # will become immutable
+  # description: String! # will become immutable
+
+  commonGood: CommonGoodRecord!
+
+  status: MilestoneRecordStatus! # mutable
+}
+
+enum CommonGoodRecordState {
+  ACTIVE
+  FAILED
+  SUCCEEDED
+}
+
 type CommonGoodRecord @entity {
   id: ID! #address
   contractAddress: Bytes!
   initializerAddress: Bytes!
-  operatorAddress: Bytes!
-  judge: EoaRecord!
-
+  adminAddresses: [Bytes!]!
+  teamAddress: Bytes!
   metadataCID: Bytes!
   metadataContents: String!
-  minPledgeAmount: BigInt!
-  fundingDueAt: BigInt!
-  verdictDueAt: BigInt!
-  pledgeTokenAddress: Bytes!
+
+
   factory: FactoryRecord!
   createdAt: BigInt!
+  lastUpdateTime: BigInt! # mutable
 
   # mutable properties:
   state: CommonGoodRecordState! # mutable
-  raisedAmount: BigInt! # mutable will accumulated amount raised with no regard to withdraws.
-  withdrawnAmount: BigInt! # mutable will accumulated amount withdrawn
-  balance: BigInt! # mutable the total amount raised minus all withdrawn amounts
+  currentMilestoneStartDate: BigInt! # will be mutable
+  lastMilestoneEndDate: BigInt! # will be mutable
 
+  balance: BigInt! # mutable the total amount raised minus all withdrawn amounts
+  raisedAmount: BigInt! # mutable will accumulate as amounts are raised (with no regard to withdraws).
+  withdrawnAmount: BigInt! # mutable will accumulate as amounts are withdrawn
+  claimedAmount: BigInt! # mutable will accumulated as amount are claimed
+
+  milestones: [MilestoneRecord!]! @derivedFrom(field: "commonGood")
   pledges: [PledgeRecord!]! @derivedFrom(field: "commonGood") # mutable
   pledgerCount: Int! # mutable
   withdrawnPledgerCount: Int! # mutable
@@ -181,15 +201,12 @@ type CommonGoodRecord @entity {
   createdEvent: CommonGoodCreatedEvent! @derivedFrom(field: "commonGood")
   pledgeWithdrawEvents:[PledgeWithdrawnEvent!]! @derivedFrom(field: "commonGood")
   pledgeEvents:[PledgeEvent!]! @derivedFrom(field: "commonGood")
-  verdictEvent: VerdictEvent @derivedFrom(field: "commonGood")
-  fundRaisingTimedOutEvent: FundRaisingTimedOutEvent @derivedFrom(field: "commonGood")
-  judgementTimedOutEvent: JudgeEvaluationTimedOutEvent @derivedFrom(field: "commonGood")
-  claimedEvent: FundsClaimedEvent @derivedFrom(field: "commonGood")
-  events: [CommonGoodEventRecord!]! @derivedFrom(field: "commonGood") # mutable
+  nextEvents: [NextMilestoneStartedEvent!]! @derivedFrom(field: "commonGood")
+  succeeded: ProjectSucceededFundraisingEvent
+  failed: ProjectFailedFundraisingEvent
 
-  # TODO: make optional EoaRecord.
-  winner: Bytes # mutable
-  lastUpdateTime: BigInt! # mutable
+  claimedEvents: [FundsClaimedEvent!]! @derivedFrom(field: "commonGood")
+  events: [CommonGoodEventRecord!]! @derivedFrom(field: "commonGood") # mutable
 }
 
 
@@ -199,7 +216,7 @@ type PledgeEventRecord @entity {
   txHash: Bytes!
   pledge: PledgeRecord!
   timestamp: BigInt!
-
+  commonGood: CommonGoodRecord!
   # Only one of these events should exist, all events are immutable:
   pledged: PledgeEvent
   withdrew: PledgeWithdrawnEvent
@@ -238,10 +255,9 @@ type EoaEventRecord @entity {
   created: CommonGoodCreatedEvent
   pledged: PledgeEvent
   withdrew: PledgeWithdrawnEvent
-  verdict: VerdictEvent
   claimed: FundsClaimedEvent
-  judgeMissedVerdict: JudgeEvaluationTimedOutEvent
-  operatorMissedFundraising: FundRaisingTimedOutEvent
+  teamSucceededFundraising: ProjectSucceededFundraisingEvent
+  teamMissedFundraising: ProjectFailedFundraisingEvent
   updated: MetadataUpdatedEvent
   announced: AnnouncementEvent
 }
@@ -258,25 +274,22 @@ type EoaRecord @entity {
   createdCount: Int!  #mutable aggregate
   pledgedCount: Int!  #mutable aggregate
   withdrewCount: Int!  #mutable aggregate
-  verdictCount: Int!  #mutable aggregate
   claimedCount: Int!  #mutable aggregate
-  judgeMissedVerdictCount: Int!  #mutable aggregate
-  operatorMissedFundraisingCount: Int!  #mutable aggregate
+  teamFailedCount: Int!  #mutable aggregate
+  teamSucceededCount: Int!  #mutable aggregate
   updatesCount: Int!  #mutable aggregate
   announcementCount: Int!  #mutable aggregate
-
 
   pledges: [PledgeRecord!]! @derivedFrom(field: "by") # mutable collection
 
   createdEvents: [CommonGoodCreatedEvent!]! @derivedFrom(field: "by") # mutable
   pledgedEvents: [PledgeEvent!]! @derivedFrom(field: "by") # mutable
   withdrewEvents: [PledgeWithdrawnEvent!]! @derivedFrom(field: "by") # mutable
-  verdictEvents: [VerdictEvent!]! @derivedFrom(field: "by") # mutable
   claimedEvents: [FundsClaimedEvent!]! @derivedFrom(field: "by") # mutable
-  judgeMissedVerdictEvents: [JudgeEvaluationTimedOutEvent!]! @derivedFrom(field: "judge") # mutable
-  operatorMissedFundraisingEvents: [FundRaisingTimedOutEvent!]! @derivedFrom(field: "operator") # mutable -- as an operator
-  updatesEvents: [MetadataUpdatedEvent!]! @derivedFrom(field: "by") # mutable -- as an operator
-  announcementEvents: AnnouncementEvent @derivedFrom(field: "by") # mutable -- as an operator
+  teamFailedEvents: [ProjectFailedFundraisingEvent!]! @derivedFrom(field: "team") # mutable
+  teamSucceededEvents: [ProjectSucceededFundraisingEvent!]! @derivedFrom(field: "team") # mutable -- as an team
+  updatesEvents: [MetadataUpdatedEvent!]! @derivedFrom(field: "by") # mutable -- as an team
+  announcementEvents: AnnouncementEvent @derivedFrom(field: "by") # mutable -- as an team
 
   events: [EoaEventRecord!]! @derivedFrom(field: "by") # mutable
 }

@@ -34,10 +34,16 @@
         "command": "npx hardhat export-artifacts apps/subgraph/abis"
       }
     },
-    "run-rinkeby": {
+    "run-rinkeby-hosted": {
       "executor": "nx:run-commands",
       "options": {
         "command": "npx hardhat export-artifacts apps/subgraph/abis && mustache apps/subgraph/config/rinkeby.json apps/subgraph/subgraph.template.yaml > apps/subgraph/subgraph.yaml && cd apps/subgraph && graph codegen && graph deploy --node https://api.thegraph.com/deploy/ amosel/daostack-common-good"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd apps/subgraph && graph build"
       }
     }
   },
