@@ -27,7 +27,7 @@ export const ExitModal: React.FC<ExitModalProps> = observer(
         <ModalContent>
           <ModalHeader>Redeem your fund back</ModalHeader>
           <ModalCloseButton />
-          <ModalBody alignSelf="center" minInlineSize="20">
+          <ModalBody alignSelf="center" display="flex" minH="340px">
             {exitStore.task.isLoading ? (
               <ExitModalLoadingContent />
             ) : exitStore.task.isError ? (
