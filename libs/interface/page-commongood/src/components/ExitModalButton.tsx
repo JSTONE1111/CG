@@ -13,12 +13,12 @@ export const ExitModalButton = observer(() => {
   const exitModal = useDisclosure();
 
   const onPress = useCallback(() => {
-    if (true) {
+    if (exitStore.userCanExit) {
       exitModal.onOpen();
     }
   }, []);
 
-  if (false) {
+  if (!exitStore.userCanExit) {
     return null;
   }
 
