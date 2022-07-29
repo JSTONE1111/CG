@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { ethereumAddressSchema } from '@commongood/shared/schemas';
 
 export const InterfaceEnvSchema = z.object({
-  API_URL: z.string().url(),
   CLIENT_URL: z.string().url().optional(),
   CHAIN_ID: z.string(),
   COMMON_GOOD_FACTORY_ADDRESS: ethereumAddressSchema,
