@@ -21,14 +21,15 @@ export const PledgeModal: React.FC<PledgeModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
       <ModalOverlay />
-      <ModalContent>
+      <ModalContent minH="530px">
         <ModalHeader>Pledge to Project</ModalHeader>
         <ModalCloseButton />
         <ModalBody
+          flexDir="column"
           alignSelf="center"
+          display="flex"
           wordBreak="break-word"
           overflowWrap="break-word"
-          minInlineSize="20"
         >
           <PledgeModalSwitch />
         </ModalBody>

@@ -1,4 +1,4 @@
-import { Button } from '@chakra-ui/react';
+import { Button, Flex } from '@chakra-ui/react';
 import { observer } from 'mobx-react-lite';
 import { useCommonGoodStore } from '@commongood/interface/components';
 import { PledgeModalErrorContent } from './PledgeModalErrorContent';
@@ -19,13 +19,15 @@ export const PledgeModalSwitch = observer(() => {
   if (pledgeStore.accountStore.notOnNetwork) {
     const { accountStore } = pledgeStore;
     return (
-      <Button
-        bgColor={accountStore.supportedNetwork.color}
-        colorScheme="black"
-        onClick={() => pledgeStore.accountStore.requestChangeNetwork()}
-      >
-        {`Connect to ${accountStore.supportedNetwork.name}`}
-      </Button>
+      <Flex align="center" justify="center" direction="column" flex="1">
+        <Button
+          bgColor={accountStore.supportedNetwork.color}
+          colorScheme="black"
+          onClick={() => pledgeStore.accountStore.requestChangeNetwork()}
+        >
+          {`Connect to ${accountStore.supportedNetwork.name}`}
+        </Button>
+      </Flex>
     );
   }
 

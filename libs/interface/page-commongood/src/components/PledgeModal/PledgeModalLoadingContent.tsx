@@ -1,8 +1,8 @@
-import { Spinner, Text } from '@chakra-ui/react';
+import { Flex, Spinner, Text } from '@chakra-ui/react';
 
 export function PledgeModalLoadingContent() {
   return (
-    <>
+    <Flex align="center" justify="center" direction="column" flex="1">
       <Spinner
         alignContent="center"
         minH="10"
@@ -15,6 +15,6 @@ export function PledgeModalLoadingContent() {
       <Text mt="4" color="cyan.500" textAlign="center">
         Transaction Pending
       </Text>
-    </>
+    </Flex>
   );
 }
