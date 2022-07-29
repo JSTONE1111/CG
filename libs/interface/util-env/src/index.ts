@@ -1,7 +1,6 @@
 import { InterfaceEnvSchema } from '@commongood/interface/schemas';
 
 export const appEnv = InterfaceEnvSchema.parse({
-  API_URL: process.env['NEXT_PUBLIC_API_URL'],
   CLIENT_URL: process.env['NEXT_PUBLIC_CLIENT_URL'],
   CHAIN_ID: process.env['NEXT_PUBLIC_CHAIN_ID'],
   COMMON_GOOD_FACTORY_ADDRESS:
