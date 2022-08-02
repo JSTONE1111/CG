@@ -5,6 +5,7 @@ import { formatEth } from '@commongood/shared/utils';
 import { PledgeHistory } from '@commongood/shared/subgraph-client';
 import { Observer } from 'mobx-react-lite';
 import { useRootStore } from '../../../../feature-components/src';
+import { useIsHydrated } from '@commongood/interface/components';
 
 export type PledgeProps = {
   pledge: PledgeHistory[number];
@@ -12,6 +13,7 @@ export type PledgeProps = {
 
 export function PledgeItem({ pledge }: PledgeProps) {
   const { formatter } = useRootStore();
+  const isHydrated = useIsHydrated();
   return (
     <Box pos="relative" px="6" py="4" border="1px solid #EDEDED" rounded="sm">
       <Flex justify="space-between">
@@ -22,7 +24,7 @@ export function PledgeItem({ pledge }: PledgeProps) {
           }
         </Text>
         <Text color="gray.500" fontSize="xs">
-          <TimeAgo date={pledge.createdAt.getTime()} />
+          {isHydrated && <TimeAgo date={pledge.createdAt.getTime()} />}
         </Text>
       </Flex>
       <Flex alignContent="flex-start" mt="2">
