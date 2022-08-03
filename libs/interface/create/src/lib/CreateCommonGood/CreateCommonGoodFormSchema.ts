@@ -25,7 +25,11 @@ export const CreateCommonGoodFormSchema = z.object({
   milestones: z
     .array(
       z.object({
-        dueDate: z.custom<moment.Moment>((value) => moment.isMoment(value)),
+        dueDate: z
+          .custom<moment.Moment>((value) => moment.isMoment(value))
+          .refine((dueDate) => moment().add(1, 'hour').isBefore(dueDate), {
+            message: 'Due date must be at least 1 hour from now',
+          }),
         minRaisedAmount: z.string(),
         fundReleaseAmount: z.string(),
       })
@@ -34,7 +38,7 @@ export const CreateCommonGoodFormSchema = z.object({
       let claimableAmount = ethers.BigNumber.from(0);
       milestones.forEach((milestone, index) => {
         const prevMilestone = index > 0 ? milestones[index - 1] : null;
-        if (prevMilestone?.dueDate?.isAfter(milestone.dueDate)) {
+        if (prevMilestone?.dueDate?.isAfter?.(milestone.dueDate)) {
           context.addIssue({
             path: [index, 'dueDate'],
             message: 'Due date must be after previous milestone',
