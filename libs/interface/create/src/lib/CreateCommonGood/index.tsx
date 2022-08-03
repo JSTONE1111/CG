@@ -27,7 +27,7 @@ import { FormValidationError } from '@commongood/shared/stores';
 import { CommonGoodCreatePayload } from '@commongood/shared/schema';
 import { observer } from 'mobx-react-lite';
 import InputAdornment from '@mui/material/InputAdornment';
-import { useRootStore } from '@commongood/interface/components';
+import { useIsHydrated, useRootStore } from '@commongood/interface/components';
 import { ethers } from 'ethers';
 import * as SC from './styles';
 import {
@@ -71,7 +71,7 @@ export const CreateCommonGood: React.FC = observer(() => {
     createCommonGoodStore: { task, submit },
   } = useRootStore();
   const progressModalDisclosure = useDisclosure();
-
+  const isHydrated = useIsHydrated();
   const mainPhotoInputRef = React.useRef<HTMLInputElement>(null);
 
   const setFieldError = useRef<(field: string, message: string) => void>();
@@ -102,7 +102,13 @@ export const CreateCommonGood: React.FC = observer(() => {
             websiteUrl: '',
             twitterUrl: '',
             telegramUrl: '',
-            milestones: [],
+            milestones: [
+              {
+                dueDate: moment().add(1, 'month'),
+                minRaisedAmount: '1',
+                fundReleaseAmount: '0',
+              },
+            ],
           }}
           validationSchema={toFormikValidationSchema(
             CreateCommonGoodFormSchema
@@ -169,7 +175,7 @@ export const CreateCommonGood: React.FC = observer(() => {
             }
           }}
         >
-          {({ values, setFieldValue, touched, setTouched }) => {
+          {({ values, setFieldValue, touched, setTouched, errors }) => {
             function handlePhotoChange(
               photoField: 'mainPhoto' | 'coverPhoto' | 'catalogPhoto'
             ) {
@@ -377,6 +383,10 @@ export const CreateCommonGood: React.FC = observer(() => {
                                 >
                                   Funds release to team upon milestone success
                                 </TableCell>
+                                <TableCell
+                                  align="right"
+                                  style={{ minWidth: '75px' }}
+                                />
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -404,7 +414,9 @@ export const CreateCommonGood: React.FC = observer(() => {
                                       label="Due Date"
                                       clearable
                                       disablePast
-                                      value={milestone.dueDate}
+                                      value={
+                                        isHydrated ? milestone.dueDate : null
+                                      }
                                       onChange={(date) => {
                                         setFieldValue(
                                           `milestones[${index}].dueDate`,
@@ -442,20 +454,22 @@ export const CreateCommonGood: React.FC = observer(() => {
                                     />
                                   </TableCell>
                                   <TableCell>
-                                    <IconButton
-                                      onClick={() => {
-                                        const newMilestonesValue =
-                                          values.milestones.filter(
-                                            (_, i) => i !== index
+                                    {values.milestones.length > 1 && (
+                                      <IconButton
+                                        onClick={() => {
+                                          const newMilestonesValue =
+                                            values.milestones.filter(
+                                              (_, i) => i !== index
+                                            );
+                                          setFieldValue(
+                                            `milestones`,
+                                            newMilestonesValue
                                           );
-                                        setFieldValue(
-                                          `milestones`,
-                                          newMilestonesValue
-                                        );
-                                      }}
-                                    >
-                                      <ClearIcon color="primary" />
-                                    </IconButton>
+                                        }}
+                                      >
+                                        <ClearIcon color="primary" />
+                                      </IconButton>
+                                    )}
                                   </TableCell>
                                 </TableRow>
                               ))}

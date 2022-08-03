@@ -34,6 +34,7 @@ export const CreateCommonGoodFormSchema = z.object({
         fundReleaseAmount: z.string(),
       })
     )
+    .nonempty()
     .superRefine((milestones, context) => {
       let claimableAmount = ethers.BigNumber.from(0);
       milestones.forEach((milestone, index) => {
