@@ -17,21 +17,31 @@ export function Links() {
   const twitterLink = cg.links.get('twitter')?.url;
   return (
     <Flex gap="4">
-      <a href={webLink}>
-        <WebIcon color="black" />
-      </a>
-      <a href={notionLink}>
-        <NotionIcon color="black" />
-      </a>
-      <a href={twitterLink}>
-        <TwitterIcon color="black" />
-      </a>
-      <a href={discordLink}>
-        <DiscordIcon color="black" />
-      </a>
-      <a href={telegramLink}>
-        <TelegramIcon color="black" />
-      </a>
+      {webLink ? (
+        <a href={webLink}>
+          <WebIcon color="black" />
+        </a>
+      ) : null}
+      {notionLink ? (
+        <a href={notionLink}>
+          <NotionIcon color="black" />
+        </a>
+      ) : null}
+      {twitterLink ? (
+        <a href={twitterLink}>
+          <TwitterIcon color="black" />
+        </a>
+      ) : null}
+      {discordLink ? (
+        <a href={discordLink}>
+          <DiscordIcon color="black" />
+        </a>
+      ) : null}
+      {telegramLink ? (
+        <a href={telegramLink}>
+          <TelegramIcon color="black" />
+        </a>
+      ) : null}
     </Flex>
   );
 }
