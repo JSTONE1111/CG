@@ -22,6 +22,13 @@ export const ExitModalButton = observer(() => {
     return null;
   }
 
+  function onClose() {
+    if (exitStore.task.isLoading) {
+      return;
+    }
+    exitModal.onClose();
+  }
+
   return (
     <>
       <Button
@@ -35,7 +42,7 @@ export const ExitModalButton = observer(() => {
       </Button>
       <ExitModal
         isOpen={exitModal.isOpen && accountStore.connected}
-        onClose={exitModal.onClose}
+        onClose={onClose}
       />
     </>
   );
