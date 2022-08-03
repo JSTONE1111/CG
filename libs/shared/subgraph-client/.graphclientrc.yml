@@ -3,5 +3,9 @@ sources:
     handler:
       graphql:
         endpoint: https://api.studio.thegraph.com/query/23484/amos-common-good/0.051
+  - name: uniswap-v2
+    handler:
+      graphql:
+        endpoint: https://api.thegraph.com/subgraphs/name/uniswap/uniswap-v2
 documents:
   - './graphql/**/*.graphql'

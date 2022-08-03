@@ -29,6 +29,12 @@ export const createSerializeQueries = (queries: SubgraphQueries) => ({
       .object({
         commonGoodRecord: commonGoodRecordFragmentSchema,
         pledgeEventRecords: pledgeHistorySchema,
+        bundles: z.array(
+          z.object({
+            id: z.literal('1'),
+            ethPrice: z.string().transform((n) => parseFloat(n)),
+          })
+        ),
       })
       .parse(queries.CommonGoodPage),
   // this is not used:

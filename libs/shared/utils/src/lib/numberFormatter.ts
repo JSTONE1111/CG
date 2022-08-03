@@ -131,14 +131,8 @@ export const parseNumber = (
   );
 };
 
-const rate = 1200;
-
 export const toEth = (amount: string) =>
   utils.parseUnits(`${Math.round(parseNumber(amount) * 1e18)}`, 'wei');
-
-export const fromUsd = (value: string) =>
-  (parseNumber(value) / rate).toString();
-export const toUsd = (value: string) => (parseNumber(value) * rate).toFixed(2);
 
 /**
  * Returns a Wad representation of a given [value], parsed with 18 digits.
@@ -156,7 +150,7 @@ export const parseWad = (value?: BigNumberish) =>
   parseUnits(value?.toString() || '0', WAD_DECIMALS);
 
 /**
- * Returns a string representation of a given [wadValue] with [decimials] digits.
+ * Returns a string representation of a given [wadValue] with [decimals] digits.
  *
  * A wad is a decimal number with 18 digits of precision.
  * Wad: 1e-18

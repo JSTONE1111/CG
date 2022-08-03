@@ -1,4 +1,8 @@
 query CommonGoodPage($id: ID!, $commonGoodId: String!) {
+  bundles {
+    id
+    ethPrice
+  }
   commonGoodRecord(id: $id) {
     id
     contractAddress

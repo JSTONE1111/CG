@@ -15,6 +15,16 @@ export function useRootStore() {
   return context;
 }
 
+export function useCurrencyStore() {
+  const { currencyStore } = useRootStore();
+  if (currencyStore === undefined) {
+    throw new Error(
+      'currencyStore is called but does not exists in root store'
+    );
+  }
+  return currencyStore;
+}
+
 export const useCommonGoodStore = () => {
   const {
     commonGoodsStore: { commonGoodStore },

@@ -14,6 +14,7 @@ import { enableStaticRendering } from 'mobx-react-lite';
 import { createConnectionAdapter } from './connectionAdapter';
 import { DebuggerHelper } from './DebuggerHelper';
 import { FormatterStore } from './FormatterStore';
+import { CurrencyStore } from './CurrencyStore';
 
 // there is no window object on the server
 enableStaticRendering(typeof window === 'undefined');
@@ -67,5 +68,19 @@ export class RootStore {
 
   get commonGoodStore() {
     return this.commonGoodsStore.commonGoodStore;
+  }
+
+  get conversionRate() {
+    return this.serializedQueries.CommonGoodPage?.bundles.find(
+      (a) => a.id === '1'
+    )?.ethPrice;
+  }
+
+  get currencyStore() {
+    const { conversionRate } = this;
+    if (conversionRate) {
+      return new CurrencyStore(conversionRate);
+    }
+    return;
   }
 }

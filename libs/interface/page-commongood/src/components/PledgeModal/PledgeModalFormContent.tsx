@@ -11,11 +11,14 @@ import {
   FormErrorMessage,
 } from '@chakra-ui/react';
 import { useForm } from 'react-hook-form';
-import { useCommonGoodStore } from '@commongood/interface/components';
+import {
+  useCommonGoodStore,
+  useCurrencyStore,
+} from '@commongood/interface/components';
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { parseNumber, toEth, fromUsd, toUsd } from '@commongood/shared/utils';
+import { parseNumber, toEth } from '@commongood/shared/utils';
 
 const FormSchema = z.object({
   amount: z.string(),
@@ -26,6 +29,7 @@ export type PledgeFormValues = z.infer<typeof FormSchema>;
 
 export function PledgeModalFormContent() {
   const [focus, setFocus] = useState('none');
+  const { fromUsd, toUsd } = useCurrencyStore();
   const { pledgeStore } = useCommonGoodStore();
   const form = useForm<PledgeFormValues>({
     defaultValues: {

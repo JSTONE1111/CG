@@ -22,14 +22,14 @@ export class CommonGoodsStore {
     makeAutoObservable(this);
     this.resolver = resolver;
   }
-  get queries() {
+  get serializedQueries() {
     return this.resolver.serializedQueries;
   }
   get CommonGoodPage() {
-    return this.queries.CommonGoodPage;
+    return this.serializedQueries.CommonGoodPage;
   }
   get CommonGoodList() {
-    return this.queries.CommonGoodList;
+    return this.serializedQueries.CommonGoodList;
   }
 
   private createStore = (

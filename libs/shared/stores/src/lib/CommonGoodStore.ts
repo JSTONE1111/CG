@@ -1,17 +1,11 @@
 import { GetCommonGoodPageTask } from './queries/GetCommonGoodPageTask';
 import { makeAutoObservable } from 'mobx';
-import {
-  CommonGoodsStoreModel,
-  createCommonGoodsStoreModel,
-} from '@commongood/shared/models';
+import { CommonGoodsStoreModel } from '@commongood/shared/models';
 import { PledgeToCommonGoodStore } from './PledgeToCommonGoodStore';
 import { AccountStore } from './AccountStore';
 import { RefundStore } from './RefundStore';
 import { EOAStore } from './EOAStore';
-import {
-  commonGoodRecordFragmentSchema,
-  PledgeHistory,
-} from '@commongood/shared/subgraph-client';
+import { PledgeHistory } from '@commongood/shared/subgraph-client';
 import { ExitCommonGoodStore } from './ExitCommonGoodStore';
 
 declare global {
@@ -35,7 +29,8 @@ export class CommonGoodStore {
   constructor(resolver: Resolver) {
     makeAutoObservable(this);
     this.resolver = resolver;
-    this.resolver.refetchTask.onSuccess = async (data) => {
+    this.resolver.refetchTask.onSuccess = async (_) => {
+      // TODO: this is a hack to make the store update when the pledge history changes
       // await this.resolver.commonGood.updateWith(
       //   createCommonGoodsStoreModel(commonGoodRecordFragmentSchema.parse(data))
       // );
