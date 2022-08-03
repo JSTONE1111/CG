@@ -10,7 +10,7 @@
     "compile": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "cd apps/contracts && npx hardhat compile"
+        "command": "rm -rf libs/shared/typechain/src/generated && rm -rf dist/apps/contracts && cd apps/contracts && npx hardhat compile"
       }
     },
     "build": {
@@ -18,7 +18,9 @@
     },
     "test": {
       "executor": "nx-hardhat:test",
-      "outputs": ["coverage/apps/contracts"]
+      "outputs": [
+        "coverage/apps/contracts"
+      ]
     },
     "run": {
       "executor": "nx-hardhat:run"
@@ -60,9 +62,13 @@
     "lint": {
       "executor": "@nrwl/linter:eslint",
       "options": {
-        "lintFilePatterns": ["apps/contracts/**/*.{js,ts}"]
+        "lintFilePatterns": [
+          "apps/contracts/**/*.{js,ts}"
+        ]
       }
     }
   },
-  "tags": ["scope:contracts"]
+  "tags": [
+    "scope:contracts"
+  ]
 }
