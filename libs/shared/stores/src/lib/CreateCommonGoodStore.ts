@@ -26,7 +26,9 @@ export class CreateCommonGoodStore {
   }
 
   submit = (metadata: Omit<CommonGoodCreatePayload, 'initiator'>) => {
-    if (!this.accountStore.connection) return;
+    if (!this.accountStore.connection) {
+      throw new Error('Account not connected');
+    }
     const { signer, account: address } = this.accountStore.connection;
     this.task.fetch({
       payload: commonGoodCreatePayloadSchema.parse({

@@ -126,7 +126,6 @@ export const CreateCommonGood: React.FC = observer(() => {
               milestones,
               ...formValues
             } = values;
-            progressModalDisclosure.onOpen();
             const submitValues: Omit<CommonGoodCreatePayload, 'initiator'> = {
               ...formValues,
               photos: new Map(),
@@ -170,6 +169,7 @@ export const CreateCommonGood: React.FC = observer(() => {
               }
               console.log(submitValues);
               submit(submitValues);
+              progressModalDisclosure.onOpen();
             } catch (err) {
               console.error(err);
             }
