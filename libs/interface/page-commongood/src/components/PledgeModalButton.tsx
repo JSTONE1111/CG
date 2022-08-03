@@ -1,23 +1,36 @@
 import { useCallback } from 'react';
 import { observer } from 'mobx-react-lite';
-import { Button, useDisclosure } from '@chakra-ui/react';
-import { PledgeModal } from './PledgeModal';
+import {
+  Button,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalHeader,
+  ModalOverlay,
+  useDisclosure,
+} from '@chakra-ui/react';
 import { useCommonGoodStore } from '@commongood/interface/components';
+import { PledgeModalSwitch } from './PledgeModal/PledgeModalSwitch';
 
 export const PledgeModalButton = observer(() => {
   const { pledgeStore } = useCommonGoodStore();
   const pledgeModal = useDisclosure();
 
   const onPress = useCallback(() => {
-    pledgeModal.onOpen();
+    if (!pledgeStore.accountStore.connected) {
+      pledgeStore.accountStore.connect();
+    } else {
+      pledgeModal.onOpen();
+    }
   }, []);
 
-  function onClose() {
+  const onClose = useCallback(() => {
     if (pledgeStore.task.isLoading) {
       return;
     }
     pledgeModal.onClose();
-  }
+  }, []);
 
   return (
     <>
@@ -33,7 +46,25 @@ export const PledgeModalButton = observer(() => {
       >
         Pledge Now
       </Button>
-      <PledgeModal isOpen={pledgeModal.isOpen} onClose={onClose} />
+      <Modal isOpen={pledgeModal.isOpen} onClose={onClose} size="xl">
+        <ModalOverlay />
+        <ModalContent minH="530px">
+          <ModalHeader>Pledge to Project</ModalHeader>
+          {!pledgeStore.task.isLoading ? <ModalCloseButton /> : null}
+          <ModalBody
+            alignItems="center"
+            justifyContent="center"
+            flexDir="column"
+            alignSelf="center"
+            display="flex"
+            minH="300px"
+            wordBreak="break-word"
+            overflowWrap="break-word"
+          >
+            <PledgeModalSwitch />
+          </ModalBody>
+        </ModalContent>
+      </Modal>
     </>
   );
 });
