@@ -10,6 +10,7 @@ import {
   HStack,
   FormHelperText,
   FormLabel,
+  Flex,
 } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -21,7 +22,7 @@ export const EmailSubscriptionFormSchema = z.object({
 });
 export type EmailSubscriptionForm = z.infer<typeof EmailSubscriptionFormSchema>;
 
-const SHOW = false;
+const SHOW = true;
 
 export const EmailForm = SHOW
   ? observer(() => {
@@ -56,7 +57,12 @@ export const EmailForm = SHOW
               <FormLabel alignSelf="flex-start" fontWeight="bold">
                 Email
               </FormLabel>
-              <HStack flex="1" alignSelf="flex-start">
+              <Flex
+                borderWidth={1}
+                flex="1 1"
+                alignSelf="flex-start"
+                justifyContent={'space-between'}
+              >
                 <Input
                   borderWidth="0.5px"
                   borderColor="rgba(236, 236, 236, 1);"
@@ -78,7 +84,7 @@ export const EmailForm = SHOW
                 >
                   Submit
                 </Button>
-              </HStack>
+              </Flex>
               <FormErrorMessage>Error</FormErrorMessage>
               <FormHelperText alignSelf="left" textAlign="left">
                 {`We'll never share your email.`}
