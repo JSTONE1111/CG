@@ -25,9 +25,12 @@ export const PledgeModal: React.FC<PledgeModalProps> = ({
         <ModalHeader>Pledge to Project</ModalHeader>
         <ModalCloseButton />
         <ModalBody
+          alignItems="center"
+          justifyContent="center"
           flexDir="column"
           alignSelf="center"
           display="flex"
+          minH="300px"
           wordBreak="break-word"
           overflowWrap="break-word"
         >

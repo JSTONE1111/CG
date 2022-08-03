@@ -1,8 +1,10 @@
 import { expect } from 'chai';
 import type { BigNumber } from 'ethers';
 import { ethers } from 'hardhat';
-import { CID, SECONDS_IN_DAY, ONE_ETH } from '../constants';
+import { SECONDS_IN_DAY, ONE_ETH, ZERO_ETH } from '@commongood/shared/constants';
 import { CommonGood, MilestoneStruct } from '@commongood/shared/typechain';
+
+const CID = '0x0000000000000000000000000000000000000000000000000000000000000123';
 
 export function testMilestones(
   commonGood: CommonGood,
@@ -42,7 +44,7 @@ export function createMilestones({
   incrementMinRaisedAmount = (amount) => amount.add(ONE_ETH),
   fundReleaseAmount = ethers.utils.parseUnits('10', 'finney'),
 }: CreateMilestonesOptions) {
-  let minRaisedAmount = ethers.BigNumber.from(0);
+  let minRaisedAmount = ZERO_ETH;
   const array: MilestoneStruct[] = [];
   for (let index = 0; index < count; index++) {
     minRaisedAmount = incrementMinRaisedAmount(minRaisedAmount);

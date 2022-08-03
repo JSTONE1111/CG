@@ -37,6 +37,7 @@
         "libs/interface/data-access-schemas/src/index.ts"
       ],
       "@commongood/interface/theme": ["libs/interface/ui-theme/src/index.ts"],
+      "@commongood/shared/constants": ["libs/shared/constants/src/index.ts"],
       "@commongood/shared/hardhat": ["libs/shared/hardhat/src/index.ts"],
       "@commongood/shared/ipfs": ["libs/shared/ipfs/src/index.ts"],
       "@commongood/shared/models": ["libs/shared/models/src/index.ts"],

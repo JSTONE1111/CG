@@ -4,6 +4,7 @@ pragma solidity ^0.8.15;
 import '../@openzeppelin/contracts/proxy/utils/Initializable.sol';
 import '../@openzeppelin/contracts/security/ReentrancyGuard.sol';
 import '../@openzeppelin/contracts/utils/Address.sol';
+// import "../@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import './structs/CommonGoodStructs.sol';
 
 import './libraries/PRBMath.sol';
@@ -15,6 +16,9 @@ enum Status {
 }
 
 contract CommonGood is Initializable, ReentrancyGuard {
+  string constant FROM_RECEIVE = 'from receive';
+  // bool constant ACCEPTS_ERC20 = false;
+  // using SafeERC20 for IERC20;
   uint256 public currentMilestoneStartDate;
   uint256 public lastMilestoneEndDate;
   Status public status;
@@ -65,13 +69,15 @@ contract CommonGood is Initializable, ReentrancyGuard {
   error NotTeam();
   // error NotJudge();
   error NotPledger();
-  error OnlyActiveProject();
+  error CommonGoodContractMustBeActive();
   error OnlyFailedProject();
   error NoNextMilestone(uint256 nextStartDate);
   error ProjectInactive();
-  error NotAcceptingZeroPledgeAmounts();
+  error PledgeAmountMustBeGreaterThan_0();
   error InsufficientBalance();
   error FailedPledgeTransfer();
+  error NoClaimableAmount();
+  // error NotAcceptingERC20();
 
   function initialize(
     address[] memory _adminAddresses,
@@ -122,7 +128,7 @@ contract CommonGood is Initializable, ReentrancyGuard {
   modifier isActive() {
     Milestone memory milestone = getCurrentMilestone();
     if (status != Status.ACTIVE) {
-      revert OnlyActiveProject();
+      revert CommonGoodContractMustBeActive();
     }
     _;
   }
@@ -134,8 +140,16 @@ contract CommonGood is Initializable, ReentrancyGuard {
     _;
   }
 
+  modifier hasClaimableAmount() {
+    Milestone memory milestone = getCurrentMilestone();
+    if (claimableAmount == 0) {
+      revert NoClaimableAmount();
+    }
+    _;
+  }
+
   modifier pledgableAmount(uint256 amount) {
-    if (amount == 0) revert NotAcceptingZeroPledgeAmounts();
+    if (amount == 0) revert PledgeAmountMustBeGreaterThan_0();
     _;
   }
 
@@ -150,6 +164,11 @@ contract CommonGood is Initializable, ReentrancyGuard {
     if (address(msg.sender).balance < amount) revert InsufficientBalance();
     _;
   }
+
+  // modifier acceptsERC20() {
+  //   if (!ACCEPTS_ERC20) revert NotAcceptingERC20();
+  //   _;
+  // }
 
   // modifier validMilestoneUpdate(uint _index, Milestone memory _milestone) {
   //   if(_index >= milestones.length) revert MilestoneNotFound(_index);
@@ -226,6 +245,14 @@ contract CommonGood is Initializable, ReentrancyGuard {
   //   emit ProjectFailedByJudge(getCurrentMilestone(), totalRaisedAmount, comment);
   // }
 
+  receive() external payable {
+    if (msg.value > 0) {
+      balance += msg.value;
+      pledges[msg.sender] += msg.value;
+      emit Pledge(msg.sender, msg.value, FROM_RECEIVE);
+    }
+  }
+
   function pledge(string calldata comment)
     external
     payable
@@ -233,14 +260,22 @@ contract CommonGood is Initializable, ReentrancyGuard {
     pledgableAmount(msg.value)
     nonReentrant
   {
-    // (bool success, ) = address(this).call{value: amount}('');
-    // if (!success) revert FailedPledgeTransfer();
-    if (msg.value > 0) {
-      balance += msg.value;
-      pledges[msg.sender] += msg.value;
-      emit Pledge(msg.sender, msg.value, comment);
-    }
+    balance += msg.value;
+    pledges[msg.sender] += msg.value;
+    emit Pledge(msg.sender, msg.value, comment);
   }
+
+  // Suppose ERC20 token is used for pledging.
+  // function pledge(
+  //     uint256 amount,
+  //     address asset,
+  //     string calldata comment
+  // ) external payable acceptsErc20 isActive pledgableAmount(amount) nonReentrant {
+  //     if (asset != address(0)) {
+  //         IERC20(asset).safeTransferFrom(msg.sender, address(this), amount);
+  //     }
+  // }
+
 
   function withdrawPledge()
     external
@@ -265,7 +300,7 @@ contract CommonGood is Initializable, ReentrancyGuard {
     }
   }
 
-  function claim() external payable isTeam nonReentrant {
+  function claim() external payable isTeam hasClaimableAmount nonReentrant {
     uint256 amount = claimableAmount;
     claimableAmount = 0;
     (bool success, ) = address(msg.sender).call{value: amount}('');

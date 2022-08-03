@@ -1,11 +1,10 @@
-import { ONE_ETH } from './../constants/index';
+import { SECONDS_IN_DAY, ONE_ETH } from '@commongood/shared/constants';
 import { expect } from 'chai';
 import { ethers } from 'hardhat';
 import {
   parseCreateCommonGoodTransaction,
   test_setupCommonGoodFactoryDeployEnvironment,
 } from './CommonGoodTestHelper';
-import { CID, contents, SECONDS_IN_DAY } from '../constants';
 import {
   createMilestones,
   getMilestoneEndDate,
@@ -13,7 +12,10 @@ import {
 } from './CommonGoodMilestonesHelper';
 import { CommonGoodContractStatus } from './types';
 
-const oneEth = ethers.utils.parseEther('1');
+export const CID =
+  '0x0000000000000000000000000000000000000000000000000000000000000123';
+export const contents = 'test 1234';
+
 
 describe('creating new Common Good', () => {
   let deployEnv: Awaited<
@@ -179,7 +181,7 @@ describe('creating new Common Good', () => {
     const milestones = createMilestones({
       count: 2,
       duration: SECONDS_IN_DAY + 10000,
-      incrementMinRaisedAmount: (amount) => amount.add(oneEth),
+      incrementMinRaisedAmount: (amount) => amount.add(ONE_ETH),
       fundReleaseAmount: ethers.utils.parseUnits('10', 'finney'),
     });
     const { tx, commonGood } = await parseCreateCommonGoodTransaction(

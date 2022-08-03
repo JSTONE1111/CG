@@ -1,17 +1,15 @@
-import { Flex, Text, Box } from '@chakra-ui/react';
+import { Text, Box } from '@chakra-ui/react';
+import { EmailForm } from './EmailForm';
 
 export const PledgeModalSuccessContent = () => {
   return (
-    <Flex align="center" justify="center" direction="column" flex="1">
-      <Text fontSize="3xl" fontWeight="bold">
-        Thank you! 🙏
-      </Text>
-      <Box paddingY="2">
-        {/* <Text fontSize="small">
-          Please add an updated email address to receive important updates about
-          the project.
-        </Text> */}
+    <>
+      <Box alignContent="center" flex="1 1" paddingY="2">
+        <Text fontSize="3xl" fontWeight="bold" textAlign="center">
+          Thank you! 🙏
+        </Text>
       </Box>
-    </Flex>
+      <EmailForm />
+    </>
   );
 };

@@ -13,8 +13,16 @@ import {
   getHardhatSigners,
   THardhatAccounts,
 } from '@commongood/shared/hardhat';
-import { MINUTE, CID, contents } from '../constants';
+import { MINUTE, ZERO_ETH } from '@commongood/shared/constants';
 import { createMilestones } from './CommonGoodMilestonesHelper';
+
+
+const CID = '0x0000000000000000000000000000000000000000000000000000000000000123';
+const contents = 'this is a test';
+
+export const END_DATE = 'EndDate';
+export const START_DATE = 'StartDate';
+export const RESET = 'reset';
 
 export async function test_setupCommonGoodFactoryDeployEnvironment() {
   const accounts = await getHardhatSigners(hre);
@@ -100,7 +108,7 @@ export class CommonGoodTestHelper {
             // judgeAddress: accounts.judge.address,
             teamAddress: accounts.team.address,
             startDate,
-            milestones,
+            milestones
           },
           {
             CID,
@@ -171,14 +179,14 @@ export class CommonGoodTestHelper {
   // judgeReject = async (comment: string) =>
   //   await this.commonGood.judgeReject(comment);
 
-  claim = async (winner: keyof THardhatAccounts) =>
-    await this.commonGood.connect(this.accounts[winner]).claim();
+  claim = async (by: keyof THardhatAccounts) =>
+    await this.commonGood.connect(this.accounts[by]).claim();
 
   get lastMilestone() {
     return this.milestones[this.milestones.length - 1];
   }
-  claimableAmountAtMilestone(milestoneIndex: number) {
-    if (milestoneIndex == this.milestones.length) {
+  claimableAmountAtMilestone(milestoneIndex: number | 'last') {
+    if (milestoneIndex === this.milestones.length) {
       throw new Error(
         'Claimable amount at end of last milestone is the total amount raised'
       );
@@ -186,63 +194,92 @@ export class CommonGoodTestHelper {
     if (milestoneIndex >= this.milestones.length) {
       throw new Error('index out of bound: ' + milestoneIndex);
     }
-    return this.milestones
-      .slice(0, milestoneIndex + 1)
-      .reduce((amount, milestone) => {
-        return amount.add(milestone.fundReleaseAmount);
-      }, ethers.BigNumber.from(0));
-  }
-  milestoneStartDate(index: number) {
-    if (index < this.milestones.length) {
+    if (typeof milestoneIndex === 'number') {
       return this.milestones
-        .slice(0, index)
+        .slice(0, milestoneIndex + 1)
+        .reduce((amount, milestone) => {
+          return amount.add(milestone.fundReleaseAmount);
+        }, ZERO_ETH);
+    } else {
+      return this.lastMilestone.minRaisedAmount;
+    }
+  }
+
+  milestoneStartDate(milestoneIndex: number) {
+    if (milestoneIndex < this.milestones.length) {
+      return this.milestones
+        .slice(0, milestoneIndex)
         .reduce(
           (acc, milestone) => acc.add(milestone.duration),
           this.startDate
         );
     }
-    throw new Error('Index out of bound: ' + index);
+    throw new Error('Index out of bound: ' + milestoneIndex);
   }
-  milestoneEndDate(index: number) {
-    if (index < this.milestones.length) {
+  milestoneEndDate(milestoneIndex: number) {
+    if (milestoneIndex < this.milestones.length) {
       return this.milestones
-        .slice(0, index + 1)
+        .slice(0, milestoneIndex + 1)
         .reduce(
           (acc, milestone) => acc.add(milestone.duration),
           this.startDate
         );
     }
-    throw new Error('Index out of bound: ' + index);
+    throw new Error('Index out of bound: ' + milestoneIndex);
+  }
+  claimableByMilestone(
+    milestoneIndex: number,
+    startAt: number = 0,
+    time: typeof END_DATE | typeof START_DATE = END_DATE
+  ) {
+    if (
+      milestoneIndex < this.milestones.length - 1 ||
+      startAt < milestoneIndex ||
+      startAt > 0
+    ) {
+      return this.milestones
+        .slice(
+          0,
+          time === END_DATE ? milestoneIndex : Math.min(0, milestoneIndex - 1)
+        )
+        .reduce(
+          (sum, milestone, index) => sum.add(milestone.fundReleaseAmount),
+          ZERO_ETH
+        );
+    }
+    throw new Error(
+      'Indices out of bound: ' + milestoneIndex + ' startAt: ' + startAt
+    );
   }
   timeMachine = async (
     time:
-      | 'endDate'
-      | 'reset'
-      | { milestoneIndex: number; type: 'EndDate' | 'StartDate' },
+      | typeof END_DATE
+      | typeof RESET
+      | { milestoneIndex: number; type: typeof END_DATE | typeof START_DATE },
     add = MINUTE
   ) => {
     let blockTimestamp = 0;
     if (typeof time === 'string') {
       switch (time) {
-        case 'endDate': {
+        case END_DATE: {
           const lastMilestoneEndDate =
             await this.commonGood.lastMilestoneEndDate();
           blockTimestamp = lastMilestoneEndDate.add(add).toNumber();
           break;
         }
-        case 'reset': {
+        case RESET: {
           blockTimestamp = this.startDate.toNumber();
         }
       }
     } else {
       switch (time.type) {
-        case 'EndDate': {
+        case END_DATE: {
           blockTimestamp = this.milestoneEndDate(time.milestoneIndex)
             .add(add)
             .toNumber();
           break;
         }
-        case 'StartDate': {
+        case START_DATE: {
           blockTimestamp = this.milestoneStartDate(time.milestoneIndex)
             .add(add)
             .toNumber();

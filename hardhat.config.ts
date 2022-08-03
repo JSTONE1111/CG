@@ -37,7 +37,7 @@ function privateKey() {
       .readFileSync(`${rootPath}/privateKey.secret`)
       .toString()
       .trim();
-    console.log('Read private key successfully', privateKey);
+    console.log('Read private key successfully', privateKey.substring(0, 10));
     return privateKey;
   } catch (_) {
     if (defaultNetwork !== 'localhost') {

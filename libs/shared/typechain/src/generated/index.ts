@@ -3,14 +3,16 @@
 /* eslint-disable */
 import type * as openzeppelin from "./@openzeppelin";
 export type { openzeppelin };
-import type * as contracts from "./contracts";
-export type { contracts };
+import type * as src from "./src";
+export type { src };
 export * as factories from "./factories";
 export type { Initializable } from "./@openzeppelin/contracts/proxy/utils/Initializable";
 export { Initializable__factory } from "./factories/@openzeppelin/contracts/proxy/utils/Initializable__factory";
-export type { CommonGood } from "./contracts/CommonGood";
-export { CommonGood__factory } from "./factories/contracts/CommonGood__factory";
-export type { CommonGoodFactory } from "./contracts/CommonGoodFactory";
-export { CommonGoodFactory__factory } from "./factories/contracts/CommonGoodFactory__factory";
-export type { Migrations } from "./contracts/Migrations";
-export { Migrations__factory } from "./factories/contracts/Migrations__factory";
+export type { IERC20 } from "./@openzeppelin/contracts/token/ERC20/IERC20";
+export { IERC20__factory } from "./factories/@openzeppelin/contracts/token/ERC20/IERC20__factory";
+export type { CommonGood } from "./src/contracts/CommonGood";
+export { CommonGood__factory } from "./factories/src/contracts/CommonGood__factory";
+export type { CommonGoodFactory } from "./src/contracts/CommonGoodFactory";
+export { CommonGoodFactory__factory } from "./factories/src/contracts/CommonGoodFactory__factory";
+export type { Migrations } from "./src/contracts/Migrations";
+export { Migrations__factory } from "./factories/src/contracts/Migrations__factory";

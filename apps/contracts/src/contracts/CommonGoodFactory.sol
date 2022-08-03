@@ -22,17 +22,17 @@ contract CommonGoodFactory {
   error ZeroAdminAddresses();
   error StartDateInThePast(uint256 currentTime, uint256 startDate);
   error MilestoneDurationMustBeBigger(
-    uint milestonIndex,
+    uint milestoneIndex,
     uint256 currentValue,
     uint256 minValue
   );
   error MilestoneMinRaisedAmountMustBeBiggerThanPreviousAmount(
-    uint milestonIndex,
+    uint milestoneIndex,
     uint256 currentValue,
     uint256 previousAmount
   );
   error MilestoneFundReleaseAmountMustBeLower(
-    uint milestonIndex,
+    uint milestoneIndex,
     uint256 currentValue,
     uint256 belowAmount
   );
@@ -41,7 +41,7 @@ contract CommonGoodFactory {
    * @notice Constructor for CommonGoodFactory contract
    * @param _master Master implementation for the Common Good
    */
-  constructor(address _master) {
+  constructor(address payable _master) {
     master = CommonGood(_master);
   }
 
@@ -102,7 +102,8 @@ contract CommonGoodFactory {
       claimed += initialization.milestones[i].fundReleaseAmount;
     }
     address proxy = Clones.clone(address(master));
-    CommonGood(proxy).initialize(
+
+    CommonGood(payable(proxy)).initialize(
       initialization.adminAddresses, /** address[] _adminAddresses, */
       // initialization.judgeAddress, /* address _judgeAddress */
       initialization.teamAddress, /* address _teamAddress */
