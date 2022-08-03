@@ -465,6 +465,9 @@ export const CreateCommonGood: React.FC = observer(() => {
                       </Grid>
                       <Grid item>
                         <SC.LinkButton
+                          as="button"
+                          // @ts-expect-error type is not in props but it's still passed to the button element
+                          type="button"
                           onClick={() => {
                             const prevMinRaisedAmount =
                               values.milestones.length > 0
