@@ -175,7 +175,7 @@ export const CreateCommonGood: React.FC = observer(() => {
             }
           }}
         >
-          {({ values, setFieldValue, touched, setTouched, errors }) => {
+          {({ values, setFieldValue, touched, setTouched, resetForm }) => {
             function handlePhotoChange(
               photoField: 'mainPhoto' | 'coverPhoto' | 'catalogPhoto'
             ) {
@@ -530,6 +530,9 @@ export const CreateCommonGood: React.FC = observer(() => {
                     onClose={() => {
                       if (task.isLoading) {
                         return;
+                      }
+                      if (task.isSuccess) {
+                        resetForm();
                       }
                       progressModalDisclosure.onClose();
                     }}
