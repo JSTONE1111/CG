@@ -28,7 +28,7 @@ import { CommonGoodCreatePayload } from '@commongood/shared/schema';
 import { observer } from 'mobx-react-lite';
 import InputAdornment from '@mui/material/InputAdornment';
 import { useIsHydrated, useRootStore } from '@commongood/interface/components';
-import { ethers } from 'ethers';
+import { BigNumber, ethers } from 'ethers';
 import * as SC from './styles';
 import {
   DiscordIcon,
@@ -44,6 +44,7 @@ import {
   CreateCgFormValues,
   CreateCommonGoodFormSchema,
 } from './CreateCommonGoodFormSchema';
+import { formatEth } from '@commongood/shared/utils';
 
 type FormMilestone = {
   dueDate: moment.Moment;
@@ -188,6 +189,38 @@ export const CreateCommonGood: React.FC = observer(() => {
                   });
                 }
               };
+            }
+
+            function getLastDistributionAmount() {
+              try {
+                const zeroBn = BigNumber.from(0);
+                const allRaisedAmout = values.milestones.reduce(
+                  (acc, milestone) => {
+                    return acc.add(
+                      ethers.utils.parseEther(milestone.minRaisedAmount)
+                    );
+                  },
+                  zeroBn
+                );
+                const lastDistributionAmount = values.milestones.reduce(
+                  (acc, milestone) => {
+                    return acc.sub(
+                      ethers.utils.parseEther(milestone.fundReleaseAmount)
+                    );
+                  },
+                  allRaisedAmout
+                );
+                return formatEth(
+                  lastDistributionAmount.lt(zeroBn)
+                    ? zeroBn
+                    : lastDistributionAmount,
+                  {
+                    precision: 4,
+                  }
+                ).formattedETHAmount;
+              } catch (e) {
+                return '';
+              }
             }
 
             return (
@@ -390,89 +423,98 @@ export const CreateCommonGood: React.FC = observer(() => {
                               </TableRow>
                             </TableHead>
                             <TableBody>
-                              {values.milestones.map((milestone, index) => (
-                                <TableRow
-                                  key={index}
-                                  sx={{
-                                    verticalAlign: 'baseline',
-                                    '&:last-child td, &:last-child th': {
-                                      border: 0,
-                                    },
-                                  }}
-                                >
-                                  <TableCell component="th" scope="row">
-                                    <MuiFormikField
-                                      name={`milestones[${index}].minRaisedAmount`}
-                                      as={TextField}
-                                      label="Fundraising Amount"
-                                      value={milestone.minRaisedAmount}
-                                      fullWidth
-                                    />
-                                  </TableCell>
-                                  <TableCell>
-                                    <DateTimePicker
-                                      label="Due Date"
-                                      clearable
-                                      disablePast
-                                      value={
-                                        isHydrated ? milestone.dueDate : null
-                                      }
-                                      onChange={(date) => {
-                                        setFieldValue(
-                                          `milestones[${index}].dueDate`,
-                                          date,
-                                          false
-                                        );
-                                        const newTouched = cloneDeep(touched);
-                                        set(
-                                          newTouched,
-                                          `milestones[${index}].dueDate`,
-                                          true
-                                        );
-                                        console.log({ touched, newTouched });
-                                        setTouched(newTouched, true);
-                                      }}
-                                      renderInput={({ error, ...params }) => {
-                                        return (
-                                          <MuiFormikField
-                                            as={TextField}
-                                            name={`milestones[${index}].dueDate`}
-                                            fullWidth
-                                            {...params}
-                                          />
-                                        );
-                                      }}
-                                    />
-                                  </TableCell>
-                                  <TableCell align="right">
-                                    <MuiFormikField
-                                      name={`milestones[${index}].fundReleaseAmount`}
-                                      as={TextField}
-                                      label="Fund Release Amount"
-                                      value={milestone.fundReleaseAmount}
-                                      fullWidth
-                                    />
-                                  </TableCell>
-                                  <TableCell>
-                                    {values.milestones.length > 1 && (
-                                      <IconButton
-                                        onClick={() => {
-                                          const newMilestonesValue =
-                                            values.milestones.filter(
-                                              (_, i) => i !== index
-                                            );
+                              {values.milestones.map((milestone, index) => {
+                                const isLastMilestone =
+                                  index === values.milestones.length - 1;
+                                return (
+                                  <TableRow
+                                    key={index}
+                                    sx={{
+                                      verticalAlign: 'baseline',
+                                      '&:last-child td, &:last-child th': {
+                                        border: 0,
+                                      },
+                                    }}
+                                  >
+                                    <TableCell component="th" scope="row">
+                                      <MuiFormikField
+                                        name={`milestones[${index}].minRaisedAmount`}
+                                        as={TextField}
+                                        label="Fundraising Amount"
+                                        value={milestone.minRaisedAmount}
+                                        fullWidth
+                                      />
+                                    </TableCell>
+                                    <TableCell>
+                                      <DateTimePicker
+                                        label="Due Date"
+                                        clearable
+                                        disablePast
+                                        value={
+                                          isHydrated ? milestone.dueDate : null
+                                        }
+                                        onChange={(date) => {
                                           setFieldValue(
-                                            `milestones`,
-                                            newMilestonesValue
+                                            `milestones[${index}].dueDate`,
+                                            date,
+                                            false
+                                          );
+                                          const newTouched = cloneDeep(touched);
+                                          set(
+                                            newTouched,
+                                            `milestones[${index}].dueDate`,
+                                            true
+                                          );
+                                          console.log({ touched, newTouched });
+                                          setTouched(newTouched, true);
+                                        }}
+                                        renderInput={({ error, ...params }) => {
+                                          return (
+                                            <MuiFormikField
+                                              as={TextField}
+                                              name={`milestones[${index}].dueDate`}
+                                              fullWidth
+                                              {...params}
+                                            />
                                           );
                                         }}
-                                      >
-                                        <ClearIcon color="primary" />
-                                      </IconButton>
-                                    )}
-                                  </TableCell>
-                                </TableRow>
-                              ))}
+                                      />
+                                    </TableCell>
+                                    <TableCell align="right">
+                                      <MuiFormikField
+                                        name={`milestones[${index}].fundReleaseAmount`}
+                                        as={TextField}
+                                        label="Fund Release Amount"
+                                        value={
+                                          isLastMilestone
+                                            ? getLastDistributionAmount()
+                                            : milestone.fundReleaseAmount
+                                        }
+                                        disabled={isLastMilestone}
+                                        fullWidth
+                                      />
+                                    </TableCell>
+                                    <TableCell>
+                                      {values.milestones.length > 1 && (
+                                        <IconButton
+                                          onClick={() => {
+                                            const newMilestonesValue =
+                                              values.milestones.filter(
+                                                (_, i) => i !== index
+                                              );
+                                            setFieldValue(
+                                              `milestones`,
+                                              newMilestonesValue
+                                            );
+                                          }}
+                                        >
+                                          <ClearIcon color="primary" />
+                                        </IconButton>
+                                      )}
+                                    </TableCell>
+                                  </TableRow>
+                                );
+                              })}
                             </TableBody>
                           </Table>
                         </TableContainer>
