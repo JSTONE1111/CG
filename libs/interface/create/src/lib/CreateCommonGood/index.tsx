@@ -3,7 +3,6 @@ import { Formik, Form, Field, useFormikContext, FieldAttributes } from 'formik';
 import get from 'lodash/get';
 import set from 'lodash/set';
 import cloneDeep from 'lodash/cloneDeep';
-import TextField from '@mui/material/TextField';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import DateTimePicker from '@mui/lab/DateTimePicker';
 import DateAdapter from '@mui/lab/AdapterMoment';
@@ -235,21 +234,26 @@ export const CreateCommonGood: React.FC = observer(() => {
                         <Stack spacing={6}>
                           <FormControl fullWidth>
                             <MuiFormikField
-                              as={TextField}
+                              as={SC.TextField}
                               label="Project Name"
                               name="title"
                               fullWidth
                             />
                           </FormControl>
                           <FormControl fullWidth>
-                            <MuiFormikField
-                              as={TextField}
-                              label="Tagline"
-                              name="tagline"
-                              fullWidth
-                              multiline
-                              minRows={3}
-                            />
+                            <Box position="relative">
+                              <MuiFormikField
+                                as={SC.TextField}
+                                label="Tagline"
+                                name="tagline"
+                                fullWidth
+                                multiline
+                                minRows={1}
+                              />
+                              <SC.TaCharacterCount>
+                                {values.tagline?.length || 0} / 15
+                              </SC.TaCharacterCount>
+                            </Box>
                           </FormControl>
                           <FormControl>
                             <input
@@ -288,7 +292,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                         <Stack spacing={6}>
                           <FormControl fullWidth>
                             <MuiFormikField
-                              as={TextField}
+                              as={SC.TextField}
                               label="Project Website"
                               name="websiteUrl"
                               fullWidth
@@ -304,7 +308,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                           </FormControl>
                           <FormControl fullWidth>
                             <MuiFormikField
-                              as={TextField}
+                              as={SC.TextField}
                               label="DAO Notion"
                               name="notionUrl"
                               fullWidth
@@ -320,7 +324,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                           </FormControl>
                           <FormControl fullWidth>
                             <MuiFormikField
-                              as={TextField}
+                              as={SC.TextField}
                               label="Project Twitter"
                               name="twitterUrl"
                               fullWidth
@@ -336,7 +340,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                           </FormControl>
                           <FormControl fullWidth>
                             <MuiFormikField
-                              as={TextField}
+                              as={SC.TextField}
                               label="Discord"
                               name="discordUrl"
                               fullWidth
@@ -352,7 +356,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                           </FormControl>
                           <FormControl fullWidth>
                             <MuiFormikField
-                              as={TextField}
+                              as={SC.TextField}
                               label="Telegram"
                               name="telegramUrl"
                               fullWidth
@@ -377,7 +381,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                         <Stack spacing={6}>
                           <FormControl fullWidth>
                             <MuiFormikField
-                              as={TextField}
+                              as={SC.TextField}
                               label="Team Address"
                               name="team.address"
                               fullWidth
@@ -439,7 +443,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                                     <TableCell component="th" scope="row">
                                       <MuiFormikField
                                         name={`milestones[${index}].minRaisedAmount`}
-                                        as={TextField}
+                                        as={SC.TextField}
                                         label="Fundraising Amount"
                                         value={milestone.minRaisedAmount}
                                         fullWidth
@@ -471,7 +475,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                                         renderInput={({ error, ...params }) => {
                                           return (
                                             <MuiFormikField
-                                              as={TextField}
+                                              as={SC.TextField}
                                               name={`milestones[${index}].dueDate`}
                                               fullWidth
                                               {...params}
@@ -483,7 +487,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                                     <TableCell align="right">
                                       <MuiFormikField
                                         name={`milestones[${index}].fundReleaseAmount`}
-                                        as={TextField}
+                                        as={SC.TextField}
                                         label="Fund Release Amount"
                                         value={
                                           isLastMilestone

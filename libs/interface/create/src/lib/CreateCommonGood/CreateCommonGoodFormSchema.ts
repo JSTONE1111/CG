@@ -9,7 +9,7 @@ import { formatEth } from '@commongood/shared/utils';
 
 export const CreateCommonGoodFormSchema = z.object({
   title: z.string(),
-  tagline: z.string(),
+  tagline: z.string().max(15),
   team: commonGoodMetadataUserInfoSchema,
   notionUrl: z.string().url().optional(),
   discordUrl: z.string().url().optional(),
