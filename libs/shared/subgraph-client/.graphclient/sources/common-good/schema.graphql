@@ -2234,7 +2234,6 @@ type PledgeWithdrawnEvent {
   timestamp: BigInt!
   commonGood: CommonGoodRecord!
   pledge: PledgeRecord!
-  comment: String!
   amountWithdrawn: BigInt!
   by: EoaRecord!
   pledgeBalance: BigInt!
@@ -2313,26 +2312,6 @@ input PledgeWithdrawnEvent_filter {
   pledge_not_ends_with: String
   pledge_not_ends_with_nocase: String
   pledge_: PledgeRecord_filter
-  comment: String
-  comment_not: String
-  comment_gt: String
-  comment_lt: String
-  comment_gte: String
-  comment_lte: String
-  comment_in: [String!]
-  comment_not_in: [String!]
-  comment_contains: String
-  comment_contains_nocase: String
-  comment_not_contains: String
-  comment_not_contains_nocase: String
-  comment_starts_with: String
-  comment_starts_with_nocase: String
-  comment_not_starts_with: String
-  comment_not_starts_with_nocase: String
-  comment_ends_with: String
-  comment_ends_with_nocase: String
-  comment_not_ends_with: String
-  comment_not_ends_with_nocase: String
   amountWithdrawn: BigInt
   amountWithdrawn_not: BigInt
   amountWithdrawn_gt: BigInt
@@ -2444,7 +2423,6 @@ enum PledgeWithdrawnEvent_orderBy {
   timestamp
   commonGood
   pledge
-  comment
   amountWithdrawn
   by
   pledgeBalance

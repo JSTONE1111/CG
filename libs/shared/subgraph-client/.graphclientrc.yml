@@ -2,7 +2,7 @@ sources:
   - name: common-good
     handler:
       graphql:
-        endpoint: https://api.studio.thegraph.com/query/23484/amos-common-good/0.051
+        endpoint: https://api.studio.thegraph.com/query/23484/amos-common-good/0.052
   - name: uniswap-v2
     handler:
       graphql:

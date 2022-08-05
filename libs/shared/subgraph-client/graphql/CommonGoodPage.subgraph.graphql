@@ -63,7 +63,6 @@ query CommonGoodPage($id: ID!, $commonGoodId: String!) {
     }
     withdrew {
       amountWithdrawn
-      comment
       pledge {
         raised
         withdrawnAmount

@@ -23,7 +23,6 @@ query getEoaRecord($id: ID!) {
         }
         withdrew {
           amountWithdrawn
-          comment
         }
       }
     }

@@ -11,12 +11,13 @@ export const getServerSideProps: GetServerSideProps<
 > = async (ctx) => {
   try {
     const commonGoodId = `${ctx.query['id']}`;
+    const CommonGoodPage = await sdk.CommonGoodPage({
+      id: commonGoodId.toLowerCase(),
+      commonGoodId: commonGoodId.toLowerCase(),
+    });
     return {
       props: {
-        CommonGoodPage: await sdk.CommonGoodPage({
-          id: commonGoodId.toLowerCase(),
-          commonGoodId: commonGoodId.toLowerCase(),
-        }),
+        CommonGoodPage,
       },
     };
   } catch (error) {

@@ -48,7 +48,6 @@ type PledgeWithdrawnEvent @entity {
   timestamp: BigInt!
   commonGood: CommonGoodRecord!
   pledge: PledgeRecord!
-  comment: String!
   amountWithdrawn: BigInt!
   by: EoaRecord!
 

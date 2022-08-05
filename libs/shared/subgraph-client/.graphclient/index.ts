@@ -5710,7 +5710,6 @@ export type PledgeWithdrawnEvent = {
   timestamp: Scalars['BigInt'];
   commonGood: CommonGoodRecord;
   pledge: PledgeRecord;
-  comment: Scalars['String'];
   amountWithdrawn: Scalars['BigInt'];
   by: EoaRecord;
   pledgeBalance: Scalars['BigInt'];
@@ -5789,26 +5788,6 @@ export type PledgeWithdrawnEvent_filter = {
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_?: InputMaybe<PledgeRecord_filter>;
-  comment?: InputMaybe<Scalars['String']>;
-  comment_not?: InputMaybe<Scalars['String']>;
-  comment_gt?: InputMaybe<Scalars['String']>;
-  comment_lt?: InputMaybe<Scalars['String']>;
-  comment_gte?: InputMaybe<Scalars['String']>;
-  comment_lte?: InputMaybe<Scalars['String']>;
-  comment_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_not_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_contains?: InputMaybe<Scalars['String']>;
-  comment_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_contains?: InputMaybe<Scalars['String']>;
-  comment_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_starts_with?: InputMaybe<Scalars['String']>;
-  comment_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_ends_with?: InputMaybe<Scalars['String']>;
-  comment_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
   amountWithdrawn?: InputMaybe<Scalars['BigInt']>;
   amountWithdrawn_not?: InputMaybe<Scalars['BigInt']>;
   amountWithdrawn_gt?: InputMaybe<Scalars['BigInt']>;
@@ -5920,7 +5899,6 @@ export type PledgeWithdrawnEvent_orderBy =
   | 'timestamp'
   | 'commonGood'
   | 'pledge'
-  | 'comment'
   | 'amountWithdrawn'
   | 'by'
   | 'pledgeBalance'
@@ -7048,7 +7026,6 @@ export type PledgeWithdrawnEventResolvers<ContextType = MeshContext, ParentType 
   timestamp?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   commonGood?: Resolver<ResolversTypes['CommonGoodRecord'], ParentType, ContextType>;
   pledge?: Resolver<ResolversTypes['PledgeRecord'], ParentType, ContextType>;
-  comment?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   amountWithdrawn?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
   by?: Resolver<ResolversTypes['EoaRecord'], ParentType, ContextType>;
   pledgeBalance?: Resolver<ResolversTypes['BigInt'], ParentType, ContextType>;
@@ -12329,7 +12306,6 @@ export type PledgeWithdrawnEvent = {
   timestamp: Scalars['BigInt'];
   commonGood: CommonGoodRecord;
   pledge: PledgeRecord;
-  comment: Scalars['String'];
   amountWithdrawn: Scalars['BigInt'];
   by: EoaRecord;
   pledgeBalance: Scalars['BigInt'];
@@ -12408,26 +12384,6 @@ export type PledgeWithdrawnEvent_filter = {
   pledge_not_ends_with?: InputMaybe<Scalars['String']>;
   pledge_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
   pledge_?: InputMaybe<PledgeRecord_filter>;
-  comment?: InputMaybe<Scalars['String']>;
-  comment_not?: InputMaybe<Scalars['String']>;
-  comment_gt?: InputMaybe<Scalars['String']>;
-  comment_lt?: InputMaybe<Scalars['String']>;
-  comment_gte?: InputMaybe<Scalars['String']>;
-  comment_lte?: InputMaybe<Scalars['String']>;
-  comment_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_not_in?: InputMaybe<Array<Scalars['String']>>;
-  comment_contains?: InputMaybe<Scalars['String']>;
-  comment_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_contains?: InputMaybe<Scalars['String']>;
-  comment_not_contains_nocase?: InputMaybe<Scalars['String']>;
-  comment_starts_with?: InputMaybe<Scalars['String']>;
-  comment_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with?: InputMaybe<Scalars['String']>;
-  comment_not_starts_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_ends_with?: InputMaybe<Scalars['String']>;
-  comment_ends_with_nocase?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with?: InputMaybe<Scalars['String']>;
-  comment_not_ends_with_nocase?: InputMaybe<Scalars['String']>;
   amountWithdrawn?: InputMaybe<Scalars['BigInt']>;
   amountWithdrawn_not?: InputMaybe<Scalars['BigInt']>;
   amountWithdrawn_gt?: InputMaybe<Scalars['BigInt']>;
@@ -12539,7 +12495,6 @@ export type PledgeWithdrawnEvent_orderBy =
   | 'timestamp'
   | 'commonGood'
   | 'pledge'
-  | 'comment'
   | 'amountWithdrawn'
   | 'by'
   | 'pledgeBalance'
@@ -13668,12 +13623,12 @@ export type SubscriptionCommonGoodSdk = {
 
 export type UniswapV2Context = {
       ["uniswap-v2"]: { Query: QueryUniswapV2Sdk, Mutation: MutationUniswapV2Sdk, Subscription: SubscriptionUniswapV2Sdk },
-
+      
     };
 
 export type CommonGoodContext = {
       ["common-good"]: { Query: QueryCommonGoodSdk, Mutation: MutationCommonGoodSdk, Subscription: SubscriptionCommonGoodSdk },
-
+      
     };
 
 export type MeshContext = UniswapV2Context & CommonGoodContext & BaseMeshContext;
@@ -13690,10 +13645,10 @@ const importFn = (moduleId: string) => {
   switch(relativeModuleId) {
     case ".graphclient/sources/uniswap-v2/introspectionSchema":
       return import("./sources/uniswap-v2/introspectionSchema");
-
+    
     case ".graphclient/sources/common-good/introspectionSchema":
       return import("./sources/common-good/introspectionSchema");
-
+    
     default:
       return Promise.reject(new Error(`Cannot find module '${relativeModuleId}'.`));
   }
@@ -13738,7 +13693,7 @@ const uniswapV2Transforms = [];
 const additionalTypeDefs = [] as any[];
 const commonGoodHandler = new GraphqlHandler({
               name: "common-good",
-              config: {"endpoint":"https://api.studio.thegraph.com/query/23484/amos-common-good/0.051"},
+              config: {"endpoint":"https://api.studio.thegraph.com/query/23484/amos-common-good/0.052"},
               baseDir,
               cache,
               pubsub,
@@ -13869,7 +13824,7 @@ export type CommonGoodPageQuery = { bundles: Array<Pick<Bundle, 'id' | 'ethPrice
       Pick<PledgeEvent, 'amount' | 'comment'>
       & { pledge: Pick<PledgeRecord, 'raised' | 'withdrawnAmount' | 'withdrawn'>, by: Pick<EoaRecord, 'id'> }
     )>, withdrew?: Maybe<(
-      Pick<PledgeWithdrawnEvent, 'amountWithdrawn' | 'comment'>
+      Pick<PledgeWithdrawnEvent, 'amountWithdrawn'>
       & { pledge: Pick<PledgeRecord, 'raised' | 'withdrawnAmount' | 'withdrawn'>, by: Pick<EoaRecord, 'id'> }
     )> }
   )> };
@@ -13885,7 +13840,7 @@ export type getEoaRecordQuery = { eoaRecord?: Maybe<(
       Pick<PledgeRecord, 'id' | 'raised' | 'balance' | 'withdrawnAmount' | 'withdrawCount'>
       & { commonGood: Pick<CommonGoodRecord, 'id'>, events: Array<(
         Pick<PledgeEventRecord, 'timestamp'>
-        & { pledged?: Maybe<Pick<PledgeEvent, 'amount' | 'comment'>>, withdrew?: Maybe<Pick<PledgeWithdrawnEvent, 'amountWithdrawn' | 'comment'>> }
+        & { pledged?: Maybe<Pick<PledgeEvent, 'amount' | 'comment'>>, withdrew?: Maybe<Pick<PledgeWithdrawnEvent, 'amountWithdrawn'>> }
       )> }
     )> }
   )> };
@@ -14018,7 +13973,6 @@ export const CommonGoodPageDocument = gql`
     }
     withdrew {
       amountWithdrawn
-      comment
       pledge {
         raised
         withdrawnAmount
@@ -14057,7 +14011,6 @@ export const getEoaRecordDocument = gql`
         }
         withdrew {
           amountWithdrawn
-          comment
         }
       }
     }

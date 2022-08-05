@@ -21,7 +21,6 @@ export const pledgeHistorySchema = z.array(
         .nullable(),
       withdrew: z
         .object({
-          comment: commentSchema,
           amountWithdrawn: bigNumberSchemaTransformer,
           by: EoaRecordSchema,
         })
@@ -46,13 +45,11 @@ export const pledgeHistorySchema = z.array(
         const {
           by: { id: by },
           amountWithdrawn: amount,
-          comment,
         } = event.withdrew!;
         return {
           id: event.id,
           type: 'Withdraw',
           amount,
-          comment,
           by,
           createdAt: event.timestamp,
         };
