@@ -233,12 +233,18 @@ export const CreateCommonGood: React.FC = observer(() => {
                       <Grid item xs={12} md={6}>
                         <Stack spacing={6}>
                           <FormControl fullWidth>
-                            <MuiFormikField
-                              as={SC.TextField}
-                              label="Project Name"
-                              name="title"
-                              fullWidth
-                            />
+                            <Box position="relative">
+                              <MuiFormikField
+                                as={SC.TextField}
+                                label="Project Name"
+                                name="title"
+                                fullWidth
+                                maxRows={1}
+                              />
+                              <SC.TaCharacterCount>
+                                {values.title?.length || 0} / 15
+                              </SC.TaCharacterCount>
+                            </Box>
                           </FormControl>
                           <FormControl fullWidth>
                             <Box position="relative">
@@ -251,7 +257,7 @@ export const CreateCommonGood: React.FC = observer(() => {
                                 minRows={1}
                               />
                               <SC.TaCharacterCount>
-                                {values.tagline?.length || 0} / 15
+                                {values.tagline?.length || 0} / 60
                               </SC.TaCharacterCount>
                             </Box>
                           </FormControl>
