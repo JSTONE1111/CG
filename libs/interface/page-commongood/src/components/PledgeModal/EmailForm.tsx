@@ -4,17 +4,14 @@ import {
   Box,
   FormControl,
   Input,
-  VStack,
   FormErrorMessage,
   Button,
-  HStack,
   FormHelperText,
-  FormLabel,
   Flex,
 } from '@chakra-ui/react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { useRootStore } from '../../../../feature-components/src';
+import { useCommonGoodStore } from '@commongood/interface/components';
 import { observer } from 'mobx-react-lite';
 
 export const EmailSubscriptionFormSchema = z.object({
@@ -23,8 +20,8 @@ export const EmailSubscriptionFormSchema = z.object({
 export type EmailSubscriptionForm = z.infer<typeof EmailSubscriptionFormSchema>;
 
 export const EmailForm = observer(() => {
-  const { commonGoodStore } = useRootStore();
-  commonGoodStore?.userPledge;
+  const { subscribeStore } = useCommonGoodStore();
+
   const form = useForm<EmailSubscriptionForm>({
     defaultValues: {
       email: '',
@@ -33,7 +30,7 @@ export const EmailForm = observer(() => {
   });
 
   async function submitForm(values: EmailSubscriptionForm) {
-    console.log(values);
+    subscribeStore.fetch(values);
   }
 
   return (
@@ -48,32 +45,34 @@ export const EmailForm = observer(() => {
         <Flex
           align="center"
           justify="center"
+          direction="column"
           mt="2"
           paddingY="7"
-          direction="column"
         >
           <Input
+            maxW="70%"
             borderWidth="0.5px"
             borderColor="gray.300"
             borderRadius="2"
             placeholder="Email"
-            maxW="70%"
             {...form.register('email')}
           />
-          <FormHelperText alignSelf="left" textAlign="left" mt="2">
-            We'll never share your email
+          <FormHelperText alignSelf="left" mt="2" textAlign="left">
+            We will never share your email
           </FormHelperText>
           <Button
             h="40px"
+            mt="8"
             p="8px 16px"
             px="12"
             color="white"
             bg="#000000"
             borderRadius="40px"
             colorScheme="blackButton"
+            isLoading={subscribeStore.task.isLoading}
+            loadingText="Subscribing..."
             rounded="3xl"
             type="submit"
-            mt="8"
           >
             Subscribe to updates
           </Button>

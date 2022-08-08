@@ -5,7 +5,6 @@
     "tsc": {
       "executor": "./tools/executors/tsc:tsc"
     },
-
     "lint": {
       "executor": "@nrwl/linter:eslint",
       "outputs": ["{options.outputFile}"],
@@ -18,7 +17,8 @@
       "outputs": ["coverage/libs/shared/signer"],
       "options": {
         "jestConfig": "libs/shared/signer/jest.config.ts",
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "watch": true
       }
     }
   },

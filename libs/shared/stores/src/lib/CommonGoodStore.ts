@@ -7,6 +7,7 @@ import { RefundStore } from './RefundStore';
 import { EOAStore } from './EOAStore';
 import { PledgeHistory } from '@commongood/shared/subgraph-client';
 import { ExitCommonGoodStore } from './ExitCommonGoodStore';
+import { SubscribeStore } from './SubscribeStore';
 
 declare global {
   interface Window {
@@ -24,6 +25,7 @@ interface Resolver {
 export class CommonGoodStore {
   pledgeStore = new PledgeToCommonGoodStore(this);
   exitStore = new ExitCommonGoodStore(this);
+  subscribeStore = new SubscribeStore(this);
   resolver: Resolver;
 
   constructor(resolver: Resolver) {
