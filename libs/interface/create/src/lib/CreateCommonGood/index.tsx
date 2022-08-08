@@ -535,14 +535,19 @@ export const CreateCommonGood: React.FC = observer(() => {
                           // @ts-expect-error type is not in props but it's still passed to the button element
                           type="button"
                           onClick={() => {
-                            const prevMinRaisedAmount =
-                              values.milestones.length > 0
-                                ? ethers.BigNumber.from(
-                                    values.milestones[
-                                      values.milestones.length - 1
-                                    ].minRaisedAmount
-                                  )
-                                : null;
+                            let prevMinRaisedAmount: BigNumber | null;
+                            try {
+                              prevMinRaisedAmount =
+                                values.milestones.length > 0
+                                  ? ethers.utils.parseEther(
+                                      values.milestones[
+                                        values.milestones.length - 1
+                                      ].minRaisedAmount
+                                    )
+                                  : null;
+                            } catch (err) {
+                              prevMinRaisedAmount = null;
+                            }
                             const newMilestone: FormMilestone = {
                               // Add 1 month between milestones by default
                               dueDate: moment().add(
@@ -551,9 +556,12 @@ export const CreateCommonGood: React.FC = observer(() => {
                               ),
                               fundReleaseAmount: '0',
                               minRaisedAmount: prevMinRaisedAmount
-                                ? prevMinRaisedAmount
-                                    .add(ethers.BigNumber.from(1))
-                                    .toString()
+                                ? formatEth(
+                                    prevMinRaisedAmount.add(
+                                      ethers.utils.parseEther('1')
+                                    ),
+                                    { adjustedPrecision: false }
+                                  ).formattedETHAmount || '1'
                                 : '1',
                             };
                             setFieldValue(
