@@ -1,1 +1,1 @@
-export * from './PledgeModal';
+export * from './PledgeModalSwitch';

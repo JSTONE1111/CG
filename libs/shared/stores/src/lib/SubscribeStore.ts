@@ -1,4 +1,3 @@
-import { fetch } from 'cross-undici-fetch';
 import { AccountConnection } from '@commongood/shared/web3';
 import { EmailNotificationRequest } from '@commongood/shared/signer';
 import axios from 'axios';

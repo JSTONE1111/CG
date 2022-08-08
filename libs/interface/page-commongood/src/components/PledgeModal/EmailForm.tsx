@@ -13,6 +13,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useCommonGoodStore } from '@commongood/interface/components';
 import { observer } from 'mobx-react-lite';
+import { useCallback } from 'react';
 
 export const EmailSubscriptionFormSchema = z.object({
   email: z.string().email(),
@@ -29,9 +30,9 @@ export const EmailForm = observer(() => {
     resolver: zodResolver(EmailSubscriptionFormSchema),
   });
 
-  async function submitForm(values: EmailSubscriptionForm) {
-    subscribeStore.fetch(values);
-  }
+  const submitForm = useCallback((values: EmailSubscriptionForm) => {
+    subscribeStore.fetch({ email: values.email });
+  }, []);
 
   return (
     <form onSubmit={form.handleSubmit(submitForm)}>

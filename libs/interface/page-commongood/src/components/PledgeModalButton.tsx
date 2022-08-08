@@ -11,7 +11,7 @@ import {
   useDisclosure,
 } from '@chakra-ui/react';
 import { useCommonGoodStore } from '@commongood/interface/components';
-import { PledgeModalSwitch } from './PledgeModal/PledgeModalSwitch';
+import { PledgeModalSwitch } from './PledgeModal';
 
 export const PledgeModalButton = observer(() => {
   const { pledgeStore } = useCommonGoodStore();
