@@ -46,12 +46,16 @@ export const MilestoneTitle = ({
         }),
     ...(status && stylesByStatus[status]),
   };
+  let statusToShow: string | undefined = status;
+  if (status === 'ACTIVE') {
+    statusToShow = 'NOW';
+  }
   return (
     <Box display="flex" alignItems="flex-end" mt="-2px">
       <Typography component="span" sx={styles}>
         {children}
       </Typography>
-      {status && status !== 'SUCCEEDED' && (
+      {status && statusToShow && statusToShow !== 'SUCCEEDED' && (
         <Typography
           component="span"
           ml={4}
@@ -62,7 +66,7 @@ export const MilestoneTitle = ({
           }}
           textTransform="capitalize"
         >
-          {`/ ${status}`}
+          {`/ ${statusToShow.toLowerCase()}`}
         </Typography>
       )}
     </Box>
@@ -177,3 +181,19 @@ export const StartTimelineArrow = () => (
     />
   </StyledStartTimelineArrowSvg>
 );
+
+export const TotalPledgeValue = muiStyled(Typography)(() => ({
+  fontWeight: '700',
+  fontSize: '64px',
+  lineHeight: '75px',
+  textAlign: 'right',
+  color: '#000',
+}));
+
+export const PledgersValue = muiStyled(Typography)(() => ({
+  marginTop: '8px',
+  fontWeight: '700',
+  fontSize: '36px',
+  lineHeight: '42px',
+  color: '#2093B2',
+}));

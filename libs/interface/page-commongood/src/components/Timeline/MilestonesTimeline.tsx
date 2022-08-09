@@ -95,22 +95,24 @@ export function MilestonesTimeline() {
             </SC.TimelineSeparator>
             <TimelineContent sx={{ pr: 0, pl: '40px', pt: '10px', pb: '50px' }}>
               <Box display="flex">
-                <SC.InfoStat
-                  label="Total Pledges"
-                  value={`${
-                    formatEth(cg.raisedAmount, {
-                      precision: 18,
-                      padEnd: true,
-                      suffix: 'Ξ',
-                    }).formattedETHAmount
-                  }`}
-                />
-                <SC.InfoStat
-                  label="Pledgers"
-                  value={`${formatNumber(cg.pledgerCount)}`}
-                  ml={20}
-                  color="#2093B2"
-                />
+                <Box>
+                  <SC.TotalPledgeValue>
+                    {
+                      formatEth(cg.raisedAmount, {
+                        precision: 18,
+                        padEnd: true,
+                        suffix: 'Ξ',
+                      }).formattedETHAmount
+                    }
+                  </SC.TotalPledgeValue>
+                  <Typography color="black">Total Pledge</Typography>
+                </Box>
+                <Box ml={6}>
+                  <SC.PledgersValue>
+                    {formatNumber(cg.pledgerCount)}
+                  </SC.PledgersValue>
+                  <Typography color="#2093B2">Pledgers</Typography>
+                </Box>
               </Box>
             </TimelineContent>
           </TimelineItem>
