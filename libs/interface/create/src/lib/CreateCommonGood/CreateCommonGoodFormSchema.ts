@@ -25,11 +25,9 @@ export const CreateCommonGoodFormSchema = z.object({
   milestones: z
     .array(
       z.object({
-        dueDate: z
-          .custom<moment.Moment>((value) => moment.isMoment(value))
-          .refine((dueDate) => moment().add(1, 'hour').isBefore(dueDate), {
-            message: 'Due date must be at least 1 hour from now',
-          }),
+        dueDate: z.custom<moment.Moment>((value) => {
+          return moment.isMoment(value) && moment(value).isValid();
+        }),
         minRaisedAmount: z.string(),
         fundReleaseAmount: z.string(),
       })

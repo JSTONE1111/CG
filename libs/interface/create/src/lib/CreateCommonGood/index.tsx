@@ -20,6 +20,8 @@ import {
   Box,
   Divider,
   FormControl,
+  TextField,
+  TextFieldProps,
 } from '@mui/material';
 import ClearIcon from '@mui/icons-material/Clear';
 import { FormValidationError } from '@commongood/shared/stores';
@@ -59,6 +61,21 @@ function MuiFormikField(props: FieldAttributes<any>) {
   const shouldShowError = error != null && (isTouched || submitCount > 0);
   return (
     <Field
+      error={shouldShowError}
+      helperText={shouldShowError ? error : props.helperText}
+      {...props}
+    />
+  );
+}
+
+function MuiTextFieldWithError(props: TextFieldProps & { name: string }) {
+  const { errors, touched, submitCount } =
+    useFormikContext<Record<string, unknown>>();
+  const error = get(errors, props.name);
+  const isTouched = get(touched, props.name);
+  const shouldShowError = error != null && (isTouched || submitCount > 0);
+  return (
+    <SC.TextField
       error={shouldShowError}
       helperText={shouldShowError ? error : props.helperText}
       {...props}
@@ -464,24 +481,22 @@ export const CreateCommonGood: React.FC = observer(() => {
                                           isHydrated ? milestone.dueDate : null
                                         }
                                         onChange={(date) => {
-                                          setFieldValue(
-                                            `milestones[${index}].dueDate`,
-                                            date,
-                                            false
-                                          );
                                           const newTouched = cloneDeep(touched);
                                           set(
                                             newTouched,
                                             `milestones[${index}].dueDate`,
                                             true
                                           );
-                                          console.log({ touched, newTouched });
-                                          setTouched(newTouched, true);
+                                          setTouched(newTouched, false);
+                                          setFieldValue(
+                                            `milestones[${index}].dueDate`,
+                                            date,
+                                            true
+                                          );
                                         }}
                                         renderInput={({ error, ...params }) => {
                                           return (
-                                            <MuiFormikField
-                                              as={SC.TextField}
+                                            <MuiTextFieldWithError
                                               name={`milestones[${index}].dueDate`}
                                               fullWidth
                                               {...params}
