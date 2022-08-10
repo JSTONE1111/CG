@@ -44,6 +44,16 @@ export const CreateCommonGoodFormSchema = z.object({
             code: z.ZodIssueCode.custom,
           });
         }
+        const hoursBetweenMilestones = prevMilestone
+          ? milestone.dueDate.diff(prevMilestone?.dueDate, 'hours', true)
+          : null;
+        if (hoursBetweenMilestones && hoursBetweenMilestones <= 24) {
+          context.addIssue({
+            path: [index - 1, 'dueDate'],
+            message: 'Milestone duration must be greater than 24 hours',
+            code: z.ZodIssueCode.custom,
+          });
+        }
         try {
           const minRaisedAmount = ethers.utils.parseEther(
             milestone.minRaisedAmount
