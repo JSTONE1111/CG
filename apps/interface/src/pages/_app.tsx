@@ -1,6 +1,9 @@
 import { AppProps } from 'next/app';
 import { Fonts } from '../components/Fonts';
-import { RootStoreProvider } from '@commongood/interface/components';
+import {
+  RootStoreProvider,
+  DefaultSEO,
+} from '@commongood/interface/components';
 import { SubgraphQueries } from '@commongood/shared/subgraph-client';
 
 import { appEnv } from '@commongood/interface/env';
@@ -30,6 +33,7 @@ function CustomApp(props: CustomAppProps) {
     <CacheProvider value={emotionCache}>
       <RootStoreProvider env={appEnv} initialData={pageProps}>
         <ThemeProvider theme={muiTheme}>
+          <DefaultSEO />
           <CssBaseline />
           <CSSReset />
           <NextNProgress color={muiTheme.palette.primary.main} />

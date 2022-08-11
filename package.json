@@ -55,6 +55,7 @@
     "mobx-utils": "^6.0.5",
     "moment": "^2.29.3",
     "next": "12.2.0",
+    "next-seo": "^5.5.0",
     "nextjs-progressbar": "^0.0.14",
     "os-browserify": "^0.3.0",
     "patch-package": "^6.4.7",

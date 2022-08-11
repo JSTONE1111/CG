@@ -17,11 +17,13 @@ import { MilestonesTimeline } from './components/Timeline';
 import { Pledges } from './components/Pledges';
 import { PledgeModalButton } from './components/PledgeModalButton';
 import { ExitModalButton } from './components/ExitModalButton';
+import { PageSEO } from './components/PageSEO';
 
 export function CommonGoodPage() {
   return (
     <ThemeProvider theme={themeV2}>
       <Box minW="62em">
+        <PageSEO />
         <Hero />
         <Container variant="primary">
           <SimpleGrid minH="1000px" my="8" columns={12}>
