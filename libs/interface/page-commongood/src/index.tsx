@@ -41,10 +41,24 @@ export function CommonGoodPage() {
                   h="full"
                   bg="linear-gradient(180deg, rgba(217, 217, 217, 0) 0%, #D9D9D9 50.52%, rgba(217, 217, 217, 0) 100%)"
                 />
-                <Tabs flex="1" mt="10" ml="4">
+                <Tabs
+                  flex="1"
+                  mt="10"
+                  ml="4"
+                  borderColor="#EDEDED"
+                  colorScheme="blackButton"
+                >
                   <TabList>
-                    <Tab>Pledges</Tab>
-                    {/* <Tab>Updates</Tab> */}
+                    <Tab
+                      _selected={{ fontWeight: '700', borderColor: 'black' }}
+                    >
+                      Pledges
+                    </Tab>
+                    <Tab
+                      _selected={{ fontWeight: '700', borderColor: 'black' }}
+                    >
+                      Updates
+                    </Tab>
                   </TabList>
                   <TabPanels>
                     <TabPanel>

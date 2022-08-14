@@ -35,14 +35,17 @@ export const PledgeModalButton = observer(() => {
   return (
     <>
       <Button
-        px="12"
+        h="14"
+        px="20"
         color="white"
+        fontSize="xl"
+        borderRadius="70px"
+        shadow="0px 1px 15px rgba(0, 0, 0, 0.15);"
         colorScheme="cyan"
         disabled={false}
         isLoading={pledgeStore.task.isLoading}
         loadingText={pledgeStore.status}
         onClick={() => onPress()}
-        rounded="3xl"
       >
         Pledge Now
       </Button>
