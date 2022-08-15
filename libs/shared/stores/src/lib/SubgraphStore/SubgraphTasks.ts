@@ -5,6 +5,20 @@ const sdk = getBuiltGraphSDK();
 
 type Sdk = typeof sdk;
 
+function handleGraphclientError<T>(data: T) {
+  if (!data) {
+    throw new Error(`subgraph returned falsy value`);
+  }
+  const errors =
+    typeof data === 'object' &&
+    'errors' in (data as unknown as { errors?: any }) &&
+    (data as unknown as { errors?: any }).errors;
+  if (errors) {
+    throw errors;
+  }
+  return data;
+}
+
 export function getTask<K extends keyof Sdk>(key: K): Sdk[K] {
   // @ts-ignore
   return async (...args: Parameters<Sdk[K]>) => {
@@ -31,19 +45,14 @@ export class GetCommonGoodPageTask extends QueryTask<
   }
 }
 
-const getEoaRecord = async (address: string) => {
-  const data = await sdk.getEoaRecord({ id: address.toLocaleLowerCase() });
-  if (!data) {
-    throw new Error(`getEoaRecord failed`);
-  } else {
-    const errors = 'errors' in (data as unknown as { errors: any }).errors;
-    if (errors) {
-      console.error(errors);
-      throw errors;
-    }
-  }
-  return data;
-};
+const getEoaRecord = async (address: string) =>
+  sdk
+    .getEoaRecord({ id: address.toLocaleLowerCase() })
+    .then(handleGraphclientError)
+    .then((data) => {
+      console.log('getEoaRecord', data);
+      return data;
+    });
 
 export class GetEoaRecordTask extends QueryTask<
   Awaited<ReturnType<typeof getEoaRecord>>,

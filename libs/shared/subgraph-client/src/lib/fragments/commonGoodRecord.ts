@@ -36,7 +36,6 @@ const commonGoodRecordMetadataSchema = z.string().transform((payload) => {
     photos: new Map(record.photos),
     links: new Map(record.links),
   };
-  console.log({ metadata, record, payload });
   return commonGoodMetadataSchema.parse(metadata);
 });
 

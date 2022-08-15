@@ -22,7 +22,9 @@ export class EOAStore {
   }
 
   get pledges() {
-    return (this.task?.data?.eoaRecord?.pledges || []).map((pledge) => ({
+    return (
+      this.resolver.subgraphStore.getEoaRecord?.eoaRecord.pledges || []
+    ).map((pledge) => ({
       commonGoodId: pledge.commonGood.id,
       balance: BigNumber.from(pledge.balance),
     }));
