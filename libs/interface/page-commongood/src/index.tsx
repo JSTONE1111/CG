@@ -14,7 +14,7 @@ import {
 import { themeV2 } from '@commongood/interface/theme';
 import { Hero } from './components/Hero';
 import { MilestonesTimeline } from './components/Timeline';
-import { Pledges } from './components/Pledges';
+import { PledgeHistoryList } from './components/Pledges';
 import { PledgeModalButton } from './components/PledgeModalButton';
 import { ExitModalButton } from './components/ExitModalButton';
 import { PageSEO } from './components/PageSEO';
@@ -63,7 +63,7 @@ export function CommonGoodPage() {
                   <TabPanels>
                     <TabPanel>
                       <Flex direction="column" gap="6">
-                        <Pledges />
+                        <PledgeHistoryList />
                       </Flex>
                     </TabPanel>
                     <TabPanel />

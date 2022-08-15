@@ -49,8 +49,8 @@ export class ExitCommonGoodStore {
   get userCanExit() {
     return (
       this.accountStore.connected &&
-      this.commonGood.failed &&
-      this.userPledge?.balance.gt('0')
+      this.userPledge?.balance.gt('0') &&
+      this.commonGood.failed
     );
   }
 

@@ -90,10 +90,6 @@ export type ObservableMilestone = ReturnType<typeof createMilestone>;
 export const createCommonGoodsStoreModel = (
   record: CommonGoodRecordFragment
 ) => {
-  const observableRecord = makeAutoObservable({
-    ...record,
-  });
-
   const milestones = observable.array(
     record.milestones
       .slice()
@@ -101,26 +97,13 @@ export const createCommonGoodsStoreModel = (
       .map((item) => createMilestone(item.index, record))
   );
 
-  const updateWith = (payload: Partial<Readonly<typeof observableRecord>>) => {
-    const _update = <K extends keyof CommonGoodRecordFragment>(
-      key: K,
-      value: CommonGoodRecordFragment[K]
-    ) => {
-      observableRecord[key] = value;
-    };
-    getKeys(payload).forEach((key) => {
-      const value = payload[key];
-      if (value) {
-        _update(key, value);
-      }
-    });
-  };
-
   return makeAutoObservable({
-    ...observableRecord,
+    ...record,
+    _state: record.state,
     milestones,
     get passedLastMilestoneEndDate() {
-      return mobxNow(1000) >= observableRecord.lastMilestoneEndDate.getTime();
+      // TODO: Not reactive
+      return mobxNow(1000) >= record.lastMilestoneEndDate.getTime();
     },
     get currentMilestone() {
       const n = mobxNow(1000);
@@ -135,7 +118,7 @@ export const createCommonGoodsStoreModel = (
 
     get state() {
       if (
-        observableRecord.state === COMMONGOOD_STATUS_ACTIVE &&
+        this._state === COMMONGOOD_STATUS_ACTIVE &&
         this.passedLastMilestoneEndDate
       ) {
         if (this.currentMilestone?.succeeded) {
@@ -143,7 +126,7 @@ export const createCommonGoodsStoreModel = (
         }
         return COMMONGOOD_STATS_FAILED;
       }
-      return observableRecord.state;
+      return record.state;
     },
 
     get isFundRaising() {
@@ -178,6 +161,19 @@ export const createCommonGoodsStoreModel = (
       }
       return false;
     },
-    updateWith,
+    updateWith(payload: Partial<Readonly<CommonGoodRecordFragment>>) {
+      getKeys(payload).forEach((key: keyof CommonGoodRecordFragment) => {
+        const value = payload[key];
+        if (['milestones'].includes(key)) {
+          // noop
+        } else if (key === 'state') {
+          // @ts-ignore
+          this._state = value;
+        } else if (value) {
+          // @ts-ignore
+          this[key] = value;
+        }
+      });
+    },
   });
 };

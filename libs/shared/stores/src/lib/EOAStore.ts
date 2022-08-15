@@ -1,13 +1,16 @@
-import { GetEoaRecordTask } from './queries';
+import { SubgraphStore } from './SubgraphStore';
 import { makeAutoObservable } from 'mobx';
 import { BigNumber } from 'ethers';
 
 interface Resolver {
   address?: string;
+  subgraphStore: SubgraphStore;
 }
 export class EOAStore {
   resolver: Resolver;
-  task = new GetEoaRecordTask();
+  get task() {
+    return this.resolver.subgraphStore.eoaTask;
+  }
 
   constructor(resolver: Resolver) {
     makeAutoObservable(this);
@@ -15,14 +18,11 @@ export class EOAStore {
   }
 
   fetch() {
-    if (this.resolver.address && !this.task.isLoading) {
-      this.task.reset();
-      this.task.fetch(this.resolver.address);
-    }
+    this.task?.refetch();
   }
 
   get pledges() {
-    return (this.task.data?.pledges || []).map((pledge) => ({
+    return (this.task?.data?.eoaRecord?.pledges || []).map((pledge) => ({
       commonGoodId: pledge.commonGood.id,
       balance: BigNumber.from(pledge.balance),
     }));

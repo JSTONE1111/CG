@@ -60,17 +60,6 @@
         ]
       }
     },
-    "sync-netlify-env": {
-      "executor": "@nrwl/workspace:run-commands",
-      "options": {
-        "cwd": "apps/interface",
-        "commands": [
-          {
-            "command": "netlify env:import $(node netlifyEnv.js)"
-          }
-        ]
-      }
-    },
     "storybook": {
       "executor": "@nrwl/storybook:storybook",
       "options": {

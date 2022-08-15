@@ -1,15 +1,13 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable, reaction } from 'mobx';
 import {
   AccountStore,
   CreateCommonGoodStore,
   CommonGoodsStore,
+  SubgraphStore,
+  QueriesStoreHydrate,
+  EOAStore,
 } from '@commongood/shared/stores';
 import { InterfaceEnv } from '@commongood/interface/schemas';
-import {
-  createSerializeQueries,
-  SubgraphQueries,
-  SerializedSubgraphQueries,
-} from '@commongood/shared/subgraph-client';
 import { enableStaticRendering } from 'mobx-react-lite';
 import { createConnectionAdapter } from './connectionAdapter';
 import { DebuggerHelper } from './DebuggerHelper';
@@ -30,28 +28,44 @@ export type RootStoreSettings = {
 };
 
 export class RootStore {
-  serializedQueries: SerializedSubgraphQueries;
-  commonGoodsStore = new CommonGoodsStore(this);
+  commonGoodsStore: CommonGoodsStore;
   accountStore: AccountStore;
+  subgraphStore = new SubgraphStore({}, this);
   // dialogStore = new DialogStore();
   env: InterfaceEnv;
   debugger = new DebuggerHelper(this);
   formatter = new FormatterStore(this);
+  eoaStore = new EOAStore(this);
+
+  private _unsubscribeAddressUpdates?: () => void;
 
   constructor({ env }: RootStoreSettings) {
     makeAutoObservable(this);
     this.env = env;
-    this.serializedQueries = createSerializeQueries({});
-
+    this.commonGoodsStore = new CommonGoodsStore(this);
     this.accountStore = new AccountStore(createConnectionAdapter(env));
 
     if (typeof window !== 'undefined') {
       window.rootStore = this;
     }
+    this._unsubscribeAddressUpdates = reaction(
+      () => this.accountStore.connection?.account,
+      (current, previous) => {
+        if (current && current !== previous) {
+          this.eoaStore.fetch();
+        }
+      }
+    );
   }
 
-  hydrate(initialData: SubgraphQueries) {
-    this.serializedQueries = createSerializeQueries(initialData);
+  dispose() {
+    if (this._unsubscribeAddressUpdates) {
+      this._unsubscribeAddressUpdates();
+    }
+  }
+
+  hydrate(initialData: QueriesStoreHydrate) {
+    this.subgraphStore.hydrate(initialData);
   }
 
   get createCommonGoodStore() {
@@ -71,9 +85,8 @@ export class RootStore {
   }
 
   get conversionRate() {
-    return this.serializedQueries.CommonGoodPage?.bundles.find(
-      (a) => a.id === '1'
-    )?.ethPrice;
+    return this.subgraphStore.CommonGoodPage?.bundles.find((a) => a.id === '1')
+      ?.ethPrice;
   }
 
   get currencyStore() {
@@ -82,5 +95,8 @@ export class RootStore {
       return new CurrencyStore(conversionRate);
     }
     return;
+  }
+  get userAddress() {
+    return this.accountStore.connection?.account;
   }
 }

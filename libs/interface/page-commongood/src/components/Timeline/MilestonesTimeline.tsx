@@ -14,8 +14,9 @@ import { MilestoneTimelineItem } from './MilestoneTimelineItem';
 import { CollapsibleMilestones } from './CollapsibleMilestones';
 import { formatEth, formatNumber } from '@commongood/shared/utils';
 import moment from 'moment';
+import { observer } from 'mobx-react-lite';
 
-export function MilestonesTimeline() {
+export const MilestonesTimeline = observer(() => {
   const cg = useCommonGood();
   const upcoming = cg.milestones.filter((m) => m.isUpcoming);
   const passed = cg.milestones.filter((m) => m.isPassed);
@@ -185,4 +186,4 @@ export function MilestonesTimeline() {
       </>
     </ThemeProvider>
   );
-}
+});

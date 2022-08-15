@@ -2675,9 +2675,13 @@ enum ProjectSucceededFundraisingEvent_orderBy {
 type Query {
   factoryRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): FactoryRecord
   factoryRecords(
@@ -2686,16 +2690,24 @@ type Query {
     orderBy: FactoryRecord_orderBy
     orderDirection: OrderDirection
     where: FactoryRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [FactoryRecord!]!
   commonGoodCreatedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): CommonGoodCreatedEvent
   commonGoodCreatedEvents(
@@ -2704,16 +2716,24 @@ type Query {
     orderBy: CommonGoodCreatedEvent_orderBy
     orderDirection: OrderDirection
     where: CommonGoodCreatedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodCreatedEvent!]!
   pledgeEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeEvent
   pledgeEvents(
@@ -2722,16 +2742,24 @@ type Query {
     orderBy: PledgeEvent_orderBy
     orderDirection: OrderDirection
     where: PledgeEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeEvent!]!
   pledgeWithdrawnEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeWithdrawnEvent
   pledgeWithdrawnEvents(
@@ -2740,16 +2768,24 @@ type Query {
     orderBy: PledgeWithdrawnEvent_orderBy
     orderDirection: OrderDirection
     where: PledgeWithdrawnEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeWithdrawnEvent!]!
   metadataUpdatedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): MetadataUpdatedEvent
   metadataUpdatedEvents(
@@ -2758,16 +2794,24 @@ type Query {
     orderBy: MetadataUpdatedEvent_orderBy
     orderDirection: OrderDirection
     where: MetadataUpdatedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [MetadataUpdatedEvent!]!
   announcementEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): AnnouncementEvent
   announcementEvents(
@@ -2776,16 +2820,24 @@ type Query {
     orderBy: AnnouncementEvent_orderBy
     orderDirection: OrderDirection
     where: AnnouncementEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [AnnouncementEvent!]!
   nextMilestoneStartedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): NextMilestoneStartedEvent
   nextMilestoneStartedEvents(
@@ -2794,16 +2846,24 @@ type Query {
     orderBy: NextMilestoneStartedEvent_orderBy
     orderDirection: OrderDirection
     where: NextMilestoneStartedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [NextMilestoneStartedEvent!]!
   projectSucceededFundraisingEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): ProjectSucceededFundraisingEvent
   projectSucceededFundraisingEvents(
@@ -2812,16 +2872,24 @@ type Query {
     orderBy: ProjectSucceededFundraisingEvent_orderBy
     orderDirection: OrderDirection
     where: ProjectSucceededFundraisingEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [ProjectSucceededFundraisingEvent!]!
   projectFailedFundraisingEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): ProjectFailedFundraisingEvent
   projectFailedFundraisingEvents(
@@ -2830,16 +2898,24 @@ type Query {
     orderBy: ProjectFailedFundraisingEvent_orderBy
     orderDirection: OrderDirection
     where: ProjectFailedFundraisingEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [ProjectFailedFundraisingEvent!]!
   fundsClaimedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): FundsClaimedEvent
   fundsClaimedEvents(
@@ -2848,16 +2924,24 @@ type Query {
     orderBy: FundsClaimedEvent_orderBy
     orderDirection: OrderDirection
     where: FundsClaimedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [FundsClaimedEvent!]!
   commonGoodEventRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): CommonGoodEventRecord
   commonGoodEventRecords(
@@ -2866,16 +2950,24 @@ type Query {
     orderBy: CommonGoodEventRecord_orderBy
     orderDirection: OrderDirection
     where: CommonGoodEventRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodEventRecord!]!
   milestoneRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): MilestoneRecord
   milestoneRecords(
@@ -2884,16 +2976,24 @@ type Query {
     orderBy: MilestoneRecord_orderBy
     orderDirection: OrderDirection
     where: MilestoneRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [MilestoneRecord!]!
   commonGoodRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): CommonGoodRecord
   commonGoodRecords(
@@ -2902,16 +3002,24 @@ type Query {
     orderBy: CommonGoodRecord_orderBy
     orderDirection: OrderDirection
     where: CommonGoodRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodRecord!]!
   pledgeEventRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeEventRecord
   pledgeEventRecords(
@@ -2920,16 +3028,24 @@ type Query {
     orderBy: PledgeEventRecord_orderBy
     orderDirection: OrderDirection
     where: PledgeEventRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeEventRecord!]!
   pledgeRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeRecord
   pledgeRecords(
@@ -2938,16 +3054,24 @@ type Query {
     orderBy: PledgeRecord_orderBy
     orderDirection: OrderDirection
     where: PledgeRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeRecord!]!
   eoaEventRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): EoaEventRecord
   eoaEventRecords(
@@ -2956,16 +3080,24 @@ type Query {
     orderBy: EoaEventRecord_orderBy
     orderDirection: OrderDirection
     where: EoaEventRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [EoaEventRecord!]!
   eoaRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): EoaRecord
   eoaRecords(
@@ -2974,21 +3106,29 @@ type Query {
     orderBy: EoaRecord_orderBy
     orderDirection: OrderDirection
     where: EoaRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [EoaRecord!]!
   """Access to subgraph metadata"""
-  _meta(block: Block_height): _Meta_
+  _commongoodMeta(block: Block_height): _Meta_
 }
 
 type Subscription {
   factoryRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): FactoryRecord
   factoryRecords(
@@ -2997,16 +3137,24 @@ type Subscription {
     orderBy: FactoryRecord_orderBy
     orderDirection: OrderDirection
     where: FactoryRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [FactoryRecord!]!
   commonGoodCreatedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): CommonGoodCreatedEvent
   commonGoodCreatedEvents(
@@ -3015,16 +3163,24 @@ type Subscription {
     orderBy: CommonGoodCreatedEvent_orderBy
     orderDirection: OrderDirection
     where: CommonGoodCreatedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodCreatedEvent!]!
   pledgeEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeEvent
   pledgeEvents(
@@ -3033,16 +3189,24 @@ type Subscription {
     orderBy: PledgeEvent_orderBy
     orderDirection: OrderDirection
     where: PledgeEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeEvent!]!
   pledgeWithdrawnEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeWithdrawnEvent
   pledgeWithdrawnEvents(
@@ -3051,16 +3215,24 @@ type Subscription {
     orderBy: PledgeWithdrawnEvent_orderBy
     orderDirection: OrderDirection
     where: PledgeWithdrawnEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeWithdrawnEvent!]!
   metadataUpdatedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): MetadataUpdatedEvent
   metadataUpdatedEvents(
@@ -3069,16 +3241,24 @@ type Subscription {
     orderBy: MetadataUpdatedEvent_orderBy
     orderDirection: OrderDirection
     where: MetadataUpdatedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [MetadataUpdatedEvent!]!
   announcementEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): AnnouncementEvent
   announcementEvents(
@@ -3087,16 +3267,24 @@ type Subscription {
     orderBy: AnnouncementEvent_orderBy
     orderDirection: OrderDirection
     where: AnnouncementEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [AnnouncementEvent!]!
   nextMilestoneStartedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): NextMilestoneStartedEvent
   nextMilestoneStartedEvents(
@@ -3105,16 +3293,24 @@ type Subscription {
     orderBy: NextMilestoneStartedEvent_orderBy
     orderDirection: OrderDirection
     where: NextMilestoneStartedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [NextMilestoneStartedEvent!]!
   projectSucceededFundraisingEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): ProjectSucceededFundraisingEvent
   projectSucceededFundraisingEvents(
@@ -3123,16 +3319,24 @@ type Subscription {
     orderBy: ProjectSucceededFundraisingEvent_orderBy
     orderDirection: OrderDirection
     where: ProjectSucceededFundraisingEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [ProjectSucceededFundraisingEvent!]!
   projectFailedFundraisingEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): ProjectFailedFundraisingEvent
   projectFailedFundraisingEvents(
@@ -3141,16 +3345,24 @@ type Subscription {
     orderBy: ProjectFailedFundraisingEvent_orderBy
     orderDirection: OrderDirection
     where: ProjectFailedFundraisingEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [ProjectFailedFundraisingEvent!]!
   fundsClaimedEvent(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): FundsClaimedEvent
   fundsClaimedEvents(
@@ -3159,16 +3371,24 @@ type Subscription {
     orderBy: FundsClaimedEvent_orderBy
     orderDirection: OrderDirection
     where: FundsClaimedEvent_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [FundsClaimedEvent!]!
   commonGoodEventRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): CommonGoodEventRecord
   commonGoodEventRecords(
@@ -3177,16 +3397,24 @@ type Subscription {
     orderBy: CommonGoodEventRecord_orderBy
     orderDirection: OrderDirection
     where: CommonGoodEventRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodEventRecord!]!
   milestoneRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): MilestoneRecord
   milestoneRecords(
@@ -3195,16 +3423,24 @@ type Subscription {
     orderBy: MilestoneRecord_orderBy
     orderDirection: OrderDirection
     where: MilestoneRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [MilestoneRecord!]!
   commonGoodRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): CommonGoodRecord
   commonGoodRecords(
@@ -3213,16 +3449,24 @@ type Subscription {
     orderBy: CommonGoodRecord_orderBy
     orderDirection: OrderDirection
     where: CommonGoodRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [CommonGoodRecord!]!
   pledgeEventRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeEventRecord
   pledgeEventRecords(
@@ -3231,16 +3475,24 @@ type Subscription {
     orderBy: PledgeEventRecord_orderBy
     orderDirection: OrderDirection
     where: PledgeEventRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeEventRecord!]!
   pledgeRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): PledgeRecord
   pledgeRecords(
@@ -3249,16 +3501,24 @@ type Subscription {
     orderBy: PledgeRecord_orderBy
     orderDirection: OrderDirection
     where: PledgeRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [PledgeRecord!]!
   eoaEventRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): EoaEventRecord
   eoaEventRecords(
@@ -3267,16 +3527,24 @@ type Subscription {
     orderBy: EoaEventRecord_orderBy
     orderDirection: OrderDirection
     where: EoaEventRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [EoaEventRecord!]!
   eoaRecord(
     id: ID!
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): EoaRecord
   eoaRecords(
@@ -3285,9 +3553,13 @@ type Subscription {
     orderBy: EoaRecord_orderBy
     orderDirection: OrderDirection
     where: EoaRecord_filter
-    """The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted."""
+    """
+    The block at which the query should be executed. Can either be a `{ hash: Bytes }` value containing a block hash, a `{ number: Int }` containing the block number, or a `{ number_gte: Int }` containing the minimum block number. In the case of `number_gte`, the query will be executed on the latest block only if the subgraph has progressed to or past the minimum block number. Defaults to the latest block when omitted.
+    """
     block: Block_height
-    """Set to `allow` to receive data even if the subgraph has skipped over errors while syncing."""
+    """
+    Set to `allow` to receive data even if the subgraph has skipped over errors while syncing.
+    """
     subgraphError: _SubgraphErrorPolicy_! = deny
   ): [EoaRecord!]!
   """Access to subgraph metadata"""
@@ -3320,6 +3592,8 @@ type _Meta_ {
 enum _SubgraphErrorPolicy_ {
   """Data will be returned even if the subgraph has indexing errors"""
   allow
-  """If the subgraph has indexing errors, data will be omitted. The default."""
+  """
+  If the subgraph has indexing errors, data will be omitted. The default.
+  """
   deny
 }

@@ -3,9 +3,32 @@ sources:
     handler:
       graphql:
         endpoint: https://api.studio.thegraph.com/query/23484/amos-common-good/0.052
+    transforms: # The following section will make sure to automatically fetch the block information, and then use it for tracking in future queries.
+      - rename:
+          mode: swap
+          renames:
+            - from:
+                type: Query
+                field: _meta
+              to:
+                type: Query
+                field: _commongoodMeta
+      - blockTracking:
+          validateSchema: false
+          metaRootFieldName: _commongoodMeta
   - name: uniswap-v2
     handler:
       graphql:
         endpoint: https://api.thegraph.com/subgraphs/name/uniswap/uniswap-v2
+      transforms:
+        - rename:
+            mode: bare
+            renames:
+              - from:
+                  type: Query
+                  field: _meta
+                to:
+                  type: Query
+                  field: _uniswapMeta
 documents:
   - './graphql/**/*.graphql'

@@ -30,6 +30,7 @@ export const PledgeModalButton = observer(() => {
       return;
     }
     pledgeModal.onClose();
+    pledgeStore.task.reset();
   }, []);
 
   return (

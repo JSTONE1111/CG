@@ -6,7 +6,6 @@ import {
 } from '@commongood/shared/web3';
 import { parseChainIdInt } from '@commongood/shared/web3';
 import { DisconnectError, MetamaskEthereum } from '@commongood/shared/web3';
-import { EOAStore } from './EOAStore';
 
 export enum AccountConnectionWarning {
   notOnSameChainId = 'notOnSameChainId',
@@ -62,7 +61,6 @@ export class AccountStore {
   initial = true;
   events: Event[] = [];
   connectionAdapter: AccountConnectionAdapter;
-  eoaStore = new EOAStore(this);
 
   disconnect = () => {
     this._connection = undefined;
@@ -167,14 +165,10 @@ export class AccountStore {
   });
 
   private _unsubscribeProvider?: () => void;
-  private _unsubscribeAddressUpdates?: () => void;
 
   dispose() {
     if (this._unsubscribeProvider) {
       this._unsubscribeProvider();
-    }
-    if (this._unsubscribeAddressUpdates) {
-      this._unsubscribeAddressUpdates();
     }
   }
 
@@ -200,14 +194,6 @@ export class AccountStore {
     if (this.connectionAdapter.connectEager) {
       this.connect();
     }
-    this._unsubscribeAddressUpdates = reaction(
-      () => this.address,
-      (current, previous) => {
-        if (current && current !== previous) {
-          this.eoaStore.fetch();
-        }
-      }
-    );
   }
 
   async signMessage(

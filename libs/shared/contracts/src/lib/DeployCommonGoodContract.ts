@@ -6,6 +6,7 @@ import {
 import { ethers } from 'ethers';
 import { ethereumRpcErrorSchema } from './CommonGoodContractCalls';
 import { EthereumRpcError } from 'eth-rpc-errors';
+import { waitForBlock } from '@commongood/shared/subgraph-client';
 
 export type DeployCommonGoodContractData = Parameters<
   CommonGoodFactory['functions']['createCommonGood']
@@ -34,6 +35,9 @@ export const deployCommonGoodContract = async (
     const event = await extractCreationEvent(tx);
     if (!event) {
       throw new Error('failed extracting common good creation event');
+    }
+    if (event?.blockNumber) {
+      await waitForBlock(event.blockNumber);
     }
     return event;
   } catch (error) {

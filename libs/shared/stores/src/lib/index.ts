@@ -6,3 +6,5 @@ export * from './CreateCommonGoodStore';
 export * from './RefundStore';
 export * from './queries';
 export * from './PledgeToCommonGoodStore';
+export * from './SubgraphStore';
+export * from './EOAStore';

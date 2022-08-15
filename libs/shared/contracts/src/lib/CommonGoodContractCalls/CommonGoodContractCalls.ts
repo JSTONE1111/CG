@@ -5,6 +5,7 @@ import { EthereumRpcError } from 'eth-rpc-errors';
 import { CommonGood__factory, CommonGood } from '@commongood/shared/typechain';
 import { AccountConnection } from '@commongood/shared/web3';
 import { extractPledgeEvent } from './CommonGoodContractCallsHelper';
+import { waitForBlock } from '@commongood/shared/subgraph-client';
 
 // 2. Call the common good contract pledge function (which transfers the token to the common good instance)
 export class CommonGoodContractCalls {
@@ -47,6 +48,11 @@ export class CommonGoodContractCalls {
       console.log('Pledge Transactions receipt Created', {
         event,
       });
+
+      if (event?.blockNumber) {
+        await waitForBlock(event.blockNumber);
+      }
+
       return event;
     } catch (err) {
       const metamaskError = ethereumRpcErrorSchema.safeParse(err);

@@ -5,16 +5,9 @@ import { PledgeModalErrorContent } from './PledgeModalErrorContent';
 import { PledgeModalFormContent } from './PledgeModalFormContent';
 import { PledgeModalLoadingContent } from './PledgeModalLoadingContent';
 import { PledgeModalSuccessContent } from './PledgeModalSuccessContent';
-import { useEffect } from 'react';
 
 export const PledgeModalSwitch = observer(() => {
   const { pledgeStore } = useCommonGoodStore();
-
-  useEffect(() => {
-    if (!pledgeStore.task.isLoading) {
-      pledgeStore.task.reset();
-    }
-  }, []);
 
   if (pledgeStore.accountStore.notOnNetwork) {
     const { accountStore } = pledgeStore;

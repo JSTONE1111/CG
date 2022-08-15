@@ -1,65 +1,89 @@
-import { makeAutoObservable } from 'mobx';
-import {
-  PledgeHistory,
-  SerializedSubgraphQueries,
-} from '@commongood/shared/subgraph-client';
-import {
-  createCommonGoodsStoreModel,
-  CommonGoodsStoreModel,
-} from '@commongood/shared/models';
+import { makeAutoObservable, observe } from 'mobx';
+import { createCommonGoodsStoreModel } from '@commongood/shared/models';
 import { AccountStore } from './AccountStore';
 import { CommonGoodStore } from './CommonGoodStore';
-import { GetCommonGoodPageTask } from './queries';
+import { SubgraphStore } from './SubgraphStore';
+import { EOAStore } from './EOAStore';
 
 interface Resolver {
   accountStore: AccountStore;
-  serializedQueries: SerializedSubgraphQueries;
+  subgraphStore: SubgraphStore;
+  eoaStore: EOAStore;
 }
 
 export class CommonGoodsStore {
+  private _stores: Record<string, CommonGoodStore>;
   resolver: Resolver;
+
   constructor(resolver: Resolver) {
     makeAutoObservable(this);
     this.resolver = resolver;
+    this._stores = {};
+    observe(this.resolver.subgraphStore, () => {
+      const CommonGoodPage = this.resolver.subgraphStore.CommonGoodPage;
+      if (
+        CommonGoodPage &&
+        this._stores[CommonGoodPage.commonGoodRecord.contractAddress]
+      ) {
+        this._stores[
+          CommonGoodPage.commonGoodRecord.contractAddress
+        ].commonGood.updateWith(
+          createCommonGoodsStoreModel(CommonGoodPage.commonGoodRecord)
+        );
+      }
+    });
   }
-  get serializedQueries() {
-    return this.resolver.serializedQueries;
+  get subgraphStore() {
+    return this.resolver.subgraphStore;
   }
   get CommonGoodPage() {
-    return this.serializedQueries.CommonGoodPage;
+    return this.subgraphStore.CommonGoodPage;
   }
   get CommonGoodList() {
-    return this.serializedQueries.CommonGoodList;
+    return this.subgraphStore.CommonGoodList;
   }
 
-  private createStore = (
-    commonGood: CommonGoodsStoreModel,
-    pledgeHistory: PledgeHistory
-  ) => {
-    const getRefetchTask = () =>
-      this.getRefetchTask(commonGood.contractAddress);
-    return new CommonGoodStore({
-      ...this.resolver,
-      get refetchTask() {
-        return getRefetchTask();
-      },
-      commonGood,
-      pledgeHistory,
-    });
-  };
+  private get pageStore() {
+    const { CommonGoodPage } = this.subgraphStore;
+    if (CommonGoodPage) {
+      const { commonGoodRecord } = CommonGoodPage;
+      if (this._stores[commonGoodRecord.contractAddress]) {
+        return this._stores[commonGoodRecord.contractAddress];
+      }
+      const commonGoodStore = new CommonGoodStore({
+        accountStore: this.accountStore,
+        eoaStore: this.eoaStore,
+        subgraphStore: this.subgraphStore,
+        get commonGood() {
+          return createCommonGoodsStoreModel(CommonGoodPage.commonGoodRecord);
+        },
+      });
+      this._stores[commonGoodRecord.contractAddress] = commonGoodStore;
+      return commonGoodStore;
+    }
+    return;
+  }
+
+  private get listStore() {
+    return (
+      this.CommonGoodList?.map((commonGood) => {
+        return new CommonGoodStore({
+          accountStore: this.accountStore,
+          eoaStore: this.eoaStore,
+          subgraphStore: this.subgraphStore,
+          get commonGood() {
+            return createCommonGoodsStoreModel(commonGood);
+          },
+        });
+      }) || []
+    );
+  }
 
   get stores(): CommonGoodStore[] {
-    if (this.CommonGoodPage) {
-      return [
-        this.createStore(
-          createCommonGoodsStoreModel(this.CommonGoodPage.commonGoodRecord),
-          this.CommonGoodPage.pledgeEventRecords
-        ),
-      ];
+    if (this.pageStore) {
+      return [this.pageStore];
     } else if (this.CommonGoodList) {
-      return this.CommonGoodList.map((commonGood) =>
-        this.createStore(createCommonGoodsStoreModel(commonGood), [])
-      );
+      return this.listStore;
     }
     return [];
   }
@@ -71,8 +95,10 @@ export class CommonGoodsStore {
         this.CommonGoodPage?.commonGoodRecord.contractAddress
     );
   }
-  getRefetchTask = (contractAddress: string) =>
-    new GetCommonGoodPageTask({
-      contractAddress: contractAddress,
-    });
+  get accountStore() {
+    return this.resolver.accountStore;
+  }
+  get eoaStore() {
+    return this.resolver.eoaStore;
+  }
 }

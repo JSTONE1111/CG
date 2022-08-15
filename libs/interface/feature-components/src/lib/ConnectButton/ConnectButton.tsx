@@ -16,7 +16,6 @@ export interface ConnectButtonProps {
 export const ConnectButton = observer<ConnectButtonProps>(({ onClick }) => {
   const { accountStore } = useRootStore();
   const address = accountStore.connection?.account;
-  console.log('connected', accountStore.connected);
 
   if (!accountStore.connected || !address) {
     if (accountStore.notOnNetwork) {

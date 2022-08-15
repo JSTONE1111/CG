@@ -1,21 +1,16 @@
-import { GetConversionRateTask } from '@commongood/shared/stores';
 import { makeAutoObservable } from 'mobx';
 import { utils, BigNumber, BigNumberish } from 'ethers';
 import { CurrencyName } from '@commongood/shared/schema';
 import { parseNumber, parseWad } from '@commongood/shared/utils';
 
 export class CurrencyStore {
-  task = new GetConversionRateTask({ from: 'ETH', to: 'USD' });
   usdPerEth: number;
   constructor(usdPerEth: number) {
     makeAutoObservable(this);
     this.usdPerEth = usdPerEth;
-    this.task.onSuccess = async (data) => {
-      this.usdPerEth = data;
-    };
   }
   fetch() {
-    this.task.refetch();
+    console.log('fetch not supported yet for currencyStore');
   }
 
   get weiPerUsd() {

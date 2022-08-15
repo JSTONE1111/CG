@@ -88,6 +88,8 @@ export type Query = {
   eoaEventRecords: Array<EoaEventRecord>;
   eoaRecord?: Maybe<EoaRecord>;
   eoaRecords: Array<EoaRecord>;
+  /** Access to subgraph metadata */
+  _commongoodMeta?: Maybe<_Meta_>;
 };
 
 
@@ -669,6 +671,11 @@ export type QueryeoaRecordsArgs = {
   where?: InputMaybe<EoaRecord_filter>;
   block?: InputMaybe<Block_height>;
   subgraphError?: _SubgraphErrorPolicy_;
+};
+
+
+export type Query_commongoodMetaArgs = {
+  block?: InputMaybe<Block_height>;
 };
 
 export type Subscription = {
@@ -6493,6 +6500,7 @@ export type QueryResolvers<ContextType = MeshContext, ParentType extends Resolve
   eoaEventRecords?: Resolver<Array<ResolversTypes['EoaEventRecord']>, ParentType, ContextType, RequireFields<QueryeoaEventRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
   eoaRecord?: Resolver<Maybe<ResolversTypes['EoaRecord']>, ParentType, ContextType, RequireFields<QueryeoaRecordArgs, 'id' | 'subgraphError'>>;
   eoaRecords?: Resolver<Array<ResolversTypes['EoaRecord']>, ParentType, ContextType, RequireFields<QueryeoaRecordsArgs, 'skip' | 'first' | 'subgraphError'>>;
+  _commongoodMeta?: Resolver<Maybe<ResolversTypes['_Meta_']>, ParentType, ContextType, Partial<Query_commongoodMetaArgs>>;
 }>;
 
 export type SubscriptionResolvers<ContextType = MeshContext, ParentType extends ResolversParentTypes['Subscription'] = ResolversParentTypes['Subscription']> = ResolversObject<{
@@ -12777,7 +12785,7 @@ export type Query = {
   eoaRecord?: Maybe<EoaRecord>;
   eoaRecords: Array<EoaRecord>;
   /** Access to subgraph metadata */
-  _meta?: Maybe<_Meta_>;
+  _commongoodMeta?: Maybe<_Meta_>;
 };
 
 
@@ -13087,7 +13095,7 @@ export type QueryeoaRecordsArgs = {
 };
 
 
-export type Query_metaArgs = {
+export type Query_commongoodMetaArgs = {
   block?: InputMaybe<Block_height>;
 };
 
@@ -13541,7 +13549,7 @@ export type _SubgraphErrorPolicy_ =
   /** null **/
   eoaRecords: InContextSdkMethod<CommonGoodTypes.Query['eoaRecords'], CommonGoodTypes.QueryeoaRecordsArgs, MeshContext>,
   /** Access to subgraph metadata **/
-  _meta: InContextSdkMethod<CommonGoodTypes.Query['_meta'], CommonGoodTypes.Query_metaArgs, MeshContext>
+  _commongoodMeta: InContextSdkMethod<CommonGoodTypes.Query['_commongoodMeta'], CommonGoodTypes.Query_commongoodMetaArgs, MeshContext>
 };
 
 export type MutationCommonGoodSdk = {
@@ -13672,6 +13680,8 @@ import { fetch, Request, Response } from 'cross-undici-fetch';
 import { DefaultLogger } from '@graphql-mesh/utils';
 import GraphqlHandler from "@graphql-mesh/graphql"
 import StitchingMerger from "@graphql-mesh/merger-stitching";
+import RenameTransform from "@graphql-mesh/transform-rename";
+import BlockTrackingTransform from "@graphprotocol/client-block-tracking";
 import { printWithCache } from '@graphql-mesh/utils';
 export const rawServeConfig: YamlConfig.Config['serve'] = undefined as any
 export async function getMeshOptions(): Promise<GetMeshOptions> {
@@ -13713,11 +13723,6 @@ const uniswapV2Handler = new GraphqlHandler({
               importFn,
               fetchFn,
             });
-sources[0] = {
-          name: 'common-good',
-          handler: commonGoodHandler,
-          transforms: commonGoodTransforms
-        }
 sources[1] = {
           name: 'uniswap-v2',
           handler: uniswapV2Handler,
@@ -13729,6 +13734,27 @@ const merger = new(StitchingMerger as any)({
         logger: logger.child('stitchingMerger'),
         store: rootStore.child('stitchingMerger')
       })
+commonGoodTransforms[0] = new RenameTransform({
+                  apiName: "common-good",
+                  config: {"mode":"swap","renames":[{"from":{"type":"Query","field":"_meta"},"to":{"type":"Query","field":"_commongoodMeta"}}]},
+                  baseDir,
+                  cache,
+                  pubsub,
+                  importFn
+                });
+commonGoodTransforms[1] = new BlockTrackingTransform({
+                  apiName: "common-good",
+                  config: {"validateSchema":false,"metaRootFieldName":"_commongoodMeta"},
+                  baseDir,
+                  cache,
+                  pubsub,
+                  importFn
+                });
+sources[0] = {
+          name: 'common-good',
+          handler: commonGoodHandler,
+          transforms: commonGoodTransforms
+        }
 const additionalResolvers = [] as any[]
 
   return {
@@ -13755,6 +13781,12 @@ const additionalResolvers = [] as any[]
           return printWithCache(CommonGoodPageDocument);
         },
         location: 'CommonGoodPageDocument.graphql'
+      },{
+        document: GetCommongoodBlockDocument,
+        get rawSDL() {
+          return printWithCache(GetCommongoodBlockDocument);
+        },
+        location: 'GetCommongoodBlockDocument.graphql'
       },{
         document: GetEoaRecordDocument,
         get rawSDL() {
@@ -13828,6 +13860,11 @@ export type CommonGoodPageQuery = { bundles: Array<Pick<Bundle, 'id' | 'ethPrice
       & { pledge: Pick<PledgeRecord, 'raised' | 'withdrawnAmount' | 'withdrawn'>, by: Pick<EoaRecord, 'id'> }
     )> }
   )> };
+
+export type GetCommongoodBlockQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetCommongoodBlockQuery = { _commongoodMeta?: Maybe<{ block: Pick<_Block_, 'number'> }> };
 
 export type getEoaRecordQueryVariables = Exact<{
   id: Scalars['ID'];
@@ -13985,6 +14022,15 @@ export const CommonGoodPageDocument = gql`
   }
 }
     ` as unknown as DocumentNode<CommonGoodPageQuery, CommonGoodPageQueryVariables>;
+export const GetCommongoodBlockDocument = gql`
+    query GetCommongoodBlock {
+  _commongoodMeta {
+    block {
+      number
+    }
+  }
+}
+    ` as unknown as DocumentNode<GetCommongoodBlockQuery, GetCommongoodBlockQueryVariables>;
 export const getEoaRecordDocument = gql`
     query getEoaRecord($id: ID!) {
   eoaRecord(id: $id) {
@@ -14032,6 +14078,7 @@ export const RefundPledgeDocument = gql`
 
 
 
+
 export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R>
 export function getSdk<C>(requester: Requester<C>) {
   return {
@@ -14040,6 +14087,9 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     CommonGoodPage(variables: CommonGoodPageQueryVariables, options?: C): Promise<CommonGoodPageQuery> {
       return requester<CommonGoodPageQuery, CommonGoodPageQueryVariables>(CommonGoodPageDocument, variables, options);
+    },
+    GetCommongoodBlock(variables?: GetCommongoodBlockQueryVariables, options?: C): Promise<GetCommongoodBlockQuery> {
+      return requester<GetCommongoodBlockQuery, GetCommongoodBlockQueryVariables>(GetCommongoodBlockDocument, variables, options);
     },
     getEoaRecord(variables: getEoaRecordQueryVariables, options?: C): Promise<getEoaRecordQuery> {
       return requester<getEoaRecordQuery, getEoaRecordQueryVariables>(getEoaRecordDocument, variables, options);
