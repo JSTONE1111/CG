@@ -69,6 +69,6 @@ export class SubgraphStore {
   }
 
   get pledgeHistory() {
-    return this.getEoaRecord?.eoaRecord?.eoaRecord.pledges || [];
+    return this.getEoaRecord?.eoaRecord?.pledges || [];
   }
 }

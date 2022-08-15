@@ -35,9 +35,12 @@ const getEoaRecord = async (address: string) => {
   const data = await sdk.getEoaRecord({ id: address.toLocaleLowerCase() });
   if (!data) {
     throw new Error(`getEoaRecord failed`);
-  } else if ('errors' in data) {
-    console.error(data.errors);
-    throw data.errors;
+  } else {
+    const errors = 'errors' in (data as unknown as { errors: any }).errors;
+    if (errors) {
+      console.error(errors);
+      throw errors;
+    }
   }
   return data;
 };
