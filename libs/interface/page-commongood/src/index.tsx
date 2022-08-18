@@ -31,9 +31,14 @@ export function CommonGoodPage() {
               <MilestonesTimeline />
             </GridItem>
             <GridItem pl="4" colSpan={4}>
-              <Flex align="flex-end" justify="space-between" direction="row">
-                <PledgeModalButton />
+              <Flex
+                align="flex-end"
+                justify="space-between"
+                direction="row"
+                gap="4"
+              >
                 <ExitModalButton />
+                <PledgeModalButton />
               </Flex>
               <Flex h="full">
                 <Box

@@ -136,7 +136,10 @@ export const createCommonGoodsStoreModel = (
       return false;
     },
     get failed() {
-      if (this.currentMilestone?.failed) {
+      if (
+        this.state === COMMONGOOD_STATS_FAILED ||
+        this.currentMilestone?.failed
+      ) {
         return true;
       }
       return false;

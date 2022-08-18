@@ -9,7 +9,7 @@ import {
 
 export const ExitModalButton = observer(() => {
   const { accountStore } = useRootStore();
-  const { exitStore } = useCommonGoodStore();
+  const { exitStore, commonGood } = useCommonGoodStore();
   const exitModal = useDisclosure();
 
   const onPress = useCallback(() => {
@@ -18,7 +18,7 @@ export const ExitModalButton = observer(() => {
     }
   }, []);
 
-  if (!exitStore.userCanExit) {
+  if (!commonGood.failed) {
     return null;
   }
 
@@ -32,9 +32,15 @@ export const ExitModalButton = observer(() => {
   return (
     <>
       <Button
-        px="12"
-        color="white"
-        colorScheme="cyan"
+        h="14"
+        px="8"
+        color="black"
+        fontSize="xl"
+        fontWeight="500"
+        borderRadius="70px"
+        shadow="0px 1px 15px rgba(0, 0, 0, 0.15);"
+        colorScheme={exitStore.userCanExit ? 'white' : 'gray'}
+        isDisabled={!exitStore.userCanExit}
         onClick={() => onPress()}
         rounded="3xl"
       >

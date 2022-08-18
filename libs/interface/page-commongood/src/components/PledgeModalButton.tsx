@@ -35,23 +35,21 @@ export const PledgeModalButton = observer(() => {
 
   return (
     <>
-      {pledgeStore.userCanPledge && (
-        <Button
-          h="14"
-          px="20"
-          color="white"
-          fontSize="xl"
-          borderRadius="70px"
-          shadow="0px 1px 15px rgba(0, 0, 0, 0.15);"
-          colorScheme="cyan"
-          disabled={false}
-          isLoading={pledgeStore.task.isLoading}
-          loadingText={pledgeStore.status}
-          onClick={() => onPress()}
-        >
-          Pledge Now
-        </Button>
-      )}
+      <Button
+        h="14"
+        px="20"
+        color={pledgeStore.userCanPledge ? 'white' : 'gray.800'}
+        fontSize="xl"
+        borderRadius="70px"
+        shadow="0px 1px 15px rgba(0, 0, 0, 0.15);"
+        colorScheme={pledgeStore.userCanPledge ? 'cyan' : 'gray'}
+        isDisabled={!pledgeStore.userCanPledge}
+        isLoading={pledgeStore.task.isLoading}
+        loadingText={pledgeStore.status}
+        onClick={() => onPress()}
+      >
+        Pledge Now
+      </Button>
       <Modal isOpen={pledgeModal.isOpen} onClose={onClose} size="xl">
         <ModalOverlay />
         <ModalContent minH="530px">
