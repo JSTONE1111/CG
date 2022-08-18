@@ -29,6 +29,8 @@ export class SubgraphStore {
   }
 
   hydrate(queries: SubgraphQueries) {
+    this.CommonGoodList = undefined;
+    this.CommonGoodPage = undefined;
     Object.assign(
       this,
       omitBy(createSerializeQueries(queries), (v) => v === undefined)
@@ -39,7 +41,7 @@ export class SubgraphStore {
     if (userAddress) {
       const task = new Tasks.GetEoaRecordTask(userAddress);
       task.onSuccess = async (getEoaRecord) => {
-        this.hydrate({ getEoaRecord });
+        Object.assign(this, createSerializeQueries({ getEoaRecord }));
       };
       return task;
     }
@@ -54,7 +56,7 @@ export class SubgraphStore {
         id: contractAddress,
       });
       task.onSuccess = async (CommonGoodPage) => {
-        this.hydrate({ CommonGoodPage });
+        Object.assign(this, createSerializeQueries({ CommonGoodPage }));
       };
       return task;
     }
@@ -63,7 +65,7 @@ export class SubgraphStore {
   getCommonGoodListRefetchTask() {
     const task = new Tasks.GetCommonGoodListTask();
     task.onSuccess = async (CommonGoodList) => {
-      this.hydrate({ CommonGoodList });
+      Object.assign(this, createSerializeQueries({ CommonGoodList }));
     };
     return task;
   }
