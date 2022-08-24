@@ -26,9 +26,6 @@ type CustomAppProps = AppProps<{ pageData: SubgraphQueries }> & {
 };
 function CustomApp(props: CustomAppProps) {
   const { Component, pageProps, emotionCache = clientSideEmotionCache } = props;
-  if ('statusCode' in pageProps) {
-    return <p>Not Found</p>;
-  }
   return (
     <CacheProvider value={emotionCache}>
       <RootStoreProvider env={appEnv} initialData={pageProps}>
