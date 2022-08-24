@@ -113,7 +113,7 @@ export const createCommonGoodsStoreModel = (
             n > milestone.startDate.getTime() && n < milestone.dueDate.getTime()
         );
       }
-      return;
+      return milestones[milestones.length - 1];
     },
 
     get state() {
