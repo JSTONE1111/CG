@@ -14040,7 +14040,7 @@ export const getEoaRecordDocument = gql`
     teamSucceededCount
     updatesCount
     createdAt
-    pledges {
+    pledges(first: 1000) {
       id
       raised
       balance
