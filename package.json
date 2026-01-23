@@ -50,7 +50,7 @@
     "hardhat-gas-reporter": "^1.0.8",
     "https-browserify": "^1.0.0",
     "ipfs-http-client": "^56.0.3",
-    "lodash": "^4.17.21",
+    "lodash": "^4.17.23",
     "mobx": "^6.6.0",
     "mobx-react-lite": "^3.4.0",
     "mobx-utils": "^6.0.5",
